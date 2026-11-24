@@ -26,6 +26,10 @@
 
     buildCharts();
     buildKPIs();
+
+    // Wire print button — CSP blocks inline onclick
+    const printBtn = document.querySelector('.export-btn');
+    if (printBtn) printBtn.addEventListener('click', () => window.print());
   });
 
   /* ── Chart.js defaults ── */

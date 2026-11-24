@@ -69,6 +69,21 @@ document.addEventListener('DOMContentLoaded', () => {
   Chart.defaults.color = '#94A3B8';
   Chart.defaults.font.family = "'IBM Plex Sans', -apple-system, system-ui, sans-serif";
   Chart.defaults.font.size = 11;
+
+  // Wire buttons — CSP blocks inline onclick attributes
+  document.getElementById('wr-generate-btn').addEventListener('click', generateReport);
+  document.getElementById('wr-export-pdf-btn').addEventListener('click', () => window.print());
+  document.getElementById('wr-export-word-btn').addEventListener('click', downloadWord);
+
+  // Event delegation for filter buttons injected via innerHTML
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.wr-filter-btn');
+    if (!btn) return;
+    const filterEl = btn.closest('[id^="wr-filter-"]');
+    if (!filterEl) return;
+    const slug = filterEl.id.replace('wr-filter-', '');
+    filterFeed(slug, btn.dataset.sev, btn);
+  });
 });
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -530,10 +545,10 @@ function _renderAllRegions(regions, regionData) {
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
           <div style="font-size:0.75rem;font-weight:700;color:var(--text-1)">Cyber Intelligence Feed</div>
           <div class="wr-feed-filter" id="wr-filter-${slug}">
-            <button class="wr-filter-btn active" data-sev="ALL" onclick="filterFeed('${slug}','ALL',this)">All</button>
-            <button class="wr-filter-btn" data-sev="RED" onclick="filterFeed('${slug}','RED',this)">Critical</button>
-            <button class="wr-filter-btn" data-sev="AMBER" onclick="filterFeed('${slug}','AMBER',this)">Elevated</button>
-            <button class="wr-filter-btn" data-sev="GREEN" onclick="filterFeed('${slug}','GREEN',this)">Low</button>
+            <button class="wr-filter-btn active" data-sev="ALL">All</button>
+            <button class="wr-filter-btn" data-sev="RED">Critical</button>
+            <button class="wr-filter-btn" data-sev="AMBER">Elevated</button>
+            <button class="wr-filter-btn" data-sev="GREEN">Low</button>
           </div>
         </div>
         <div class="wr-feed" id="wr-feed-${slug}">${_buildFeedItems(news, 'ALL')}</div>

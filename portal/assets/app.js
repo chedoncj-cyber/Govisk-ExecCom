@@ -2198,8 +2198,7 @@ function renderRegionsPanel(data) {
       : '';
 
     return `<div class="region-card" data-region="${r}"
-        style="--rc-accent:${meta.accent}"
-        onclick="scrollToRegion('${r}')">
+        style="--rc-accent:${meta.accent}">
       <div class="rc-icon">${meta.icon}</div>
       <div class="rc-body">
         <div class="rc-header">
@@ -2521,4 +2520,22 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.fade-in').forEach(el => _io.observe(el));
 
   _twemoji(document.body);
+
+  // Sign-out button — CSP blocks inline onclick
+  const signOutBtn = document.querySelector('button[title="Sign out"]');
+  if (signOutBtn) {
+    signOutBtn.addEventListener('click', () => {
+      fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+        .then(() => { location.href = '/login'; });
+    });
+  }
+
+  // Event delegation for region overview cards (onclick removed from template)
+  const regionsPanel = document.getElementById('regions-panel');
+  if (regionsPanel) {
+    regionsPanel.addEventListener('click', e => {
+      const card = e.target.closest('.region-card[data-region]');
+      if (card) scrollToRegion(card.dataset.region);
+    });
+  }
 });

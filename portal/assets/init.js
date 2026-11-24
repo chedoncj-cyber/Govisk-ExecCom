@@ -66,4 +66,10 @@
   var b=document.getElementById('cookie-banner');
   if(!localStorage.getItem('cookie-consent')&&b){b.style.display='flex';}
   window.setCookieConsent=function(v){localStorage.setItem('cookie-consent',v);if(b)b.style.display='none';};
+  // Wire cookie buttons — CSP blocks inline onclick attributes
+  if(b){
+    var btns=b.querySelectorAll('button');
+    if(btns[0])btns[0].addEventListener('click',function(){window.setCookieConsent('declined');});
+    if(btns[1])btns[1].addEventListener('click',function(){window.setCookieConsent('accepted');});
+  }
 })();

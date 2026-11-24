@@ -316,8 +316,12 @@ async def auth_login(request: Request, response: Response, body: dict = Body(...
     _SESSIONS[token] = {"username": username, "ip": ip, "created": now}
     _audit.log("login.success", ip=ip, username=username)
 
+    # Use secure=True only on HTTPS. Render.com sets X-Forwarded-Proto; local
+    # dev runs over plain HTTP so the cookie must be sent without Secure flag.
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme)
+    _cookie_secure = proto == "https"
     response.set_cookie(
-        key=_SESSION_COOKIE, value=token, httponly=True, secure=True,
+        key=_SESSION_COOKIE, value=token, httponly=True, secure=_cookie_secure,
         samesite="strict", max_age=_SESSION_MAX_AGE, path="/",
     )
     return {"status": "ok", "redirect": "/portal"}

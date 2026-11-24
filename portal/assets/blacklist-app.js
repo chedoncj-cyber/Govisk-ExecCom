@@ -162,4 +162,9 @@ document.getElementById('tab-bar').addEventListener('click', function(e) {
 });
 
 // ── Boot ──────────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', loadData);
+document.addEventListener('DOMContentLoaded', () => {
+  loadData();
+  // Wire refresh button — CSP blocks inline onclick
+  const refreshBtn = document.querySelector('.refresh-btn');
+  if (refreshBtn) refreshBtn.addEventListener('click', refreshData);
+});
