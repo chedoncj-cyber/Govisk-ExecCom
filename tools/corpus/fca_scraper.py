@@ -17,14 +17,14 @@ FCA_PUB_BASE = "https://www.fca.org.uk"
 # FCA Publications — static HTML, scrapable
 # (key, url, category, tags)
 FCA_PUBLICATION_PAGES = [
-    ("Policy Statements", f"{FCA_PUB_BASE}/publications/policy-statements", "policy", "grc_report"),
-    ("Consultation Papers", f"{FCA_PUB_BASE}/publications/consultation-papers", "policy", "grc_report"),
-    ("Guidance Consultations", f"{FCA_PUB_BASE}/publications/guidance-consultations", "guidance", "grc_report"),
-    ("Research Notes", f"{FCA_PUB_BASE}/publications/research", "research", "grc_report"),
-    ("Supervisory Notices", f"{FCA_PUB_BASE}/publication/supervisory-notices", "supervision", "cass_breach_log,fca_incident_response"),
-    ("Decision Notices", f"{FCA_PUB_BASE}/publication/decision-notices", "enforcement", "cass_breach_log"),
-    ("CASS Thematic Reviews", f"{FCA_PUB_BASE}/publications/thematic-reviews?topic=client-assets", "CASS", "cass_health_check,client_money_segregation"),
-    ("Operational Resilience", f"{FCA_PUB_BASE}/publications?topic=operational-resilience", "operational resilience", "physical_security_audit,cyber_threat_assessment"),
+    ("FCA Financial Crime", f"{FCA_PUB_BASE}/firms/financial-crime", "AML", "threat_intelligence_banking,blacklist_report"),
+    ("FCA Operational Resilience", f"{FCA_PUB_BASE}/firms/operational-resilience", "operational resilience", "physical_security_audit,cyber_threat_assessment"),
+    ("FCA Cyber Resilience", f"{FCA_PUB_BASE}/firms/cyber-resilience", "cyber", "cyber_threat_assessment"),
+    ("FCA Client Assets", f"{FCA_PUB_BASE}/firms/client-assets-custody", "CASS", "cass_health_check,client_money_segregation"),
+    ("FCA SM&CR Firms", f"{FCA_PUB_BASE}/firms/senior-managers-certification-regime", "SM&CR", "executive_protection,grc_report"),
+    ("FCA Third Party Risk", f"{FCA_PUB_BASE}/firms/third-party-service-providers", "outsourcing", "grc_third_party_oversight,due_diligence"),
+    ("FCA Consumer Duty", f"{FCA_PUB_BASE}/firms/consumer-duty", "conduct", "grc_report"),
+    ("FCA Financial Crime Guide", f"{FCA_PUB_BASE}/firms/financial-crime/financial-crime-guide", "AML", "threat_intelligence_banking,blacklist_report"),
 ]
 
 FINAL_NOTICES_URL = "https://www.fca.org.uk/publication/final-notices/"
@@ -58,8 +58,13 @@ class FCAHandbookScraper(CorpusScraper):
 
             soup = self._parse_html(resp.text)
 
-            # Extract landing page content
-            main = soup.find("main") or soup.find("article") or soup.find("div", class_=re.compile("content"))
+            # Extract landing page content — FCA uses <article class="page..."> not <main>
+            main = (
+                soup.find("article")
+                or soup.find(attrs={"role": "main"})
+                or soup.find("div", class_=re.compile(r"content|page-content|article"))
+                or soup.find("main")
+            )
             if not main:
                 continue
             for el in main.find_all(["nav", "script", "style", "aside"]):
@@ -97,11 +102,23 @@ class FCAHandbookScraper(CorpusScraper):
             pub_links = list(dict.fromkeys(h for h, _ in pub_links))[:12]
 
             for pub_url in pub_links:
+                if any(pub_url.lower().endswith(ext) for ext in [".pdf", ".docx", ".xlsx", ".zip"]):
+                    continue
                 resp2 = await self._get(pub_url)
-                if not resp2 or "javascript is disabled" in resp2.text.lower():
+                if not resp2:
+                    continue
+                ct = resp2.headers.get("content-type", "")
+                if "html" not in ct:
+                    continue
+                if "javascript is disabled" in resp2.text.lower():
                     continue
                 soup2 = self._parse_html(resp2.text)
-                main2 = soup2.find("main") or soup2.find("article")
+                main2 = (
+                    soup2.find("article")
+                    or soup2.find(attrs={"role": "main"})
+                    or soup2.find("div", class_=re.compile(r"content|page-content"))
+                    or soup2.find("main")
+                )
                 if not main2:
                     continue
                 for el in main2.find_all(["nav", "script", "style", "aside"]):

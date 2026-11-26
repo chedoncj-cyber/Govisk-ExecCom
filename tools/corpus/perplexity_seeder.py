@@ -66,6 +66,39 @@ FCA_RULE_QUERIES = [
     ("Third party FCA", "FCA outsourcing third party oversight requirements critical important functions", "outsourcing", "grc_third_party_oversight,due_diligence"),
 ]
 
+# Additional FCA / UK regulatory queries for GRC, country risk, all regions
+FCA_RULE_QUERIES_2 = [
+    # Country risk / AML enhanced
+    ("JMLSG Guidance", "JMLSG guidance on money laundering UK financial institutions due diligence requirements", "AML", "threat_intelligence_banking,blacklist_report,country_risk"),
+    ("OFSI Sanctions", "OFSI UK financial sanctions regime asset freeze designation enforcement penalties requirements", "sanctions", "country_risk,blacklist_report"),
+    ("EDD PEP", "FCA enhanced due diligence politically exposed persons PEP requirements SYSC financial crime", "AML", "due_diligence,country_risk"),
+    # GRC — global standards applied to all reports/regions
+    ("ISO 37301", "ISO 37301 compliance management system requirements financial services implementation", "compliance", "grc_report,grc_compliance_mgmt"),
+    ("COSO ERM", "COSO enterprise risk management framework ERM financial services risk appetite governance", "risk", "grc_report,grc_enterprise_risk"),
+    ("ISO 27001", "ISO 27001 information security management system ISMS requirements financial services", "cyber", "cyber_threat_assessment,grc_report"),
+    ("NIST CSF", "NIST cybersecurity framework identify protect detect respond recover financial sector", "cyber", "cyber_threat_assessment"),
+    ("DORA", "EU DORA Digital Operational Resilience Act requirements financial entities ICT risk management", "operational resilience", "cyber_threat_assessment,physical_security_audit"),
+    # Physical security
+    ("Physical Security FCA", "FCA PS6/21 physical operational resilience requirements banking branch office data centre", "physical security", "physical_security_audit"),
+    ("BCP DR", "business continuity planning BCP disaster recovery DR regulatory requirements financial services FCA", "operational resilience", "physical_security_audit,grc_report"),
+    # Threat intelligence
+    ("CBEST Framework", "Bank of England CBEST intelligence-led cyber resilience testing framework TIBER-EU", "cyber", "cyber_threat_assessment"),
+    ("Insider Threat", "insider threat financial services regulatory requirements FCA SYSC controls monitoring", "risk", "threat_intelligence_banking,executive_protection"),
+    ("Fraud Prevention FCA", "FCA authorised push payment APP fraud prevention liability reimbursement requirements", "fraud", "threat_intelligence_banking"),
+    # Africa-specific
+    ("FATF ESAAMLG", "ESAAMLG Eastern Southern Africa AML CFT mutual evaluation requirements", "AML", "blacklist_report,country_risk"),
+    ("CBN AML Nigeria", "CBN Nigeria anti-money laundering CFT regulations bank verification number BVN requirements", "AML", "threat_intelligence_banking,blacklist_report"),
+    ("SARB PruD", "SARB Prudential Authority South Africa Banks Act prudential requirements capital liquidity", "banking regulation", "grc_report"),
+    # APAC-specific
+    ("MAS TRM", "MAS Singapore Technology Risk Management Guidelines TRM financial institutions cyber resilience", "cyber", "cyber_threat_assessment"),
+    ("HKMA ORSO", "HKMA Supervisory Policy Manual TM-G-1 general principles technology risk management", "cyber", "cyber_threat_assessment"),
+    ("ASIC Client Money", "ASIC client money reporting rules RG 212 requirements reconciliation breach reporting Australia", "CASS", "cass_health_check,client_money_segregation"),
+    # Americas-specific
+    ("SEC 15c3-3", "SEC Rule 15c3-3 customer protection rule possession control requirements broker-dealer", "client assets", "cass_health_check,client_money_segregation"),
+    ("CFTC 1.20", "CFTC Rule 1.20 FCM customer fund segregation requirements daily reconciliation", "client assets", "client_money_segregation"),
+    ("FinCEN AML", "FinCEN Bank Secrecy Act AML program requirements CDD customer due diligence rule", "AML", "threat_intelligence_banking,blacklist_report"),
+]
+
 # Global / FATF (blocked on direct scrape)
 GLOBAL_RULE_QUERIES = [
     ("FATF blacklist", "FATF high-risk jurisdictions subject to increased monitoring grey list black list 2024 2025", "AML", "blacklist_report,country_risk", "FATF", "Global", "global"),
@@ -223,4 +256,57 @@ class GlobalPerplexitySeeder(PerplexityCorpusSeeder):
             )
         except Exception as e:
             print(f"    GlobalSeeder error for {rule_ref}: {e}")
+            return None
+
+
+class Round2Seeder(PerplexityCorpusSeeder):
+    """Second seed batch — GRC, country risk, Africa, APAC specifics, Americas."""
+
+    def __init__(self, rate_limit_rps: float = 0.5):
+        super().__init__(queries=FCA_RULE_QUERIES_2, rate_limit_rps=rate_limit_rps)
+
+    @property
+    def jurisdiction(self) -> str:
+        return "Global"
+
+    @property
+    def region(self) -> str:
+        return "global"
+
+    def _query_rule(self, chat_fn, rule_ref, query, category, tags) -> "CorpusChunk | None":
+        # For multi-region rules, don't set UK-specific jurisdiction
+        try:
+            import sys
+            result = chat_fn(
+                messages=[{"role": "user", "content": query}],
+                system_prompt=(
+                    "You are a global financial regulatory compliance expert. "
+                    "Provide a precise, factual summary of the specific standard or requirement. "
+                    "Include: exact reference, what it requires, who it applies to, compliance obligations. "
+                    "Be factual and concise (200-300 words). No markdown headers."
+                ),
+                max_tokens=500,
+            )
+            text = (result.get("content") or "").strip()
+            if not text or len(text) < 80:
+                return None
+
+            from .scraper_base import CorpusChunk
+            return CorpusChunk(
+                source=f"{rule_ref} (AI-sourced)",
+                regulator=rule_ref.split(" ")[0],
+                sourcebook=rule_ref,
+                rule_ref=rule_ref,
+                rule_type="Regulatory Standard",
+                jurisdiction="Global",
+                region="global",
+                text=text,
+                title=f"{rule_ref} — {query[:60]}",
+                url="",
+                tags=tags,
+                category=category,
+                severity_signal="HIGH" if any(w in text.lower() for w in ["must", "breach", "fail", "penalty", "mandatory"]) else "MEDIUM",
+            )
+        except Exception as e:
+            print(f"    Seeder error for {rule_ref}: {e}")
             return None

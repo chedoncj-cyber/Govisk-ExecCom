@@ -120,7 +120,13 @@ class CorpusScraper(ABC):
 
     @staticmethod
     def _parse_html(html: str) -> BeautifulSoup:
-        return BeautifulSoup(html, "html.parser")
+        try:
+            return BeautifulSoup(html, "lxml")
+        except Exception:
+            try:
+                return BeautifulSoup(html, "html.parser")
+            except Exception:
+                return BeautifulSoup("", "html.parser")
 
     def _save_chunk(self, chunk: CorpusChunk) -> None:
         """Persist a single chunk to .corpus/{jurisdiction}/{id}.json."""

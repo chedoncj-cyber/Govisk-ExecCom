@@ -29,13 +29,15 @@ from corpus.global_scraper import GlobalScraper
 from corpus.apac_scraper import APACScraper
 from corpus.americas_scraper import AmericasScraper
 from corpus.africa_scraper import AfricaLatAmScraper
-from corpus.perplexity_seeder import PerplexityCorpusSeeder, GlobalPerplexitySeeder
+from corpus.perplexity_seeder import PerplexityCorpusSeeder, GlobalPerplexitySeeder, Round2Seeder
 
 
 SCRAPERS = {
-    # 'seed' uses Perplexity to generate corpus from specific rule queries
+    # 'seed' uses AI connector to generate corpus from specific rule queries
     # This is the primary source for JS-rendered sites (FCA Handbook, FATF)
     "seed":     [PerplexityCorpusSeeder, GlobalPerplexitySeeder],
+    # 'seed2' adds GRC, country risk, Africa/APAC/Americas specifics, global standards
+    "seed2":    [Round2Seeder],
     "fca":      [FCAHandbookScraper, FCAFinalNoticesScraper],
     "eu":       [EUScraper],
     "global":   [GlobalScraper],
@@ -59,7 +61,10 @@ async def run_scraper(scraper_cls, dry_run: bool = False) -> int:
             if count % 20 == 0:
                 print(f"  [{name}] {count} chunks...")
     except Exception as e:
-        print(f"  [{name}] ERROR: {e}")
+        try:
+            print(f"  [{name}] ERROR: {e!s:.200}")
+        except Exception:
+            print(f"  [{name}] ERROR (unprintable)")
     print(f"  [{name}] Done — {count} chunks")
     return count
 
