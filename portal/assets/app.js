@@ -2538,4 +2538,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (card) scrollToRegion(card.dataset.region);
     });
   }
+
+  // PDF export button in result bar
+  const pdfBtn = document.getElementById('download-pdf-btn');
+  if (pdfBtn) {
+    pdfBtn.addEventListener('click', () => window.print());
+  }
 });

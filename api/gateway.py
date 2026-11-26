@@ -355,6 +355,25 @@ REPORT_CONFIG = {
     "physical_security_audit":   {"prefix": "phys_audit",   "script": "generate_physical_security_audit.py",   "label": "Physical Security Audit"},
     "grc_report":                {"prefix": "grc",          "script": "generate_grc_report.py",                "label": "GRC Intelligence Report"},
     "blacklist_report":          {"prefix": "blacklist",    "script": "generate_blacklist_report.py",           "label": "FATF Blacklist Intelligence Report"},
+    # ── GRC Panel reports (all 18 point to universal generate_grc_panel.py)
+    "gc_policy_governance":    {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Policy Governance"},
+    "gc_risk_operations":      {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Risk Operations"},
+    "gc_incident_oversight":   {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Incident Oversight"},
+    "gc_risk_intelligence":    {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Risk Intelligence"},
+    "gc_control_monitoring":   {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Control Monitoring"},
+    "gc_control_automation":   {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Control Automation"},
+    "idr_access_governance":   {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Access Governance"},
+    "idr_privileged_oversight":{"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Privileged Access Management"},
+    "idr_third_party_risk":    {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Third-Party Risk"},
+    "idr_operational_risk":    {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Operational Risk"},
+    "idr_data_governance":     {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Data Governance"},
+    "idr_regulatory_risk":     {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Regulatory Risk"},
+    "grc_enterprise_risk":     {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Enterprise Risk Management"},
+    "grc_compliance_mgmt":     {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Compliance Management"},
+    "grc_policy_management":   {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Policy Management"},
+    "grc_third_party_oversight":{"prefix": "grc_panel","script": "generate_grc_panel.py", "label": "Third-Party Oversight"},
+    "grc_awareness_training":  {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Security Awareness & Training"},
+    "grc_executive_reporting": {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Executive Reporting"},
 }
 
 
@@ -561,6 +580,7 @@ async def generate_report(
     raw_name = payload.get("firm_name") or payload.get("subject_name") or payload.get("country") or "Client"
     client_name = _sanitise_client_name(str(raw_name))
     no_scan = payload.pop("_no_scan", False)
+    payload["_report_type"] = report_type  # consumed by generate_grc_panel.py
     data = payload
 
     return StreamingResponse(

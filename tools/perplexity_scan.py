@@ -313,6 +313,79 @@ REPORT_SCAN_TOPICS = {
         "FCA PS6/21 operational resilience requirements {year}",
         "UK bank branch office security incidents {year}",
     ],
+    # ── GRC Panel reports — global standards queries (regional topics auto-appended)
+    "gc_policy_governance": [
+        "financial institution policy governance regulatory standards requirements {year}",
+        "COSO ERM policy management ISO 37301 compliance management financial services {year}",
+    ],
+    "gc_risk_operations": [
+        "enterprise risk operations regulatory requirements financial services KRI KPI {year}",
+        "COSO ERM risk register treatment plan regulatory standards {year}",
+    ],
+    "gc_incident_oversight": [
+        "financial institution incident management regulatory reporting requirements {year}",
+        "operational incident oversight root cause analysis regulatory standards {year}",
+    ],
+    "gc_risk_intelligence": [
+        "financial services risk intelligence regulatory horizon scanning requirements {year}",
+        "emerging risk identification regulatory intelligence feeds standards {year}",
+    ],
+    "gc_control_monitoring": [
+        "internal control monitoring effectiveness testing regulatory requirements {year}",
+        "COSO IC-IF control monitoring standards financial services {year}",
+    ],
+    "gc_control_automation": [
+        "control automation GRC technology financial services regulatory requirements {year}",
+        "automated controls DORA operational resilience requirements {year}",
+    ],
+    "idr_access_governance": [
+        "identity access management governance regulatory requirements financial services {year}",
+        "access reviews recertification SoD separation of duties regulatory standards {year}",
+    ],
+    "idr_privileged_oversight": [
+        "privileged access management PAM regulatory requirements financial services {year}",
+        "privileged account oversight CIS NIST AC-6 MFA requirements {year}",
+    ],
+    "idr_third_party_risk": [
+        "third party risk management TPRM regulatory requirements outsourcing {year}",
+        "critical third party oversight vendor assessment regulatory standards {year}",
+    ],
+    "idr_operational_risk": [
+        "operational risk management regulatory requirements BCP DR financial services {year}",
+        "Basel III operational risk capital RTO RPO requirements {year}",
+    ],
+    "idr_data_governance": [
+        "data governance regulatory requirements GDPR data classification financial services {year}",
+        "data protection privacy regulation DPO appointment requirements {year}",
+    ],
+    "idr_regulatory_risk": [
+        "regulatory risk management compliance obligations tracking financial services {year}",
+        "regulatory change management enforcement actions compliance gaps {year}",
+    ],
+    "grc_enterprise_risk": [
+        "enterprise risk management ERM regulatory requirements COSO ISO 31000 {year}",
+        "strategic risk appetite board risk committee regulatory standards {year}",
+    ],
+    "grc_compliance_mgmt": [
+        "compliance management programme regulatory requirements financial services {year}",
+        "ISO 37301 compliance management system implementation obligations {year}",
+    ],
+    "grc_policy_management": [
+        "policy management programme governance regulatory requirements {year}",
+        "policy library document control regulatory standards financial services {year}",
+    ],
+    "grc_third_party_oversight": [
+        "third party oversight supply chain governance regulatory requirements {year}",
+        "outsourcing register exit plans concentration risk regulatory standards {year}",
+    ],
+    "grc_awareness_training": [
+        "security awareness training regulatory requirements financial services {year}",
+        "mandatory training compliance phishing simulation FCA SYSC requirements {year}",
+    ],
+    "grc_executive_reporting": [
+        "executive reporting board GRC regulatory requirements financial services {year}",
+        "management information board pack regulatory governance standards {year}",
+    ],
 }
 
 
