@@ -270,7 +270,13 @@ async function generateReport() {
 
   } catch (err) {
     _stopLoadingSteps();
-    _renderReport(dateVal, regionVal, regions, FATF_STATIC, null, {}, {});
+    try {
+      _renderReport(dateVal, regionVal, regions, FATF_STATIC, null, {}, {});
+    } catch (_renderErr) {
+      // Last resort: force the report visible even if render fails entirely
+      document.getElementById('wr-report').style.display = 'block';
+      document.getElementById('wr-report').classList.add('active');
+    }
   } finally {
     btn.disabled = false;
     document.getElementById('wr-loading').classList.remove('active');
@@ -341,27 +347,27 @@ function _renderReport(dateVal, regionVal, regions, fatf, briefing, regionData, 
   _animateCount(document.getElementById('wr-stat-fatf'),    totalFATF);
   _animateCount(document.getElementById('wr-stat-regions'), regions.length);
 
-  // Show report
+  // Show report — do this BEFORE any sub-renders so the page is never blank
   document.getElementById('wr-report').style.display = 'block';
   document.getElementById('wr-report').classList.add('active');
   document.getElementById('wr-export-pdf-btn').style.display  = 'flex';
   document.getElementById('wr-export-word-btn').style.display = 'flex';
 
-  // Charts
-  _buildCharts(regions, regionData, enfData, fatf);
+  // Charts — isolated so a Chart.js failure never hides the report
+  try { _buildCharts(regions, regionData, enfData, fatf); } catch (_e) {}
 
   // FATF
-  _renderFATF(fatf);
+  try { _renderFATF(fatf); } catch (_e) {}
 
   // Regions
-  _renderAllRegions(regions, regionData, enfData, briefing);
+  try { _renderAllRegions(regions, regionData, enfData, briefing); } catch (_e) {}
 
   // Update ticker
-  _updateTicker(regions, regionData, enfData);
+  try { _updateTicker(regions, regionData, enfData); } catch (_e) {}
 
   // Badge
-  document.getElementById('wr-chart1-badge').textContent =
-    totalHigh > 0 ? `${totalHigh} HIGH RISK` : 'ALL CLEAR';
+  const badgeEl = document.getElementById('wr-chart1-badge');
+  if (badgeEl) badgeEl.textContent = totalHigh > 0 ? `${totalHigh} HIGH RISK` : 'ALL CLEAR';
 
   _reportState.generated = true;
   setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
@@ -369,6 +375,7 @@ function _renderReport(dateVal, regionVal, regions, fatf, briefing, regionData, 
 
 // ── Charts ────────────────────────────────────────────────────────────────────
 function _buildCharts(regions, regionData, enfData, fatf) {
+  if (typeof Chart === 'undefined') return;
   // Collect per-region stats
   const rLabels = regions.map(r => WR_REGIONS[r]?.name || r);
   const rHigh   = regions.map(r => regionData[r]?.news?.filter(n => n.severity === 'RED').length    || 0);
