@@ -97,19 +97,46 @@ def load_client_data(report_prefix: str, client_name: str) -> dict:
 
 def run_perplexity_scan(report_type: str, region: str = None, country: str = None) -> dict:
     """
-    Run live web intelligence scan via Perplexity. Pass region/country to route
-    the scan topics to official regulatory websites for that jurisdiction.
+    Run intelligence scan: Govisk RAG corpus first, then live Perplexity web search.
+    RAG provides proprietary regulatory depth; Perplexity provides recency.
     """
+    results: dict = {}
+
+    # ── 1. Govisk proprietary corpus (RAG) ────────────────────────────────────
+    try:
+        from govisk_rag import govisk_rag_query, build_rag_prompt_prefix, REGION_TO_JURISDICTION
+        jurisdiction = REGION_TO_JURISDICTION.get((region or "").lower())
+        question = f"Key regulatory requirements for {report_type.replace('_', ' ')} in {country or region or 'UK'}"
+        rag = govisk_rag_query(question, jurisdiction=jurisdiction, region=region, report_type=report_type)
+        if not rag.fallback and rag.context:
+            prefix = build_rag_prompt_prefix(rag, report_type)
+            results["__govisk_corpus__"] = {
+                "topic": "Govisk Proprietary Corpus",
+                "summary": prefix,
+                "citations": rag.sources,
+                "rule_refs": rag.rule_refs,
+                "score": rag.score,
+                "chunk_count": rag.chunk_count,
+                "provider": "Govisk RAG",
+                "scanned_date": date.today().isoformat(),
+            }
+            print(f"  [RAG] {rag.chunk_count} corpus chunks retrieved (score={rag.score:.2f})")
+    except Exception as e:
+        print(f"  [RAG] Corpus unavailable — {e}")
+
+    # ── 2. Perplexity live web scan ────────────────────────────────────────────
     try:
         from perplexity_scan import build_regulatory_context
         region_label = f" [{country or region}]" if (country or region) else ""
         print(f"Running Routing Intelligence Scan{region_label}...")
-        return build_regulatory_context(report_type, region=region, country=country)
+        live_results = build_regulatory_context(report_type, region=region, country=country)
+        results.update(live_results)
     except EnvironmentError as e:
         print(f"Routing Intelligence Scan unavailable — {e}")
     except Exception as e:
         print(f"Routing Intelligence Scan encountered an error, continuing — {e}")
-    return {}
+
+    return results
 
 
 @trace_op("start_document")

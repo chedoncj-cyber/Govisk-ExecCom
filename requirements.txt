@@ -9,3 +9,14 @@ fastapi
 uvicorn[standard]
 python-multipart
 aiofiles
+
+# RAG / corpus infrastructure
+httpx
+beautifulsoup4
+lxml
+qdrant-client
+sentence-transformers
+networkx
+
+# Training (optional — only needed for fine-tuning)
+torch

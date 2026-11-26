@@ -1317,6 +1317,92 @@ async def refresh_status(user: str = Depends(_get_session_user)):
     }
 
 
+# ── Govisk RAG Corpus endpoints ───────────────────────────────────────────────
+
+@app.get("/api/corpus-status")
+async def corpus_status(user: str = Depends(_get_session_user)):
+    """Return Govisk regulatory corpus and Qdrant index status."""
+    try:
+        sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
+        from govisk_rag import rag_status
+        from corpus.scraper_base import corpus_stats
+        status = rag_status()
+        status["local_corpus"] = corpus_stats()
+        return status
+    except Exception as e:
+        return {"error": str(e), "hint": "Run corpus_builder.py to build the corpus"}
+
+
+@app.post("/api/build-corpus")
+async def build_corpus(
+    source: str = "all",
+    user: str = Depends(_get_session_user),
+):
+    """
+    Trigger a background corpus build.
+    source: 'all' | 'fca' | 'eu' | 'global' | 'apac' | 'americas' | 'africa'
+    Returns immediately; build runs asynchronously.
+    """
+    _audit.log("corpus_build_trigger", source=source, user=user)
+    valid = {"all", "fca", "eu", "global", "apac", "americas", "africa"}
+    if source not in valid:
+        raise HTTPException(status_code=400, detail=f"source must be one of {sorted(valid)}")
+
+    tools_dir = Path(__file__).parent.parent / "tools"
+    flag = ["--all"] if source == "all" else ["--source", source]
+    cmd = [sys.executable, str(tools_dir / "corpus_builder.py")] + flag + ["--index"]
+
+    async def _run():
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                *cmd,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+                cwd=str(Path(__file__).parent.parent),
+            )
+            _, _ = await asyncio.wait_for(proc.communicate(), timeout=3600)
+        except Exception as exc:
+            _gw_log.error("corpus_build_error", extra={"error": str(exc)})
+
+    asyncio.create_task(_run())
+    return {"status": "building", "source": source, "message": "Corpus build started in background"}
+
+
+@app.post("/api/rag-query")
+async def rag_query(
+    request: Request,
+    user: str = Depends(_get_session_user),
+):
+    """
+    Direct RAG query endpoint for testing/debugging.
+    Body: {question, jurisdiction?, region?, report_type?, top_k?}
+    """
+    body = await request.json()
+    question = body.get("question", "")
+    if not question:
+        raise HTTPException(status_code=400, detail="question is required")
+    try:
+        sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
+        from govisk_rag import govisk_rag_query
+        rag = govisk_rag_query(
+            question=question,
+            jurisdiction=body.get("jurisdiction"),
+            region=body.get("region"),
+            report_type=body.get("report_type"),
+            top_k=int(body.get("top_k", 8)),
+        )
+        return {
+            "fallback": rag.fallback,
+            "score": rag.score,
+            "chunk_count": rag.chunk_count,
+            "rule_refs": rag.rule_refs,
+            "sources": rag.sources,
+            "context": rag.context[:2000] if rag.context else "",
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 # SOC 2 CC7.2 — Mask internal error details from API consumers
 @app.exception_handler(Exception)
 async def _unhandled_exception_handler(request: Request, exc: Exception):
