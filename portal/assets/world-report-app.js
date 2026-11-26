@@ -125,24 +125,34 @@ let _reportState = { generated: false };
 const _regionFeedState = {};
 
 // ── Init ──────────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  // Wire buttons FIRST — CSP blocks inline onclick; must succeed even if Chart.js CDN fails
-  document.getElementById('wr-generate-btn').addEventListener('click', generateReport);
-  document.getElementById('wr-export-pdf-btn').addEventListener('click', () => window.print());
-  document.getElementById('wr-export-word-btn').addEventListener('click', downloadWord);
+function _init() {
+  const genBtn = document.getElementById('wr-generate-btn');
+  if (genBtn) genBtn.addEventListener('click', generateReport);
+
+  const pdfBtn = document.getElementById('wr-export-pdf-btn');
+  if (pdfBtn) pdfBtn.addEventListener('click', () => window.print());
+
+  const wordBtn = document.getElementById('wr-export-word-btn');
+  if (wordBtn) wordBtn.addEventListener('click', downloadWord);
 
   const dateEl = document.getElementById('wr-date-input');
-  const today = new Date();
-  dateEl.value = today.toISOString().slice(0, 10);
-  document.getElementById('ticker-date').textContent =
-    today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  if (dateEl) {
+    const today = new Date();
+    dateEl.value = today.toISOString().slice(0, 10);
+  }
+
+  const tickerDate = document.getElementById('ticker-date');
+  if (tickerDate) {
+    const today = new Date();
+    tickerDate.textContent = today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
   if (typeof Chart !== 'undefined') {
     Chart.defaults.color = '#94A3B8';
     Chart.defaults.font.family = "'IBM Plex Sans', -apple-system, system-ui, sans-serif";
     Chart.defaults.font.size = 11;
   }
 
-  // Event delegation for filter buttons injected via innerHTML
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('.wr-filter-btn');
     if (!btn) return;
@@ -151,7 +161,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const slug = filterEl.id.replace('wr-filter-', '');
     filterFeed(slug, btn.dataset.sev, btn);
   });
-});
+}
+
+// Script is at bottom of <body> so DOM is already complete — wire immediately
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', _init);
+} else {
+  _init();
+}
 
 // ── Helper: format date ───────────────────────────────────────────────────────
 function _fmtDate(d) {
