@@ -190,7 +190,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("CASS 1A.3.4R", "Annual report to governing body"),
         ("CASS 1A.4", "COOF responsibilities"),
         ("FCA Handbook CASS 1A", "https://www.handbook.fca.org.uk/handbook/CASS/1A/"),
-    ] + regional_refs, next_sec)
+    ] + regional_refs, next_sec, region=data.get("region"))
     return doc
 
 

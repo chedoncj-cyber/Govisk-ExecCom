@@ -162,7 +162,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("UK GDPR Article 33", "ICO data breach notification within 72 hours"),
         ("CASS 7.13.65R", "CASS (Client Assets Sourcebook) client money breach notification"),
         ("FCA Incident Notification", "https://www.fca.org.uk/firms/supervision/how-to-notify-fca"),
-    ] + regional_refs, 10)
+    ] + regional_refs, 10, region=data.get("region"))
     return doc
 
 

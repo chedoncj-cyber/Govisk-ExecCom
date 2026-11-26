@@ -346,7 +346,196 @@ def add_global_framework_table(doc: Document):
             row.cells[0].paragraphs[0].runs[0].font.bold = True
 
 
-def add_regulatory_refs(doc: Document, refs: list, section_num: int):
+_REGIONAL_BODY_REFS: dict[str, dict] = {
+    "uk": {
+        "label": "United Kingdom",
+        "bodies": [
+            ("FCA", "Financial Conduct Authority", "https://www.handbook.fca.org.uk"),
+            ("PRA", "Prudential Regulation Authority", "https://www.bankofengland.co.uk/prudential-regulation"),
+            ("Bank of England", "Financial Policy Committee / Systemic Risk", "https://www.bankofengland.co.uk"),
+            ("FRC", "Financial Reporting Council — governance & audit standards", "https://www.frc.org.uk"),
+            ("ICO", "Information Commissioner's Office — UK GDPR / data protection", "https://ico.org.uk"),
+        ],
+        "standards": [
+            ("CASS 6 & 7", "FCA Client Assets Sourcebook — custody & client money"),
+            ("CASS 10", "FCA Resolution Pack — CASS readiness for insolvency"),
+            ("SM&CR", "Senior Managers & Certification Regime — individual accountability"),
+            ("PS21/3", "FCA Operational Resilience Policy Statement — impact tolerance"),
+            ("SYSC 10A", "FCA Product Governance & Conflicts of Interest"),
+            ("MAR", "FCA Market Conduct Sourcebook — market abuse & manipulation"),
+            ("CBEST", "Bank of England Cyber Resilience Testing Framework"),
+            ("DRCF", "Digital Regulation Cooperation Forum — cross-regulator AI/digital"),
+            ("UK GDPR / DPA 2018", "Data protection, lawful basis, 72hr breach notification"),
+            ("MLR 2017", "Money Laundering Regulations — AML/CTF obligations"),
+        ],
+    },
+    "europe": {
+        "label": "European Union",
+        "bodies": [
+            ("EBA", "European Banking Authority — CRR/CRD, AML/CTF, resolution", "https://www.eba.europa.eu"),
+            ("ESMA", "European Securities & Markets Authority — MiFID II, EMIR, MAR", "https://www.esma.europa.eu"),
+            ("EIOPA", "European Insurance & Occupational Pensions Authority", "https://www.eiopa.europa.eu"),
+            ("ECB / SSM", "European Central Bank — Supervisory Mechanism for significant institutions", "https://www.bankingsupervision.europa.eu"),
+            ("ENISA", "EU Agency for Cybersecurity — NIS2 & DORA guidance", "https://www.enisa.europa.eu"),
+        ],
+        "standards": [
+            ("DORA (Reg. 2022/2554)", "Digital Operational Resilience Act — ICT risk, incident reporting, testing"),
+            ("MiFID II / MiFIR", "Markets in Financial Instruments Directive — client assets, best execution"),
+            ("EMIR", "European Market Infrastructure Regulation — derivatives, reporting"),
+            ("CRR3 / CRD VI", "Capital Requirements Regulation & Directive — Basel III implementation"),
+            ("AML6D / AMLA", "6th Anti-Money Laundering Directive & EU AML Authority"),
+            ("NIS2 Directive", "Network & Information Systems security — critical infrastructure"),
+            ("GDPR (EU 2016/679)", "General Data Protection Regulation — 72hr breach notification"),
+            ("MAR (EU 596/2014)", "Market Abuse Regulation — insider dealing, market manipulation"),
+            ("CSRD", "Corporate Sustainability Reporting Directive — ESG/climate risk"),
+            ("EU AI Act", "Risk-based AI governance — financial services AI obligations"),
+        ],
+    },
+    "north-america": {
+        "label": "North America",
+        "bodies": [
+            ("SEC", "Securities & Exchange Commission — public companies, broker-dealers", "https://www.sec.gov"),
+            ("FINRA", "Financial Industry Regulatory Authority — broker-dealer SRO", "https://www.finra.org"),
+            ("OCC", "Office of the Comptroller of the Currency — national bank supervision", "https://www.occ.treas.gov"),
+            ("CFTC", "Commodity Futures Trading Commission — derivatives, swaps", "https://www.cftc.gov"),
+            ("OSFI (Canada)", "Office of the Superintendent of Financial Institutions", "https://www.osfi-bsif.gc.ca"),
+            ("FINTRAC (Canada)", "Financial Transactions & Reports Analysis Centre — AML/ATF", "https://www.fintrac-canafe.gc.ca"),
+            ("FinCEN", "Financial Crimes Enforcement Network — BSA/AML compliance", "https://www.fincen.gov"),
+            ("CFPB", "Consumer Financial Protection Bureau — consumer protection rules", "https://www.consumerfinance.gov"),
+        ],
+        "standards": [
+            ("Reg SHO / Reg SCI", "SEC — short sale obligations & market system integrity"),
+            ("Customer Protection Rule 15c3-3", "SEC — customer fund & securities segregation"),
+            ("FINRA Rule 4370", "Business Continuity Planning requirements"),
+            ("Dodd-Frank Act", "Systemic risk, derivatives regulation, Volcker Rule"),
+            ("Bank Secrecy Act (BSA)", "AML recordkeeping, CTR/SAR reporting to FinCEN"),
+            ("Sarbanes-Oxley (SOX)", "Internal controls, financial reporting, whistleblower protections"),
+            ("GLBA", "Gramm-Leach-Bliley — financial data privacy & safeguards"),
+            ("FFIEC CAT", "Cybersecurity Assessment Tool — inherent risk & maturity"),
+            ("NIST CSF 2.0", "Cybersecurity Framework — identify, protect, detect, respond, recover"),
+            ("OSFI B-10 / B-13 (Canada)", "Third-party risk management & technology/cyber risk"),
+        ],
+    },
+    "asia-pacific": {
+        "label": "Asia-Pacific",
+        "bodies": [
+            ("MAS (Singapore)", "Monetary Authority of Singapore — Notice MAS-TRM, PS-N02", "https://www.mas.gov.sg"),
+            ("ASIC (Australia)", "Australian Securities & Investments Commission — AFSL, RG 97", "https://www.asic.gov.au"),
+            ("APRA (Australia)", "Australian Prudential Regulation Authority — CPS 234, 230", "https://www.apra.gov.au"),
+            ("SFC (Hong Kong)", "Securities & Futures Commission — SFO, AML/CTF guidelines", "https://www.sfc.hk"),
+            ("HKMA (Hong Kong)", "Hong Kong Monetary Authority — SPM TM-E-1, BCBS compliance", "https://www.hkma.gov.hk"),
+            ("FSA (Japan)", "Financial Services Agency — FIEA, PSA cyber guidelines", "https://www.fsa.go.jp"),
+            ("RBI (India)", "Reserve Bank of India — IT Framework, Cybersecurity Framework", "https://www.rbi.org.in"),
+            ("SEBI (India)", "Securities & Exchange Board of India — CRA, Custody Regulations", "https://www.sebi.gov.in"),
+        ],
+        "standards": [
+            ("MAS TRM 2021", "Technology Risk Management — availability, incident response, vendor risk"),
+            ("MAS Notice PSN02", "Prevention of Money Laundering & Countering Financing of Terrorism"),
+            ("APRA CPS 234", "Information Security — governance, testing, notification"),
+            ("APRA CPS 230", "Operational Risk Management — business continuity, service provider"),
+            ("ASIC RG 97 / RG 100", "Custody obligations for Australian financial services licensees"),
+            ("SFC Circular — Cybersecurity", "Controls for internet trading, WAF, penetration testing"),
+            ("HKMA BCBS 239", "Principles for effective risk data aggregation and risk reporting"),
+            ("FSA Cyber Hygiene", "Japan FSA — cybersecurity best practices for financial institutions"),
+            ("PDPA (Singapore) / Privacy Act (Australia)", "Personal data protection — breach notification obligations"),
+            ("FATF Recommendations", "AML/CTF — 40 Recommendations, risk-based approach"),
+        ],
+    },
+    "latin-america": {
+        "label": "Latin America",
+        "bodies": [
+            ("BCB (Brazil)", "Banco Central do Brasil — PIX, Resolution 4.658, CMN Res. 4.893", "https://www.bcb.gov.br"),
+            ("CVM (Brazil)", "Comissão de Valores Mobiliários — securities regulation", "https://www.gov.br/cvm"),
+            ("CNBV (Mexico)", "Comisión Nacional Bancaria y de Valores — banking & securities", "https://www.cnbv.gob.mx"),
+            ("CMF (Chile)", "Comisión para el Mercado Financiero — Ley 21.000, Circular 3.620", "https://www.cmfchile.cl"),
+            ("SFC (Colombia)", "Superintendencia Financiera de Colombia — Circular Básica Jurídica", "https://www.superfinanciera.gov.co"),
+            ("SBS (Peru)", "Superintendencia de Banca, Seguros y AFP", "https://www.sbs.gob.pe"),
+            ("BCRA (Argentina)", "Banco Central de la República Argentina — Com. A 7724", "https://www.bcra.gob.ar"),
+        ],
+        "standards": [
+            ("BCB Res. 4.658 (Brazil)", "Cybersecurity policy, incident response, cloud computing for financial institutions"),
+            ("CMN Res. 4.893 (Brazil)", "Operational risk & technology risk management for financial institutions"),
+            ("CNBV Circular Única de Bancos", "Mexico — banking operations, custody, capital requirements"),
+            ("CMF Circular 3.620 (Chile)", "Cyber risk management & incident reporting for supervised entities"),
+            ("LPDP (Colombia) / LGPD (Brazil)", "Data protection — personal data processing & breach notification"),
+            ("GAFILAT Recommendations", "FATF-style body for Latin America — AML/CTF risk-based approach"),
+            ("Basilea III (Regional impl.)", "Basel III capital & liquidity requirements — regional transposition"),
+            ("COBIT (adopted regionally)", "IT governance framework referenced by multiple regional regulators"),
+            ("Ley Fintech (Mexico)", "Ley para Regular las Instituciones de Tecnología Financiera — FinTech regulation"),
+            ("Open Finance (Brazil PIX/OFB)", "Open banking data-sharing, API security, consent management"),
+        ],
+    },
+    "africa": {
+        "label": "Africa",
+        "bodies": [
+            ("FSCA (South Africa)", "Financial Sector Conduct Authority — FAIS, FMA, COFI Bill", "https://www.fsca.co.za"),
+            ("SARB / PA (South Africa)", "SA Reserve Bank / Prudential Authority — Banks Act, D3/2024", "https://www.resbank.co.za"),
+            ("CBN (Nigeria)", "Central Bank of Nigeria — Cybersecurity Framework, FIDA 2023", "https://www.cbn.gov.ng"),
+            ("SEC Nigeria", "Securities & Exchange Commission Nigeria — Investments & Securities Act", "https://sec.gov.ng"),
+            ("CMA (Kenya)", "Capital Markets Authority Kenya — CMA AML/CFT Guidelines", "https://www.cma.or.ke"),
+            ("CBK (Kenya)", "Central Bank of Kenya — Prudential Guidelines, Cyber Guidelines", "https://www.centralbank.go.ke"),
+            ("FSRA (Rwanda / RSSB)", "Financial Sector Regulatory Authority — Rwanda FinTech regulations", "https://www.fsra.rw"),
+            ("ESAAMLG / GIABA", "FATF-style bodies for Eastern/Southern & West Africa — AML/CTF", "https://www.esaamlg.org"),
+        ],
+        "standards": [
+            ("FSCA COFI Bill (SA)", "Conduct of Financial Institutions — market conduct, client asset protection"),
+            ("SARB Banks Act No. 94 of 1990", "Prudential requirements, capital adequacy, resolution"),
+            ("FSCA Cybersecurity Guidance (SA)", "Information security governance for licensed financial institutions"),
+            ("CBN Cybersecurity Framework 2022", "Nigeria — baseline security controls, incident classification, testing"),
+            ("CBN FIDA 2023 (Nigeria)", "Financial Institutions Data Act — data protection for banking"),
+            ("CMA AML/CFT Guidelines (Kenya)", "Risk-based AML/CTF framework for capital markets participants"),
+            ("POPIA (South Africa)", "Protection of Personal Information Act — data processing, breach notification"),
+            ("GDPR-equivalent obligations", "Cross-border data transfer rules affecting African entities with EU clients"),
+            ("FATF Africa mutual evaluations", "Third-round evaluation outcomes — jurisdictional AML/CTF gaps"),
+            ("AU Convention on Cyber Security", "Malabo Convention — African Union cybersecurity & data protection"),
+        ],
+    },
+}
+
+
+def add_regional_body_standards_section(doc: Document, region: str, section_num: int):
+    """Add a section listing the regulatory bodies and key standards for the report's region."""
+    slug = (region or "").strip().lower()
+    region_data = _REGIONAL_BODY_REFS.get(slug)
+    if not region_data:
+        return
+
+    doc.add_heading(f"{section_num}. Regional Regulatory Body Standards — {region_data['label']}", level=1)
+
+    doc.add_heading("Regulatory Bodies", level=2)
+    tbl = doc.add_table(rows=1 + len(region_data["bodies"]), cols=3)
+    tbl.style = "Table Grid"
+    for j, hdr in enumerate(("Body", "Full Name / Remit", "Reference")):
+        cell = tbl.rows[0].cells[j]
+        cell.text = hdr
+        if cell.paragraphs[0].runs:
+            cell.paragraphs[0].runs[0].font.bold = True
+    for i, (short, full, url) in enumerate(region_data["bodies"], start=1):
+        tbl.rows[i].cells[0].text = short
+        tbl.rows[i].cells[1].text = full
+        tbl.rows[i].cells[2].text = url
+        if tbl.rows[i].cells[0].paragraphs[0].runs:
+            tbl.rows[i].cells[0].paragraphs[0].runs[0].font.bold = True
+
+    doc.add_heading("Key Standards & Handbooks", level=2)
+    tbl2 = doc.add_table(rows=1 + len(region_data["standards"]), cols=2)
+    tbl2.style = "Table Grid"
+    for j, hdr in enumerate(("Standard / Rule", "Description")):
+        cell = tbl2.rows[0].cells[j]
+        cell.text = hdr
+        if cell.paragraphs[0].runs:
+            cell.paragraphs[0].runs[0].font.bold = True
+    for i, (rule, desc) in enumerate(region_data["standards"], start=1):
+        tbl2.rows[i].cells[0].text = rule
+        tbl2.rows[i].cells[1].text = desc
+        if tbl2.rows[i].cells[0].paragraphs[0].runs:
+            tbl2.rows[i].cells[0].paragraphs[0].runs[0].font.bold = True
+
+
+def add_regulatory_refs(doc: Document, refs: list, section_num: int, region: str | None = None):
+    if region:
+        add_regional_body_standards_section(doc, region, section_num)
+        section_num += 1
     doc.add_heading(f"{section_num}. Regulatory References", level=1)
     tbl = doc.add_table(rows=len(refs), cols=2)
     tbl.style = "Table Grid"

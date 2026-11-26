@@ -789,7 +789,7 @@ def run(client_name: str, no_scan: bool = False):
 
     # Regulatory references
     refs = PANEL_REG_REFS.get(report_type, [])
-    add_regulatory_refs(doc, refs, sec)
+    add_regulatory_refs(doc, refs, sec, region=data.get("region"))
 
     # Save
     report_short = report_type.replace("_", "-")

@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "checkJs": false,
+    "allowJs": true,
+    "noEmit": true,
+    "lib": ["dom", "es2020"],
+    "target": "es2020"
+  },
+  "include": ["**/*.js", "globals.d.ts"]
+}

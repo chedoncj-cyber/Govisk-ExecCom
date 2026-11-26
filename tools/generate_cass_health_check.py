@@ -27,7 +27,7 @@ _SHARED = Path(__file__).parent.parent.parent / "shared"
 sys.path.insert(0, str(_SHARED))
 from observability import get_logger, metrics, trace_op
 from regional_routing import detect_region, score_regional_client_money, regional_regulatory_refs
-from report_base import reg_id_label
+from report_base import reg_id_label, add_regional_body_standards_section
 from regional_cass_equivalents import score_regional_health_check, HEALTH_CHECK_TITLES
 
 _HC_SLUGS = {
@@ -677,6 +677,8 @@ def build_report(data: dict, findings: list[dict], client_name: str, intel: dict
 
     # Regulatory References
     ref_section = _intel_sec + (1 if intel else 0)
+    add_regional_body_standards_section(doc, data.get("region", ""), ref_section)
+    ref_section += 1
     doc.add_heading(f"{ref_section}. Regulatory References", level=1)
     country = data.get("country", "") or data.get("jurisdiction", "")
     regional_refs = regional_regulatory_refs(data.get("region", "") or country)

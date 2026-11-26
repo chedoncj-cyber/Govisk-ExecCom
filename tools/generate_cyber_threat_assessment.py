@@ -135,7 +135,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("FCA SYSC 7", "Systems and controls — IT and cyber security"),
         ("DORA", "Digital Operational Resilience Act (EU operations)"),
         ("FCA Operational Resilience", "https://www.fca.org.uk/firms/operational-resilience"),
-    ] + regional_refs, 12)
+    ] + regional_refs, 12, region=data.get("region"))
     return doc
 
 

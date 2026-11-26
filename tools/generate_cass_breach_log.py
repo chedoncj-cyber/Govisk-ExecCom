@@ -275,7 +275,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("SUP 15.3.8R", "Notification as soon as practicable"),
         ("FCA Enforcement Register", "https://www.fca.org.uk/firms/financial-services-register"),
         ("FCA Handbook SUP 15", "https://www.handbook.fca.org.uk/handbook/SUP/15/"),
-    ] + regional_refs, next_sec)
+    ] + regional_refs, next_sec, region=data.get("region"))
     return doc
 
 

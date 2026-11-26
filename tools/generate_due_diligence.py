@@ -157,7 +157,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("CASS 7.13", "Third-party client money agent due diligence"),
         ("FCA Register", "https://register.fca.org.uk"),
         ("FCA Handbook FIT", "https://www.handbook.fca.org.uk/handbook/FIT/"),
-    ] + regional_refs, 10)
+    ] + regional_refs, 10, region=data.get("region"))
     return doc
 
 

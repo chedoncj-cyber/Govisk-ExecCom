@@ -427,7 +427,7 @@ def build_report(data: dict, jur_f: list, aml_f: list, rep_f: list, corr_f: list
         ("FCA Financial Crime Guide",   "FCA's guidance on firms' systems and controls to combat financial crime"),
         ("Economic Crime Act 2022",     "Enhanced UBO requirements and corporate transparency reforms"),
     ] + regional_refs
-    add_regulatory_refs(doc, refs, next_section)
+    add_regulatory_refs(doc, refs, next_section, region=data.get("region"))
 
     return doc
 

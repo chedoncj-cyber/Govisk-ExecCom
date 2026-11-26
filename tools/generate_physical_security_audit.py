@@ -159,7 +159,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("PD 6662", "UK standard for intruder alarm systems"),
         ("BS EN 1047", "Security containers and strongrooms"),
         ("FCA SYSC 8", "Outsourcing and premises controls"),
-    ] + regional_refs, 12)
+    ] + regional_refs, 12, region=data.get("region"))
     return doc
 
 

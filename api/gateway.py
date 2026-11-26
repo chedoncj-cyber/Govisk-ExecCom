@@ -13,7 +13,8 @@ import subprocess
 import sys
 import time
 from collections import defaultdict
-from datetime import datetime
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import AsyncGenerator
 
@@ -257,7 +258,191 @@ TMP_DIR.mkdir(exist_ok=True)
 PORTAL_DIR = BASE_DIR / "portal"
 TOOLS_DIR = BASE_DIR / "tools"
 
-app = FastAPI(title="CASS Intelligence Reports", version="1.0.0")
+_CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
+_CYBER_ALL_SLUGS = ["uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"]
+
+
+def _load_cyber_cache_from_disk():
+    """Restore yesterday's cached live news from disk so the first request isn't cold."""
+    if not _CYBER_LIVE_CACHE_PATH.exists():
+        return
+    try:
+        with open(_CYBER_LIVE_CACHE_PATH, encoding="utf-8") as f:
+            saved = json.load(f)
+        for slug, entry in saved.items():
+            saved_at = datetime.fromisoformat(entry["saved_at"])
+            expires  = saved_at.timestamp() + 90000  # 25 hours from when it was saved
+            if expires > time.time():
+                _CYBER_LIVE_CACHE[slug] = {"expires": expires, "items": entry["items"]}
+        _log.info("cyber_cache_loaded_from_disk", extra={"slugs": list(_CYBER_LIVE_CACHE.keys())})
+    except Exception as exc:
+        _log.warning(f"cyber_cache_disk_load_failed: {exc}")
+
+
+def _save_cyber_cache_to_disk():
+    """Persist current in-memory cache so server restarts keep the last fetch."""
+    try:
+        payload = {}
+        for slug, entry in _CYBER_LIVE_CACHE.items():
+            payload[slug] = {
+                "saved_at": datetime.now().isoformat(),
+                "items":    entry["items"],
+            }
+        with open(_CYBER_LIVE_CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        _log.info("cyber_cache_saved_to_disk")
+    except Exception as exc:
+        _log.warning(f"cyber_cache_disk_save_failed: {exc}")
+
+
+async def _cyber_daily_refresh():
+    """Pre-warm cyber live news cache for all regions — called by master 07:00 refresh."""
+    _log.info("cyber_daily_refresh_start")
+    for slug in _CYBER_ALL_SLUGS:
+        _CYBER_LIVE_CACHE.pop(slug, None)
+    for slug in _CYBER_ALL_SLUGS:
+        try:
+            await _fetch_live_cyber_items(slug)
+            _log.info(f"cyber_daily_refresh_ok slug={slug}")
+        except Exception as exc:
+            _log.warning(f"cyber_daily_refresh_failed slug={slug}: {exc}")
+    _save_cyber_cache_to_disk()
+    _log.info("cyber_daily_refresh_complete")
+
+
+async def _fatf_daily_refresh():
+    """Re-run fatf_blacklist.py to fetch the latest FATF black/grey lists."""
+    script = TOOLS_DIR / "fatf_blacklist.py"
+    if not script.exists():
+        _log.warning("fatf_blacklist.py not found — skipping FATF refresh")
+        return
+    _log.info("fatf_daily_refresh_start")
+    try:
+        proc = await asyncio.create_subprocess_exec(
+            sys.executable, str(script),
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+            cwd=str(BASE_DIR),
+        )
+        _, stderr = await asyncio.wait_for(proc.communicate(), timeout=120)
+        if proc.returncode != 0:
+            _log.warning(f"fatf_daily_refresh non-zero exit: {stderr.decode(errors='replace')[-400:]}")
+        else:
+            _log.info("fatf_daily_refresh_ok")
+    except asyncio.TimeoutError:
+        _log.warning("fatf_daily_refresh timed out after 120s")
+    except Exception as exc:
+        _log.warning(f"fatf_daily_refresh_failed: {exc}")
+
+
+async def _daily_briefing_refresh():
+    """Re-run daily_update.py — 26+ Perplexity scans across all regions."""
+    script = TOOLS_DIR / "daily_update.py"
+    if not script.exists():
+        _log.warning("daily_update.py not found — skipping daily briefing refresh")
+        return
+    _log.info("daily_briefing_refresh_start")
+    try:
+        env = {**os.environ, "PYTHONPATH": str(TOOLS_DIR)}
+        proc = await asyncio.create_subprocess_exec(
+            sys.executable, str(script),
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+            cwd=str(BASE_DIR),
+            env=env,
+        )
+        _, stderr = await asyncio.wait_for(proc.communicate(), timeout=600)
+        if proc.returncode != 0:
+            _log.warning(f"daily_briefing_refresh non-zero exit: {stderr.decode(errors='replace')[-400:]}")
+        else:
+            _log.info("daily_briefing_refresh_ok")
+    except asyncio.TimeoutError:
+        _log.warning("daily_briefing_refresh timed out after 600s")
+    except Exception as exc:
+        _log.warning(f"daily_briefing_refresh_failed: {exc}")
+
+
+async def _world_daily_refresh():
+    """Pre-warm world live regulatory news cache for all regions."""
+    _log.info("world_daily_refresh_start")
+    for slug in _CYBER_ALL_SLUGS:
+        _WORLD_LIVE_CACHE.pop(slug, None)
+    for slug in _CYBER_ALL_SLUGS:
+        try:
+            await _fetch_live_world_items(slug)
+            _log.info(f"world_daily_refresh_ok slug={slug}")
+        except Exception as exc:
+            _log.warning(f"world_daily_refresh_failed slug={slug}: {exc}")
+    _log.info("world_daily_refresh_complete")
+
+
+async def _daily_all_refresh():
+    """Master 07:00 refresh — updates all live data across every report type.
+    Order: FATF (web scrape) → world regulatory news → cyber hack news → daily briefing.
+    Staggered to avoid Perplexity rate limits.
+    """
+    _log.info("daily_all_refresh_start")
+    start = datetime.now()
+    # 1. FATF blacklist — web scrape, no Perplexity
+    await _fatf_daily_refresh()
+    # 2. World Report live regulatory news — 6 sequential Perplexity calls
+    await _world_daily_refresh()
+    # 3. Cyber live hack news — 6 sequential Perplexity calls
+    await _cyber_daily_refresh()
+    # 4. Daily regulatory briefing — 26+ parallel Perplexity calls
+    await _daily_briefing_refresh()
+    elapsed = (datetime.now() - start).total_seconds()
+    _log.info(f"daily_all_refresh_complete elapsed={elapsed:.0f}s")
+
+
+async def _daily_refresh_loop():
+    """Background loop: sleep until 07:00 each day, run all refresh tasks, repeat."""
+    while True:
+        now = datetime.now()
+        next_7am = now.replace(hour=7, minute=0, second=0, microsecond=0)
+        if now >= next_7am:
+            next_7am += timedelta(days=1)
+        wait_seconds = (next_7am - now).total_seconds()
+        _log.info(
+            f"daily_refresh_loop next_run={next_7am.strftime('%Y-%m-%d %H:%M')} "
+            f"sleeping={wait_seconds:.0f}s"
+        )
+        await asyncio.sleep(wait_seconds)
+        await _daily_all_refresh()
+
+
+def _load_world_cache_from_disk():
+    """Restore world live regulatory news from disk on startup."""
+    if not _WORLD_LIVE_CACHE_PATH.exists():
+        return
+    try:
+        with open(_WORLD_LIVE_CACHE_PATH, encoding="utf-8") as f:
+            saved = json.load(f)
+        for slug, entry in saved.items():
+            saved_at = datetime.fromisoformat(entry["saved_at"])
+            expires  = saved_at.timestamp() + 90000
+            if expires > time.time():
+                _WORLD_LIVE_CACHE[slug] = {"expires": expires, "items": entry["items"]}
+        _log.info("world_cache_loaded_from_disk", extra={"slugs": list(_WORLD_LIVE_CACHE.keys())})
+    except Exception as exc:
+        _log.warning(f"world_cache_disk_load_failed: {exc}")
+
+
+@asynccontextmanager
+async def _lifespan(app_: "FastAPI"):  # noqa: F821
+    _load_cyber_cache_from_disk()
+    _load_world_cache_from_disk()
+    refresh_task = asyncio.create_task(_daily_refresh_loop())
+    _log.info("daily_refresh_loop_started next=07:00_daily")
+    yield
+    refresh_task.cancel()
+    try:
+        await refresh_task
+    except asyncio.CancelledError:
+        pass
+
+
+app = FastAPI(title="CASS Intelligence Reports", version="1.0.0", lifespan=_lifespan)
 
 # Tighten CORS — read allowed origins from env (comma-separated).
 # Default: localhost dev only. Override via ALLOWED_ORIGINS in .env for prod.
@@ -723,6 +908,214 @@ async def cyber_updates(slug: str, user: str = Depends(_get_session_user)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+# ── Live cyber news via Perplexity ────────────────────────────────────────────
+_CYBER_LIVE_CACHE: dict = {}  # slug → {expires: float, items: list}
+_CYBER_REGION_QUERIES = {
+    "uk": [
+        "major cyber attacks hacking incidents UK financial services banks 2026 site:ncsc.gov.uk OR site:fca.org.uk OR site:theguardian.com OR site:bbc.co.uk",
+        "NCSC cybersecurity advisory ransomware UK latest 2026",
+        "UK bank data breach cyberattack news 2026",
+    ],
+    "north-america": [
+        "major cyber attacks hacking US Canada financial sector banks 2026 site:cisa.gov OR site:fbi.gov OR site:wsj.com OR site:reuters.com",
+        "CISA cyber advisory ransomware US banks latest 2026",
+        "SEC cybersecurity incident disclosure US financial firm 2026",
+    ],
+    "latin-america": [
+        "cyber attack hacking financial sector Brazil Mexico Colombia Chile 2026 site:cert.br OR site:reuters.com OR site:ft.com",
+        "ransomware bank cyberattack Latin America 2026",
+        "CERT.br cybersecurity incident financial services Brazil 2026",
+    ],
+    "europe": [
+        "major cyber attacks EU banks financial sector 2026 site:enisa.europa.eu OR site:cert.europa.eu OR site:reuters.com OR site:ft.com",
+        "ENISA cyber threat landscape financial sector Europe 2026",
+        "DORA operational resilience cyber incident EU bank 2026",
+    ],
+    "asia-pacific": [
+        "cyber attacks hacking financial sector Singapore Japan India Australia 2026 site:csa.gov.sg OR site:cyber.gov.au OR site:jpcert.or.jp OR site:reuters.com",
+        "MAS cybersecurity incident Singapore bank 2026",
+        "APAC financial sector ransomware APT cyber attack 2026",
+    ],
+    "africa": [
+        "cyber attacks hacking financial sector South Africa Nigeria Kenya 2026 site:ngcert.gov.ng OR site:csirt.org.za OR site:reuters.com",
+        "Africa bank cyberattack data breach 2026",
+        "ngCERT CSIRT-SA cybersecurity advisory financial services 2026",
+    ],
+}
+
+_CYBER_LIVE_SYSTEM = (
+    "You are a global cybersecurity intelligence analyst monitoring worldwide cyber threats to financial institutions. "
+    "Search real news sources, government CERT advisories, and financial news outlets. "
+    "Return ONLY a JSON array of recent cyber incidents/advisories. Each item must have: "
+    "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
+    "date (YYYY-MM), regulator (source name e.g. NCSC/CISA/Reuters), "
+    "country (string), type (Ransomware|Data Breach|APT|Vulnerability|Enforcement|Advisory|Threat Alert), "
+    "tags (array of strings), url (source URL if available, else empty string). "
+    "Return 4-6 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
+)
+
+
+async def _fetch_live_cyber_items(slug: str) -> list:
+    import time
+    cached = _CYBER_LIVE_CACHE.get(slug)
+    if cached and cached["expires"] > time.time():
+        return cached["items"]
+
+    queries = _CYBER_REGION_QUERIES.get(slug, _CYBER_REGION_QUERIES["uk"])
+    combined_prompt = " | ".join(queries[:2])
+
+    def _call_perplexity():
+        import sys as _sys
+        _sys.path.insert(0, str(TOOLS_DIR))
+        from perplexity_scan import get_client
+        import os as _os, json as _json
+        client = get_client()
+        resp = client.chat.completions.create(
+            model="sonar",
+            messages=[
+                {"role": "system", "content": _CYBER_LIVE_SYSTEM},
+                {"role": "user", "content": combined_prompt},
+            ],
+            max_tokens=1200,
+        )
+        raw = resp.choices[0].message.content.strip()
+        # Strip markdown fences if present
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _json.loads(raw.strip())
+
+    try:
+        items = await asyncio.to_thread(_call_perplexity)
+        if not isinstance(items, list):
+            items = []
+        _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}  # 25 hrs — refreshed daily at 07:00
+        return items
+    except Exception as e:
+        _log.warning(f"cyber_live_news failed for {slug}: {e}")
+        return []
+
+
+@app.get("/api/cyber-live-news/{slug}")
+async def cyber_live_news(slug: str, user: str = Depends(_get_session_user)):
+    """Fetch real-time worldwide cyber attack/hack news via Perplexity for a region."""
+    valid = {"uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"}
+    if slug not in valid:
+        raise HTTPException(status_code=404, detail=f"Unknown region '{slug}'")
+    items = await _fetch_live_cyber_items(slug)
+    return {"slug": slug, "live": True, "items": items, "count": len(items)}
+
+
+# ── World Report live regulatory news via Perplexity ─────────────────────────
+_WORLD_LIVE_CACHE: dict = {}  # slug → {expires: float, items: list}
+_WORLD_LIVE_CACHE_PATH = TMP_DIR / "world_live_cache.json"
+
+_WORLD_LIVE_REGION_QUERIES = {
+    "uk": [
+        "latest FCA regulatory enforcement actions fines UK financial services banks 2026 site:fca.org.uk OR site:theguardian.com OR site:ft.com",
+        "FCA CASS SM&CR operational resilience rule updates UK banks 2026 site:fca.org.uk OR site:bankofengland.co.uk",
+        "UK banking financial regulation news enforcement penalty 2026",
+    ],
+    "north-america": [
+        "SEC FINRA OCC enforcement actions fines US financial institutions 2026 site:sec.gov OR site:finra.org OR site:wsj.com OR site:reuters.com",
+        "US banking financial regulation new rules Dodd-Frank Basel III 2026 site:federalreserve.gov OR site:occ.treas.gov",
+        "Canada OSFI FINTRAC banking enforcement regulation 2026",
+    ],
+    "latin-america": [
+        "BCB CNBV CMF SFC financial regulation enforcement Latin America 2026 site:bcb.gov.br OR site:cnbv.gob.mx OR site:reuters.com",
+        "Brazil Mexico Colombia Chile banking regulation new rules fines 2026",
+        "GAFILAT AML CFT enforcement Latin America financial services 2026",
+    ],
+    "europe": [
+        "EBA ESMA ECB enforcement actions fines EU financial institutions 2026 site:eba.europa.eu OR site:esma.europa.eu OR site:ft.com OR site:reuters.com",
+        "DORA MiFID II implementation enforcement EU banks 2026 site:esma.europa.eu OR site:eba.europa.eu",
+        "BaFin AMF EU national regulator enforcement banking 2026",
+    ],
+    "asia-pacific": [
+        "MAS ASIC APRA SFC HKMA FSA enforcement actions fines financial institutions Asia 2026 site:mas.gov.sg OR site:asic.gov.au OR site:reuters.com",
+        "Singapore Hong Kong Australia Japan India banking regulation new rules 2026",
+        "APAC financial services enforcement regulatory updates 2026",
+    ],
+    "africa": [
+        "FSCA CBN CMA SARB enforcement actions fines financial institutions Africa 2026 site:fsca.co.za OR site:cbn.gov.ng OR site:reuters.com",
+        "South Africa Nigeria Kenya financial regulation enforcement banking 2026",
+        "Africa FATF AML compliance enforcement financial services 2026",
+    ],
+}
+
+_WORLD_LIVE_SYSTEM = (
+    "You are a global financial regulatory intelligence analyst covering enforcement actions, "
+    "new regulations, compliance deadlines, and regulatory news worldwide. "
+    "Search real news sources, official regulator websites, and financial media. "
+    "Return ONLY a JSON array of recent regulatory items. Each item must have: "
+    "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
+    "date (YYYY-MM), regulator (source name e.g. FCA/SEC/EBA), "
+    "country (string), type (Enforcement|New Rule|Consultation|Deadline|Warning|Update|Fine), "
+    "tags (array of strings), url (source URL if available, else empty string). "
+    "RED = enforcement action/fine/penalty. AMBER = new rule/upcoming deadline. GREEN = update/consultation. "
+    "Return 4-6 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
+)
+
+
+async def _fetch_live_world_items(slug: str) -> list:
+    import time as _time
+    cached = _WORLD_LIVE_CACHE.get(slug)
+    if cached and cached["expires"] > _time.time():
+        return cached["items"]
+
+    queries = _WORLD_LIVE_REGION_QUERIES.get(slug, _WORLD_LIVE_REGION_QUERIES["uk"])
+    combined_prompt = " | ".join(queries[:2])
+
+    def _call_perplexity():
+        import sys as _sys, json as _json
+        _sys.path.insert(0, str(TOOLS_DIR))
+        from perplexity_scan import get_client
+        client = get_client()
+        resp = client.chat.completions.create(
+            model="sonar",
+            messages=[
+                {"role": "system", "content": _WORLD_LIVE_SYSTEM},
+                {"role": "user",   "content": combined_prompt},
+            ],
+            max_tokens=1200,
+        )
+        raw = resp.choices[0].message.content.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _json.loads(raw.strip())
+
+    try:
+        items = await asyncio.to_thread(_call_perplexity)
+        if not isinstance(items, list):
+            items = []
+        _WORLD_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
+        # Persist to disk
+        try:
+            payload = {s: {"saved_at": datetime.now().isoformat(), "items": e["items"]}
+                       for s, e in _WORLD_LIVE_CACHE.items()}
+            with open(_WORLD_LIVE_CACHE_PATH, "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+        return items
+    except Exception as exc:
+        _log.warning(f"world_live_news failed for {slug}: {exc}")
+        return []
+
+
+@app.get("/api/world-live-news/{slug}")
+async def world_live_news(slug: str, user: str = Depends(_get_session_user)):
+    """Fetch real-time worldwide regulatory/enforcement news via Perplexity for a region."""
+    valid = {"uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"}
+    if slug not in valid:
+        raise HTTPException(status_code=404, detail=f"Unknown region '{slug}'")
+    items = await _fetch_live_world_items(slug)
+    return {"slug": slug, "live": True, "items": items, "count": len(items)}
+
+
 @app.get("/api/fatf-blacklist")
 async def get_fatf_blacklist(user: str = Depends(_get_session_user)):
     """Return cached FATF blacklist / grey list data (last run of fatf_blacklist.py)."""
@@ -867,6 +1260,61 @@ async def get_enforcement_for_report(report_type: str, user: str = Depends(_get_
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/refresh-all")
+async def refresh_all_data(user: str = Depends(_get_session_user)):
+    """Manually trigger the full 07:00 data refresh for all report types.
+    Runs: FATF blacklist → cyber live news (all regions) → daily regulatory briefing.
+    Returns immediately with a 202 and runs in the background.
+    """
+    asyncio.create_task(_daily_all_refresh())
+    return {
+        "status": "accepted",
+        "message": (
+            "Full refresh started in background. "
+            "FATF blacklist → cyber live news (6 regions) → daily briefing (26+ topics). "
+            "Check server logs for progress. Data will be available within ~10 minutes."
+        ),
+        "next_scheduled": "07:00 daily (automatic)",
+    }
+
+
+@app.get("/api/refresh-status")
+async def refresh_status(user: str = Depends(_get_session_user)):
+    """Return the last-refresh timestamps for all live data sources."""
+    fatf_path   = TMP_DIR / "fatf_blacklist.json"
+    brief_path  = TMP_DIR / "daily_intelligence.json"
+    cyber_slugs = list(_CYBER_LIVE_CACHE.keys())
+    return {
+        "fatf_blacklist": {
+            "file": str(fatf_path),
+            "exists": fatf_path.exists(),
+            "modified": datetime.fromtimestamp(fatf_path.stat().st_mtime).isoformat() if fatf_path.exists() else None,
+        },
+        "daily_briefing": {
+            "file": str(brief_path),
+            "exists": brief_path.exists(),
+            "modified": datetime.fromtimestamp(brief_path.stat().st_mtime).isoformat() if brief_path.exists() else None,
+        },
+        "cyber_live_news": {
+            "cached_regions": list(_CYBER_LIVE_CACHE.keys()),
+            "cache_file_exists": _CYBER_LIVE_CACHE_PATH.exists(),
+            "region_expires": {
+                slug: datetime.fromtimestamp(entry["expires"]).strftime("%Y-%m-%d %H:%M")
+                for slug, entry in _CYBER_LIVE_CACHE.items()
+            },
+        },
+        "world_live_news": {
+            "cached_regions": list(_WORLD_LIVE_CACHE.keys()),
+            "cache_file_exists": _WORLD_LIVE_CACHE_PATH.exists(),
+            "region_expires": {
+                slug: datetime.fromtimestamp(entry["expires"]).strftime("%Y-%m-%d %H:%M")
+                for slug, entry in _WORLD_LIVE_CACHE.items()
+            },
+        },
+        "next_scheduled_refresh": "07:00 daily",
+    }
 
 
 # SOC 2 CC7.2 — Mask internal error details from API consumers

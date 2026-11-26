@@ -171,7 +171,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("CASS 10.2.3R", "48-hour accessibility requirement"),
         ("CASS 10.3", "Annual review requirement"),
         ("FCA Handbook", "https://www.handbook.fca.org.uk/handbook/CASS/10/"),
-    ] + regional_refs, next_sec)
+    ] + regional_refs, next_sec, region=data.get("region"))
     return doc
 
 

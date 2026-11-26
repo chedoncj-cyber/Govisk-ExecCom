@@ -145,7 +145,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("NPSA", "https://www.npsa.gov.uk"),
         ("NCSC Personal Security", "https://www.ncsc.gov.uk/guidance/personal-security"),
         ("CPNI", "https://www.cpni.gov.uk"),
-    ] + regional_refs, 11)
+    ] + regional_refs, 11, region=data.get("region"))
     return doc
 
 

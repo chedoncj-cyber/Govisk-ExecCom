@@ -1,7 +1,8 @@
 ﻿'use strict';
+/* global Chart */ // Chart.js loaded via CDN <script> tag in world_report.html
 
 // ── Region configuration ──────────────────────────────────────────────────────
-const REGIONS = {
+const WR_REGIONS = {
   'uk': {
     flag: '🇬🇧',
     name: 'United Kingdom',
@@ -125,19 +126,21 @@ const _regionFeedState = {};
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  // Wire buttons FIRST — CSP blocks inline onclick; must succeed even if Chart.js CDN fails
+  document.getElementById('wr-generate-btn').addEventListener('click', generateReport);
+  document.getElementById('wr-export-pdf-btn').addEventListener('click', () => window.print());
+  document.getElementById('wr-export-word-btn').addEventListener('click', downloadWord);
+
   const dateEl = document.getElementById('wr-date-input');
   const today = new Date();
   dateEl.value = today.toISOString().slice(0, 10);
   document.getElementById('ticker-date').textContent =
     today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  Chart.defaults.color = '#94A3B8';
-  Chart.defaults.font.family = "'IBM Plex Sans', -apple-system, system-ui, sans-serif";
-  Chart.defaults.font.size = 11;
-
-  // Wire buttons — CSP blocks inline onclick attributes
-  document.getElementById('wr-generate-btn').addEventListener('click', generateReport);
-  document.getElementById('wr-export-pdf-btn').addEventListener('click', () => window.print());
-  document.getElementById('wr-export-word-btn').addEventListener('click', downloadWord);
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color = '#94A3B8';
+    Chart.defaults.font.family = "'IBM Plex Sans', -apple-system, system-ui, sans-serif";
+    Chart.defaults.font.size = 11;
+  }
 
   // Event delegation for filter buttons injected via innerHTML
   document.addEventListener('click', function(e) {
@@ -184,10 +187,10 @@ function _destroyChart(id) {
 const STEPS = [
   'Connecting to intelligence feeds…',
   'Fetching FATF blacklist data…',
+  'Scanning live regulatory news worldwide…',
   'Loading regional MI feeds…',
   'Retrieving enforcement actions…',
   'Pulling daily intelligence briefing…',
-  'Compiling world intelligence…',
   'Building charts and analytics…',
   'Finalising report…',
 ];
@@ -243,11 +246,23 @@ async function generateReport() {
       regionData[r] = regionResults[i].status === 'fulfilled' ? regionResults[i].value : null;
     });
 
-    // Parallel fetch enforcement for all regions
-    const enfResults = await Promise.allSettled(regions.map(r => _fetchEnforcement(r)));
+    // Parallel fetch enforcement and live world news
+    const [enfResults, liveResults] = await Promise.all([
+      Promise.allSettled(regions.map(r => _fetchEnforcement(r))),
+      Promise.allSettled(regions.map(r => _fetchLiveWorldNews(r))),
+    ]);
     const enfData = {};
     regions.forEach((r, i) => {
       enfData[r] = enfResults[i].status === 'fulfilled' ? enfResults[i].value : null;
+    });
+    // Merge live items (prepend) into each region's news feed
+    regions.forEach((r, i) => {
+      const liveItems = liveResults[i].status === 'fulfilled' ? liveResults[i].value : [];
+      if (liveItems.length && regionData[r]) {
+        regionData[r].news = [...liveItems, ...(regionData[r].news || [])];
+      } else if (liveItems.length) {
+        regionData[r] = { news: liveItems, slug: r };
+      }
     });
 
     _stopLoadingSteps();
@@ -276,7 +291,7 @@ async function _fetchBriefing() {
 }
 
 async function _fetchRegionData(slug) {
-  const cfg = REGIONS[slug];
+  const cfg = WR_REGIONS[slug];
   const r = await fetch(cfg.apiUrl);
   if (!r.ok) throw new Error(`Region ${slug} offline`);
   const data = await r.json();
@@ -287,6 +302,15 @@ async function _fetchEnforcement(slug) {
   const r = await fetch(`/api/enforcement/region/${slug}`);
   if (!r.ok) throw new Error(`Enforcement ${slug} offline`);
   return r.json();
+}
+
+async function _fetchLiveWorldNews(slug) {
+  try {
+    const r = await fetch(`/api/world-live-news/${slug}`);
+    if (!r.ok) return [];
+    const data = await r.json();
+    return (data.items || []).map(item => ({ ...item, _live: true }));
+  } catch { return []; }
 }
 
 // ── Render Report ─────────────────────────────────────────────────────────────
@@ -307,7 +331,7 @@ function _renderReport(dateVal, regionVal, regions, fatf, briefing, regionData, 
 
   // Header
   document.getElementById('wr-meta-date').textContent      = _fmtDate(dateVal);
-  document.getElementById('wr-meta-scope').textContent     = regionVal === 'all' ? 'All Regions (Global)' : REGIONS[regions[0]]?.name || regionVal;
+  document.getElementById('wr-meta-scope').textContent     = regionVal === 'all' ? 'All Regions (Global)' : WR_REGIONS[regions[0]]?.name || regionVal;
   document.getElementById('wr-meta-generated').textContent = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
 
   // Exec stats
@@ -346,7 +370,7 @@ function _renderReport(dateVal, regionVal, regions, fatf, briefing, regionData, 
 // ── Charts ────────────────────────────────────────────────────────────────────
 function _buildCharts(regions, regionData, enfData, fatf) {
   // Collect per-region stats
-  const rLabels = regions.map(r => REGIONS[r]?.name || r);
+  const rLabels = regions.map(r => WR_REGIONS[r]?.name || r);
   const rHigh   = regions.map(r => regionData[r]?.news?.filter(n => n.severity === 'RED').length    || 0);
   const rMed    = regions.map(r => regionData[r]?.news?.filter(n => n.severity === 'AMBER').length  || 0);
   const rLow    = regions.map(r => regionData[r]?.news?.filter(n => n.severity === 'GREEN').length  || 0);
@@ -428,8 +452,8 @@ function _buildCharts(regions, regionData, enfData, fatf) {
       datasets: [{
         label: 'Enforcement Actions',
         data: rEnf,
-        backgroundColor: regions.map(r => `${REGIONS[r]?.accent || '#14B8A6'}CC`),
-        borderColor:     regions.map(r => REGIONS[r]?.accent || '#14B8A6'),
+        backgroundColor: regions.map(r => `${WR_REGIONS[r]?.accent || '#14B8A6'}CC`),
+        borderColor:     regions.map(r => WR_REGIONS[r]?.accent || '#14B8A6'),
         borderWidth: 1,
         borderRadius: 4,
       }]
@@ -559,7 +583,7 @@ function _renderAllRegions(regions, regionData, enfData, briefing) {
   container.innerHTML = '';
 
   regions.forEach(slug => {
-    const cfg  = REGIONS[slug];
+    const cfg  = WR_REGIONS[slug];
     const data = regionData[slug];
     const enf  = enfData[slug];
     const news = data?.news || [];
@@ -591,7 +615,7 @@ function _renderAllRegions(regions, regionData, enfData, briefing) {
       </div>
 
       <!-- MI Stats -->
-      ${_buildMIStats(slug, news)}
+      ${_buildMIStats(news)}
 
       <!-- Risk Distribution -->
       ${_buildRiskBar(news)}
@@ -614,10 +638,10 @@ function _renderAllRegions(regions, regionData, enfData, briefing) {
       </div>
 
       <!-- Enforcement -->
-      ${_buildEnforcement(slug, enf, cfg)}
+      ${_buildEnforcement(enf, cfg)}
 
       <!-- Daily Intelligence -->
-      ${_buildBriefing(slug, briefing, cfg)}
+      ${_buildBriefing(briefing, cfg)}
     `;
 
     container.appendChild(el);
@@ -626,7 +650,7 @@ function _renderAllRegions(regions, regionData, enfData, briefing) {
 }
 
 // ── MI Stats ──────────────────────────────────────────────────────────────────
-function _buildMIStats(slug, news) {
+function _buildMIStats(news) {
   const high   = news.filter(n => n.severity === 'RED').length;
   const medium = news.filter(n => n.severity === 'AMBER').length;
   const low    = news.filter(n => n.severity === 'GREEN').length;
@@ -679,7 +703,7 @@ function _buildRiskBar(news) {
 
 // ── Regulator Cloud ───────────────────────────────────────────────────────────
 function _buildRegulatorCloud(slug, news) {
-  const cfg = REGIONS[slug];
+  const cfg = WR_REGIONS[slug];
   const uniqueRegs = [...new Set(news.map(n => n.regulator).filter(Boolean))];
   const regs = uniqueRegs.length
     ? uniqueRegs
@@ -709,6 +733,7 @@ function _buildFeedItems(news, filterSev) {
     const refBadge = srcUrl
       ? `<a class="wr-feed-ref" href="${_esc(srcUrl)}" target="_blank" rel="noopener noreferrer" title="Source: ${_esc(srcUrl)}">${_esc(ref)} ↗</a>`
       : `<span class="wr-feed-ref" title="Intelligence Reference">${_esc(ref)}</span>`;
+    const liveBadge = n._live ? `<span style="background:#0891b2;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;margin-right:5px">LIVE</span>` : '';
     return `<div class="wr-feed-item sev-${n.severity || 'GREEN'}">
       <div class="wr-feed-dot"></div>
       <div class="wr-feed-body">
@@ -718,7 +743,7 @@ function _buildFeedItems(news, filterSev) {
           ${n.type ? `<span class="wr-feed-type">${_esc(n.type)}</span>` : ''}
           ${refBadge}
         </div>
-        <div class="wr-feed-headline">${_esc(n.headline || n.title || '')}</div>
+        <div class="wr-feed-headline">${liveBadge}${_esc(n.headline || n.title || '')}</div>
         <div class="wr-feed-detail">${_esc(n.detail || n.summary || '')}</div>
         ${tags ? `<div class="wr-feed-tags">${tags}</div>` : ''}
       </div>
@@ -738,7 +763,7 @@ function filterFeed(slug, sev, btn) {
 }
 
 // ── Enforcement ───────────────────────────────────────────────────────────────
-function _buildEnforcement(slug, enf, cfg) {
+function _buildEnforcement(enf, cfg) {
   const cases = enf?.cases || [];
   const title = enf?.title || `${cfg.name} — Enforcement Actions`;
   if (!cases.length) {
@@ -769,7 +794,7 @@ function _buildEnforcement(slug, enf, cfg) {
 }
 
 // ── Daily Briefing ────────────────────────────────────────────────────────────
-function _buildBriefing(slug, briefing, cfg) {
+function _buildBriefing(briefing, cfg) {
   if (!briefing) {
     return `<div style="margin-bottom:20px">
       <div style="font-size:0.75rem;font-weight:700;color:var(--text-1);margin-bottom:8px">Live Daily Intelligence</div>
@@ -839,7 +864,7 @@ function _updateTicker(regions, regionData, enfData) {
   if (!tickerEl) return;
   const items = [];
   regions.forEach(r => {
-    const cfg  = REGIONS[r];
+    const cfg  = WR_REGIONS[r];
     const news = regionData[r]?.news || [];
     const high = news.filter(n => n.severity === 'RED').length;
     const enf  = enfData[r]?.cases || [];
@@ -859,7 +884,7 @@ function downloadWord() {
   const regionVal = document.getElementById('wr-region-select').value;
   const scopeLabel = regionVal === 'all'
     ? 'All Regions'
-    : (REGIONS[regionVal]?.name || regionVal);
+    : (WR_REGIONS[regionVal]?.name || regionVal);
 
   // Grab the visible report HTML
   const reportEl = document.getElementById('wr-report');
@@ -933,7 +958,7 @@ function downloadWord() {
   const url  = URL.createObjectURL(blob);
   const link = document.createElement('a');
   const datePart = dateVal.replace(/-/g, '');
-  const regionPart = regionVal === 'all' ? 'World' : (REGIONS[regionVal]?.name || regionVal).replace(/\s+/g, '_');
+  const regionPart = regionVal === 'all' ? 'World' : (WR_REGIONS[regionVal]?.name || regionVal).replace(/\s+/g, '_');
   link.href     = url;
   link.download = `Govisk_ExecCom_World_Report_${regionPart}_${datePart}.doc`;
   document.body.appendChild(link);
@@ -977,7 +1002,7 @@ function _buildWordRegions() {
 
   let html = '';
   regions.forEach(slug => {
-    const cfg  = REGIONS[slug];
+    const cfg  = WR_REGIONS[slug];
     // Extract intel feed items
     const feedEl = document.getElementById(`wr-feed-${slug}`);
     const feedItems = feedEl ? Array.from(feedEl.querySelectorAll('.wr-feed-item')) : [];

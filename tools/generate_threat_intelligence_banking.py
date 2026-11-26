@@ -101,7 +101,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("NCA Intelligence", "https://www.nationalcrimeagency.gov.uk/what-we-do/crime-threats/financial-crime"),
         ("OFSI Sanctions", "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation"),
         ("PSR APP Fraud Rules", "https://www.psr.org.uk/our-work/app-scams/"),
-    ] + regional_refs, 7)
+    ] + regional_refs, 7, region=data.get("region"))
     return doc
 
 

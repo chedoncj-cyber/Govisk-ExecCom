@@ -410,7 +410,7 @@ def build_report(data: dict, gov_f: list, risk_f: list, comp_f: list,
         ("FCA PS26/2",                "Operational Incident & Third-Party Reporting (in force 18 Mar 2027)"),
         ("COCON 1.1.7FR",             "Non-financial misconduct — in scope from 1 Sep 2026"),
         ("FCA Handbook",              "https://www.handbook.fca.org.uk"),
-    ] + regional_refs, sec)
+    ] + regional_refs, sec, region=data.get("region"))
 
     return doc
 

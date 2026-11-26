@@ -195,7 +195,7 @@ def build_report(data: dict, findings: list, client_name: str, intel: dict = Non
         ("FCA FCG 2", "https://www.handbook.fca.org.uk/handbook/FCG/2/"),
     ]
     regional_refs = regional_regulatory_refs(data.get("region", "") or country)
-    add_regulatory_refs(doc, base_refs + regional_refs, 11)
+    add_regulatory_refs(doc, base_refs + regional_refs, 11, region=data.get("region"))
     return doc
 
 

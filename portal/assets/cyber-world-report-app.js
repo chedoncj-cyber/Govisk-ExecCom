@@ -1,4 +1,5 @@
 ﻿'use strict';
+/* global Chart */ // Chart.js loaded via CDN <script> tag in cyber_world_report.html
 
 // ── Cyber Region Configuration ────────────────────────────────────────────────
 const CYBER_REGIONS = {
@@ -61,19 +62,21 @@ const _regionFeedState = {};
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  // Wire buttons FIRST — CSP blocks inline onclick; must succeed even if Chart.js CDN fails
+  document.getElementById('wr-generate-btn').addEventListener('click', generateReport);
+  document.getElementById('wr-export-pdf-btn').addEventListener('click', () => window.print());
+  document.getElementById('wr-export-word-btn').addEventListener('click', downloadWord);
+
   const dateEl = document.getElementById('wr-date-input');
   const today  = new Date();
   dateEl.value = today.toISOString().slice(0, 10);
   document.getElementById('ticker-date').textContent =
     today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  Chart.defaults.color = '#94A3B8';
-  Chart.defaults.font.family = "'IBM Plex Sans', -apple-system, system-ui, sans-serif";
-  Chart.defaults.font.size = 11;
-
-  // Wire buttons — CSP blocks inline onclick attributes
-  document.getElementById('wr-generate-btn').addEventListener('click', generateReport);
-  document.getElementById('wr-export-pdf-btn').addEventListener('click', () => window.print());
-  document.getElementById('wr-export-word-btn').addEventListener('click', downloadWord);
+  if (typeof Chart !== 'undefined') {
+    Chart.defaults.color = '#94A3B8';
+    Chart.defaults.font.family = "'IBM Plex Sans', -apple-system, system-ui, sans-serif";
+    Chart.defaults.font.size = 11;
+  }
 
   // Event delegation for filter buttons injected via innerHTML
   document.addEventListener('click', function(e) {
@@ -110,12 +113,15 @@ function _destroyChart(id) {
 // ── Loading Steps ─────────────────────────────────────────────────────────────
 const STEPS = [
   'Connecting to cyber intelligence feeds…',
-  'Querying NCSC advisories…',
-  'Loading CISA KEV catalogue…',
+  'Scanning worldwide newspapers for cyber incidents…',
+  'Querying NCSC & CISA live advisories…',
+  'Fetching live threat intelligence via AI…',
+  'Scanning BBC, Reuters, FT for global hacking news…',
   'Fetching ENISA threat landscape…',
-  'Retrieving JPCERT/CC incident data…',
-  'Pulling ASD/ACSC cyber reports…',
-  'Aggregating Africa cyber intelligence…',
+  'Scanning Asian & Pacific news sources…',
+  'Pulling ACSC & JPCERT/CC incident reports…',
+  'Scanning African cyber security news…',
+  'Aggregating worldwide hacking incidents…',
   'Building threat matrix and charts…',
   'Finalising report…',
 ];
@@ -171,10 +177,21 @@ async function generateReport() {
   const regions = regionVal === 'all' ? REGION_ORDER : [regionVal];
 
   try {
-    const regionResults = await Promise.allSettled(regions.map(r => _fetchCyberData(r)));
+    const [regionResults, liveResults] = await Promise.all([
+      Promise.allSettled(regions.map(r => _fetchCyberData(r))),
+      Promise.allSettled(regions.map(r => _fetchLiveCyberNews(r))),
+    ]);
     const regionData = {};
     regions.forEach((r, i) => {
-      regionData[r] = regionResults[i].status === 'fulfilled' ? regionResults[i].value : null;
+      const staticData = regionResults[i].status === 'fulfilled' ? regionResults[i].value : null;
+      const liveItems  = liveResults[i].status  === 'fulfilled' ? liveResults[i].value  : [];
+      if (staticData) {
+        regionData[r] = { ...staticData, news: [...liveItems, ...staticData.news] };
+      } else if (liveItems.length) {
+        regionData[r] = { slug: r, news: liveItems, bodies: [], meta: {}, sourced_date: '' };
+      } else {
+        regionData[r] = null;
+      }
     });
     _stopLoadingSteps();
     _renderReport(dateVal, regionVal, regions, regionData);
@@ -199,6 +216,17 @@ async function _fetchCyberData(slug) {
     meta:         data.meta    || {},
     sourced_date: data.sourced_date || '',
   };
+}
+
+async function _fetchLiveCyberNews(slug) {
+  try {
+    const r = await fetch(`/api/cyber-live-news/${slug}`);
+    if (!r.ok) return [];
+    const data = await r.json();
+    return (data.items || []).map(item => ({ ...item, _live: true }));
+  } catch {
+    return [];
+  }
 }
 
 // ── Render Report ─────────────────────────────────────────────────────────────
@@ -537,7 +565,7 @@ function _renderAllRegions(regions, regionData) {
         </div>
       </div>
 
-      ${_buildMIStats(slug, news)}
+      ${_buildMIStats(news)}
       ${_buildRiskBar(news)}
       ${_buildBodyBadges(bodies, cfg)}
 
@@ -561,7 +589,7 @@ function _renderAllRegions(regions, regionData) {
 }
 
 // ── MI Stats ──────────────────────────────────────────────────────────────────
-function _buildMIStats(slug, news) {
+function _buildMIStats(news) {
   const critical = news.filter(n => n.severity === 'RED').length;
   const elevated = news.filter(n => n.severity === 'AMBER').length;
   const low      = news.filter(n => n.severity === 'GREEN').length;
@@ -637,11 +665,12 @@ function _buildFeedItems(news, filterSev) {
   }
 
   return items.slice(0, 20).map((n, idx) => {
-    const ref    = n.reference || n.rule_ref || n.ref || (n.type ? `[${n.type}]` : `[${idx + 1}]`);
-    const srcUrl = n.url || n.source_url || '';
-    const country  = n.country  ? `<span class="wr-feed-type">${_esc(n.country)}</span>`   : '';
+    const ref      = n.reference || n.rule_ref || n.ref || (n.type ? `[${n.type}]` : `[${idx + 1}]`);
+    const srcUrl   = n.url || n.source_url || '';
+    const liveBadge = n._live ? `<span style="background:#0891b2;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em">LIVE</span> ` : '';
+    const country  = n.country   ? `<span class="wr-feed-type">${_esc(n.country)}</span>`        : '';
     const regBadge = n.regulator ? `<span class="wr-feed-regulator">${_esc(n.regulator)}</span>` : '';
-    const tags   = (n.tags || []).map(t => `<span class="wr-feed-tag">${_esc(t)}</span>`).join('');
+    const tags     = (n.tags || []).map(t => `<span class="wr-feed-tag">${_esc(t)}</span>`).join('');
     const refBadge = srcUrl
       ? `<a class="wr-feed-ref" href="${_esc(srcUrl)}" target="_blank" rel="noopener noreferrer" title="Source: ${_esc(srcUrl)}">${_esc(ref)} ↗</a>`
       : `<span class="wr-feed-ref" title="Intelligence Reference">${_esc(ref)}</span>`;
@@ -649,7 +678,7 @@ function _buildFeedItems(news, filterSev) {
       <div class="wr-feed-dot"></div>
       <div class="wr-feed-body">
         <div class="wr-feed-meta">
-          <span class="wr-feed-date">${_esc(n.date || '')}</span>
+          ${liveBadge}<span class="wr-feed-date">${_esc(n.date || '')}</span>
           ${regBadge}${country}
           ${n.type ? `<span class="wr-feed-type">${_esc(n.type)}</span>` : ''}
           ${refBadge}
