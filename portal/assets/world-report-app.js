@@ -1072,7 +1072,12 @@ function _toast(msg, type = 'info') {
   const el = document.createElement('div');
   el.className = `toast toast-${type}`;
   el.textContent = msg;
+  el.style.cssText = `
+    padding: 10px 18px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--border-2);
+    color: var(--text-1); box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    animation: fadeInUp 0.2s ease;
+  `;
   stack.appendChild(el);
-  setTimeout(() => el.classList.add('toast-visible'), 50);
-  setTimeout(() => { el.classList.remove('toast-visible'); setTimeout(() => el.remove(), 400); }, 4000);
+  setTimeout(() => el.remove(), 3200);
 }
