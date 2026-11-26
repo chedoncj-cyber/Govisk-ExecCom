@@ -12,21 +12,19 @@ from typing import AsyncIterator
 from .scraper_base import CorpusChunk, CorpusScraper
 
 FCA_BASE = "https://www.handbook.fca.org.uk"
+FCA_PUB_BASE = "https://www.fca.org.uk"
 
-# Sourcebooks to scrape: (key, path, category, tags)
-SOURCEBOOKS = [
-    ("CASS 1", "/handbook/CASS/1/", "CASS", "cass_health_check,client_money_segregation"),
-    ("CASS 6", "/handbook/CASS/6/", "CASS 6", "cass_health_check,due_diligence"),
-    ("CASS 7", "/handbook/CASS/7/", "CASS 7", "cass_health_check,client_money_segregation"),
-    ("CASS 7A", "/handbook/CASS/7A/", "CASS 7A", "cass_resolution_pack"),
-    ("CASS 10", "/handbook/CASS/10/", "CASS 10", "cass_resolution_pack"),
-    ("CASS 11", "/handbook/CASS/11/", "CASS", "cass_health_check"),
-    ("SUP 15", "/handbook/SUP/15/", "supervision", "fca_incident_response"),
-    ("SYSC 4", "/handbook/SYSC/4/", "governance", "grc_report,executive_protection"),
-    ("SYSC 6", "/handbook/SYSC/6/", "compliance", "grc_report"),
-    ("SYSC 7", "/handbook/SYSC/7/", "risk", "grc_report"),
-    ("SM&CR", "/handbook/SYSC/4/1/", "SM&CR", "executive_protection"),
-    ("DEPP", "/handbook/DEPP/", "enforcement", "cass_breach_log,fca_incident_response"),
+# FCA Publications — static HTML, scrapable
+# (key, url, category, tags)
+FCA_PUBLICATION_PAGES = [
+    ("Policy Statements", f"{FCA_PUB_BASE}/publications/policy-statements", "policy", "grc_report"),
+    ("Consultation Papers", f"{FCA_PUB_BASE}/publications/consultation-papers", "policy", "grc_report"),
+    ("Guidance Consultations", f"{FCA_PUB_BASE}/publications/guidance-consultations", "guidance", "grc_report"),
+    ("Research Notes", f"{FCA_PUB_BASE}/publications/research", "research", "grc_report"),
+    ("Supervisory Notices", f"{FCA_PUB_BASE}/publication/supervisory-notices", "supervision", "cass_breach_log,fca_incident_response"),
+    ("Decision Notices", f"{FCA_PUB_BASE}/publication/decision-notices", "enforcement", "cass_breach_log"),
+    ("CASS Thematic Reviews", f"{FCA_PUB_BASE}/publications/thematic-reviews?topic=client-assets", "CASS", "cass_health_check,client_money_segregation"),
+    ("Operational Resilience", f"{FCA_PUB_BASE}/publications?topic=operational-resilience", "operational resilience", "physical_security_audit,cyber_threat_assessment"),
 ]
 
 FINAL_NOTICES_URL = "https://www.fca.org.uk/publication/final-notices/"
@@ -34,7 +32,11 @@ POLICY_STATEMENTS_URL = "https://www.fca.org.uk/publications/policy-statements"
 
 
 class FCAHandbookScraper(CorpusScraper):
-    """Scrapes FCA Handbook sourcebook chapters into CorpusChunks."""
+    """
+    Scrapes FCA Publication pages (static HTML).
+    Note: FCA Handbook itself is a JS SPA — use PerplexityCorpusSeeder for handbook rules.
+    This scraper covers FCA Policy Statements, Supervisory Notices, Decision Notices etc.
+    """
 
     @property
     def jurisdiction(self) -> str:
@@ -45,79 +47,89 @@ class FCAHandbookScraper(CorpusScraper):
         return "uk"
 
     async def scrape(self) -> AsyncIterator[CorpusChunk]:
-        for sourcebook_key, path, category, tags in SOURCEBOOKS:
-            url = FCA_BASE + path
+        for pub_type, url, category, tags in FCA_PUBLICATION_PAGES:
             resp = await self._get(url)
             if not resp:
                 continue
+
+            # Check for JS-only page
+            if "javascript is disabled" in resp.text.lower():
+                continue
+
             soup = self._parse_html(resp.text)
-            # Collect section links from the TOC
-            links = []
+
+            # Extract landing page content
+            main = soup.find("main") or soup.find("article") or soup.find("div", class_=re.compile("content"))
+            if not main:
+                continue
+            for el in main.find_all(["nav", "script", "style", "aside"]):
+                el.decompose()
+            page_text = self._clean(main.get_text(separator=" "))
+            if len(page_text) >= 100:
+                for chunk_text in _chunk_text(page_text, 900):
+                    h1 = soup.find("h1") or soup.find("h2")
+                    title = self._clean(h1.get_text()) if h1 else pub_type
+                    yield CorpusChunk(
+                        source=f"FCA {pub_type}",
+                        regulator="FCA",
+                        sourcebook=pub_type,
+                        rule_ref=pub_type,
+                        rule_type="FCA Publication",
+                        jurisdiction="UK",
+                        region="uk",
+                        effective_date=_extract_date(soup),
+                        text=chunk_text,
+                        title=title,
+                        url=url,
+                        tags=tags,
+                        category=category,
+                        severity_signal="MEDIUM",
+                    )
+                    break  # one chunk from landing page
+
+            # Follow individual publication links
+            pub_links = []
             for a in soup.select("a[href]"):
                 href = a.get("href", "")
-                if re.search(r"/handbook/CASS/|/handbook/SUP/|/handbook/SYSC/|/handbook/DEPP/", href):
-                    full = FCA_BASE + href if href.startswith("/") else href
-                    links.append(full)
-            links = list(dict.fromkeys(links))[:40]  # max 40 sections per sourcebook
+                if any(kw in href for kw in ["/publication/", "/publications/", "/policy-statement", "/consultation-paper", "/supervisory-notice", "/decision-notice"]):
+                    full = href if href.startswith("http") else FCA_PUB_BASE + href
+                    pub_links.append((full, self._clean(a.get_text())[:100]))
+            pub_links = list(dict.fromkeys(h for h, _ in pub_links))[:12]
 
-            for section_url in links:
-                chunk = await self._scrape_section(section_url, sourcebook_key, category, tags)
-                if chunk:
-                    yield chunk
-
-    async def _scrape_section(
-        self, url: str, sourcebook: str, category: str, tags: str
-    ) -> CorpusChunk | None:
-        resp = await self._get(url)
-        if not resp:
-            return None
-        soup = self._parse_html(resp.text)
-
-        # Extract rule title
-        h1 = soup.find("h1") or soup.find("h2")
-        title = self._clean(h1.get_text()) if h1 else url.split("/")[-1]
-
-        # Extract rule reference (e.g. CASS 7.13.4R)
-        rule_ref = _extract_rule_ref(url) or _extract_rule_ref(title)
-
-        # Extract main content — FCA Handbook uses .article or .section-content
-        content_el = (
-            soup.find("article")
-            or soup.find("div", class_="section-content")
-            or soup.find("div", class_=re.compile("content"))
-            or soup.find("main")
-        )
-        if not content_el:
-            return None
-
-        # Remove nav / breadcrumb noise
-        for el in content_el.find_all(["nav", "aside", "script", "style"]):
-            el.decompose()
-
-        raw = self._clean(content_el.get_text(separator=" "))
-        if len(raw) < 80:
-            return None
-
-        # Chunk at ~800 chars
-        for i, chunk_text in enumerate(_chunk_text(raw, 800)):
-            return CorpusChunk(
-                source="FCA Handbook",
-                regulator="FCA",
-                sourcebook=sourcebook,
-                rule_ref=rule_ref or title[:60],
-                rule_type=_infer_rule_type(url),
-                jurisdiction="UK",
-                region="uk",
-                effective_date=_extract_date(soup),
-                last_amended="",
-                text=chunk_text,
-                title=title,
-                url=url,
-                tags=tags,
-                category=category,
-                severity_signal="HIGH" if "must" in raw.lower() or "breach" in raw.lower() else "MEDIUM",
-            )
-        return None
+            for pub_url in pub_links:
+                resp2 = await self._get(pub_url)
+                if not resp2 or "javascript is disabled" in resp2.text.lower():
+                    continue
+                soup2 = self._parse_html(resp2.text)
+                main2 = soup2.find("main") or soup2.find("article")
+                if not main2:
+                    continue
+                for el in main2.find_all(["nav", "script", "style", "aside"]):
+                    el.decompose()
+                text = self._clean(main2.get_text(separator=" "))
+                if len(text) < 120:
+                    continue
+                h1 = soup2.find("h1") or soup2.find("h2")
+                title = self._clean(h1.get_text()) if h1 else pub_url.split("/")[-1]
+                rule_refs = _extract_all_rule_refs(text)
+                for chunk_text in _chunk_text(text, 900):
+                    yield CorpusChunk(
+                        source=f"FCA {pub_type}",
+                        regulator="FCA",
+                        sourcebook=pub_type,
+                        rule_ref=", ".join(rule_refs[:3]) if rule_refs else pub_type,
+                        rule_type="FCA Publication",
+                        jurisdiction="UK",
+                        region="uk",
+                        effective_date=_extract_date(soup2),
+                        text=chunk_text,
+                        title=title,
+                        url=pub_url,
+                        tags=tags,
+                        category=category,
+                        severity_signal="HIGH" if rule_refs else "MEDIUM",
+                    )
+                    break
 
 
 class FCAFinalNoticesScraper(CorpusScraper):

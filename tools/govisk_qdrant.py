@@ -6,6 +6,7 @@ Collection: "govisk-regulatory"
 
 import json
 import os
+from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
@@ -20,21 +21,46 @@ except ImportError:
     _QDRANT_AVAILABLE = False
 
 COLLECTION = os.getenv("QDRANT_COLLECTION", "govisk-regulatory")
-VECTOR_SIZE = int(os.getenv("QDRANT_VECTOR_SIZE", "1536"))  # text-embedding-3-small
+# 1536 = OpenAI text-embedding-3-small; 384 = sentence-transformers all-MiniLM-L6-v2
+# Set QDRANT_VECTOR_SIZE in .env to match your embedder. Auto-detected at index time.
+VECTOR_SIZE = int(os.getenv("QDRANT_VECTOR_SIZE", "0"))  # 0 = auto-detect from first batch
+
+_LOCAL_PATH = Path(__file__).parent.parent / ".qdrant"
+_cached_client: "QdrantClient | None" = None
 
 
 def _client() -> "QdrantClient":
+    global _cached_client
     if not _QDRANT_AVAILABLE:
         raise RuntimeError("qdrant-client not installed — run: pip install qdrant-client")
+    if _cached_client is not None:
+        return _cached_client
     url = os.getenv("QDRANT_URL")
     api_key = os.getenv("QDRANT_API_KEY")
     if url:
+        # Cloud or remote server — stateless, no singleton needed
         return QdrantClient(url=url, api_key=api_key, timeout=30)
-    return QdrantClient(":memory:")
+    # Local embedded mode — cache the single instance to avoid lock conflicts
+    local_path = os.getenv("QDRANT_LOCAL_PATH", str(_LOCAL_PATH))
+    Path(local_path).mkdir(parents=True, exist_ok=True)
+    _cached_client = QdrantClient(path=local_path)
+    return _cached_client
 
 
-def ensure_collection(recreate: bool = False) -> dict:
-    """Create the collection if it doesn't exist (or recreate it)."""
+def ensure_collection(recreate: bool = False, vector_size: int = 0) -> dict:
+    """
+    Create the collection if it doesn't exist (or recreate it).
+    vector_size overrides QDRANT_VECTOR_SIZE env var.
+    If both are 0, auto-detects from govisk_embedder.
+    """
+    size = vector_size or VECTOR_SIZE
+    if size == 0:
+        try:
+            from govisk_embedder import embedding_dim
+            size = embedding_dim()
+        except Exception:
+            size = 384  # sentence-transformers fallback
+
     client = _client()
     existing = {c.name for c in client.get_collections().collections}
     if recreate and COLLECTION in existing:
@@ -44,11 +70,11 @@ def ensure_collection(recreate: bool = False) -> dict:
         client.create_collection(
             collection_name=COLLECTION,
             vectors_config=qm.VectorParams(
-                size=VECTOR_SIZE,
+                size=size,
                 distance=qm.Distance.COSINE,
             ),
         )
-        return {"created": True, "collection": COLLECTION}
+        return {"created": True, "collection": COLLECTION, "vector_size": size}
     return {"created": False, "collection": COLLECTION}
 
 
@@ -106,16 +132,16 @@ def search(
 
     qdrant_filter = qm.Filter(must=filters) if filters else None
 
-    results = client.search(
+    response = client.query_points(
         collection_name=COLLECTION,
-        query_vector=query_vector,
+        query=query_vector,
         query_filter=qdrant_filter,
         limit=limit,
         with_payload=True,
     )
 
     out = []
-    for r in results:
+    for r in response.points:
         payload = r.payload or {}
         payload["_score"] = r.score
         out.append(payload)
@@ -127,12 +153,15 @@ def collection_info() -> dict:
     try:
         client = _client()
         info = client.get_collection(COLLECTION)
+        # qdrant-client ≥1.9 moved counts into info.points_count / config
+        points = getattr(info, "points_count", None)
+        if points is None:
+            points = getattr(info, "vectors_count", None)
         return {
             "collection": COLLECTION,
-            "vectors_count": info.vectors_count,
-            "indexed_vectors_count": info.indexed_vectors_count,
-            "points_count": info.points_count,
-            "status": str(info.status),
+            "points_count": points,
+            "status": str(getattr(info, "status", "unknown")),
+            "mode": "local" if not os.getenv("QDRANT_URL") else "cloud",
         }
     except Exception as e:
         return {"error": str(e), "collection": COLLECTION}

@@ -29,9 +29,13 @@ from corpus.global_scraper import GlobalScraper
 from corpus.apac_scraper import APACScraper
 from corpus.americas_scraper import AmericasScraper
 from corpus.africa_scraper import AfricaLatAmScraper
+from corpus.perplexity_seeder import PerplexityCorpusSeeder, GlobalPerplexitySeeder
 
 
 SCRAPERS = {
+    # 'seed' uses Perplexity to generate corpus from specific rule queries
+    # This is the primary source for JS-rendered sites (FCA Handbook, FATF)
+    "seed":     [PerplexityCorpusSeeder, GlobalPerplexitySeeder],
     "fca":      [FCAHandbookScraper, FCAFinalNoticesScraper],
     "eu":       [EUScraper],
     "global":   [GlobalScraper],
@@ -68,7 +72,7 @@ async def index_to_qdrant(batch_size: int = 50) -> dict:
     from govisk_embedder import embed_texts
     from govisk_qdrant import upsert_chunks, ensure_collection
 
-    ensure_collection()
+    ensure_collection(recreate=True)  # always recreate to match current embedder dim
     chunks = load_corpus_chunks()
     if not chunks:
         return {"indexed": 0, "error": "No chunks found in .corpus/"}
@@ -91,7 +95,8 @@ async def index_to_qdrant(batch_size: int = 50) -> dict:
 async def main():
     parser = argparse.ArgumentParser(description="Govisk Corpus Builder")
     parser.add_argument("--all", action="store_true", help="Run all scrapers")
-    parser.add_argument("--source", choices=list(SCRAPERS.keys()), help="Run one source")
+    parser.add_argument("--source", choices=list(SCRAPERS.keys()),
+                        help="Run one source. Use 'seed' for Perplexity-powered FCA+FATF rules (recommended first run)")
     parser.add_argument("--index", action="store_true", help="Embed and index to Qdrant after scraping")
     parser.add_argument("--reindex", action="store_true", help="Re-index all existing chunks to Qdrant")
     parser.add_argument("--status", action="store_true", help="Show corpus statistics")
