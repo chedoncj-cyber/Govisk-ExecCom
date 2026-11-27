@@ -376,8 +376,18 @@ async def _world_daily_refresh():
     _log.info("world_daily_refresh_complete")
 
 
+async def _live_feeds_refresh():
+    """12:00 and 19:00 refresh — world + cyber live news only (no FATF, no briefing)."""
+    _log.info("live_feeds_refresh_start")
+    start = datetime.now()
+    await _world_daily_refresh()
+    await _cyber_daily_refresh()
+    elapsed = (datetime.now() - start).total_seconds()
+    _log.info(f"live_feeds_refresh_complete elapsed={elapsed:.0f}s")
+
+
 async def _daily_all_refresh():
-    """Master 07:00 refresh — updates all live data across every report type.
+    """06:00 full refresh — FATF + world news + cyber news + daily briefing.
     Order: FATF (web scrape) → world regulatory news → cyber hack news → daily briefing.
     Staggered to avoid Perplexity rate limits.
     """
@@ -395,20 +405,39 @@ async def _daily_all_refresh():
     _log.info(f"daily_all_refresh_complete elapsed={elapsed:.0f}s")
 
 
+# Schedule: (hour, minute, full_refresh)
+# 06:00 = full (FATF + world + cyber + briefing)
+# 12:00 = live feeds only (world + cyber)
+# 19:00 = live feeds only (world + cyber)
+_REFRESH_SCHEDULE = [(6, 0, True), (12, 0, False), (19, 0, False)]
+
+
 async def _daily_refresh_loop():
-    """Background loop: sleep until 07:00 each day, run all refresh tasks, repeat."""
+    """Background loop: refresh live feeds at 06:00, 12:00, and 19:00 each day.
+    06:00 runs the full refresh; 12:00 and 19:00 run live news feeds only.
+    """
     while True:
         now = datetime.now()
-        next_7am = now.replace(hour=7, minute=0, second=0, microsecond=0)
-        if now >= next_7am:
-            next_7am += timedelta(days=1)
-        wait_seconds = (next_7am - now).total_seconds()
+        # Find the nearest upcoming slot
+        next_dt = None
+        next_full = False
+        for hour, minute, full in _REFRESH_SCHEDULE:
+            candidate = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+            if candidate <= now:
+                candidate += timedelta(days=1)
+            if next_dt is None or candidate < next_dt:
+                next_dt = candidate
+                next_full = full
+        wait_seconds = (next_dt - now).total_seconds()
         _log.info(
-            f"daily_refresh_loop next_run={next_7am.strftime('%Y-%m-%d %H:%M')} "
-            f"sleeping={wait_seconds:.0f}s"
+            f"feed_refresh_loop next_run={next_dt.strftime('%Y-%m-%d %H:%M')} "
+            f"type={'full' if next_full else 'live_only'} sleeping={wait_seconds:.0f}s"
         )
         await asyncio.sleep(wait_seconds)
-        await _daily_all_refresh()
+        if next_full:
+            await _daily_all_refresh()
+        else:
+            await _live_feeds_refresh()
 
 
 def _load_world_cache_from_disk():
@@ -433,7 +462,7 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
     refresh_task = asyncio.create_task(_daily_refresh_loop())
-    _log.info("daily_refresh_loop_started next=07:00_daily")
+    _log.info("feed_refresh_loop_started schedule=06:00_full,12:00_live,19:00_live")
     yield
     refresh_task.cancel()
     try:
