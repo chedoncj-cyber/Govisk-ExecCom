@@ -912,46 +912,48 @@ async def cyber_updates(slug: str, user: str = Depends(_get_session_user)):
 _CYBER_LIVE_CACHE: dict = {}  # slug → {expires: float, items: list}
 _CYBER_REGION_QUERIES = {
     "uk": [
-        "major cyber attacks hacking incidents UK financial services banks 2026 site:ncsc.gov.uk OR site:fca.org.uk OR site:theguardian.com OR site:bbc.co.uk",
-        "NCSC cybersecurity advisory ransomware UK latest 2026",
-        "UK bank data breach cyberattack news 2026",
+        "cyber attacks hacking UK banks financial services 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "UK ransomware data breach financial institution 2026 site:bbc.co.uk OR site:sky.com OR site:independent.co.uk OR site:thetimes.co.uk OR site:ncsc.gov.uk",
+        "NCSC FCA cybersecurity advisory UK bank cyberattack 2026 CNN Sky BBC Reuters Bloomberg",
     ],
     "north-america": [
-        "major cyber attacks hacking US Canada financial sector banks 2026 site:cisa.gov OR site:fbi.gov OR site:wsj.com OR site:reuters.com",
-        "CISA cyber advisory ransomware US banks latest 2026",
-        "SEC cybersecurity incident disclosure US financial firm 2026",
+        "cyber attacks US Canada banks financial sector 2026 site:cisa.gov OR site:cnn.com OR site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:cnbc.com OR site:nytimes.com",
+        "ransomware hack US financial institution 2026 site:cnn.com OR site:bbc.com OR site:reuters.com OR site:apnews.com OR site:nbcnews.com OR site:abcnews.go.com",
+        "CISA SEC cybersecurity incident US bank 2026 CNN CNBC Bloomberg Fox Business Reuters AP",
     ],
     "latin-america": [
-        "cyber attack hacking financial sector Brazil Mexico Colombia Chile 2026 site:cert.br OR site:reuters.com OR site:ft.com",
-        "ransomware bank cyberattack Latin America 2026",
-        "CERT.br cybersecurity incident financial services Brazil 2026",
+        "cyber attack banking financial sector Brazil Mexico Colombia Chile 2026 site:reuters.com OR site:bloomberg.com OR site:cnn.com OR site:bbc.com OR site:apnews.com",
+        "ransomware hack Latin America bank 2026 site:reuters.com OR site:ft.com OR site:aljazeera.com OR site:dw.com",
+        "CERT.br Mexico CERT cybersecurity breach financial services 2026 Reuters BBC CNN Bloomberg",
     ],
     "europe": [
-        "major cyber attacks EU banks financial sector 2026 site:enisa.europa.eu OR site:cert.europa.eu OR site:reuters.com OR site:ft.com",
-        "ENISA cyber threat landscape financial sector Europe 2026",
-        "DORA operational resilience cyber incident EU bank 2026",
+        "cyber attacks EU banks financial sector 2026 site:reuters.com OR site:ft.com OR site:bbc.com OR site:dw.com OR site:euronews.com OR site:bloomberg.com OR site:cnn.com",
+        "DORA ransomware hack European bank 2026 site:enisa.europa.eu OR site:reuters.com OR site:sky.com OR site:theguardian.com OR site:ft.com",
+        "ENISA cyber threat EU financial institution 2026 BBC Sky Reuters Bloomberg CNBC FT DW Euronews",
     ],
     "asia-pacific": [
-        "cyber attacks hacking financial sector Singapore Japan India Australia 2026 site:csa.gov.sg OR site:cyber.gov.au OR site:jpcert.or.jp OR site:reuters.com",
-        "MAS cybersecurity incident Singapore bank 2026",
-        "APAC financial sector ransomware APT cyber attack 2026",
+        "cyber attacks financial sector Singapore Japan India Australia China 2026 site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:bbc.com OR site:cnn.com OR site:scmp.com OR site:nikkei.com",
+        "ransomware APT hack Asia Pacific bank 2026 site:reuters.com OR site:ft.com OR site:aljazeera.com OR site:theguardian.com OR site:sky.com",
+        "MAS ASIC JPCERT cybersecurity advisory Asia 2026 Reuters BBC CNN Bloomberg CNBC Nikkei SCMP",
     ],
     "africa": [
-        "cyber attacks hacking financial sector South Africa Nigeria Kenya 2026 site:ngcert.gov.ng OR site:csirt.org.za OR site:reuters.com",
-        "Africa bank cyberattack data breach 2026",
-        "ngCERT CSIRT-SA cybersecurity advisory financial services 2026",
+        "cyber attacks financial sector South Africa Nigeria Kenya 2026 site:reuters.com OR site:bbc.com OR site:aljazeera.com OR site:bloomberg.com OR site:cnn.com OR site:ft.com",
+        "Africa bank data breach ransomware hack 2026 site:reuters.com OR site:aljazeera.com OR site:dw.com OR site:theguardian.com OR site:sky.com",
+        "ngCERT CSIRT-SA cybersecurity Africa financial 2026 Reuters BBC Al Jazeera CNN Bloomberg DW",
     ],
 }
 
 _CYBER_LIVE_SYSTEM = (
     "You are a global cybersecurity intelligence analyst monitoring worldwide cyber threats to financial institutions. "
-    "Search real news sources, government CERT advisories, and financial news outlets. "
+    "Search real news from Sky News, CNN, BBC News, Reuters, Bloomberg, CNBC, AP, Al Jazeera, FT, The Guardian, "
+    "NBC News, ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, government CERTs and official regulator sites. "
+    "Prioritise stories from major broadcast and wire news channels. "
     "Return ONLY a JSON array of recent cyber incidents/advisories. Each item must have: "
     "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
-    "date (YYYY-MM), regulator (source name e.g. NCSC/CISA/Reuters), "
+    "date (YYYY-MM), regulator (source name e.g. Sky News/CNN/BBC/NCSC/CISA/Reuters), "
     "country (string), type (Ransomware|Data Breach|APT|Vulnerability|Enforcement|Advisory|Threat Alert), "
     "tags (array of strings), url (source URL if available, else empty string). "
-    "Return 4-6 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
+    "Return 5-8 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
 )
 
 
@@ -976,7 +978,7 @@ async def _fetch_live_cyber_items(slug: str) -> list:
                 {"role": "system", "content": _CYBER_LIVE_SYSTEM},
                 {"role": "user", "content": combined_prompt},
             ],
-            max_tokens=1200,
+            max_tokens=2000,
         )
         raw = resp.choices[0].message.content.strip()
         # Strip markdown fences if present
@@ -1013,48 +1015,51 @@ _WORLD_LIVE_CACHE_PATH = TMP_DIR / "world_live_cache.json"
 
 _WORLD_LIVE_REGION_QUERIES = {
     "uk": [
-        "latest FCA regulatory enforcement actions fines UK financial services banks 2026 site:fca.org.uk OR site:theguardian.com OR site:ft.com",
-        "FCA CASS SM&CR operational resilience rule updates UK banks 2026 site:fca.org.uk OR site:bankofengland.co.uk",
-        "UK banking financial regulation news enforcement penalty 2026",
+        "FCA PRA Bank of England enforcement fines UK banks financial services 2026 site:fca.org.uk OR site:sky.com OR site:bbc.co.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:theguardian.com",
+        "UK banking financial regulation news penalty fine rule update 2026 site:sky.com OR site:bbc.co.uk OR site:independent.co.uk OR site:thetimes.co.uk OR site:telegraph.co.uk OR site:ft.com",
+        "CASS SM&CR FCA enforcement UK financial sector 2026 Sky BBC Reuters Bloomberg FT Guardian CNN",
     ],
     "north-america": [
-        "SEC FINRA OCC enforcement actions fines US financial institutions 2026 site:sec.gov OR site:finra.org OR site:wsj.com OR site:reuters.com",
-        "US banking financial regulation new rules Dodd-Frank Basel III 2026 site:federalreserve.gov OR site:occ.treas.gov",
-        "Canada OSFI FINTRAC banking enforcement regulation 2026",
+        "SEC FINRA Fed OCC enforcement fines US banks financial institutions 2026 site:reuters.com OR site:bloomberg.com OR site:cnn.com OR site:wsj.com OR site:cnbc.com OR site:apnews.com OR site:nytimes.com",
+        "US Canada banking regulation new rules enforcement penalty 2026 site:cnn.com OR site:bloomberg.com OR site:reuters.com OR site:nbcnews.com OR site:abcnews.go.com OR site:foxbusiness.com",
+        "OSFI FINTRAC Canada banking regulation 2026 CNN CNBC Bloomberg Reuters AP NBC ABC Fox Business",
     ],
     "latin-america": [
-        "BCB CNBV CMF SFC financial regulation enforcement Latin America 2026 site:bcb.gov.br OR site:cnbv.gob.mx OR site:reuters.com",
-        "Brazil Mexico Colombia Chile banking regulation new rules fines 2026",
-        "GAFILAT AML CFT enforcement Latin America financial services 2026",
+        "financial regulation enforcement fines Latin America banks 2026 site:reuters.com OR site:bloomberg.com OR site:cnn.com OR site:bbc.com OR site:ft.com OR site:apnews.com OR site:aljazeera.com",
+        "Brazil Mexico Colombia Chile banking regulation new rules 2026 site:reuters.com OR site:bloomberg.com OR site:dw.com OR site:ft.com OR site:theguardian.com",
+        "BCB CNBV SFC CMF Latin America enforcement 2026 Reuters Bloomberg CNN BBC AP FT DW Al Jazeera",
     ],
     "europe": [
-        "EBA ESMA ECB enforcement actions fines EU financial institutions 2026 site:eba.europa.eu OR site:esma.europa.eu OR site:ft.com OR site:reuters.com",
-        "DORA MiFID II implementation enforcement EU banks 2026 site:esma.europa.eu OR site:eba.europa.eu",
-        "BaFin AMF EU national regulator enforcement banking 2026",
+        "EBA ESMA ECB enforcement actions fines EU banks financial institutions 2026 site:reuters.com OR site:ft.com OR site:bloomberg.com OR site:bbc.com OR site:cnn.com OR site:euronews.com OR site:dw.com",
+        "DORA MiFID AMLA EU banking regulation enforcement penalty 2026 site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:euronews.com OR site:sky.com OR site:theguardian.com",
+        "BaFin AMF DNB CONSOB EU national regulator enforcement 2026 Reuters Bloomberg BBC CNN FT Euronews DW Sky",
     ],
     "asia-pacific": [
-        "MAS ASIC APRA SFC HKMA FSA enforcement actions fines financial institutions Asia 2026 site:mas.gov.sg OR site:asic.gov.au OR site:reuters.com",
-        "Singapore Hong Kong Australia Japan India banking regulation new rules 2026",
-        "APAC financial services enforcement regulatory updates 2026",
+        "MAS ASIC APRA HKMA SFC FSA RBI SEBI enforcement fines Asia Pacific 2026 site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:cnn.com OR site:bbc.com OR site:ft.com OR site:scmp.com OR site:nikkei.com",
+        "Singapore Australia Japan India Hong Kong China banking regulation enforcement 2026 site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:aljazeera.com OR site:theguardian.com",
+        "APAC financial services enforcement regulatory update 2026 Reuters Bloomberg CNBC CNN BBC FT Nikkei SCMP Al Jazeera",
     ],
     "africa": [
-        "FSCA CBN CMA SARB enforcement actions fines financial institutions Africa 2026 site:fsca.co.za OR site:cbn.gov.ng OR site:reuters.com",
-        "South Africa Nigeria Kenya financial regulation enforcement banking 2026",
-        "Africa FATF AML compliance enforcement financial services 2026",
+        "FSCA CBN CMA SARB enforcement fines Africa banking financial services 2026 site:reuters.com OR site:bloomberg.com OR site:bbc.com OR site:aljazeera.com OR site:cnn.com OR site:ft.com",
+        "South Africa Nigeria Kenya financial regulation enforcement banking 2026 site:reuters.com OR site:aljazeera.com OR site:dw.com OR site:theguardian.com OR site:bloomberg.com OR site:sky.com",
+        "Africa FATF AML enforcement financial services 2026 Reuters Bloomberg BBC Al Jazeera CNN DW Sky FT",
     ],
 }
 
 _WORLD_LIVE_SYSTEM = (
     "You are a global financial regulatory intelligence analyst covering enforcement actions, "
     "new regulations, compliance deadlines, and regulatory news worldwide. "
-    "Search real news sources, official regulator websites, and financial media. "
+    "Search real news from Sky News, CNN, BBC News, Reuters, Bloomberg, CNBC, AP, Al Jazeera, FT, "
+    "The Guardian, The Times, WSJ, NYT, NBC News, ABC News, Fox Business, DW, Euronews, Nikkei, "
+    "SCMP, Daily Nation, BusinessDay, Valor Econômico, plus official regulator and central bank websites. "
+    "Prioritise stories from major broadcast and wire news channels. "
     "Return ONLY a JSON array of recent regulatory items. Each item must have: "
     "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
-    "date (YYYY-MM), regulator (source name e.g. FCA/SEC/EBA), "
+    "date (YYYY-MM), regulator (source name e.g. Sky News/CNN/BBC/FCA/SEC/EBA/Reuters), "
     "country (string), type (Enforcement|New Rule|Consultation|Deadline|Warning|Update|Fine), "
     "tags (array of strings), url (source URL if available, else empty string). "
     "RED = enforcement action/fine/penalty. AMBER = new rule/upcoming deadline. GREEN = update/consultation. "
-    "Return 4-6 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
+    "Return 5-8 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
 )
 
 
@@ -1078,7 +1083,7 @@ async def _fetch_live_world_items(slug: str) -> list:
                 {"role": "system", "content": _WORLD_LIVE_SYSTEM},
                 {"role": "user",   "content": combined_prompt},
             ],
-            max_tokens=1200,
+            max_tokens=2000,
         )
         raw = resp.choices[0].message.content.strip()
         if raw.startswith("```"):
