@@ -260,6 +260,7 @@ TOOLS_DIR = BASE_DIR / "tools"
 
 _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
 _CYBER_ALL_SLUGS = ["uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"]
+_REPORT_LIVE_CACHE_PATH = TMP_DIR / "report_live_cache.json"
 
 
 def _load_cyber_cache_from_disk():
@@ -293,6 +294,37 @@ def _save_cyber_cache_to_disk():
         _log.info("cyber_cache_saved_to_disk")
     except Exception as exc:
         _log.warning(f"cyber_cache_disk_save_failed: {exc}")
+
+
+def _load_report_cache_from_disk():
+    """Restore cached report live news from disk on startup."""
+    if not _REPORT_LIVE_CACHE_PATH.exists():
+        return
+    try:
+        with open(_REPORT_LIVE_CACHE_PATH, encoding="utf-8") as f:
+            saved = json.load(f)
+        for rtype, entry in saved.items():
+            saved_at = datetime.fromisoformat(entry["saved_at"])
+            expires  = saved_at.timestamp() + 90000
+            if expires > time.time():
+                _REPORT_LIVE_CACHE[rtype] = {"expires": expires, "items": entry["items"]}
+        _log.info("report_cache_loaded_from_disk", extra={"types": list(_REPORT_LIVE_CACHE.keys())})
+    except Exception as exc:
+        _log.warning(f"report_cache_disk_load_failed: {exc}")
+
+
+def _save_report_cache_to_disk():
+    """Persist current in-memory report cache to disk."""
+    try:
+        payload = {
+            rtype: {"saved_at": datetime.now().isoformat(), "items": entry["items"]}
+            for rtype, entry in _REPORT_LIVE_CACHE.items()
+        }
+        with open(_REPORT_LIVE_CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        _log.info("report_cache_saved_to_disk")
+    except Exception as exc:
+        _log.warning(f"report_cache_disk_save_failed: {exc}")
 
 
 async def _cyber_daily_refresh():
@@ -376,19 +408,35 @@ async def _world_daily_refresh():
     _log.info("world_daily_refresh_complete")
 
 
+async def _report_feeds_daily_refresh():
+    """Pre-warm report-specific live news cache for all 28 report types."""
+    _log.info("report_feeds_refresh_start")
+    for rtype in list(REPORT_CONFIG.keys()):
+        _REPORT_LIVE_CACHE.pop(rtype, None)
+    for rtype in list(REPORT_CONFIG.keys()):
+        try:
+            await _fetch_live_report_items(rtype)
+            _log.info(f"report_feeds_refresh_ok type={rtype}")
+        except Exception as exc:
+            _log.warning(f"report_feeds_refresh_failed type={rtype}: {exc}")
+    _save_report_cache_to_disk()
+    _log.info("report_feeds_refresh_complete")
+
+
 async def _live_feeds_refresh():
-    """12:00 and 19:00 refresh — world + cyber live news only (no FATF, no briefing)."""
+    """12:00 and 19:00 refresh — world + cyber + all report live news."""
     _log.info("live_feeds_refresh_start")
     start = datetime.now()
     await _world_daily_refresh()
     await _cyber_daily_refresh()
+    await _report_feeds_daily_refresh()
     elapsed = (datetime.now() - start).total_seconds()
     _log.info(f"live_feeds_refresh_complete elapsed={elapsed:.0f}s")
 
 
 async def _daily_all_refresh():
-    """06:00 full refresh — FATF + world news + cyber news + daily briefing.
-    Order: FATF (web scrape) → world regulatory news → cyber hack news → daily briefing.
+    """06:00 full refresh — FATF + world + cyber + all report feeds + daily briefing.
+    Order: FATF → world → cyber → report feeds → daily briefing.
     Staggered to avoid Perplexity rate limits.
     """
     _log.info("daily_all_refresh_start")
@@ -399,7 +447,9 @@ async def _daily_all_refresh():
     await _world_daily_refresh()
     # 3. Cyber live hack news — 6 sequential Perplexity calls
     await _cyber_daily_refresh()
-    # 4. Daily regulatory briefing — 26+ parallel Perplexity calls
+    # 4. All 28 report-type feeds — sequential Perplexity calls
+    await _report_feeds_daily_refresh()
+    # 5. Daily regulatory briefing — 26+ parallel Perplexity calls
     await _daily_briefing_refresh()
     elapsed = (datetime.now() - start).total_seconds()
     _log.info(f"daily_all_refresh_complete elapsed={elapsed:.0f}s")
@@ -461,6 +511,7 @@ def _load_world_cache_from_disk():
 async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
+    _load_report_cache_from_disk()
     refresh_task = asyncio.create_task(_daily_refresh_loop())
     _log.info("feed_refresh_loop_started schedule=06:00_full,12:00_live,19:00_live")
     yield
@@ -1150,6 +1201,213 @@ async def world_live_news(slug: str, user: str = Depends(_get_session_user)):
     return {"slug": slug, "live": True, "items": items, "count": len(items)}
 
 
+# ── Report-type live news via Perplexity (all 28 report cards) ────────────────
+_REPORT_LIVE_CACHE: dict = {}  # report_type → {expires: float, items: list}
+
+_REPORT_LIVE_QUERIES: dict = {
+    # ── CASS Reports ─────────────────────────────────────────────────────────
+    "cass_health_check": [
+        "FCA CASS client asset segregation reconciliation UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:sky.com OR site:bbc.co.uk",
+        "CASS 6 7 compliance breach audit UK financial firms 2026 FCA PRA Sky BBC Reuters FT Bloomberg Guardian",
+    ],
+    "cass_resolution_pack": [
+        "CASS 10 resolution pack client asset return insolvency UK FCA 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA client asset resolution insolvency pack UK banks 2026 Sky BBC FT Reuters Bloomberg Guardian",
+    ],
+    "client_money_segregation": [
+        "CASS 7 client money segregation trust account breach FCA UK 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:sky.com",
+        "FCA client money rule segregation breach UK financial institution 2026 Sky BBC Reuters Bloomberg FT Guardian",
+    ],
+    "cass_breach_log": [
+        "FCA CASS breach enforcement fine penalty client assets UK 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA final notice client money CASS enforcement breach UK banks 2026 Sky BBC Reuters FT Bloomberg Guardian",
+    ],
+    "cass_oversight": [
+        "FCA CASS operational oversight function COOF supervisory UK 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com",
+        "FCA client asset oversight COOF governance UK banks supervisory 2026 Sky BBC FT Reuters Bloomberg",
+    ],
+    # ── Threat & Cyber ────────────────────────────────────────────────────────
+    "threat_intelligence": [
+        "UK banking sector fraud insider threat sanctions financial crime NCA FCA 2026 site:nationalcrimeagency.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:sky.com",
+        "UK bank financial crime AML fraud threat intelligence 2026 Sky BBC CNN Reuters Bloomberg FT Guardian",
+    ],
+    "cyber_threat_assessment": [
+        "FCA CBEST PS21/3 operational resilience cyber UK banks NCSC 2026 site:ncsc.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "NCSC FCA cyber resilience assessment UK financial institution 2026 Sky BBC Reuters Bloomberg FT CNN CNBC",
+    ],
+    "fca_incident_response": [
+        "FCA 72 hour incident notification operational disruption UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA operational incident material outsourcing notification UK 2026 Sky BBC Reuters Bloomberg FT Guardian CNN",
+    ],
+    # ── Risk & Due Diligence ─────────────────────────────────────────────────
+    "due_diligence": [
+        "FCA Fit Proper senior manager third party due diligence outsourcing UK 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA SM&CR outsourcing due diligence third party UK financial 2026 Sky BBC FT Reuters Bloomberg CNN",
+    ],
+    "country_risk": [
+        "FATF UK sanctions cross-border country risk financial institutions OFSI HM Treasury 2026 site:fatf-gafi.org OR site:gov.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "UK OFSI HM Treasury sanctions country risk banking 2026 Sky BBC FT Reuters Bloomberg CNN Al Jazeera",
+    ],
+    "executive_protection": [
+        "FCA SM&CR senior managers personal liability enforcement accountability UK 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA senior manager accountability D&O directors officers UK banks 2026 Sky BBC FT Reuters Bloomberg Guardian",
+    ],
+    "physical_security_audit": [
+        "FCA operational resilience PS21/3 physical security data centre UK banks 2026 site:fca.org.uk OR site:ncsc.gov.uk OR site:ft.com OR site:reuters.com",
+        "FCA PS21/3 operational resilience facilities security UK financial 2026 Sky BBC FT Reuters Bloomberg CNN",
+    ],
+    "grc_report": [
+        "FCA governance risk compliance SYSC internal controls UK banks enforcement 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA SYSC governance compliance UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN Guardian",
+    ],
+    "blacklist_report": [
+        "FATF blacklist grey list AML high risk jurisdictions UK banks 2026 site:fatf-gafi.org OR site:gov.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FATF UK AML high risk countries sanctions blacklist banks 2026 Sky BBC Reuters Bloomberg FT CNN Al Jazeera",
+    ],
+    # ── GRC Panel Reports ─────────────────────────────────────────────────────
+    "gc_policy_governance": [
+        "FCA SYSC SM&CR policy governance framework UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA governance policy compliance framework UK financial services 2026 Sky BBC FT Reuters Bloomberg Guardian",
+    ],
+    "gc_risk_operations": [
+        "FCA ICARA operational risk management UK banks Basel 3.1 2026 site:fca.org.uk OR site:bankofengland.co.uk OR site:ft.com OR site:reuters.com",
+        "FCA PRA operational risk framework UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN CNBC",
+    ],
+    "gc_incident_oversight": [
+        "FCA operational incident reporting oversight PS6/21 notification UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA incident management notification oversight UK financial sector 2026 Sky BBC FT Reuters Bloomberg CNN",
+    ],
+    "gc_risk_intelligence": [
+        "UK financial sector threat landscape FCA risk assessment NCA intelligence 2026 site:nationalcrimeagency.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com",
+        "UK banking risk intelligence threat FCA PRA Bank of England 2026 Sky BBC FT Reuters Bloomberg CNN",
+    ],
+    "gc_control_monitoring": [
+        "FCA supervisory monitoring internal control testing SYSC 6 UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA SYSC compliance monitoring controls UK banks 2026 Sky BBC FT Reuters Bloomberg Guardian CNN",
+    ],
+    "gc_control_automation": [
+        "FCA RegTech automated compliance controls technology governance UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA RegTech technology governance automated controls UK banks 2026 Sky BBC FT Reuters Bloomberg CNN CNBC",
+    ],
+    "idr_access_governance": [
+        "FCA SYSC access control identity governance privilege management UK banks 2026 site:fca.org.uk OR site:ncsc.gov.uk OR site:ft.com OR site:reuters.com",
+        "FCA identity access management governance UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN",
+    ],
+    "idr_privileged_oversight": [
+        "FCA privileged access insider threat SYSC operational risk UK banks 2026 site:fca.org.uk OR site:ncsc.gov.uk OR site:ft.com OR site:reuters.com",
+        "FCA NCSC privileged user access monitoring insider UK banks 2026 Sky BBC FT Reuters Bloomberg CNN CNBC",
+    ],
+    "idr_third_party_risk": [
+        "FCA critical third parties operational resilience outsourcing PS7/21 cloud UK 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA third party risk outsourcing critical providers UK banks 2026 Sky BBC FT Reuters Bloomberg CNN Guardian",
+    ],
+    "idr_operational_risk": [
+        "FCA ICARA operational risk Basel 3.1 PRA UK banks 2026 site:fca.org.uk OR site:bankofengland.co.uk OR site:ft.com OR site:reuters.com",
+        "FCA PRA operational risk management UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN CNBC",
+    ],
+    "idr_data_governance": [
+        "FCA data governance GDPR UK ICO data quality financial services 2026 site:fca.org.uk OR site:ico.org.uk OR site:ft.com OR site:reuters.com",
+        "FCA ICO data governance compliance UK banks data quality 2026 Sky BBC FT Reuters Bloomberg Guardian CNN",
+    ],
+    "idr_regulatory_risk": [
+        "FCA PRA regulatory change emerging regulation UK banks compliance 2026 site:fca.org.uk OR site:bankofengland.co.uk OR site:ft.com OR site:reuters.com",
+        "UK regulatory change FCA PRA new rules financial services 2026 Sky BBC FT Reuters Bloomberg CNN Guardian",
+    ],
+    "grc_enterprise_risk": [
+        "FCA ICARA enterprise risk management ERM UK banks COSO 2026 site:fca.org.uk OR site:bankofengland.co.uk OR site:ft.com OR site:reuters.com",
+        "FCA PRA enterprise risk management UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN CNBC",
+    ],
+    "grc_compliance_mgmt": [
+        "FCA SYSC 6 compliance function monitoring enforcement UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA compliance management monitoring UK financial services 2026 Sky BBC FT Reuters Bloomberg Guardian CNN",
+    ],
+    "grc_policy_management": [
+        "FCA SYSC policy framework management governance UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA policy management regulatory framework UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN",
+    ],
+    "grc_third_party_oversight": [
+        "FCA critical third parties oversight operational resilience outsourcing UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA PS7/21 third party oversight cloud outsourcing UK 2026 Sky BBC FT Reuters Bloomberg CNN Guardian",
+    ],
+    "grc_awareness_training": [
+        "FCA SM&CR competency requirements training certification UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA security awareness training competency UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN",
+    ],
+    "grc_executive_reporting": [
+        "FCA SYSC 4 board reporting senior management MI UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA PRA board executive MI reporting UK financial services 2026 Sky BBC FT Reuters Bloomberg CNN CNBC",
+    ],
+}
+
+_REPORT_LIVE_SYSTEM = (
+    "You are a UK financial regulatory intelligence analyst covering FCA, PRA, Bank of England, "
+    "NCSC, NCA, ICO, OFSI, and HM Treasury regulatory developments, enforcement actions, and guidance. "
+    "Search real news from Sky News, BBC News, FT, Reuters, Bloomberg, CNBC, CNN, AP, Al Jazeera, "
+    "The Guardian, The Times, the Daily Telegraph, The Independent, plus fca.org.uk, bankofengland.co.uk, "
+    "gov.uk, ncsc.gov.uk, nationalcrimeagency.gov.uk, ico.org.uk. "
+    "Return ONLY a JSON array of recent UK regulatory intelligence items. Each item must have: "
+    "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
+    "date (YYYY-MM), regulator (source name e.g. FCA/BBC/Sky News/Reuters/FT), "
+    "country (string, default 'UK'), "
+    "type (Enforcement|New Rule|Consultation|Deadline|Warning|Update|Fine|Advisory|Guidance), "
+    "tags (array of strings), url (source URL if available, else empty string). "
+    "RED = enforcement action/fine/penalty. AMBER = new rule/upcoming deadline. GREEN = update/consultation. "
+    "Return 5-8 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
+)
+
+
+async def _fetch_live_report_items(report_type: str) -> list:
+    import time as _time
+    cached = _REPORT_LIVE_CACHE.get(report_type)
+    if cached and cached["expires"] > _time.time():
+        return cached["items"]
+
+    queries = _REPORT_LIVE_QUERIES.get(report_type)
+    if not queries:
+        return []
+    combined_prompt = " | ".join(queries[:2])
+
+    def _call_perplexity():
+        import sys as _sys, json as _json
+        _sys.path.insert(0, str(TOOLS_DIR))
+        from perplexity_scan import get_client
+        client = get_client()
+        resp = client.chat.completions.create(
+            model="sonar",
+            messages=[
+                {"role": "system", "content": _REPORT_LIVE_SYSTEM},
+                {"role": "user",   "content": combined_prompt},
+            ],
+            max_tokens=2000,
+        )
+        raw = resp.choices[0].message.content.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _json.loads(raw.strip())
+
+    try:
+        items = await asyncio.to_thread(_call_perplexity)
+        if not isinstance(items, list):
+            items = []
+        _REPORT_LIVE_CACHE[report_type] = {"expires": _time.time() + 90000, "items": items}
+        return items
+    except Exception as exc:
+        _log.warning(f"report_live_news_failed type={report_type}: {exc}")
+        return []
+
+
+@app.get("/api/report-live-news/{report_type}")
+async def report_live_news(report_type: str, user: str = Depends(_get_session_user)):
+    """Fetch real-time UK regulatory intelligence via Perplexity for any report type."""
+    if report_type not in REPORT_CONFIG:
+        raise HTTPException(status_code=404, detail=f"Unknown report type '{report_type}'")
+    items = await _fetch_live_report_items(report_type)
+    label = REPORT_CONFIG[report_type]["label"]
+    return {"report_type": report_type, "label": label, "live": True, "items": items, "count": len(items)}
+
+
 @app.get("/api/fatf-blacklist")
 async def get_fatf_blacklist(user: str = Depends(_get_session_user)):
     """Return cached FATF blacklist / grey list data (last run of fatf_blacklist.py)."""
@@ -1347,7 +1605,17 @@ async def refresh_status(user: str = Depends(_get_session_user)):
                 for slug, entry in _WORLD_LIVE_CACHE.items()
             },
         },
-        "next_scheduled_refresh": "07:00 daily",
+        "report_live_news": {
+            "cached_types": list(_REPORT_LIVE_CACHE.keys()),
+            "total_cached": len(_REPORT_LIVE_CACHE),
+            "total_configured": len(REPORT_CONFIG),
+            "cache_file_exists": _REPORT_LIVE_CACHE_PATH.exists(),
+            "type_expires": {
+                rtype: datetime.fromtimestamp(entry["expires"]).strftime("%Y-%m-%d %H:%M")
+                for rtype, entry in _REPORT_LIVE_CACHE.items()
+            },
+        },
+        "next_scheduled_refresh": "06:00_full,12:00_live,19:00_live",
     }
 
 
