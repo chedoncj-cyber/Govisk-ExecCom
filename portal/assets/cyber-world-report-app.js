@@ -177,18 +177,22 @@ async function generateReport() {
   const regions = regionVal === 'all' ? REGION_ORDER : [regionVal];
 
   try {
-    const [regionResults, liveResults] = await Promise.all([
+    const [regionResults, liveResults, intelItems] = await Promise.all([
       Promise.allSettled(regions.map(r => _fetchCyberData(r))),
       Promise.allSettled(regions.map(r => _fetchLiveCyberNews(r))),
+      _fetchIntelReportFeeds(['cyber_threat_assessment', 'threat_intelligence', 'gc_risk_intelligence']),
     ]);
     const regionData = {};
     regions.forEach((r, i) => {
       const staticData = regionResults[i].status === 'fulfilled' ? regionResults[i].value : null;
       const liveItems  = liveResults[i].status  === 'fulfilled' ? liveResults[i].value  : [];
+      // Prepend report-type intel feeds into UK region only
+      const extraItems = r === 'uk' ? intelItems : [];
+      const allLive = [...extraItems, ...liveItems];
       if (staticData) {
-        regionData[r] = { ...staticData, news: [...liveItems, ...staticData.news] };
-      } else if (liveItems.length) {
-        regionData[r] = { slug: r, news: liveItems, bodies: [], meta: {}, sourced_date: '' };
+        regionData[r] = { ...staticData, news: [...allLive, ...staticData.news] };
+      } else if (allLive.length) {
+        regionData[r] = { slug: r, news: allLive, bodies: [], meta: {}, sourced_date: '' };
       } else {
         regionData[r] = null;
       }
@@ -227,6 +231,26 @@ async function _fetchLiveCyberNews(slug) {
   } catch {
     return [];
   }
+}
+
+async function _fetchIntelReportFeeds(types) {
+  const results = await Promise.allSettled(
+    types.map(t => fetch(`/api/report-live-news/${t}`, { credentials: 'same-origin' })
+      .then(r => r.ok ? r.json() : null).catch(() => null))
+  );
+  const items = [];
+  results.forEach(r => {
+    if (r.status === 'fulfilled' && r.value?.items) {
+      r.value.items.forEach(item => items.push({ ...item, _live: true, _intel: true }));
+    }
+  });
+  // Deduplicate by headline prefix
+  const seen = new Set();
+  return items.filter(item => {
+    const key = (item.headline || '').slice(0, 60).toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  });
 }
 
 // ── Render Report ─────────────────────────────────────────────────────────────
@@ -667,7 +691,9 @@ function _buildFeedItems(news, filterSev) {
   return items.slice(0, 20).map((n, idx) => {
     const ref      = n.reference || n.rule_ref || n.ref || (n.type ? `[${n.type}]` : `[${idx + 1}]`);
     const srcUrl   = n.url || n.source_url || '';
-    const liveBadge = n._live ? `<span style="background:#0891b2;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em">LIVE</span> ` : '';
+    const liveBadge = n._intel
+      ? `<span style="background:#d97706;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;margin-right:3px">INTEL</span>`
+      : n._live ? `<span style="background:#0891b2;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em">LIVE</span> ` : '';
     const country  = n.country   ? `<span class="wr-feed-type">${_esc(n.country)}</span>`        : '';
     const regBadge = n.regulator ? `<span class="wr-feed-regulator">${_esc(n.regulator)}</span>` : '';
     const tags     = (n.tags || []).map(t => `<span class="wr-feed-tag">${_esc(t)}</span>`).join('');

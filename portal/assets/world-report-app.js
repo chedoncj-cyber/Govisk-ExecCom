@@ -263,22 +263,25 @@ async function generateReport() {
       regionData[r] = regionResults[i].status === 'fulfilled' ? regionResults[i].value : null;
     });
 
-    // Parallel fetch enforcement and live world news
-    const [enfResults, liveResults] = await Promise.all([
+    // Parallel fetch enforcement, live world news, and report-type intel feeds
+    const [enfResults, liveResults, intelItems] = await Promise.all([
       Promise.allSettled(regions.map(r => _fetchEnforcement(r))),
       Promise.allSettled(regions.map(r => _fetchLiveWorldNews(r))),
+      _fetchIntelReportFeeds(['gc_risk_intelligence', 'threat_intelligence', 'fca_incident_response', 'idr_regulatory_risk', 'cyber_threat_assessment']),
     ]);
     const enfData = {};
     regions.forEach((r, i) => {
       enfData[r] = enfResults[i].status === 'fulfilled' ? enfResults[i].value : null;
     });
-    // Merge live items (prepend) into each region's news feed
+    // Merge live + intel items (prepend) into each region's news feed
     regions.forEach((r, i) => {
-      const liveItems = liveResults[i].status === 'fulfilled' ? liveResults[i].value : [];
-      if (liveItems.length && regionData[r]) {
-        regionData[r].news = [...liveItems, ...(regionData[r].news || [])];
-      } else if (liveItems.length) {
-        regionData[r] = { news: liveItems, slug: r };
+      const liveItems  = liveResults[i].status === 'fulfilled' ? liveResults[i].value : [];
+      const extraItems = r === 'uk' ? intelItems : [];
+      const allNew = [...extraItems, ...liveItems];
+      if (allNew.length && regionData[r]) {
+        regionData[r].news = [...allNew, ...(regionData[r].news || [])];
+      } else if (allNew.length) {
+        regionData[r] = { news: allNew, slug: r };
       }
     });
 
@@ -334,6 +337,25 @@ async function _fetchLiveWorldNews(slug) {
     const data = await r.json();
     return (data.items || []).map(item => ({ ...item, _live: true }));
   } catch { return []; }
+}
+
+async function _fetchIntelReportFeeds(types) {
+  const results = await Promise.allSettled(
+    types.map(t => fetch(`/api/report-live-news/${t}`, { credentials: 'same-origin' })
+      .then(r => r.ok ? r.json() : null).catch(() => null))
+  );
+  const items = [];
+  results.forEach(r => {
+    if (r.status === 'fulfilled' && r.value?.items) {
+      r.value.items.forEach(item => items.push({ ...item, _live: true, _intel: true }));
+    }
+  });
+  const seen = new Set();
+  return items.filter(item => {
+    const key = (item.headline || '').slice(0, 60).toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  });
 }
 
 // ── Render Report ─────────────────────────────────────────────────────────────
@@ -757,7 +779,9 @@ function _buildFeedItems(news, filterSev) {
     const refBadge = srcUrl
       ? `<a class="wr-feed-ref" href="${_esc(srcUrl)}" target="_blank" rel="noopener noreferrer" title="Source: ${_esc(srcUrl)}">${_esc(ref)} ↗</a>`
       : `<span class="wr-feed-ref" title="Intelligence Reference">${_esc(ref)}</span>`;
-    const liveBadge = n._live ? `<span style="background:#0891b2;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;margin-right:5px">LIVE</span>` : '';
+    const liveBadge = n._intel
+      ? `<span style="background:#d97706;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;margin-right:5px">INTEL</span>`
+      : n._live ? `<span style="background:#0891b2;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;margin-right:5px">LIVE</span>` : '';
     return `<div class="wr-feed-item sev-${n.severity || 'GREEN'}">
       <div class="wr-feed-dot"></div>
       <div class="wr-feed-body">
