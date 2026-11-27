@@ -2544,4 +2544,78 @@ document.addEventListener('DOMContentLoaded', () => {
   if (pdfBtn) {
     pdfBtn.addEventListener('click', () => window.print());
   }
+
+  // Live ticker feed — fetches real-time intelligence from Perplexity and scrolls across the bar
+  loadLiveTicker();
 });
+
+async function loadLiveTicker() {
+  const scroll = document.getElementById('ticker-scroll');
+  if (!scroll) return;
+
+  // Report types to pull for the ticker — covers DWP/NCSC/cyber/threat/regulatory
+  const FEED_TYPES = [
+    'cyber_threat_assessment',
+    'threat_intelligence',
+    'gc_risk_intelligence',
+    'fca_incident_response',
+    'cass_health_check',
+    'idr_regulatory_risk',
+  ];
+
+  const SEV_CLASS = { RED: 't-red', AMBER: 't-amber', GREEN: 't-green' };
+  const SEV_ORDER = { RED: 0, AMBER: 1, GREEN: 2 };
+
+  // Show "updating…" label while fetching
+  const label = document.querySelector('.ticker-label');
+  if (label) label.innerHTML = '<span class="ticker-live-dot"></span>UPDATING…';
+
+  const results = await Promise.allSettled(
+    FEED_TYPES.map(type =>
+      fetch(`/api/report-live-news/${type}`, { credentials: 'same-origin' })
+        .then(r => r.ok ? r.json() : null)
+        .catch(() => null)
+    )
+  );
+
+  const allItems = [];
+  results.forEach(r => {
+    if (r.status === 'fulfilled' && r.value?.items) {
+      allItems.push(...r.value.items);
+    }
+  });
+
+  if (!allItems.length) {
+    // Cache is cold — trigger background refresh, retry once after 20s
+    if (label) label.innerHTML = '<span class="ticker-live-dot"></span>WARMING…';
+    fetch('/api/feeds/refresh-now', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
+    setTimeout(() => loadLiveTicker(), 20000);
+    return;
+  }
+
+  // Deduplicate by headline prefix, sort RED → AMBER → GREEN
+  const seen = new Set();
+  const unique = allItems.filter(item => {
+    const key = (item.headline || '').slice(0, 60).toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  unique.sort((a, b) => (SEV_ORDER[a.severity] ?? 2) - (SEV_ORDER[b.severity] ?? 2));
+
+  // Build ticker HTML
+  const html = unique.map(item => {
+    const cls = SEV_CLASS[item.severity] || '';
+    const src = item.regulator || item.country || 'UK';
+    const headline = (item.headline || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return `<span class="ticker-item ${cls}">${src} · ${headline}</span>`;
+  }).join('');
+
+  // Swap content and restart the CSS animation
+  scroll.innerHTML = html;
+  scroll.style.animation = 'none';
+  scroll.offsetHeight; // force reflow
+  scroll.style.animation = '';
+
+  if (label) label.innerHTML = '<span class="ticker-live-dot"></span>LIVE INTEL';
+}

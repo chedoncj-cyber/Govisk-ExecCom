@@ -1436,6 +1436,13 @@ async def get_fatf_blacklist(user: str = Depends(_get_session_user)):
     )
 
 
+@app.post("/api/feeds/refresh-now")
+async def refresh_feeds_now(user: str = Depends(_get_session_user)):
+    """Manually trigger a live feeds refresh — warms ticker cache immediately."""
+    asyncio.create_task(_live_feeds_refresh())
+    return {"status": "refresh_started", "message": "Live feeds refresh running in background"}
+
+
 @app.post("/api/fatf-blacklist/refresh")
 async def refresh_fatf_blacklist(user: str = Depends(_get_session_user)):
     """Re-run fatf_blacklist.py and stream progress via SSE."""
