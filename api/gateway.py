@@ -992,9 +992,9 @@ async def cyber_updates(slug: str, user: str = Depends(_get_session_user)):
 _CYBER_LIVE_CACHE: dict = {}  # slug → {expires: float, items: list}
 _CYBER_REGION_QUERIES = {
     "uk": [
-        "cyber attacks hacking UK banks financial services 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
-        "UK ransomware data breach financial institution 2026 site:bbc.co.uk OR site:sky.com OR site:independent.co.uk OR site:thetimes.co.uk OR site:ncsc.gov.uk",
-        "NCSC FCA cybersecurity advisory UK bank cyberattack 2026 CNN Sky BBC Reuters Bloomberg",
+        "cyber attacks hacking UK banks financial services DWP HMRC NHS government 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "UK ransomware data breach financial institution government department critical infrastructure 2026 site:bbc.co.uk OR site:sky.com OR site:independent.co.uk OR site:thetimes.co.uk OR site:ncsc.gov.uk OR site:theguardian.com",
+        "NCSC UK cyber attack DWP HMRC government department financial services 2026 CNN Sky BBC Reuters Bloomberg FT Guardian",
     ],
     "north-america": [
         "cyber attacks US Canada banks financial sector 2026 site:cisa.gov OR site:cnn.com OR site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:cnbc.com OR site:nytimes.com",
@@ -1228,12 +1228,14 @@ _REPORT_LIVE_QUERIES: dict = {
     ],
     # ── Threat & Cyber ────────────────────────────────────────────────────────
     "threat_intelligence": [
-        "UK banking sector fraud insider threat sanctions financial crime NCA FCA 2026 site:nationalcrimeagency.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:sky.com",
-        "UK bank financial crime AML fraud threat intelligence 2026 Sky BBC CNN Reuters Bloomberg FT Guardian",
+        "UK banking sector fraud insider threat sanctions financial crime NCA FCA DWP HMRC 2026 site:nationalcrimeagency.gov.uk OR site:fca.org.uk OR site:ncsc.gov.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:sky.com OR site:bbc.co.uk",
+        "UK cyber attack government department DWP HMRC NHS critical national infrastructure financial crime 2026 Sky BBC CNN Reuters Bloomberg FT Guardian",
+        "UK bank financial crime AML fraud threat intelligence supply chain 2026 Sky BBC CNN Reuters Bloomberg FT Guardian CNBC",
     ],
     "cyber_threat_assessment": [
-        "FCA CBEST PS21/3 operational resilience cyber UK banks NCSC 2026 site:ncsc.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
-        "NCSC FCA cyber resilience assessment UK financial institution 2026 Sky BBC Reuters Bloomberg FT CNN CNBC",
+        "UK cyber attack DWP HMRC NHS government critical national infrastructure NCSC 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "FCA CBEST PS21/3 operational resilience cyber UK banks NCSC data breach 2026 site:ncsc.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "NCSC UK government cyber attack ransomware data breach financial services 2026 Sky BBC Reuters Bloomberg FT CNN CNBC Guardian",
     ],
     "fca_incident_response": [
         "FCA 72 hour incident notification operational disruption UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
@@ -1278,8 +1280,8 @@ _REPORT_LIVE_QUERIES: dict = {
         "FCA incident management notification oversight UK financial sector 2026 Sky BBC FT Reuters Bloomberg CNN",
     ],
     "gc_risk_intelligence": [
-        "UK financial sector threat landscape FCA risk assessment NCA intelligence 2026 site:nationalcrimeagency.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com",
-        "UK banking risk intelligence threat FCA PRA Bank of England 2026 Sky BBC FT Reuters Bloomberg CNN",
+        "UK financial sector threat landscape FCA NCA NCSC DWP HMRC government cyber attack risk intelligence 2026 site:nationalcrimeagency.gov.uk OR site:ncsc.gov.uk OR site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bbc.co.uk OR site:sky.com",
+        "UK banking risk intelligence threat government sector attack DWP NHS HMRC FCA PRA Bank of England 2026 Sky BBC FT Reuters Bloomberg CNN Guardian",
     ],
     "gc_control_monitoring": [
         "FCA supervisory monitoring internal control testing SYSC 6 UK banks 2026 site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
