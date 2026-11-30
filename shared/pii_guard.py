@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional, Union
 
 _PATTERNS: Dict[str, re.Pattern] = {
     "email":      re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b"),
-    "uk_phone":   re.compile(r"\b(?:0|\+44)\s?[1-9]\d{9}\b"),
+    "uk_phone":   re.compile(r"\b(?:0|\+44)\s?[1-9]\d{3}\s?\d{6}\b"),
     "intl_phone": re.compile(r"\+\d{1,3}[\s\-]?\(?\d{1,4}\)?[\s\-]?\d{6,14}\b"),
     "frn":        re.compile(r"\b\d{6,9}\b"),               # FCA Firm Reference Number
     "iban":       re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{4,30}\b"),

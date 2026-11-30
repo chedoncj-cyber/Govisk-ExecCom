@@ -19,9 +19,9 @@ from pathlib import Path
 from openai import OpenAI
 from dotenv import load_dotenv
 
-load_dotenv()
-
 BASE_DIR = Path(__file__).parent.parent
+# Use explicit path so load_dotenv finds .env regardless of CWD (subprocess safety)
+load_dotenv(dotenv_path=BASE_DIR / ".env")
 TMP_DIR = BASE_DIR / ".tmp"
 TMP_DIR.mkdir(exist_ok=True)
 

@@ -4,6 +4,7 @@ These tests call score_checks() and build_report() with real data but mock any
 external API calls (Anthropic, Perplexity).
 """
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch, MagicMock
 
@@ -23,17 +24,19 @@ pytestmark = pytest.mark.integration
 @pytest.fixture()
 def uk_client_data():
     """Minimal but complete data dict for a UK small CASS firm."""
+    today = date.today().strftime("%Y-%m-%d")
+    recent_custody = (date.today() - timedelta(days=5)).strftime("%Y-%m-%d")
     return {
         "firm_name": "Integration Test Bank Ltd",
         "frn": "814207",
         "region": "uk",
         "cass_category": "small",
-        "last_cm_reconciliation_date": "2026-10-26",
+        "last_cm_reconciliation_date": today,
         "acknowledgement_letters_in_place": True,
         "max_single_institution_percentage": 15,
         "client_money_calculation_method": "standard",
         "custody_assets_segregated": True,
-        "last_custody_reconciliation_date": "2026-10-20",
+        "last_custody_reconciliation_date": recent_custody,
         "has_retail_clients": True,
         "retail_interest_paid": True,
         "cass_breaches_last_12_months": False,
@@ -62,7 +65,7 @@ class TestHealthCheckReportGeneration:
             )
 
     def test_build_report_returns_document(self, uk_client_data):
-        from docx import Document
+        from docx.document import Document
         from generate_cass_health_check import score_checks, build_report
         findings = score_checks(uk_client_data)
         doc = build_report(uk_client_data, findings, "test_client")
@@ -91,7 +94,7 @@ class TestHealthCheckReportGeneration:
         assert "Integration Test Bank Ltd" in all_text
 
     def test_intel_param_none_does_not_crash(self, uk_client_data):
-        from docx import Document
+        from docx.document import Document
         from generate_cass_health_check import score_checks, build_report
         findings = score_checks(uk_client_data)
         doc = build_report(uk_client_data, findings, "test_client", intel=None)

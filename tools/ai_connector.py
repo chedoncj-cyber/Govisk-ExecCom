@@ -27,7 +27,8 @@ import httpx  # noqa: F401
 from openai import OpenAI, RateLimitError, AuthenticationError
 from dotenv import load_dotenv
 
-load_dotenv()
+# Explicit path so load_dotenv works regardless of CWD (subprocess safety)
+load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 
 
 @dataclass

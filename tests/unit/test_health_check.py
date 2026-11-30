@@ -2,6 +2,7 @@
 Unit tests for tools/generate_cass_health_check.py — score_checks().
 """
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch, MagicMock
 
@@ -19,17 +20,19 @@ sys.path.insert(0, str(_SHARED))
 @pytest.fixture()
 def uk_data():
     """Minimal UK CASS health check data dict."""
+    today = date.today().strftime("%Y-%m-%d")
+    recent_custody = (date.today() - timedelta(days=5)).strftime("%Y-%m-%d")
     return {
         "firm_name": "Test Bank Plc",
         "frn": "814207",
         "region": "uk",
         "cass_category": "small",
-        "last_cm_reconciliation_date": "2026-10-26",
+        "last_cm_reconciliation_date": today,
         "acknowledgement_letters_in_place": True,
         "max_single_institution_percentage": 15,
         "client_money_calculation_method": "standard",
         "custody_assets_segregated": True,
-        "last_custody_reconciliation_date": "2026-10-20",
+        "last_custody_reconciliation_date": recent_custody,
         "cass_breaches_last_12_months": False,
     }
 

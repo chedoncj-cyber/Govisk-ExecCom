@@ -141,7 +141,7 @@ class TestRedactDict:
 
 class TestStartDocument:
     def test_returns_document_object(self):
-        from docx import Document
+        from docx.document import Document
         from report_base import start_document
         data = {"firm_name": "Test Firm", "frn": "123456", "region": "uk"}
         doc = start_document("Test Report Title", data, "test_client")

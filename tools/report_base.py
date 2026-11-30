@@ -308,17 +308,38 @@ def add_regulatory_updates_section(doc: Document, report_type: str, section_num:
         doc.add_paragraph(text)
 
 
+_INTEL_ERROR_MARKERS = (
+    "No AI provider configured",
+    "All configured AI providers failed",
+    "Intelligence scan unavailable",
+    "no AI provider",
+    "Add at least one API key",
+)
+
+
+def _is_intel_error(summary: str) -> bool:
+    return any(m in (summary or "") for m in _INTEL_ERROR_MARKERS)
+
+
 def add_intel_section(doc: Document, intel: dict, section_num: int):
     if not intel:
+        return
+    # Filter out __govisk_corpus__ key and error entries before deciding whether to render
+    display_items = {
+        k: v for k, v in intel.items()
+        if k != "__govisk_corpus__" and not _is_intel_error(v.get("summary", ""))
+    }
+    if not display_items:
         return
     doc.add_heading(f"{section_num}. Live Regulatory Intelligence", level=1)
     doc.add_paragraph(
         f"Retrieved {date.today().strftime('%d %B %Y')} via Govisk ExecCom Routing Intelligence Scan. "
         "Verify material findings at fca.org.uk before relying on them."
     ).runs[0].font.italic = True
-    for topic, result in intel.items():
+    for topic, result in display_items.items():
         doc.add_heading(topic, level=2)
-        doc.add_paragraph(result.get("summary", "No data available."))
+        summary = result.get("summary") or "No data available."
+        doc.add_paragraph(summary)
         for c in result.get("citations", []):
             doc.add_paragraph(c, style="List Bullet")
 
