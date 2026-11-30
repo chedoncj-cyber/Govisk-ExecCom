@@ -37,19 +37,22 @@ class TestStatus:
 
 
 class TestLiveNewsStatus:
+    # The gateway exposes this data at /api/refresh-status
+    _URL = "/api/refresh-status"
+
     def test_live_news_status_returns_200(self, client):
-        r = client.get("/api/live-news-status")
+        r = client.get(self._URL)
         assert r.status_code == 200
 
     def test_contains_all_feed_sections(self, client):
-        body = client.get("/api/live-news-status").json()
+        body = client.get(self._URL).json()
         assert "cyber_live_news" in body
         assert "world_live_news" in body
         assert "report_live_news" in body
         assert "fatf_blacklist" in body
 
     def test_report_live_news_total_configured(self, client):
-        body = client.get("/api/live-news-status").json()
+        body = client.get(self._URL).json()
         assert body["report_live_news"]["total_configured"] == 32
 
 
