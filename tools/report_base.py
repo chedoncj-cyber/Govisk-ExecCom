@@ -19,7 +19,11 @@ TMP_DIR.mkdir(exist_ok=True)
 sys.path.insert(0, str(Path(__file__).parent))
 
 # ── Shared observability / PII / GDPR ─────────────────────────────────────────
-_SHARED = Path(__file__).parent.parent.parent / "shared"
+# Use the project-local shared/ directory so the path resolves on any host.
+_SHARED = Path(__file__).parent.parent / "shared"
+if not (_SHARED / "observability.py").exists():
+    # Fallback: WAT-framework shared one level above the project root
+    _SHARED = Path(__file__).parent.parent.parent / "shared"
 sys.path.insert(0, str(_SHARED))
 from observability import get_logger, metrics, trace_op, set_request_id
 from pii_guard import redact, redact_dict, PIIAuditLog, audit_pii_access

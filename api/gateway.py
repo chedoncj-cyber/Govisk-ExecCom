@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "shared"))
 from observability import get_logger, metrics, set_request_id
 
 _gw_log = get_logger("cass.gateway", log_file=Path(__file__).parent.parent / ".tmp" / "cass.log")
+_log = _gw_log   # alias used throughout feed/cache/refresh functions
 
 
 # ── SOC 2 Audit Logger (CC7.2 — System Operations / Security Events) ─────────
@@ -375,7 +376,7 @@ async def _daily_briefing_refresh():
         return
     _log.info("daily_briefing_refresh_start")
     try:
-        env = {**os.environ, "PYTHONPATH": str(TOOLS_DIR)}
+        env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(TOOLS_DIR), str(BASE_DIR / "shared")])}
         proc = await asyncio.create_subprocess_exec(
             sys.executable, str(script),
             stdout=asyncio.subprocess.PIPE,
@@ -787,7 +788,7 @@ async def generate_stream(report_type: str, client_name: str, data: dict, no_sca
         cmd.append("--no-scan")
 
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(TOOLS_DIR)
+    env["PYTHONPATH"] = os.pathsep.join([str(TOOLS_DIR), str(BASE_DIR / "shared")])
 
     try:
         proc = await asyncio.create_subprocess_exec(
@@ -1504,7 +1505,7 @@ async def run_daily_update(request: Request, user: str = Depends(_get_session_us
         cmd.append("--no-scan")
 
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(TOOLS_DIR)
+    env["PYTHONPATH"] = os.pathsep.join([str(TOOLS_DIR), str(BASE_DIR / "shared")])
 
     async def _stream():
         yield f"data: {json.dumps({'type': 'progress', 'step': 1, 'message': 'Starting daily regulatory intelligence update…'})}\n\n"
