@@ -950,6 +950,15 @@ async def serve_grc_templates(request: Request):
     return _serve_html("grc-templates.html")
 
 
+@app.get("/grc-dashboard", response_class=HTMLResponse)
+@app.get("/grc_dashboard.html", response_class=HTMLResponse)
+async def serve_grc_dashboard(request: Request):
+    """GRC Intelligence Dashboard — compliance overview and risk monitoring."""
+    if not _resolve_session(request.cookies.get(_SESSION_COOKIE)):
+        return RedirectResponse(url="/login?next=/grc-dashboard", status_code=302)
+    return _serve_html("grc_dashboard.html")
+
+
 @app.get("/world-report", response_class=HTMLResponse)
 async def serve_world_report(request: Request):
     """Govisk ExecCom Region World Report — multi-region GRC intelligence."""
