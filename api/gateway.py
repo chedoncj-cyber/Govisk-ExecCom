@@ -1070,12 +1070,21 @@ async def generate_stream(report_type: str, client_name: str, data: dict, no_sca
             cwd=str(BASE_DIR),
             env=env,
         )
-        try:
-            stdout_bytes, stderr_bytes = await asyncio.wait_for(proc.communicate(), timeout=300)
-        except asyncio.TimeoutError:
-            proc.kill()
-            yield f"data: {json.dumps({'type': 'error', 'message': 'Report generation timed out after 5 minutes.'})}\n\n"
-            return
+        # Poll with keepalive SSE comments every 15s — Render's proxy has a 30s idle timeout.
+        # Without keepalives the connection drops silently mid-generation (no data, no error).
+        communicate_task = asyncio.create_task(proc.communicate())
+        deadline = asyncio.get_event_loop().time() + 300
+        while not communicate_task.done():
+            try:
+                await asyncio.wait_for(asyncio.shield(communicate_task), timeout=15.0)
+            except asyncio.TimeoutError:
+                if asyncio.get_event_loop().time() > deadline:
+                    proc.kill()
+                    communicate_task.cancel()
+                    yield f"data: {json.dumps({'type': 'error', 'message': 'Report generation timed out after 5 minutes.'})}\n\n"
+                    return
+                yield ": keepalive\n\n"  # SSE comment — ignored by browser, resets proxy idle timer
+        stdout_bytes, stderr_bytes = communicate_task.result()
         for line in stdout_bytes.decode(errors="replace").splitlines():
             if line.strip():
                 yield f"data: {json.dumps({'type': 'log', 'message': line.strip()})}\n\n"
