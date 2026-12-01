@@ -87,7 +87,7 @@ _BLOCKED_UA = re.compile(
 # ── Simple in-memory rate limiter (per IP, per 60 s window) ─────────────────
 _RATE_STORE: dict[str, list[float]] = defaultdict(list)
 _RATE_WINDOW = 60   # seconds
-_RATE_LIMIT  = 40   # max requests per IP per window
+_RATE_LIMIT  = 150  # max requests per IP per window (raised: dashboard pages make many concurrent API calls)
 
 # ── Login brute-force lockout (SOC 2 CC6.6) ──────────────────────────────────
 _LOGIN_FAILURES: dict[str, list[float]] = defaultdict(list)
