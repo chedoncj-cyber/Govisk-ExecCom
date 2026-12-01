@@ -166,14 +166,17 @@ PROVIDERS: list[Provider] = [
 
 
 # ── Provider order presets ────────────────────────────────────────────────────
+# DeepSeek (CN) is excluded from all default order presets — UK GDPR Art.44
+# international transfer restriction applies: no adequacy decision for China.
+# It remains in PROVIDERS for reference but must never appear in a default chain.
 UK_PREFERRED_ORDER = ["Perplexity", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
-                      "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
+                      "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub"]
 
 SPEED_ORDER = ["Groq", "Cerebras", "Cohere", "Anthropic", "Tavily", "Gemini",
-               "Perplexity", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
+               "Perplexity", "LLM7", "Mistral", "OpenRouter", "GitHub"]
 
 QUALITY_ORDER = ["Perplexity", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
-                 "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
+                 "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub"]
 
 
 def get_configured_providers(preferred_order: list[str] | None = None) -> list[Provider]:
@@ -197,6 +200,7 @@ def _make_client(provider: Provider) -> OpenAI:
     kwargs: dict = {
         "api_key": os.environ[provider.env_var],
         "base_url": provider.base_url,
+        "timeout": 90.0,  # per-provider hard cap; SDK default was 600s
     }
     if provider.name == "OpenRouter":
         kwargs["default_headers"] = {

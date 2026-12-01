@@ -667,29 +667,32 @@ Respond in this EXACT JSON format (no markdown, no code fences):
 }}"""
 
 
-def _enrich_with_deepseek(raw: dict) -> dict:
-    """Send raw Perplexity scan to DeepSeek for structured analysis enrichment."""
+def _enrich_topic(raw: dict) -> dict:
+    """Enrich a raw scan with structured analysis using an EU/UK-hosted provider.
+    Uses Mistral (EU-hosted, FR) or the standard UK fallback chain.
+    DeepSeek (CN) is excluded — UK GDPR Art.44 international transfer restriction.
+    """
     import os, json as _json
     from ai_connector import chat_regulatory
-    if not os.getenv("DEEPSEEK_API_KEY"):
-        return raw
     summary = raw.get("summary", "")
     if not summary or raw.get("error"):
         return raw
     prompt = _DEEPSEEK_ENRICH_PROMPT.format(
         title=raw.get("title", ""),
         region=raw.get("region", ""),
-        summary=summary[:2000],  # cap to avoid token waste
+        summary=summary[:2000],
     )
+    # Prefer Mistral (EU-FR) or Groq; explicitly exclude DeepSeek via order
+    enrich_order = ["Mistral", "Groq", "Cerebras", "Anthropic", "Cohere", "GitHub", "LLM7", "OpenRouter"]
     try:
         result = chat_regulatory(
             messages=[{"role": "user", "content": prompt}],
             max_tokens=400,
             prefer_web_search=False,
-            provider_hint="DeepSeek",
+            provider_hint="Mistral" if os.getenv("MISTRAL_API_KEY") else None,
         )
+        enriched_by = result.get("provider", "AI")
         content = result.get("content", "").strip()
-        # Strip markdown code fences if present
         if content.startswith("```"):
             content = content.split("```")[1]
             if content.startswith("json"):
@@ -701,10 +704,9 @@ def _enrich_with_deepseek(raw: dict) -> dict:
             "key_actions":         enriched.get("key_actions", []),
             "compliance_deadline": enriched.get("compliance_deadline", ""),
             "insight":             enriched.get("insight", ""),
-            "enriched_by":         "DeepSeek",
+            "enriched_by":         enriched_by,
         }
     except Exception as e:
-        # Enrichment failure is non-fatal — return original scan unchanged
         return {**raw, "enrich_error": str(e)}
 
 
@@ -787,7 +789,7 @@ def _scan_topic(topic: dict, no_scan: bool) -> dict:
             "error": result.get("error"),
             "scanned_at": datetime.now().isoformat(),
         }
-        return _enrich_with_deepseek(raw)
+        return _enrich_topic(raw)
     except Exception as e:
         return {
             **topic,

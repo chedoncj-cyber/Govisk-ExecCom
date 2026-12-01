@@ -207,6 +207,24 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         if _BLOCKED_UA.search(ua):
             return JSONResponse({"detail": "Forbidden"}, status_code=403)
 
+        # CSRF: validate Origin on state-changing requests (AS-1)
+        if request.method in ("POST", "PUT", "DELETE", "PATCH") and path not in {"/api/auth/login"}:
+            origin  = request.headers.get("origin", "")
+            referer = request.headers.get("referer", "")
+            allowed = {
+                o.strip()
+                for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:8080,http://localhost:3000").split(",")
+                if o.strip()
+            }
+            if origin and origin not in allowed:
+                return JSONResponse({"detail": "CSRF validation failed"}, status_code=403)
+            if not origin and referer:
+                from urllib.parse import urlparse as _urlparse
+                p = _urlparse(referer)
+                ref_origin = f"{p.scheme}://{p.netloc}"
+                if ref_origin not in allowed:
+                    return JSONResponse({"detail": "CSRF validation failed"}, status_code=403)
+
         # Rate limit per client IP (real IP resolved safely from XFF)
         ip  = _get_client_ip(request)
         now = time.monotonic()
@@ -248,14 +266,24 @@ def _sanitise_client_name(raw: str) -> str:
     cleaned = _SAFE_NAME_RE.sub("", raw).strip()
     return cleaned[:80] or "Client"
 
+
+_PROMPT_INJECT_RE = re.compile(r"[\r\n\t`<>{}\\]")
+
+def _sanitise_prompt_input(text: str, max_len: int = 80) -> str:
+    """Remove newlines and prompt-injection characters before interpolating into AI prompts."""
+    cleaned = _PROMPT_INJECT_RE.sub(" ", text).strip()
+    return cleaned[:max_len] or "Client"
+
 # Inject tools dir so fca_reference is importable
 sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
 
 load_dotenv()
 
 BASE_DIR = Path(__file__).parent.parent
-TMP_DIR = BASE_DIR / ".tmp"
-TMP_DIR.mkdir(exist_ok=True)
+# Use Render persistent disk at /data if available, otherwise fall back to .tmp/
+_DATA_DIR = Path("/data")
+TMP_DIR = (_DATA_DIR / ".tmp") if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
+TMP_DIR.mkdir(parents=True, exist_ok=True)
 PORTAL_DIR = BASE_DIR / "portal"
 TOOLS_DIR = BASE_DIR / "tools"
 
@@ -513,6 +541,13 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
     _load_report_cache_from_disk()
+
+    # Missed-run recovery: if daily briefing is stale (>8 hours old) or absent, refresh now
+    _briefing_path = TMP_DIR / "daily_intelligence.json"
+    if not _briefing_path.exists() or (time.time() - _briefing_path.stat().st_mtime > 8 * 3600):
+        _log.info("missed_run_recovery: daily briefing stale or missing — triggering immediate refresh")
+        asyncio.create_task(_daily_all_refresh())
+
     refresh_task = asyncio.create_task(_daily_refresh_loop())
     _log.info("feed_refresh_loop_started schedule=06:00_full,12:00_live,19:00_live")
     yield
@@ -694,8 +729,8 @@ async def health_check():
 
 
 @app.get("/metrics")
-async def prometheus_metrics():
-    """Prometheus-compatible metrics endpoint."""
+async def prometheus_metrics(user: str = Depends(_get_session_user)):
+    """Prometheus-compatible metrics endpoint (authenticated — SOC 2 CC6)."""
     from fastapi.responses import PlainTextResponse
     return PlainTextResponse(metrics.prometheus_text(), media_type="text/plain; version=0.0.4")
 
@@ -798,7 +833,12 @@ async def generate_stream(report_type: str, client_name: str, data: dict, no_sca
             cwd=str(BASE_DIR),
             env=env,
         )
-        stdout_bytes, stderr_bytes = await proc.communicate()
+        try:
+            stdout_bytes, stderr_bytes = await asyncio.wait_for(proc.communicate(), timeout=300)
+        except asyncio.TimeoutError:
+            proc.kill()
+            yield f"data: {json.dumps({'type': 'error', 'message': 'Report generation timed out after 5 minutes.'})}\n\n"
+            return
         for line in stdout_bytes.decode(errors="replace").splitlines():
             if line.strip():
                 yield f"data: {json.dumps({'type': 'log', 'message': line.strip()})}\n\n"
@@ -845,6 +885,8 @@ async def generate_report(
         raise HTTPException(status_code=413, detail="Payload too large")
     raw_name = payload.get("firm_name") or payload.get("subject_name") or payload.get("country") or "Client"
     client_name = _sanitise_client_name(str(raw_name))
+    # Sanitise for safe interpolation into AI system prompts (AS-4)
+    payload["firm_name"] = _sanitise_prompt_input(str(raw_name))
     no_scan = payload.pop("_no_scan", False)
     payload["_report_type"] = report_type  # consumed by generate_grc_panel.py
     data = payload

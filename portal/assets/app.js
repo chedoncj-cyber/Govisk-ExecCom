@@ -1,6 +1,13 @@
 /* ===== CASS Intelligence Reports -- Portal App ===== */
 'use strict';
 
+// XSS sanitisation helper — always use for server-originated strings in innerHTML
+function escapeHTML(str) {
+  const d = document.createElement('div');
+  d.textContent = String(str ?? '');
+  return d.innerHTML;
+}
+
 // -- SVG icon library (Lucide-style, 20x20, stroke 1.8) ----------------------
 const ICONS = {
   activity:  `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
@@ -1755,7 +1762,13 @@ function addLogLine(type, message) {
   const line = document.createElement('div');
   line.className = `log-line type-${type}`;
   const now = new Date().toLocaleTimeString('en-GB', { hour12: false });
-  line.innerHTML = `<span class="log-time">${now}</span><span>${message}</span>`;
+  const timeSpan = document.createElement('span');
+  timeSpan.className = 'log-time';
+  timeSpan.textContent = now;
+  const msgSpan = document.createElement('span');
+  msgSpan.textContent = message;  // textContent — never innerHTML for AI-generated content
+  line.appendChild(timeSpan);
+  line.appendChild(msgSpan);
   log.appendChild(line);
   log.scrollTop = log.scrollHeight;
 }
@@ -1867,16 +1880,16 @@ async function loadFCAUpdates() {
       return;
     }
     feed.innerHTML = news.map(n => `
-      <div class="reg-item sev-${n.severity}">
+      <div class="reg-item sev-${escapeHTML(n.severity)}">
         <div class="reg-dot"></div>
         <div class="reg-body">
           <div class="reg-meta">
-            <span class="reg-date">${n.date}</span>
-            <span class="reg-type">${n.type}</span>
+            <span class="reg-date">${escapeHTML(n.date)}</span>
+            <span class="reg-type">${escapeHTML(n.type)}</span>
           </div>
-          <div class="reg-headline">${n.headline}</div>
-          <div class="reg-detail">${n.detail}</div>
-          <div class="reg-tags">${(n.tags || []).map(t => `<span class="reg-tag">${t}</span>`).join('')}</div>
+          <div class="reg-headline">${escapeHTML(n.headline)}</div>
+          <div class="reg-detail">${escapeHTML(n.detail)}</div>
+          <div class="reg-tags">${(n.tags || []).map(t => `<span class="reg-tag">${escapeHTML(t)}</span>`).join('')}</div>
         </div>
       </div>`).join('');
     const el = document.getElementById('stat-new-rules');
@@ -1903,18 +1916,18 @@ async function loadRegionalFeed(slug, feedId) {
       return;
     }
     feed.innerHTML = news.map(n => `
-      <div class="reg-item sev-${n.severity}">
+      <div class="reg-item sev-${escapeHTML(n.severity)}">
         <div class="reg-dot"></div>
         <div class="reg-body">
           <div class="reg-meta">
-            <span class="reg-date">${n.date}</span>
-            ${n.regulator ? `<span class="reg-type">${n.regulator}</span>` : ''}
-            ${n.country ? `<span class="reg-country">${n.country}</span>` : ''}
-            <span class="reg-type">${n.type}</span>
+            <span class="reg-date">${escapeHTML(n.date)}</span>
+            ${n.regulator ? `<span class="reg-type">${escapeHTML(n.regulator)}</span>` : ''}
+            ${n.country ? `<span class="reg-country">${escapeHTML(n.country)}</span>` : ''}
+            <span class="reg-type">${escapeHTML(n.type)}</span>
           </div>
-          <div class="reg-headline">${n.headline}</div>
-          <div class="reg-detail">${n.detail}</div>
-          <div class="reg-tags">${(n.tags || []).map(t => `<span class="reg-tag">${t}</span>`).join('')}</div>
+          <div class="reg-headline">${escapeHTML(n.headline)}</div>
+          <div class="reg-detail">${escapeHTML(n.detail)}</div>
+          <div class="reg-tags">${(n.tags || []).map(t => `<span class="reg-tag">${escapeHTML(t)}</span>`).join('')}</div>
         </div>
       </div>`).join('');
   } catch (e) {
@@ -2386,7 +2399,13 @@ async function runDailyUpdate() {
     const div = document.createElement('div');
     div.className = `briefing-log-line type-${type}`;
     const t = new Date().toLocaleTimeString('en-GB', { hour12: false });
-    div.innerHTML = `<span class="log-time">${t}</span><span>${msg}</span>`;
+    const tSpan = document.createElement('span');
+    tSpan.className = 'log-time';
+    tSpan.textContent = t;
+    const mSpan = document.createElement('span');
+    mSpan.textContent = msg;  // textContent — SSE log content is AI-generated
+    div.appendChild(tSpan);
+    div.appendChild(mSpan);
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
   };
