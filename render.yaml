@@ -18,5 +18,9 @@ services:
         value: "admin"
       - key: PORTAL_PASSWORD
         sync: false   # Set this in the Render dashboard — never commit passwords
-      - key: SLACK_WEBHOOK_URL
+      - key: NTFY_WEBHOOK_URL
         value: "https://ntfy.sh/govisk-execcom-cj"   # ntfy.sh push alerts — subscribe at ntfy.sh/govisk-execcom-cj
+      - key: DISCORD_WEBHOOK_URL
+        sync: false   # Render dashboard: Server → Edit Channel → Integrations → Webhooks → New Webhook → Copy URL
+      - key: SLACK_WEBHOOK_URL
+        sync: false   # Render dashboard: api.slack.com → Create App → Incoming Webhooks → Activate → Copy URL
