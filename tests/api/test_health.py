@@ -14,6 +14,8 @@ class TestHealth:
         assert "timestamp" in body
         assert "briefing_fresh" in body
         assert "storage_writable" in body
+        assert "scheduler_alive" in body           # SRE-3: heartbeat field present
+        assert "scheduler_last_success_h" in body  # SRE-3: heartbeat age field present
 
     def test_health_no_auth_needed(self, client):
         """Health check must be reachable without a session cookie."""

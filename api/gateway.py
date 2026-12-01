@@ -18,6 +18,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import AsyncGenerator
 
+import httpx
 from fastapi import Body, Cookie, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
@@ -124,6 +125,9 @@ _SEC_HEADERS = {
 _SESSIONS: dict[str, dict] = {}  # token → {username, ip, created, role}
 _SESSION_COOKIE = "govisk_session"
 _SESSION_MAX_AGE = 8 * 3600  # 8-hour absolute expiry (SOC 2 CC6.1)
+
+# ── Scheduler heartbeat (SRE-3) ───────────────────────────────────────────────
+_SCHEDULER_LAST_SUCCESS: float = 0.0   # epoch timestamp of last successful refresh run
 
 
 def _load_user_registry() -> dict:
@@ -606,6 +610,25 @@ async def _daily_all_refresh():
 _REFRESH_SCHEDULE = [(6, 0, True), (12, 0, False), (19, 0, False)]
 
 
+async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
+    """POST a Slack webhook alert when the scheduler fails repeatedly (SRE-3).
+    Set SLACK_WEBHOOK_URL in Render env vars to enable. Silently skips if not configured.
+    """
+    url = os.getenv("SLACK_WEBHOOK_URL", "")
+    if not url:
+        return
+    text = (
+        f":rotating_light: *Govisk ExecCom scheduler failure* (attempt {failures})\n"
+        f"Error: `{type(error).__name__}: {error}`\n"
+        f"Host: {os.getenv('RENDER_SERVICE_NAME', 'govisk-execcom-portal')}"
+    )
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            await client.post(url, json={"text": text})
+    except Exception:
+        pass  # webhook failure must never crash the scheduler loop
+
+
 async def _daily_refresh_loop():
     """Background loop: refresh live feeds at 06:00, 12:00, and 19:00 each day.
     06:00 runs the full refresh; 12:00 and 19:00 run live news feeds only.
@@ -637,6 +660,8 @@ async def _daily_refresh_loop():
             else:
                 await _live_feeds_refresh()
             _failures = 0  # reset on success
+            global _SCHEDULER_LAST_SUCCESS
+            _SCHEDULER_LAST_SUCCESS = time.time()  # SRE-3: heartbeat
         except Exception as exc:
             _failures += 1
             backoff = _BACKOFF[min(_failures - 1, len(_BACKOFF) - 1)]
@@ -644,6 +669,8 @@ async def _daily_refresh_loop():
                 f"refresh_loop_error failure={_failures} backoff={backoff}s error={exc!r}",
                 exc_info=True,
             )
+            if _failures >= 3:  # SRE-3: alert after 3 consecutive failures
+                _safe_task(_notify_scheduler_failure(_failures, exc), name="scheduler_alert")
             await asyncio.sleep(backoff)
 
 
@@ -884,15 +911,25 @@ async def health_check():
 
     storage_ok = TMP_DIR.exists() and os.access(TMP_DIR, os.W_OK)
 
+    # SRE-3: Scheduler heartbeat — flag as stale if last success >28 hours ago
+    scheduler_last_h: float | None = None
+    scheduler_ok = True
+    if _SCHEDULER_LAST_SUCCESS > 0:
+        scheduler_last_h = round((time.time() - _SCHEDULER_LAST_SUCCESS) / 3600, 1)
+        scheduler_ok = scheduler_last_h < 28  # allow one missed run before flagging
+
+    overall_ok = briefing_ok and storage_ok and scheduler_ok
     payload = {
-        "status":           "ready" if (briefing_ok and storage_ok) else "degraded",
-        "timestamp":        datetime.now().isoformat(),
-        "briefing_age_h":   briefing_age_h,
-        "briefing_fresh":   briefing_ok,
-        "storage_path":     str(TMP_DIR),
-        "storage_writable": storage_ok,
+        "status":                   "ready" if overall_ok else "degraded",
+        "timestamp":                datetime.now().isoformat(),
+        "briefing_age_h":           briefing_age_h,
+        "briefing_fresh":           briefing_ok,
+        "storage_path":             str(TMP_DIR),
+        "storage_writable":         storage_ok,
+        "scheduler_last_success_h": scheduler_last_h,
+        "scheduler_alive":          scheduler_ok,
     }
-    return JSONResponse(payload, status_code=200 if payload["status"] == "ready" else 503)
+    return JSONResponse(payload, status_code=200 if overall_ok else 503)
 
 
 @app.get("/metrics")
@@ -1709,7 +1746,7 @@ async def refresh_fatf_blacklist(user: str = Depends(_get_session_user)):
                 stderr=asyncio.subprocess.PIPE,
                 cwd=str(BASE_DIR),
             )
-            stdout_bytes, _ = await proc.communicate()
+            stdout_bytes, _ = await asyncio.wait_for(proc.communicate(), timeout=120)
             for line in stdout_bytes.decode(errors="replace").splitlines():
                 if line.strip():
                     yield f"data: {json.dumps({'type': 'log', 'message': line.strip()})}\n\n"
@@ -1717,6 +1754,9 @@ async def refresh_fatf_blacklist(user: str = Depends(_get_session_user)):
                 yield f"data: {json.dumps({'type': 'complete', 'message': 'FATF blacklist refreshed.'})}\n\n"
             else:
                 yield f"data: {json.dumps({'type': 'error', 'message': 'FATF refresh failed.'})}\n\n"
+        except asyncio.TimeoutError:
+            proc.kill()
+            yield f"data: {json.dumps({'type': 'error', 'message': 'FATF refresh timed out (2 min). Check server logs.'})}\n\n"
         except Exception:
             yield f"data: {json.dumps({'type': 'error', 'message': 'FATF refresh failed. Check server logs.'})}\n\n"
 
@@ -1768,7 +1808,7 @@ async def run_daily_update(request: Request, user: str = Depends(_get_session_us
                 cwd=str(BASE_DIR),
                 env=env,
             )
-            stdout_bytes, stderr_bytes = await proc.communicate()
+            stdout_bytes, stderr_bytes = await asyncio.wait_for(proc.communicate(), timeout=3600)
             for line in stdout_bytes.decode(errors="replace").splitlines():
                 if line.strip():
                     yield f"data: {json.dumps({'type': 'log', 'message': line.strip()})}\n\n"
@@ -1781,6 +1821,9 @@ async def run_daily_update(request: Request, user: str = Depends(_get_session_us
                     "Daily update failed. Check server logs.",
                 )
                 yield f"data: {json.dumps({'type': 'error', 'message': err_text})}\n\n"
+        except asyncio.TimeoutError:
+            proc.kill()
+            yield f"data: {json.dumps({'type': 'error', 'message': 'Daily update timed out (1 hour). Check server logs.'})}\n\n"
         except Exception:
             yield f"data: {json.dumps({'type': 'error', 'message': 'Daily update failed. Check server logs.'})}\n\n"
 
