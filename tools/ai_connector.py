@@ -50,11 +50,22 @@ PROVIDERS: list[Provider] = [
         name="Perplexity",
         env_var="PERPLEXITY_API_KEY",
         base_url="https://api.perplexity.ai",
-        model="perplexity/sonar",
+        model="sonar",
         region="US",
         supports_web_search=True,
         rpm=20,
-        notes="Live web search — best for regulatory intelligence",
+        notes="Live web search via Agent API — requires paid credits at console.perplexity.ai",
+    ),
+    Provider(
+        name="Tavily",
+        env_var="TAVILY_API_KEY",
+        base_url="https://api.tavily.com",
+        model="tavily-search",
+        region="US",
+        supports_web_search=True,
+        rpm=60,
+        rpd=1000,
+        notes="Live web search — 1,000 searches/month free at tavily.com",
     ),
     Provider(
         name="OpenRouter",
@@ -155,15 +166,13 @@ PROVIDERS: list[Provider] = [
 
 
 # ── Provider order presets ────────────────────────────────────────────────────
-UK_PREFERRED_ORDER = ["Perplexity", "Anthropic", "Cohere", "Groq", "Cerebras",
+UK_PREFERRED_ORDER = ["Perplexity", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
                       "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
 
-# Groq/Cerebras first — fastest free inference for high-volume scanning
-SPEED_ORDER = ["Groq", "Cerebras", "Cohere", "Anthropic", "Gemini",
+SPEED_ORDER = ["Groq", "Cerebras", "Cohere", "Anthropic", "Tavily", "Gemini",
                "Perplexity", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
 
-# Anthropic / Perplexity first — best quality and live web search
-QUALITY_ORDER = ["Perplexity", "Anthropic", "Cohere", "Groq", "Cerebras",
+QUALITY_ORDER = ["Perplexity", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
                  "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
 
 
@@ -201,45 +210,93 @@ def _make_client(provider: Provider) -> OpenAI:
 
 def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) -> dict:
     """
-    Call Perplexity via standard OpenAI-compatible /chat/completions endpoint.
-    Uses the sonar model which performs live web search.
+    Call Perplexity Agent API at /v1/responses (sonar model — live web search).
+    Requires paid credits at console.perplexity.ai (Pro/sign-up credits excluded).
     """
     import httpx
 
     api_key = os.environ.get("PERPLEXITY_API_KEY", "")
 
-    full_messages = []
+    parts = []
     if system_prompt:
-        full_messages.append({"role": "system", "content": system_prompt})
-    full_messages.extend(messages)
-
-    payload = {
-        "model": "sonar",
-        "messages": full_messages,
-        "max_tokens": max_tokens,
-    }
+        parts.append(system_prompt)
+    for m in messages:
+        content = m.get("content", "")
+        if content:
+            parts.append(content)
+    input_text = "\n\n".join(parts)
 
     with httpx.Client(timeout=90) as client:
         resp = client.post(
-            "https://api.perplexity.ai/chat/completions",
+            "https://api.perplexity.ai/v1/responses",
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
             },
-            json=payload,
+            json={"model": "sonar", "input": input_text},
         )
         resp.raise_for_status()
         data = resp.json()
 
-    content = data["choices"][0]["message"]["content"]
-    # Perplexity returns inline citations as a top-level array
-    citations: list[str] = data.get("citations", [])
+    text = ""
+    citations: list[str] = []
+    for item in data.get("output", []):
+        if item.get("type") == "message":
+            for part in item.get("content", []):
+                if part.get("type") == "output_text":
+                    text += part.get("text", "")
+                    for ann in part.get("annotations", []):
+                        url = ann.get("url") or ann.get("link", "")
+                        if url and url not in citations:
+                            citations.append(url)
 
     return {
-        "content": content,
+        "content": text or data.get("text") or data.get("answer") or "",
         "provider": "Perplexity",
         "model": "sonar",
         "citations": citations,
+        "error": None,
+    }
+
+
+def _call_tavily(query: str, max_results: int = 5) -> dict:
+    """
+    Tavily Search — live web search designed for AI agents.
+    Free tier: 1,000 searches/month. Sign up at tavily.com.
+    """
+    import httpx
+
+    api_key = os.environ.get("TAVILY_API_KEY", "")
+    with httpx.Client(timeout=60) as client:
+        resp = client.post(
+            "https://api.tavily.com/search",
+            headers={"Content-Type": "application/json"},
+            json={
+                "api_key": api_key,
+                "query": query,
+                "search_depth": "advanced",
+                "include_answer": True,
+                "include_raw_content": False,
+                "max_results": max_results,
+            },
+        )
+        resp.raise_for_status()
+        data = resp.json()
+
+    answer = data.get("answer", "")
+    results = data.get("results", [])
+    summary_parts = [answer] if answer else []
+    citations = []
+    for r in results:
+        citations.append(r.get("url", ""))
+        if not answer:
+            summary_parts.append(f"- {r.get('title','')}: {r.get('content','')[:200]}")
+
+    return {
+        "content": "\n".join(summary_parts),
+        "provider": "Tavily",
+        "model": "tavily-search",
+        "citations": [c for c in citations if c],
         "error": None,
     }
 
@@ -267,7 +324,8 @@ def chat_regulatory(
     order = UK_PREFERRED_ORDER if uk_preferred else [p.name for p in PROVIDERS]
 
     if prefer_web_search:
-        order = ["Perplexity"] + [n for n in order if n != "Perplexity"]
+        # Tavily + Perplexity first — both do live web search
+        order = ["Perplexity", "Tavily"] + [n for n in order if n not in ("Perplexity", "Tavily")]
 
     # provider_hint moves a specific provider to the front of the chain
     if provider_hint:
@@ -294,9 +352,12 @@ def chat_regulatory(
 
     for provider in configured:
         try:
-            # Perplexity uses its own Agent API endpoint — dedicated handler
+            # Web-search providers use dedicated handlers
             if provider.name == "Perplexity":
                 return _call_perplexity(messages, system_prompt, max_tokens)
+            if provider.name == "Tavily":
+                query = messages[-1].get("content", "") if messages else ""
+                return _call_tavily(query)
 
             client = _make_client(provider)
             response = client.chat.completions.create(
