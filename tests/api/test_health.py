@@ -6,12 +6,14 @@ import pytest
 
 
 class TestHealth:
-    def test_health_returns_ok(self, client):
+    def test_health_returns_ready(self, client):
         r = client.get("/health")
         assert r.status_code == 200
         body = r.json()
-        assert body["status"] == "ok"
+        assert body["status"] == "ready"   # SRE-4: readiness probe returns "ready" when healthy
         assert "timestamp" in body
+        assert "briefing_fresh" in body
+        assert "storage_writable" in body
 
     def test_health_no_auth_needed(self, client):
         """Health check must be reachable without a session cookie."""
