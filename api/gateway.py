@@ -632,7 +632,7 @@ async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
         try:
             async with httpx.AsyncClient(timeout=10) as client:
                 if "discord.com" in url:
-                    await client.post(url, json={"content": f"\N{ROTATING LIGHT} {plain}"})
+                    await client.post(url, json={"content": f"\U0001F6A8 {plain}"})
                 elif "ntfy.sh" in url:
                     await client.post(
                         url,
