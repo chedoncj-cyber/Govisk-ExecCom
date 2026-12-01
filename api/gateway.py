@@ -118,12 +118,67 @@ _SEC_HEADERS = {
 }
 
 # ── Session-based authentication ──────────────────────────────────────────────
-# Env vars required:
-#   PORTAL_USERNAME  — login username (default: "admin")
-#   PORTAL_PASSWORD  — login password (required; set in Render dashboard, not .env)
-_SESSIONS: dict[str, dict] = {}  # token → {username, ip, created}
+# Multi-user auth (CC-4): set PORTAL_USERS as JSON in Render dashboard:
+#   '{"admin": {"password": "...", "role": "admin"}, "analyst": {"password": "...", "role": "analyst"}}'
+# Legacy single-user fallback: PORTAL_USERNAME / PORTAL_PASSWORD env vars.
+_SESSIONS: dict[str, dict] = {}  # token → {username, ip, created, role}
 _SESSION_COOKIE = "govisk_session"
 _SESSION_MAX_AGE = 8 * 3600  # 8-hour absolute expiry (SOC 2 CC6.1)
+
+
+def _load_user_registry() -> dict:
+    """Return {username: {password, role}} from PORTAL_USERS JSON or legacy single-user env vars."""
+    raw = os.getenv("PORTAL_USERS", "")
+    if raw:
+        try:
+            users = json.loads(raw)
+            registry: dict = {}
+            for u, v in users.items():
+                if isinstance(v, str):
+                    registry[str(u)] = {"password": v, "role": "analyst"}
+                elif isinstance(v, dict):
+                    registry[str(u)] = {
+                        "password": str(v.get("password", "")),
+                        "role": str(v.get("role", "analyst")),
+                    }
+            if registry:
+                return registry
+        except (json.JSONDecodeError, TypeError):
+            pass
+    # Legacy single-user fallback
+    u = os.getenv("PORTAL_USERNAME", "admin")
+    p = os.getenv("PORTAL_PASSWORD", "")
+    if p:
+        return {u: {"password": p, "role": "admin"}}
+    return {}
+
+
+def _sessions_save():
+    """Persist active sessions to disk so they survive restarts (CC-6)."""
+    try:
+        p = LOG_DIR / "sessions.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(_SESSIONS, f)
+    except OSError:
+        pass
+
+
+def _sessions_load():
+    """Load persisted sessions from disk on startup, pruning expired ones (CC-6)."""
+    p = LOG_DIR / "sessions.json"
+    if not p.exists():
+        return
+    try:
+        with open(p, encoding="utf-8") as f:
+            data = json.load(f)
+        now = time.time()
+        _SESSIONS.update({
+            k: v for k, v in data.items()
+            if isinstance(v, dict) and now - v.get("created", 0) < _SESSION_MAX_AGE
+        })
+    except Exception:
+        pass
 
 # Public routes that do NOT require authentication
 _PUBLIC_PATHS = {"/", "/home", "/about", "/services", "/case-studies", "/contact",
@@ -159,14 +214,20 @@ def _resolve_session(token: str | None) -> str | None:
 
 
 def _check_credentials(username: str, password: str) -> bool:
-    expected_user = os.getenv("PORTAL_USERNAME", "admin")
-    expected_pass = os.getenv("PORTAL_PASSWORD", "")
-    if not expected_pass:
+    """Constant-time credential check supporting multi-user registry (CC-4)."""
+    registry = _load_user_registry()
+    if not registry:
         return False
-    return (
-        secrets.compare_digest(username.encode(), expected_user.encode())
-        and secrets.compare_digest(password.encode(), expected_pass.encode())
-    )
+    user_data = registry.get(username)
+    if not user_data:
+        # Constant-time dummy compare prevents user-enumeration via timing
+        _dummy = next(iter(registry.values()), {}).get("password", "dummy")
+        secrets.compare_digest(password.encode(), _dummy.encode())
+        return False
+    expected = user_data.get("password", "")
+    if not expected:
+        return False
+    return secrets.compare_digest(password.encode(), expected.encode())
 
 
 def _get_session_user(govisk_session: str = Cookie(default=None)) -> str:
@@ -572,6 +633,7 @@ def _load_world_cache_from_disk():
 
 @asynccontextmanager
 async def _lifespan(app_: "FastAPI"):  # noqa: F821
+    _sessions_load()  # CC-6: restore persisted sessions so users aren't logged out on restart
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
     _load_report_cache_from_disk()
@@ -637,8 +699,8 @@ async def auth_login(request: Request, response: Response, body: dict = Body(...
     username = str(body.get("username", ""))[:128]
     password = str(body.get("password", ""))[:256]
 
-    if not os.getenv("PORTAL_PASSWORD"):
-        raise HTTPException(status_code=503, detail="Portal auth not configured — set PORTAL_PASSWORD env var")
+    if not _load_user_registry():
+        raise HTTPException(status_code=503, detail="Portal auth not configured — set PORTAL_PASSWORD or PORTAL_USERS env var")
 
     # SOC 2 CC6.6 — Brute-force lockout: 5 failures → 15-minute block per IP
     now = time.time()
@@ -656,11 +718,14 @@ async def auth_login(request: Request, response: Response, body: dict = Body(...
                    attempts=len(_LOGIN_FAILURES[ip]), max=_LOGIN_MAX_ATTEMPTS)
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
-    # Success — clear failure counter, create session
+    # Success — clear failure counter, create session with role (CC-4)
     _LOGIN_FAILURES.pop(ip, None)
     token = secrets.token_hex(32)
-    _SESSIONS[token] = {"username": username, "ip": ip, "created": now}
-    _audit.log("login.success", ip=ip, username=username)
+    registry = _load_user_registry()
+    role = registry.get(username, {}).get("role", "analyst")
+    _SESSIONS[token] = {"username": username, "ip": ip, "created": now, "role": role}
+    _sessions_save()  # CC-6: persist to disk
+    _audit.log("login.success", ip=ip, username=username, role=role)
 
     # Use secure=True only on HTTPS. Render.com sets X-Forwarded-Proto; local
     # dev runs over plain HTTP so the cookie must be sent without Secure flag.
@@ -682,6 +747,7 @@ async def auth_logout(request: Request, response: Response):
         _audit.log("logout", ip=ip, username=sess.get("username", "unknown"))
     elif token:
         _SESSIONS.pop(token, None)
+    _sessions_save()  # CC-6: persist session removal
     response.delete_cookie(_SESSION_COOKIE, path="/")
     return {"status": "ok"}
 
@@ -854,6 +920,19 @@ async def download_report(filename: str, user: str = Depends(_get_session_user))
     )
 
 
+async def _bounded_generate_stream(
+    report_type: str, client_name: str, data: dict, no_scan: bool,
+    timeout_secs: float = 360.0,
+) -> AsyncGenerator[str, None]:
+    """Wrap generate_stream with a hard wall-clock deadline to prevent resource exhaustion (CC-11)."""
+    deadline = time.monotonic() + timeout_secs
+    async for chunk in generate_stream(report_type, client_name, data, no_scan):
+        yield chunk
+        if time.monotonic() > deadline:
+            yield f"data: {json.dumps({'type': 'error', 'message': 'Stream deadline exceeded (6 min). Please try again.'})}\n\n"
+            return
+
+
 async def generate_stream(report_type: str, client_name: str, data: dict, no_scan: bool) -> AsyncGenerator[str, None]:
     config = REPORT_CONFIG.get(report_type)
     if not config:
@@ -954,10 +1033,30 @@ async def generate_report(
     payload["firm_name"] = _sanitise_prompt_input(str(raw_name))
     no_scan = payload.pop("_no_scan", False)
     payload["_report_type"] = report_type  # consumed by generate_grc_panel.py
-    data = payload
 
+    # CC-9: Embed requester identity for download attribution / watermarking
+    payload["_requested_by"]  = user
+    payload["_generated_at"]  = datetime.utcnow().isoformat() + "Z"
+
+    # CC-5 / CC-8: Audit PII access before data reaches the report generator subprocess
+    try:
+        from pii_guard import PIIAuditLog as _PLog, subject_hash as _subhash, PII_FIELDS as _PII_FIELDS
+        from observability import get_request_id as _get_rid
+        _pii_a = _PLog(log_path=LOG_DIR / "pii_audit.jsonl")
+        _pii_a.record(
+            event="pii_to_report_generator",
+            subject_hash=_subhash(str(payload.get("firm_name", ""))),
+            accessor=f"gateway.generate_report[{user}]",
+            fields=[k for k in payload if k.lower() in _PII_FIELDS],
+            purpose=f"generate_{report_type}",
+            request_id=_get_rid(),
+        )
+    except Exception:
+        pass  # audit failure must never block report generation
+
+    data = payload
     return StreamingResponse(
-        generate_stream(report_type, client_name, data, no_scan),
+        _bounded_generate_stream(report_type, client_name, data, no_scan),  # CC-11: hard deadline
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

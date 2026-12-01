@@ -8,7 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 from docx import Document
-from docx.shared import RGBColor
+from docx.shared import RGBColor, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
@@ -183,6 +183,23 @@ def start_document(title: str, data: dict, client_name: str) -> Document:
         "It does not constitute legal or regulatory advice."
     )
     p.runs[0].font.italic = True
+
+    # CC-9: Document watermark — embed requester identity and generation timestamp
+    _req_by = (data or {}).get("_requested_by", "")
+    _gen_at = (data or {}).get("_generated_at", "")
+    if _req_by or _gen_at:
+        wm_parts = []
+        if _req_by:
+            wm_parts.append(f"Requested by: {_req_by}")
+        if _gen_at:
+            wm_parts.append(f"Generated: {_gen_at}")
+        wm = doc.add_paragraph("  |  ".join(wm_parts))
+        wm.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        for run in wm.runs:
+            run.font.italic = True
+            run.font.size = Pt(7)
+            run.font.color.rgb = RGBColor(0x99, 0x99, 0x99)
+
     return doc
 
 
