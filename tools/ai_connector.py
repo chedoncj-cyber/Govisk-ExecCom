@@ -70,7 +70,7 @@ PROVIDERS: list[Provider] = [
         name="Cerebras",
         env_var="CEREBRAS_API_KEY",
         base_url="https://api.cerebras.ai/v1",
-        model="llama-3.3-70b",
+        model="llama3.1-70b",
         region="US",
         rpm=30,
         rpd=14400,
@@ -80,7 +80,7 @@ PROVIDERS: list[Provider] = [
         name="Groq",
         env_var="GROQ_API_KEY",
         base_url="https://api.groq.com/openai/v1",
-        model="llama-3.3-70b-versatile",
+        model="llama3-70b-8192",
         region="US",
         rpm=30,
         rpd=1000,
@@ -127,7 +127,7 @@ PROVIDERS: list[Provider] = [
         name="Gemini",
         env_var="GEMINI_API_KEY",
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-        model="gemini-2.0-flash",
+        model="gemini-1.5-flash",
         region="US",
         rpm=15,
         rpd=1500,
@@ -155,16 +155,16 @@ PROVIDERS: list[Provider] = [
 
 
 # ── Provider order presets ────────────────────────────────────────────────────
-UK_PREFERRED_ORDER = ["LLM7", "Mistral", "Perplexity", "Groq", "Cerebras",
-                      "OpenRouter", "GitHub", "Cohere", "Gemini", "Anthropic", "DeepSeek"]
+UK_PREFERRED_ORDER = ["Perplexity", "Anthropic", "Cohere", "Groq", "Cerebras",
+                      "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
 
 # Groq/Cerebras first — fastest free inference for high-volume scanning
-SPEED_ORDER = ["Groq", "Cerebras", "LLM7", "Mistral", "OpenRouter",
-               "Perplexity", "GitHub", "Cohere", "Gemini", "Anthropic", "DeepSeek"]
+SPEED_ORDER = ["Groq", "Cerebras", "Cohere", "Anthropic", "Gemini",
+               "Perplexity", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
 
-# GPT-4o / Claude / DeepSeek / Mistral Large first — best reasoning for complex analysis
-QUALITY_ORDER = ["GitHub", "Anthropic", "DeepSeek", "Mistral", "LLM7", "OpenRouter",
-                 "Perplexity", "Groq", "Cerebras", "Cohere", "Gemini"]
+# Anthropic / Perplexity first — best quality and live web search
+QUALITY_ORDER = ["Perplexity", "Anthropic", "Cohere", "Groq", "Cerebras",
+                 "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub", "DeepSeek"]
 
 
 def get_configured_providers(preferred_order: list[str] | None = None) -> list[Provider]:
@@ -201,29 +201,27 @@ def _make_client(provider: Provider) -> OpenAI:
 
 def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) -> dict:
     """
-    Call Perplexity Agent API at /v1/responses (migrated from /chat/completions).
-    Extracts output_text and search result citations from the response.
+    Call Perplexity via standard OpenAI-compatible /chat/completions endpoint.
+    Uses the sonar model which performs live web search.
     """
     import httpx
 
     api_key = os.environ.get("PERPLEXITY_API_KEY", "")
 
-    # Combine system prompt + messages into a single input string
-    parts = []
+    full_messages = []
     if system_prompt:
-        parts.append(system_prompt)
-    for m in messages:
-        role = m.get("role", "user").upper()
-        content = m.get("content", "")
-        if content:
-            parts.append(f"{role}: {content}" if role != "USER" else content)
-    input_text = "\n\n".join(parts)
+        full_messages.append({"role": "system", "content": system_prompt})
+    full_messages.extend(messages)
 
-    payload = {"model": "perplexity/sonar", "input": input_text}
+    payload = {
+        "model": "sonar",
+        "messages": full_messages,
+        "max_tokens": max_tokens,
+    }
 
     with httpx.Client(timeout=90) as client:
         resp = client.post(
-            "https://api.perplexity.ai/v1/responses",
+            "https://api.perplexity.ai/chat/completions",
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
@@ -233,26 +231,14 @@ def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) 
         resp.raise_for_status()
         data = resp.json()
 
-    # Extract text and URL annotations from Agent API response structure
-    text = ""
-    citations: list[str] = []
-    for item in data.get("output", []):
-        if item.get("type") == "message":
-            for part in item.get("content", []):
-                if part.get("type") == "output_text":
-                    text += part.get("text", "")
-                    for ann in part.get("annotations", []):
-                        url = ann.get("url") or ann.get("link", "")
-                        if url and url not in citations:
-                            citations.append(url)
-
-    if not text:
-        text = data.get("text") or data.get("answer") or ""
+    content = data["choices"][0]["message"]["content"]
+    # Perplexity returns inline citations as a top-level array
+    citations: list[str] = data.get("citations", [])
 
     return {
-        "content": text,
+        "content": content,
         "provider": "Perplexity",
-        "model": "perplexity/sonar",
+        "model": "sonar",
         "citations": citations,
         "error": None,
     }
