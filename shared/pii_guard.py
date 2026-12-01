@@ -6,7 +6,9 @@ Usage:
 """
 
 import hashlib
+import hmac
 import json
+import os
 import re
 import threading
 from datetime import datetime, timezone
@@ -21,7 +23,9 @@ _PATTERNS: Dict[str, re.Pattern] = {
     "email":      re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b"),
     "uk_phone":   re.compile(r"\b(?:0|\+44)\s?[1-9]\d{3}\s?\d{6}\b"),
     "intl_phone": re.compile(r"\+\d{1,3}[\s\-]?\(?\d{1,4}\)?[\s\-]?\d{6,14}\b"),
-    "frn":        re.compile(r"\b\d{6,9}\b"),               # FCA Firm Reference Number
+    # FCA FRNs are 6-7 digits; negative lookbehind/ahead avoids matching dates,
+    # monetary values (preceded by £/$), and long account numbers (8+ digits).
+    "frn":        re.compile(r"(?<![/\-£$€,])\b\d{6,7}\b(?![/\-\d])"),
     "iban":       re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{4,30}\b"),
     "sort_code":  re.compile(r"\b\d{2}[-\s]?\d{2}[-\s]?\d{2}\b"),
     "nino":       re.compile(r"\b[A-CEGHJ-PR-TW-Z]{2}\d{6}[ABCD]\b", re.IGNORECASE),
@@ -91,8 +95,10 @@ def redact_dict(data: Dict[str, Any], *, deep: bool = True) -> Dict[str, Any]:
 # ── Subject Hashing ───────────────────────────────────────────────────────────
 
 def subject_hash(identifier: str) -> str:
-    """One-way hash for use in audit logs — never logs the raw identifier."""
-    return hashlib.sha256(identifier.encode("utf-8")).hexdigest()[:16]
+    """HMAC-SHA256 hash for audit logs — salted to prevent cross-deployment linkability (CC-12).
+    Set PII_HASH_SALT env var in production; falls back to a fixed default for dev."""
+    salt = os.environ.get("PII_HASH_SALT", "govisk-pii-salt-change-in-prod")
+    return hmac.new(salt.encode(), identifier.encode("utf-8"), hashlib.sha256).hexdigest()[:16]
 
 
 # ── Audit Log ─────────────────────────────────────────────────────────────────

@@ -14,8 +14,11 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 BASE_DIR = Path(__file__).parent.parent
-TMP_DIR = BASE_DIR / ".tmp"
+_DATA_DIR = Path("/data")
+TMP_DIR = (_DATA_DIR / ".tmp") if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
+LOG_DIR  = (_DATA_DIR / "logs")  if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
 TMP_DIR.mkdir(exist_ok=True)
+LOG_DIR.mkdir(exist_ok=True)
 sys.path.insert(0, str(Path(__file__).parent))
 
 # ── Shared observability / PII / GDPR ─────────────────────────────────────────
@@ -29,8 +32,8 @@ from observability import get_logger, metrics, trace_op, set_request_id
 from pii_guard import redact, redact_dict, PIIAuditLog, audit_pii_access
 from gdpr import retention, consent, erasure
 
-_log = get_logger("cass.report_base", log_file=BASE_DIR / ".tmp" / "cass.log")
-_pii_audit = PIIAuditLog(log_path=BASE_DIR / ".tmp" / "pii_audit.jsonl")
+_log = get_logger("cass.report_base", log_file=LOG_DIR / "cass.log")
+_pii_audit = PIIAuditLog(log_path=LOG_DIR / "pii_audit.jsonl")
 
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 HEADER_HEX = "1F4E79"

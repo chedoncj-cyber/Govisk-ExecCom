@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data: https://cdn.jsdelivr.net;">
+  <!-- CSP is set by the server header in gateway.py — meta tag removed to avoid conflict (AS-6) -->
   <title>Govisk ExecCom Intelligence Reports — FCA Regulatory Portal</title>
   <meta name="description" content="FCA CASS regulatory intelligence reports, GRC dashboards, and compliance monitoring for UK financial services firms. Covering CASS 6, 7, 10, SM&CR, PS21/3 and CBEST." />
   <meta property="og:title" content="Intelligence Portal | Govisk ExecCom Intelligence" />
@@ -86,6 +86,7 @@
         <span>Search</span>
         <kbd class="qs-kbd">⌘K</kbd>
       </button>
+      <span id="alert-severity-badge" aria-live="polite" style="display:none;align-items:center;gap:5px;font-size:.72rem;font-family:'IBM Plex Mono',monospace;font-weight:600;padding:.25rem .6rem;border-radius:4px;border:1px solid currentColor;letter-spacing:.03em;cursor:default;" title="Risk alerts from last intelligence scan"></span>
       <div class="time-chip" id="time-display">Loading…</div>
     </div>
   </header>
@@ -129,8 +130,8 @@
   <!-- ── Report Suite ── -->
   <div class="section-header">
     <div class="section-title">Report Suite</div>
-    <div class="filter-bar" id="filter-bar">
-      <button class="filter-btn active" data-cat="all">All</button>
+    <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter reports by category">
+      <button class="filter-btn active" data-cat="all" aria-pressed="true">All</button>
       <button class="filter-btn" data-cat="cass">CASS</button>
       <button class="filter-btn" data-cat="cyber">Cyber</button>
       <button class="filter-btn" data-cat="fca">FCA</button>
@@ -292,7 +293,7 @@
 </div><!-- /wrapper -->
 
 <!-- ── Modal ── -->
-<div class="modal-backdrop" id="modal-backdrop">
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal">
     <div class="modal-header">
       <div class="modal-title-block">
@@ -302,7 +303,7 @@
           <div class="modal-sub" id="modal-sub">FCA Aligned</div>
         </div>
       </div>
-      <button class="btn-close" id="btn-close-modal" aria-label="Close">✕</button>
+      <button class="btn-close" id="btn-close-modal" aria-label="Close report generator">✕</button>
     </div>
     <div class="modal-body">
       <div id="report-form"></div>
@@ -316,8 +317,8 @@
           <div class="scan-label">Live Regulatory Intelligence Scan</div>
           <div class="scan-desc">Perplexity scans the web for latest FCA updates before generating</div>
         </div>
-        <label class="toggle">
-          <input type="checkbox" id="toggle-no-scan" />
+        <label class="toggle" aria-label="Skip live regulatory intelligence scan">
+          <input type="checkbox" id="toggle-no-scan" aria-describedby="scan-desc-text" />
           <span class="toggle-track"></span>
         </label>
         <span style="font-size:0.68rem;color:var(--text-3);white-space:nowrap;font-family:'IBM Plex Mono',monospace">Skip</span>
@@ -332,13 +333,14 @@
           <span>Generating report…</span>
         </div>
         <div class="progress-steps">
-          <div class="step-dot"></div>
-          <div class="step-dot"></div>
-          <div class="step-dot"></div>
-          <div class="step-dot"></div>
-          <div class="step-dot"></div>
+          <div class="step-dot" data-label="Validating"></div>
+          <div class="step-dot" data-label="Scanning"></div>
+          <div class="step-dot" data-label="Synthesising"></div>
+          <div class="step-dot" data-label="Generating"></div>
+          <div class="step-dot" data-label="Complete"></div>
         </div>
-        <div class="progress-log" id="progress-log"></div>
+        <span id="stage-label" class="stage-label" aria-live="polite">Validating</span>
+        <div class="progress-log" id="progress-log" role="log" aria-live="polite" aria-label="Report generation progress"></div>
         <div class="result-bar" id="result-bar">
           <span class="result-msg" id="result-msg">Report ready</span>
           <a class="btn-download" id="download-link" href="#" download>
@@ -360,10 +362,10 @@
   <div class="qs-panel">
     <div class="qs-header">
       <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input class="qs-input" id="qs-input" placeholder="Search reports, regulations, report types…" autocomplete="off" spellcheck="false" />
+      <input class="qs-input" id="qs-input" placeholder="Search reports, regulations, report types…" autocomplete="off" spellcheck="false" aria-label="Search reports" aria-controls="qs-results" aria-autocomplete="list" />
       <kbd class="qs-esc">Esc</kbd>
     </div>
-    <div class="qs-results" id="qs-results"></div>
+    <div class="qs-results" id="qs-results" role="listbox" aria-live="polite" aria-label="Search results"></div>
     <div class="qs-footer">
       <span><kbd>↑↓</kbd> navigate</span>
       <span><kbd>↵</kbd> open</span>

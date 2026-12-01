@@ -1632,7 +1632,20 @@ function openModal(reportId) {
   document.getElementById('scan-option').style.display = 'flex';
   resetProgress();
   document.getElementById('modal-backdrop').classList.add('open');
+  _prefillFromProfile(form);
   setTimeout(() => form.querySelector('input, select, textarea')?.focus(), 180);
+}
+
+async function _prefillFromProfile(form) {
+  try {
+    const res = await fetch('/api/profile');
+    if (!res.ok) return;
+    const profile = await res.json();
+    Object.entries(profile).forEach(([key, val]) => {
+      const el = form.querySelector(`[name="${key}"], #${CSS.escape(key)}`);
+      if (el && !el.value && val) el.value = String(val);
+    });
+  } catch (_) { /* silent — profile is a convenience, not required */ }
 }
 
 function buildField(f) {
@@ -1750,11 +1763,14 @@ function collectFormData() {
 }
 
 function setStep(n) {
-  document.querySelectorAll('.step-dot').forEach((d, i) => {
+  const dots = document.querySelectorAll('.step-dot');
+  dots.forEach((d, i) => {
     d.classList.remove('active', 'done');
     if (i < n - 1) d.classList.add('done');
     else if (i === n - 1) d.classList.add('active');
   });
+  const lbl = document.getElementById('stage-label');
+  if (lbl && dots[n - 1]) lbl.textContent = dots[n - 1].dataset.label || '';
 }
 
 function addLogLine(type, message) {
@@ -2253,8 +2269,28 @@ async function loadDailyBriefing() {
     if (!res.ok) return;
     const data = await res.json();
     renderDailyBriefing(data);
+    _updateAlertBadge(data);
   } catch (e) {
     // Not yet run — show empty state (already in HTML)
+  }
+}
+
+function _updateAlertBadge(data) {
+  // UX-2: Show HIGH/MED count badge in header after briefing loads
+  const badge = document.getElementById('alert-severity-badge');
+  if (!badge || !data) return;
+  const topics = data.topics || [];
+  let high = 0, med = 0;
+  topics.forEach(t => {
+    if (t.risk_level === 'HIGH')   high++;
+    else if (t.risk_level === 'MEDIUM') med++;
+  });
+  if (high > 0 || med > 0) {
+    badge.textContent = `${high} HIGH  ${med} MED`;
+    badge.style.display = 'inline-flex';
+    badge.style.background = high > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(234,179,8,0.15)';
+    badge.style.color = high > 0 ? '#EF4444' : '#EAB308';
+    badge.setAttribute('aria-label', `${high} high severity, ${med} medium severity alerts`);
   }
 }
 

@@ -793,6 +793,14 @@ body {
 .step-dot.done   { background: var(--green); }
 .step-dot.active { background: var(--data); animation: step-pulse 0.9s ease-in-out infinite; }
 @keyframes step-pulse { 50% { opacity: 0.45; } }
+.stage-label {
+  display: block;
+  padding: 2px 14px 6px;
+  font-size: 11px;
+  color: var(--text-muted, #8a8f99);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
 .result-bar {
   padding: 12px 14px;

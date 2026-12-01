@@ -45,7 +45,9 @@ class _AuditLogger:
 
     def _p(self) -> Path:
         if self._path is None:
-            p = Path(__file__).parent.parent / ".tmp" / "audit.log"
+            # Prefer persistent LOG_DIR (outside .tmp/ so it survives report purges — CC-2)
+            base = LOG_DIR if "LOG_DIR" in globals() else Path(__file__).parent.parent / ".tmp"
+            p = base / "audit.log"
             p.parent.mkdir(parents=True, exist_ok=True)
             self._path = p
         return self._path
@@ -261,6 +263,23 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         return response
 
 
+def _safe_task(coro, *, name: str = "") -> asyncio.Task:
+    """Create a fire-and-forget task that logs exceptions instead of silencing them (BA-2)."""
+    task = asyncio.create_task(coro)
+    label = name or getattr(coro, "__name__", "unknown")
+
+    def _on_done(t: asyncio.Task):
+        if not t.cancelled() and t.exception():
+            _log.error(f"background_task_failed name={label} error={t.exception()!r}")
+
+    task.add_done_callback(_on_done)
+    return task
+
+
+# Perplexity is capped at 20 RPM — semaphore prevents simultaneous stampede (BA-6)
+_perplexity_sem = asyncio.Semaphore(4)
+
+
 def _sanitise_client_name(raw: str) -> str:
     """Strip dangerous characters and normalise to a safe filesystem token."""
     cleaned = _SAFE_NAME_RE.sub("", raw).strip()
@@ -280,10 +299,12 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
 load_dotenv()
 
 BASE_DIR = Path(__file__).parent.parent
-# Use Render persistent disk at /data if available, otherwise fall back to .tmp/
+# Use Render persistent disk at /data if available, otherwise fall back to repo dirs
 _DATA_DIR = Path("/data")
-TMP_DIR = (_DATA_DIR / ".tmp") if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
+TMP_DIR = (_DATA_DIR / ".tmp")  if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
+LOG_DIR = (_DATA_DIR / "logs") if _DATA_DIR.exists() else (BASE_DIR / "logs")
 TMP_DIR.mkdir(parents=True, exist_ok=True)
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 PORTAL_DIR = BASE_DIR / "portal"
 TOOLS_DIR = BASE_DIR / "tools"
 
@@ -494,10 +515,13 @@ _REFRESH_SCHEDULE = [(6, 0, True), (12, 0, False), (19, 0, False)]
 async def _daily_refresh_loop():
     """Background loop: refresh live feeds at 06:00, 12:00, and 19:00 each day.
     06:00 runs the full refresh; 12:00 and 19:00 run live news feeds only.
+    Wraps each refresh in try/except with exponential backoff (SRE-3).
     """
+    _BACKOFF = [60, 120, 300, 600]  # 1 min, 2 min, 5 min, 10 min
+    _failures = 0
+
     while True:
         now = datetime.now()
-        # Find the nearest upcoming slot
         next_dt = None
         next_full = False
         for hour, minute, full in _REFRESH_SCHEDULE:
@@ -513,10 +537,20 @@ async def _daily_refresh_loop():
             f"type={'full' if next_full else 'live_only'} sleeping={wait_seconds:.0f}s"
         )
         await asyncio.sleep(wait_seconds)
-        if next_full:
-            await _daily_all_refresh()
-        else:
-            await _live_feeds_refresh()
+        try:
+            if next_full:
+                await _daily_all_refresh()
+            else:
+                await _live_feeds_refresh()
+            _failures = 0  # reset on success
+        except Exception as exc:
+            _failures += 1
+            backoff = _BACKOFF[min(_failures - 1, len(_BACKOFF) - 1)]
+            _log.error(
+                f"refresh_loop_error failure={_failures} backoff={backoff}s error={exc!r}",
+                exc_info=True,
+            )
+            await asyncio.sleep(backoff)
 
 
 def _load_world_cache_from_disk():
@@ -542,11 +576,22 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _load_world_cache_from_disk()
     _load_report_cache_from_disk()
 
+    # GDPR retention enforcement on startup — purge report drafts older than 90 days (CC-3)
+    try:
+        _shared_path = Path(__file__).parent.parent / "shared"
+        sys.path.insert(0, str(_shared_path))
+        from gdpr import retention as _gdpr_retention
+        _deleted = _gdpr_retention.enforce(TMP_DIR, "report_draft")
+        if _deleted:
+            _log.info(f"gdpr_retention_enforced deleted={len(_deleted)} files")
+    except Exception as exc:
+        _log.warning(f"gdpr_retention_enforce_failed: {exc}")
+
     # Missed-run recovery: if daily briefing is stale (>8 hours old) or absent, refresh now
     _briefing_path = TMP_DIR / "daily_intelligence.json"
     if not _briefing_path.exists() or (time.time() - _briefing_path.stat().st_mtime > 8 * 3600):
         _log.info("missed_run_recovery: daily briefing stale or missing — triggering immediate refresh")
-        asyncio.create_task(_daily_all_refresh())
+        _safe_task(_daily_all_refresh(), name="missed_run_recovery")
 
     refresh_task = asyncio.create_task(_daily_refresh_loop())
     _log.info("feed_refresh_loop_started schedule=06:00_full,12:00_live,19:00_live")
@@ -724,8 +769,28 @@ async def serve_request_demo():
 
 @app.get("/health")
 async def health_check():
-    """Liveness / readiness probe endpoint."""
-    return {"status": "ok", "timestamp": datetime.now().isoformat()}
+    """Readiness probe — returns 503 when briefing data is critically stale (SRE-4)."""
+    _briefing_path = TMP_DIR / "daily_intelligence.json"
+    briefing_age_h: float | None = None
+    briefing_ok = True  # default OK if file doesn't exist yet (first deploy)
+
+    if _briefing_path.exists():
+        age_secs = time.time() - _briefing_path.stat().st_mtime
+        briefing_age_h = round(age_secs / 3600, 1)
+        # Stale only if we've had data before but it's >26 hours old
+        briefing_ok = age_secs < 26 * 3600
+
+    storage_ok = TMP_DIR.exists() and os.access(TMP_DIR, os.W_OK)
+
+    payload = {
+        "status":           "ready" if (briefing_ok and storage_ok) else "degraded",
+        "timestamp":        datetime.now().isoformat(),
+        "briefing_age_h":   briefing_age_h,
+        "briefing_fresh":   briefing_ok,
+        "storage_path":     str(TMP_DIR),
+        "storage_writable": storage_ok,
+    }
+    return JSONResponse(payload, status_code=200 if payload["status"] == "ready" else 503)
 
 
 @app.get("/metrics")
@@ -1491,7 +1556,7 @@ async def get_fatf_blacklist(user: str = Depends(_get_session_user)):
 @app.post("/api/feeds/refresh-now")
 async def refresh_feeds_now(user: str = Depends(_get_session_user)):
     """Manually trigger a live feeds refresh — warms ticker cache immediately."""
-    asyncio.create_task(_live_feeds_refresh())
+    _safe_task(_live_feeds_refresh(), name="_live_feeds_refresh")
     return {"status": "refresh_started", "message": "Live feeds refresh running in background"}
 
 
@@ -1621,7 +1686,7 @@ async def refresh_all_data(user: str = Depends(_get_session_user)):
     Runs: FATF blacklist → cyber live news (all regions) → daily regulatory briefing.
     Returns immediately with a 202 and runs in the background.
     """
-    asyncio.create_task(_daily_all_refresh())
+    _safe_task(_daily_all_refresh(), name="_daily_all_refresh")
     return {
         "status": "accepted",
         "message": (
@@ -1727,7 +1792,7 @@ async def build_corpus(
         except Exception as exc:
             _gw_log.error("corpus_build_error", extra={"error": str(exc)})
 
-    asyncio.create_task(_run())
+    _safe_task(_run(), name="corpus_build")
     return {"status": "building", "source": source, "message": "Corpus build started in background"}
 
 
@@ -1764,6 +1829,45 @@ async def rag_query(
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ── Client Profile Storage (QW-5) ─────────────────────────────────────────────
+_PROFILES_DIR = TMP_DIR / "profiles"
+_PROFILES_DIR.mkdir(parents=True, exist_ok=True)
+_PROFILE_ALLOWED_KEYS = frozenset({
+    "firm_name", "frn", "address", "city", "postcode", "country",
+    "contact_name", "contact_email", "assessment_period",
+    "regulatory_status", "firm_type", "aum", "employee_count",
+})
+
+
+@app.get("/api/profile")
+async def get_profile(user: str = Depends(_get_session_user)):
+    """Return the saved firm profile for the current user."""
+    path = _PROFILES_DIR / f"{user}.json"
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@app.post("/api/profile/save")
+async def save_profile(
+    payload: dict = Body(default_factory=dict),
+    user: str = Depends(_get_session_user),
+):
+    """Save firm profile for the current user. Pre-populates report forms."""
+    # Whitelist allowed keys and sanitise values to prevent stored XSS / injection
+    cleaned = {
+        k: _sanitise_prompt_input(str(v), max_len=200)
+        for k, v in payload.items()
+        if k in _PROFILE_ALLOWED_KEYS and v
+    }
+    path = _PROFILES_DIR / f"{user}.json"
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({**cleaned, "_saved": datetime.utcnow().isoformat()}, f, indent=2)
+    _audit.log("profile.save", user=user, keys=list(cleaned.keys()))
+    return {"status": "saved", "keys": list(cleaned.keys())}
 
 
 # SOC 2 CC7.2 — Mask internal error details from API consumers

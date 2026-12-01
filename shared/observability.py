@@ -9,6 +9,7 @@ Usage in any project:
     from observability import get_logger, metrics, trace_op, set_request_id
 """
 
+import contextvars
 import json
 import logging
 import sys
@@ -41,7 +42,7 @@ class _JSONFormatter(logging.Formatter):
             "level":  record.levelname,
             "logger": record.name,
             "msg":    record.getMessage(),
-            "rid":    _ctx.get("request_id", "-"),
+            "rid":    _request_id_var.get(),
         }
         if record.exc_info:
             payload["exc"] = self.formatException(record.exc_info)
@@ -74,30 +75,34 @@ def get_logger(name: str, log_file: Optional[Path] = None) -> logging.Logger:
 
 
 # ── Request Context ───────────────────────────────────────────────────────────
+# ContextVar so request IDs are isolated per asyncio coroutine — no cross-request
+# bleed under concurrent connections (BA-12).
 
-_ctx: Dict[str, Any] = {}
-_ctx_lock = threading.local()
+_request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
+_ctx: Dict[str, Any] = {}  # kept for backward compat with sync callers reading _ctx directly
 
 
 def set_request_id(req_id: Optional[str] = None) -> str:
-    """Set (or generate) a request ID for the current logical operation."""
+    """Set (or generate) a request ID, isolated to the current coroutine context."""
     rid = req_id or str(uuid.uuid4())[:8]
-    _ctx["request_id"] = rid
+    _request_id_var.set(rid)
+    _ctx["request_id"] = rid  # sync fallback
     return rid
 
 
 def get_request_id() -> str:
-    return _ctx.get("request_id", "-")
+    return _request_id_var.get()
 
 
 @contextmanager
 def request_scope(req_id: Optional[str] = None):
-    """Context manager that sets a request ID and clears it on exit."""
-    rid = set_request_id(req_id)
+    """Context manager that sets a request ID and resets it on exit."""
+    rid = req_id or str(uuid.uuid4())[:8]
+    token = _request_id_var.set(rid)
     try:
         yield rid
     finally:
-        _ctx.pop("request_id", None)
+        _request_id_var.reset(token)
 
 
 # ── Trace / Operation Decorator ───────────────────────────────────────────────
