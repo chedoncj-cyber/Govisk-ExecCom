@@ -180,6 +180,34 @@ def _sessions_load():
     except Exception:
         pass
 
+
+def _login_failures_save():
+    """Persist login failure timestamps to disk so lockouts survive restarts (BA-1)."""
+    try:
+        p = LOG_DIR / "login_failures.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(dict(_LOGIN_FAILURES), f)
+    except OSError:
+        pass
+
+
+def _login_failures_load():
+    """Load persisted login failures on startup, pruning entries older than lockout window (BA-1)."""
+    p = LOG_DIR / "login_failures.json"
+    if not p.exists():
+        return
+    try:
+        with open(p, encoding="utf-8") as f:
+            data = json.load(f)
+        now = time.time()
+        for ip, timestamps in data.items():
+            live = [t for t in timestamps if isinstance(t, (int, float)) and now - t < _LOGIN_LOCKOUT_SECS]
+            if live:
+                _LOGIN_FAILURES[str(ip)] = live
+    except Exception:
+        pass
+
 # Public routes that do NOT require authentication
 _PUBLIC_PATHS = {"/", "/home", "/about", "/services", "/case-studies", "/contact",
                  "/request-demo", "/faq", "/privacy-policy", "/terms", "/cookie-policy",
@@ -201,14 +229,19 @@ def _get_client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-def _resolve_session(token: str | None) -> str | None:
-    """Return username for a valid, non-expired session token, or None."""
+def _resolve_session(token: str | None, client_ip: str = "") -> str | None:
+    """Return username for a valid, non-expired, IP-matching session token, or None."""
     if not token or token not in _SESSIONS:
         return None
     sess = _SESSIONS[token]
     if time.time() - sess["created"] > _SESSION_MAX_AGE:
         _SESSIONS.pop(token, None)
         _audit.log("session.expired", user=sess["username"])
+        return None
+    # AS-5: reject if originating IP has changed — mitigates stolen-cookie replay
+    if client_ip and sess.get("ip") and client_ip != sess["ip"]:
+        _audit.log("session.ip_mismatch", user=sess["username"],
+                   stored_ip=sess["ip"], request_ip=client_ip)
         return None
     return sess["username"]
 
@@ -230,9 +263,9 @@ def _check_credentials(username: str, password: str) -> bool:
     return secrets.compare_digest(password.encode(), expected.encode())
 
 
-def _get_session_user(govisk_session: str = Cookie(default=None)) -> str:
-    """FastAPI dependency — raises 401 if not authenticated or session expired."""
-    user = _resolve_session(govisk_session)
+def _get_session_user(request: Request, govisk_session: str = Cookie(default=None)) -> str:
+    """FastAPI dependency — raises 401 if not authenticated, expired, or IP changed (AS-5)."""
+    user = _resolve_session(govisk_session, _get_client_ip(request))
     if not user:
         raise HTTPException(status_code=401, detail="Authentication required")
     return user
@@ -240,7 +273,7 @@ def _get_session_user(govisk_session: str = Cookie(default=None)) -> str:
 
 def _portal_auth(request: Request) -> str:
     """For HTML routes — redirects to /login instead of JSON 401."""
-    user = _resolve_session(request.cookies.get(_SESSION_COOKIE))
+    user = _resolve_session(request.cookies.get(_SESSION_COOKIE), _get_client_ip(request))
     if not user:
         raise HTTPException(
             status_code=307,
@@ -633,7 +666,8 @@ def _load_world_cache_from_disk():
 
 @asynccontextmanager
 async def _lifespan(app_: "FastAPI"):  # noqa: F821
-    _sessions_load()  # CC-6: restore persisted sessions so users aren't logged out on restart
+    _sessions_load()         # CC-6: restore persisted sessions so users aren't logged out on restart
+    _login_failures_load()   # BA-1: restore lockouts so a redeploy doesn't bypass brute-force protection
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
     _load_report_cache_from_disk()
@@ -716,10 +750,12 @@ async def auth_login(request: Request, response: Response, body: dict = Body(...
         _LOGIN_FAILURES[ip].append(now)
         _audit.log("login.failed", ip=ip, username=username,
                    attempts=len(_LOGIN_FAILURES[ip]), max=_LOGIN_MAX_ATTEMPTS)
+        _login_failures_save()  # BA-1: persist so lockout survives restart
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
     # Success — clear failure counter, create session with role (CC-4)
     _LOGIN_FAILURES.pop(ip, None)
+    _login_failures_save()  # BA-1: persist cleared state
     token = secrets.token_hex(32)
     registry = _load_user_registry()
     role = registry.get(username, {}).get("role", "analyst")
