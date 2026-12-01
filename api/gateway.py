@@ -611,20 +611,40 @@ _REFRESH_SCHEDULE = [(6, 0, True), (12, 0, False), (19, 0, False)]
 
 
 async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
-    """POST a Slack webhook alert when the scheduler fails repeatedly (SRE-3).
-    Set SLACK_WEBHOOK_URL in Render env vars to enable. Silently skips if not configured.
+    """POST an alert when the scheduler fails repeatedly (SRE-3).
+
+    Set SLACK_WEBHOOK_URL in the Render dashboard to one of:
+      - Slack incoming webhook  → https://hooks.slack.com/services/...
+      - Discord webhook         → https://discord.com/api/webhooks/...
+      - ntfy.sh topic           → https://ntfy.sh/<your-topic>  (free, no account)
+
+    Format is auto-detected from the URL. Silently skips if env var not set.
     """
     url = os.getenv("SLACK_WEBHOOK_URL", "")
     if not url:
         return
-    text = (
-        f":rotating_light: *Govisk ExecCom scheduler failure* (attempt {failures})\n"
-        f"Error: `{type(error).__name__}: {error}`\n"
-        f"Host: {os.getenv('RENDER_SERVICE_NAME', 'govisk-execcom-portal')}"
+
+    service = os.getenv("RENDER_SERVICE_NAME", "govisk-execcom-portal")
+    plain = (
+        f"Govisk ExecCom scheduler failure (attempt {failures}) | "
+        f"{type(error).__name__}: {error} | {service}"
     )
+
     try:
         async with httpx.AsyncClient(timeout=10) as client:
-            await client.post(url, json={"text": text})
+            if "discord.com" in url:
+                # Discord expects {"content": "..."}
+                await client.post(url, json={"content": f":rotating_light: {plain}"})
+            elif "ntfy.sh" in url:
+                # ntfy.sh accepts plain-text POST body with optional Title header
+                await client.post(
+                    url,
+                    content=plain.encode(),
+                    headers={"Title": "Scheduler failure", "Priority": "urgent", "Tags": "rotating_light"},
+                )
+            else:
+                # Slack (and any other service) expects {"text": "..."}
+                await client.post(url, json={"text": f":rotating_light: {plain}"})
     except Exception:
         pass  # webhook failure must never crash the scheduler loop
 

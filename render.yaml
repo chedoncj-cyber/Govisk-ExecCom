@@ -18,3 +18,6 @@ services:
         value: "admin"
       - key: PORTAL_PASSWORD
         sync: false   # Set this in the Render dashboard — never commit passwords
+      - key: SLACK_WEBHOOK_URL
+        sync: false   # Optional: Slack incoming webhook for scheduler failure alerts
+        # Supports Slack, Discord, or ntfy.sh — see api/gateway.py _notify_scheduler_failure()
