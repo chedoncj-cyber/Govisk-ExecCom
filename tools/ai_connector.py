@@ -18,6 +18,7 @@ Priority order (fastest / best quality first):
 import os
 from dataclasses import dataclass, field
 from datetime import date
+from pathlib import Path
 from typing import Optional
 
 # Pre-import httpx at module level so threads never hit a partially-initialised
