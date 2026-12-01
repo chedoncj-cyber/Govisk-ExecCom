@@ -30,7 +30,7 @@ TMP_DIR.mkdir(exist_ok=True)
 
 sys.path.insert(0, str(Path(__file__).parent))
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(dotenv_path=BASE_DIR / ".env")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # TOPICS  —  7 UK  ·  3 North America  ·  3 Europe  ·  3 Latin America
@@ -529,6 +529,120 @@ TOPICS = [
             "findings, and AML compliance standards for international firms across the region."
         ),
     },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # LIVE CYBER ATTACKS — one topic per region, Perplexity-first (web search)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cyber_attacks_uk",
+        "title": "UK — Live Cyber Attacks & Incidents",
+        "icon": "🚨",
+        "category": "cyber_attacks",
+        "region": "UK",
+        "preferred_providers": ["Perplexity", "LLM7", "Groq"],
+        "query": (
+            "What are the most recent cyber attacks, data breaches, and ransomware incidents "
+            "targeting UK financial services, government departments (DWP, HMRC, NHS), "
+            "and critical national infrastructure in 2026? "
+            "Include: attack type, victim organisation, threat actor (if attributed), "
+            "data exposed or systems affected, NCSC advisories issued, and FCA/ICO notifications made. "
+            "Cite: ncsc.gov.uk, bbc.co.uk, sky.com, ft.com, reuters.com, bloomberg.com, "
+            "theguardian.com, thetimes.co.uk, independent.co.uk, dailymail.co.uk, "
+            "computerweekly.com, theregister.com, darkreading.com, securityweek.com, infosecurity-magazine.com."
+        ),
+    },
+    {
+        "id": "cyber_attacks_north_america",
+        "title": "North America — Live Cyber Attacks & Incidents",
+        "icon": "🚨",
+        "category": "cyber_attacks",
+        "region": "North America",
+        "preferred_providers": ["Perplexity", "Groq", "Cerebras"],
+        "query": (
+            "What are the most recent cyber attacks, ransomware incidents, and data breaches "
+            "targeting US and Canadian banks, financial institutions, and government agencies in 2026? "
+            "Include: attack type, victim, threat actor attribution, data or systems affected, "
+            "CISA advisories, FBI alerts, and SEC/FINRA cyber incident disclosures. "
+            "Cite: cisa.gov, fbi.gov, reuters.com, bloomberg.com, wsj.com, cnbc.com, cnn.com, "
+            "nytimes.com, washingtonpost.com, politico.com, thehill.com, "
+            "krebsonsecurity.com, darkreading.com, securityweek.com, therecord.media, bleepingcomputer.com."
+        ),
+    },
+    {
+        "id": "cyber_attacks_europe",
+        "title": "Europe — Live Cyber Attacks & Incidents",
+        "icon": "🚨",
+        "category": "cyber_attacks",
+        "region": "Europe",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the most recent cyber attacks, ransomware incidents, and data breaches "
+            "targeting EU banks, financial institutions, and government entities in 2026? "
+            "Include: attack type, victim, threat actor (APT groups, ransomware gangs), "
+            "ENISA threat landscape updates, DORA-reportable incidents, ECB cyber assessments, "
+            "and national CERT advisories from Germany (BSI), France (ANSSI), Netherlands (NCSC-NL). "
+            "Cite: reuters.com, ft.com, dw.com, euronews.com, bloomberg.com, bbc.com, "
+            "politico.eu, thelocal.de, lemonde.fr, corriere.it, elpais.com, "
+            "enisa.europa.eu, theregister.com, darkreading.com, securityweek.com, heise.de."
+        ),
+    },
+    {
+        "id": "cyber_attacks_latin_america",
+        "title": "Latin America — Live Cyber Attacks & Incidents",
+        "icon": "🚨",
+        "category": "cyber_attacks",
+        "region": "Latin America",
+        "preferred_providers": ["Perplexity", "Groq", "OpenRouter"],
+        "query": (
+            "What are the most recent cyber attacks, ransomware incidents, and data breaches "
+            "targeting banks and financial institutions in Brazil, Mexico, Colombia, Chile, "
+            "Peru, and Argentina in 2026? "
+            "Include: attack type, victim organisation, threat actor, systems or data affected, "
+            "regulatory notifications to BCB, CNBV, SFC, CMF, or BCRA, "
+            "and any CERT/CSIRT advisories from the region. "
+            "Cite: reuters.com, bloomberg.com, bbc.com, apnews.com, cnn.com, "
+            "infobae.com, folha.uol.com.br, eluniversal.com.mx, larepublica.co, "
+            "latinnewsdaily.com, darkreading.com, securityweek.com, therecord.media."
+        ),
+    },
+    {
+        "id": "cyber_attacks_asia_pacific",
+        "title": "Asia-Pacific — Live Cyber Attacks & Incidents",
+        "icon": "🚨",
+        "category": "cyber_attacks",
+        "region": "Asia",
+        "preferred_providers": ["Perplexity", "OpenRouter", "Groq"],
+        "query": (
+            "What are the most recent cyber attacks, ransomware incidents, and data breaches "
+            "targeting banks and financial institutions in Singapore, Hong Kong, Japan, India, "
+            "China, South Korea, and Australia in 2026? "
+            "Include: attack type, victim, threat actor (state-sponsored APTs, criminal groups), "
+            "MAS TRM incident notifications, HKMA cyber alerts, RBI/SEBI disclosures, "
+            "JPCERT advisories, and ASD/ACSC threat bulletins for Australia. "
+            "Cite: reuters.com, bloomberg.com, scmp.com, nikkei.com, cnbc.com, bbc.com, "
+            "straitstimes.com, channelnewsasia.com, thehindu.com, economictimes.indiatimes.com, "
+            "smh.com.au, afr.com, therecord.media, darkreading.com, securityweek.com."
+        ),
+    },
+    {
+        "id": "cyber_attacks_africa",
+        "title": "Africa — Live Cyber Attacks & Incidents",
+        "icon": "🚨",
+        "category": "cyber_attacks",
+        "region": "Africa",
+        "preferred_providers": ["Perplexity", "Groq", "OpenRouter"],
+        "query": (
+            "What are the most recent cyber attacks, ransomware incidents, and data breaches "
+            "targeting banks, mobile money platforms, and financial institutions in South Africa, "
+            "Nigeria, Kenya, Ghana, and other African countries in 2026? "
+            "Include: attack type, victim, threat actor, data or funds stolen, "
+            "SARB/PA cyber notifications, CBN cybersecurity circular updates, "
+            "and responses from AfricaCERT or national CERTs. "
+            "Cite: reuters.com, bloomberg.com, bbc.com, aljazeera.com, ft.com, "
+            "businessday.ng, dailymaverick.co.za, theafricareport.com, africanews.com, "
+            "techcabal.com, disruptafrica.com, darkreading.com, securityweek.com, therecord.media."
+        ),
+    },
 ]
 
 PLACEHOLDER = (
@@ -610,16 +724,55 @@ def _scan_topic(topic: dict, no_scan: bool) -> dict:
         preferred = topic.get("preferred_providers", [])
         provider_hint = preferred[0] if preferred else None
         region = topic.get("region", "UK")
-        # Collapse sub-regions to the AI connector's known region keys
-        ai_region = "UK" if region == "UK" else ("Asia" if region == "Asia" else "Americas")
-        # Append extended source list: news, regulatory standards, and business intelligence
+        # Map topic regions to ai_connector system prompt keys
+        _REGION_MAP = {
+            "UK":            "UK",
+            "North America": "Americas",
+            "Latin America": "Americas",
+            "Europe":        "UK",      # EU regulatory tone closest to UK system prompt
+            "Asia":          "Asia",
+            "Africa":        "Africa",
+        }
+        ai_region = _REGION_MAP.get(region, "UK")
+        # Append expanded news channel list: cover all regions via AI data layer
+        _REGION_NEWS = {
+            "UK": (
+                "reuters.com, bloomberg.com, ft.com, bbc.co.uk, sky.com, theguardian.com, "
+                "thetimes.co.uk, independent.co.uk, cityam.com, moneymarketing.co.uk, "
+                "computerweekly.com, theregister.com, darkreading.com, infosecurity-magazine.com"
+            ),
+            "North America": (
+                "reuters.com, bloomberg.com, wsj.com, cnbc.com, cnn.com, nytimes.com, "
+                "washingtonpost.com, politico.com, americanbanker.com, thehill.com, "
+                "krebsonsecurity.com, darkreading.com, securityweek.com, therecord.media, bleepingcomputer.com"
+            ),
+            "Europe": (
+                "reuters.com, ft.com, bloomberg.com, bbc.com, dw.com, euronews.com, "
+                "politico.eu, thelocal.de, lemonde.fr, corriere.it, elpais.com, "
+                "heise.de, theregister.com, darkreading.com, securityweek.com"
+            ),
+            "Latin America": (
+                "reuters.com, bloomberg.com, bbc.com, apnews.com, cnn.com, "
+                "infobae.com, folha.uol.com.br, eluniversal.com.mx, larepublica.co, "
+                "latinnewsdaily.com, darkreading.com, securityweek.com, therecord.media"
+            ),
+            "Asia": (
+                "reuters.com, bloomberg.com, scmp.com, nikkei.com, cnbc.com, bbc.com, "
+                "straitstimes.com, channelnewsasia.com, thehindu.com, economictimes.indiatimes.com, "
+                "smh.com.au, afr.com, therecord.media, darkreading.com, securityweek.com"
+            ),
+            "Africa": (
+                "reuters.com, bloomberg.com, bbc.com, aljazeera.com, ft.com, "
+                "businessday.ng, dailymaverick.co.za, theafricareport.com, africanews.com, "
+                "techcabal.com, darkreading.com, securityweek.com, therecord.media"
+            ),
+        }
+        region_news = _REGION_NEWS.get(region, _REGION_NEWS["UK"])
         query = topic["query"] + (
-            " Supplement official regulator sources with relevant content from the following:"
-            " News & analysis: reuters.com, bloomberg.com, centralbanking.com."
-            " Global regulatory standards: bis.org (Basel Committee / BIS), fsb.org (Financial Stability Board)."
-            " CASS & asset management guidance: fscom.com, theinvestmentassociation.org."
-            " Business registries & KYB/AML: opencorporates.com, worldbank.org, oecd.org."
-            " Prioritise primary regulator publications first, then these sources for context and verification."
+            f" Supplement official regulator sources with live news from: {region_news}."
+            " Also check global standards: bis.org (Basel Committee), fsb.org (Financial Stability Board),"
+            " oecd.org, worldbank.org, opencorporates.com."
+            " Prioritise primary regulator publications first, then news channels for recency and verification."
         )
         result = scan_topic_with_fallback(
             query, topic["id"],
