@@ -153,6 +153,9 @@ function _init() {
     Chart.defaults.font.size = 11;
   }
 
+  // Auto-generate on page load — feeds should be live without requiring a manual click
+  setTimeout(() => generateReport(), 300);
+
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('.wr-filter-btn');
     if (!btn) return;
@@ -304,35 +307,46 @@ async function generateReport() {
 }
 
 // ── API Fetchers ──────────────────────────────────────────────────────────────
+function _handle401(r) {
+  if (r.status === 401) {
+    window.location.href = '/login?next=/world-report';
+    throw new Error('Session expired — redirecting to login');
+  }
+}
+
 async function _fetchFATF() {
-  const r = await fetch('/api/fatf-blacklist');
+  const r = await fetch('/api/fatf-blacklist', { credentials: 'same-origin' });
+  _handle401(r);
   if (!r.ok) throw new Error('FATF offline');
   return r.json();
 }
 
 async function _fetchBriefing() {
-  const r = await fetch('/api/daily-briefing');
+  const r = await fetch('/api/daily-briefing', { credentials: 'same-origin' });
+  _handle401(r);
   if (!r.ok) throw new Error('Briefing offline');
   return r.json();
 }
 
 async function _fetchRegionData(slug) {
   const cfg = WR_REGIONS[slug];
-  const r = await fetch(cfg.apiUrl);
+  const r = await fetch(cfg.apiUrl, { credentials: 'same-origin' });
+  _handle401(r);
   if (!r.ok) throw new Error(`Region ${slug} offline`);
   const data = await r.json();
   return { slug, news: data.news || data[cfg.newsKey] || [], sourced_date: data.sourced_date || '' };
 }
 
 async function _fetchEnforcement(slug) {
-  const r = await fetch(`/api/enforcement/region/${slug}`);
+  const r = await fetch(`/api/enforcement/region/${slug}`, { credentials: 'same-origin' });
+  _handle401(r);
   if (!r.ok) throw new Error(`Enforcement ${slug} offline`);
   return r.json();
 }
 
 async function _fetchLiveWorldNews(slug) {
   try {
-    const r = await fetch(`/api/world-live-news/${slug}`);
+    const r = await fetch(`/api/world-live-news/${slug}`, { credentials: 'same-origin' });
     if (!r.ok) return [];
     const data = await r.json();
     return (data.items || []).map(item => ({ ...item, _live: true }));

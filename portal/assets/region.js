@@ -458,8 +458,8 @@ async function init() {
 
   // Parallel data fetch
   const [newsRes, briefingRes] = await Promise.allSettled([
-    fetch(_cfg.apiUrl),
-    fetch('/api/daily-briefing'),
+    fetch(_cfg.apiUrl, { credentials: 'same-origin' }),
+    fetch('/api/daily-briefing', { credentials: 'same-origin' }),
   ]);
 
   // Reference news
@@ -513,7 +513,8 @@ async function renderEnforcement() {
   if (!section || !cardsEl) return;
 
   try {
-    const resp = await fetch(`/api/enforcement/region/${_slug}`);
+    const resp = await fetch(`/api/enforcement/region/${_slug}`, { credentials: 'same-origin' });
+    if (resp.status === 401) { window.location.href = '/login?next=/region/' + _slug; return; }
     if (!resp.ok) { section.style.display = 'none'; return; }
     const data = await resp.json();
 

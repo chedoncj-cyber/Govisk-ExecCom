@@ -210,7 +210,8 @@ async function generateReport() {
 
 // ── API Fetch ─────────────────────────────────────────────────────────────────
 async function _fetchCyberData(slug) {
-  const r = await fetch(`/api/cyber-updates/${slug}`);
+  const r = await fetch(`/api/cyber-updates/${slug}`, { credentials: 'same-origin' });
+  if (r.status === 401) { window.location.href = '/login?next=/cyber-world-report'; throw new Error('auth'); }
   if (!r.ok) throw new Error(`Cyber ${slug} offline`);
   const data = await r.json();
   return {
@@ -224,7 +225,7 @@ async function _fetchCyberData(slug) {
 
 async function _fetchLiveCyberNews(slug) {
   try {
-    const r = await fetch(`/api/cyber-live-news/${slug}`);
+    const r = await fetch(`/api/cyber-live-news/${slug}`, { credentials: 'same-origin' });
     if (!r.ok) return [];
     const data = await r.json();
     return (data.items || []).map(item => ({ ...item, _live: true }));

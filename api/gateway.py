@@ -220,16 +220,17 @@ _PUBLIC_PATHS = {"/", "/home", "/about", "/services", "/case-studies", "/contact
 
 
 def _get_client_ip(request: Request) -> str:
-    """Return the real client IP, safe against X-Forwarded-For spoofing.
-    Render.com (and similar reverse proxies) APPEND the real client IP as the
-    last XFF entry — attackers can inject earlier entries but not what the
-    trusted proxy adds.  Falls back to the direct connection address when no
-    XFF header is present (local dev / direct connections)."""
+    """Return the real client IP from X-Forwarded-For.
+    Render.com's CDN sets XFF to the originating client IP as the FIRST entry.
+    The load balancer may then append its own internal IP as a second entry —
+    that internal IP rotates across nodes, so using parts[-1] causes AS-5
+    session IP-mismatch on every request after login.  Using parts[0] gives
+    a stable client IP because Render's CDN always prepends it."""
     xff = request.headers.get("x-forwarded-for", "")
     if xff:
         parts = [p.strip() for p in xff.split(",") if p.strip()]
         if parts:
-            return parts[-1]
+            return parts[0]
     return request.client.host if request.client else "unknown"
 
 
