@@ -187,20 +187,20 @@
     };
   }
 
-  // ── Currency train lanes — brighter RGB values ───────────────────────────────
+  // ── Currency train lanes — longitude meridians (symbols orbit pole-to-pole) ──
   const LANES = [
     {
-      lat: 0,  dir:  1, speed: 14, rot: 0,
+      lng: 0,   dir:  1, speed: 14, rot: 0,
       rgb: '56,189,248',           // sky blue
       syms: ['$','€','£','¥','₹','₩','Fr','₦','₺','₽','₿','฿','R$','kr','A$','C$','Rp','₱','৳','RM']
     },
     {
-      lat: 30, dir: -1, speed: 10, rot: 90,
+      lng: 120, dir: -1, speed: 10, rot: 120,
       rgb: '74,222,128',           // bright green
       syms: ['€','£','¥','₹','₩','Fr','₦','₺','₽','A$','C$','$']
     },
     {
-      lat: -30, dir: 1, speed: 7, rot: 200,
+      lng: 240, dir: 1, speed: 7, rot: 240,
       rgb: '251,146,60',           // bright amber
       syms: ['R','A$','C$','Rp','₱','₴','৳','RM','$','€','£']
     }
@@ -453,10 +453,10 @@
     for (let lng = 0; lng < 360; lng += 20)
       lngCircle(lng, cxL, cyL, rL, rot, 'rgba(56,189,248,0.10)', 0.5);
 
-    // Orbit track dashes
+    // Orbit track dashes — longitude meridians
     LANES.forEach(lane => {
       ctx.setLineDash([2, 6]);
-      latCircle(lane.lat, cxL, cyL, rL, rot, `rgba(${lane.rgb},0.28)`, 0.9);
+      lngCircle(lane.lng, cxL, cyL, rL, rot, `rgba(${lane.rgb},0.28)`, 0.9);
       ctx.setLineDash([]);
     });
 
@@ -464,7 +464,7 @@
     LANES.forEach(lane => {
       const n = lane.syms.length;
       lane.syms.forEach((sym, i) => {
-        const p = proj(lane.lat, (i / n) * 360 + lane.rot, cxL, cyL, rL, rot);
+        const p = proj((i / n) * 360 - 180 + lane.rot, lane.lng, cxL, cyL, rL, rot);
         if (p.z >= -0.04 || p.z < -0.55) return;
         const a  = (0.55 + p.z) * 0.28;
         const sz = rL * 0.072 * (0.45 + (p.z + 0.55) * 0.2);
@@ -490,7 +490,7 @@
       const n = lane.syms.length;
       const visible = [];
       lane.syms.forEach((sym, i) => {
-        const p = proj(lane.lat, (i / n) * 360 + lane.rot, cxL, cyL, rL, rot);
+        const p = proj((i / n) * 360 - 180 + lane.rot, lane.lng, cxL, cyL, rL, rot);
         if (p.z >= -0.04) visible.push({ sym, p });
       });
 
