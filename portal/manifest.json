@@ -1,0 +1,13 @@
+{
+  "name": "Govisk ExecCom",
+  "short_name": "ExecCom",
+  "description": "Regulatory intelligence portal for financial services",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#1a3c6e",
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

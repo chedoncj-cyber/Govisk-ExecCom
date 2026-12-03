@@ -18,5 +18,10 @@ qdrant-client
 sentence-transformers
 networkx
 
+# Security & auth enhancements (improvements 2, 3, 4)
+redis[asyncio]
+pyotp
+bcrypt
+
 # Training (optional — only needed for fine-tuning)
 torch

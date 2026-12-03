@@ -24,3 +24,43 @@ services:
         sync: false   # Render dashboard: Server → Edit Channel → Integrations → Webhooks → New Webhook → Copy URL
       - key: SLACK_WEBHOOK_URL
         sync: false   # Render dashboard: api.slack.com → Create App → Incoming Webhooks → Activate → Copy URL
+      # ── Security & auth enhancements (improvements 2, 3, 4) ──────────────
+      - key: REDIS_URL
+        sync: false   # Render dashboard: Redis service → Connect → Internal URL
+      - key: PORTAL_TOTP_SECRET
+        sync: false   # base32 secret from GET /api/admin/totp-setup
+      # ── Email delivery (improvement 7) ───────────────────────────────────
+      - key: RESEND_API_KEY
+        sync: false   # resend.com API key
+      - key: REPORT_EMAIL_TO
+        sync: false   # comma-separated recipient list e.g. "cj@govisk.com,team@govisk.com"
+      - key: REPORT_EMAIL_FROM
+        value: "no-reply@govisk.com"
+      - key: PORTAL_URL
+        value: "https://govisk-execcom-portal.onrender.com"
+      # ── Cron refresh secret (cron job below) ─────────────────────────────
+      - key: CRON_SECRET
+        sync: false   # random secret shared between cron job and web service
+
+  - type: cron
+    name: govisk-daily-refresh
+    runtime: python
+    schedule: "0 6 * * *"
+    buildCommand: pip install httpx python-dotenv
+    startCommand: >
+      python -c "
+      import httpx, os;
+      from dotenv import load_dotenv;
+      load_dotenv();
+      r = httpx.post(
+        os.environ['PORTAL_URL'] + '/api/admin/cron-refresh',
+        headers={'Authorization': 'Bearer ' + os.environ.get('CRON_SECRET', '')},
+        timeout=30
+      );
+      print(r.status_code, r.text[:200])
+      "
+    envVars:
+      - key: PORTAL_URL
+        value: "https://govisk-execcom-portal.onrender.com"
+      - key: CRON_SECRET
+        sync: false   # must match CRON_SECRET in the web service

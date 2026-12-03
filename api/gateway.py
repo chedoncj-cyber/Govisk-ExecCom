@@ -26,6 +26,25 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 from dotenv import load_dotenv
 
+# ── Optional security dependencies (backward-compatible) ─────────────────────
+try:
+    import bcrypt as _bcrypt
+    _BCRYPT_AVAILABLE = True
+except ImportError:
+    _BCRYPT_AVAILABLE = False
+
+try:
+    import pyotp
+    _PYOTP_AVAILABLE = True
+except ImportError:
+    _PYOTP_AVAILABLE = False
+
+try:
+    import redis.asyncio as aioredis
+    _REDIS_AVAILABLE = True
+except ImportError:
+    _REDIS_AVAILABLE = False
+
 _SAFE_NAME_RE = re.compile(r"[^A-Za-z0-9 _\-]")
 _MAX_PAYLOAD_BYTES = 64 * 1024  # 64 KB hard limit
 
@@ -158,7 +177,8 @@ def _load_user_registry() -> dict:
 
 
 def _sessions_save():
-    """Persist active sessions to disk so they survive restarts (CC-6)."""
+    """Persist active sessions to disk so they survive restarts (CC-6).
+    Also writes to Redis when REDIS_URL is configured (improvement 4)."""
     try:
         p = LOG_DIR / "sessions.json"
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -166,6 +186,28 @@ def _sessions_save():
             json.dump(_SESSIONS, f)
     except OSError:
         pass
+    # Async Redis write — fire-and-forget via background task if loop is running
+    if _REDIS_AVAILABLE and os.getenv("REDIS_URL", ""):
+        async def _redis_write():
+            r = await _get_redis()
+            if r is None:
+                return
+            try:
+                async with r.pipeline(transaction=False) as pipe:
+                    for tok, sess in _SESSIONS.items():
+                        age = int(time.time() - sess.get("created", 0))
+                        ttl = max(_SESSION_MAX_AGE - age, 60)
+                        await pipe.hset("govisk:sessions", tok, json.dumps(sess))
+                        await pipe.expire("govisk:sessions", ttl)
+                    await pipe.execute()
+            except Exception as exc:
+                _log.warning(f"redis_sessions_save_failed: {exc}")
+        try:
+            loop = asyncio.get_event_loop()
+            if loop.is_running():
+                loop.create_task(_redis_write())
+        except RuntimeError:
+            pass
 
 
 def _sessions_load():
@@ -212,6 +254,33 @@ def _login_failures_load():
     except Exception:
         pass
 
+# ── Redis optional session backend (improvement 4) ───────────────────────────
+_REDIS_CLIENT = None  # cached aioredis client, lazily initialised
+
+async def _get_redis():
+    """Return an aioredis client using REDIS_URL env var, or None if not configured."""
+    global _REDIS_CLIENT
+    if not _REDIS_AVAILABLE:
+        return None
+    redis_url = os.getenv("REDIS_URL", "")
+    if not redis_url:
+        return None
+    if _REDIS_CLIENT is not None:
+        try:
+            await _REDIS_CLIENT.ping()
+            return _REDIS_CLIENT
+        except Exception:
+            _REDIS_CLIENT = None
+    try:
+        _REDIS_CLIENT = aioredis.from_url(redis_url, decode_responses=True)
+        await _REDIS_CLIENT.ping()
+        return _REDIS_CLIENT
+    except Exception as exc:
+        _log.warning(f"redis_connect_failed: {exc}")
+        _REDIS_CLIENT = None
+        return None
+
+
 # Public routes that do NOT require authentication
 _PUBLIC_PATHS = {"/", "/home", "/about", "/services", "/case-studies", "/contact",
                  "/request-demo", "/faq", "/privacy-policy", "/terms", "/cookie-policy",
@@ -235,7 +304,8 @@ def _get_client_ip(request: Request) -> str:
 
 
 def _resolve_session(token: str | None, client_ip: str = "") -> str | None:
-    """Return username for a valid, non-expired, IP-matching session token, or None."""
+    """Return username for a valid, non-expired, IP-matching session token, or None.
+    Checks in-memory dict first; Redis is used only for async paths (see _resolve_session_async)."""
     if not token or token not in _SESSIONS:
         return None
     sess = _SESSIONS[token]
@@ -251,8 +321,40 @@ def _resolve_session(token: str | None, client_ip: str = "") -> str | None:
     return sess["username"]
 
 
+async def _resolve_session_async(token: str | None, client_ip: str = "") -> str | None:
+    """Async version of _resolve_session — also checks Redis when configured (improvement 4)."""
+    # Try in-memory first (fastest path)
+    result = _resolve_session(token, client_ip)
+    if result is not None:
+        return result
+    # Try Redis if configured and token not in local dict
+    if not token or not _REDIS_AVAILABLE or not os.getenv("REDIS_URL", ""):
+        return None
+    r = await _get_redis()
+    if r is None:
+        return None
+    try:
+        raw = await r.hget("govisk:sessions", token)
+        if not raw:
+            return None
+        sess = json.loads(raw)
+        if time.time() - sess.get("created", 0) > _SESSION_MAX_AGE:
+            await r.hdel("govisk:sessions", token)
+            return None
+        if client_ip and sess.get("ip") and client_ip != sess["ip"]:
+            return None
+        # Warm local cache from Redis
+        _SESSIONS[token] = sess
+        return sess.get("username")
+    except Exception as exc:
+        _log.warning(f"redis_resolve_session_failed: {exc}")
+        return None
+
+
 def _check_credentials(username: str, password: str) -> bool:
-    """Constant-time credential check supporting multi-user registry (CC-4)."""
+    """Constant-time credential check supporting multi-user registry (CC-4).
+    Supports bcrypt hashes (starting with $2b$ or $2a$) stored in PORTAL_USERS,
+    with plain-text fallback for backward compatibility."""
     registry = _load_user_registry()
     if not registry:
         return False
@@ -265,6 +367,13 @@ def _check_credentials(username: str, password: str) -> bool:
     expected = user_data.get("password", "")
     if not expected:
         return False
+    # Bcrypt hash detection — if stored password looks like a bcrypt hash, use bcrypt.checkpw
+    if _BCRYPT_AVAILABLE and (expected.startswith("$2b$") or expected.startswith("$2a$")):
+        try:
+            return _bcrypt.checkpw(password.encode(), expected.encode())
+        except Exception:
+            return False
+    # Plain-text fallback (constant-time)
     return secrets.compare_digest(password.encode(), expected.encode())
 
 
@@ -583,6 +692,153 @@ async def _live_feeds_refresh():
     _log.info(f"live_feeds_refresh_complete elapsed={elapsed:.0f}s")
 
 
+async def _send_daily_email_report():
+    """Send daily intelligence briefing email via Resend API (improvement 7).
+    Silently skips if RESEND_API_KEY is not set (backward-compatible)."""
+    api_key = os.getenv("RESEND_API_KEY", "")
+    if not api_key:
+        return  # backward-compatible no-op
+
+    email_to_raw = os.getenv("REPORT_EMAIL_TO", "")
+    if not email_to_raw:
+        _log.warning("send_daily_email: REPORT_EMAIL_TO not set — skipping")
+        return
+
+    recipients = [e.strip() for e in email_to_raw.split(",") if e.strip()]
+    email_from = os.getenv("REPORT_EMAIL_FROM", "no-reply@govisk.com")
+    portal_url = os.getenv("PORTAL_URL", "https://govisk-execcom-portal.onrender.com")
+    today = datetime.now().strftime("%Y-%m-%d")
+    subject = f"Govisk ExecCom Daily Intelligence Report — {today}"
+
+    # Build region summary rows from live cache
+    _REGION_LABELS = {
+        "uk": "UK", "north-america": "North America", "latin-america": "Latin America",
+        "europe": "Europe", "asia-pacific": "Asia-Pacific", "africa": "Africa",
+    }
+    rows_html = ""
+    rows_text = ""
+    for slug in _CYBER_ALL_SLUGS:
+        label = _REGION_LABELS.get(slug, slug)
+        world_items = _WORLD_LIVE_CACHE.get(slug, {}).get("items", [])
+        red_count   = sum(1 for i in world_items if i.get("severity") == "RED")
+        amber_count = sum(1 for i in world_items if i.get("severity") == "AMBER")
+        risk_level  = "HIGH" if red_count >= 2 else ("MEDIUM" if red_count >= 1 or amber_count >= 2 else "LOW")
+        color       = "#c0392b" if risk_level == "HIGH" else ("#e67e22" if risk_level == "MEDIUM" else "#27ae60")
+        rows_html += (
+            f"<tr><td style='padding:6px 12px;border-bottom:1px solid #2a3550'>{label}</td>"
+            f"<td style='padding:6px 12px;border-bottom:1px solid #2a3550;text-align:center'>{len(world_items)}</td>"
+            f"<td style='padding:6px 12px;border-bottom:1px solid #2a3550;text-align:center;"
+            f"color:{color};font-weight:600'>{risk_level}</td>"
+            f"<td style='padding:6px 12px;border-bottom:1px solid #2a3550;text-align:center'>{red_count}</td>"
+            f"</tr>"
+        )
+        rows_text += f"  {label:<18} news:{len(world_items):>3}  risk:{risk_level:<6}  enforcement:{red_count}\n"
+
+    html_body = f"""
+<html><body style="background:#0a0f1e;color:#c8d8f0;font-family:'IBM Plex Sans',Arial,sans-serif;padding:32px">
+<h1 style="color:#4a9eff;font-size:1.4rem;margin-bottom:4px">Govisk ExecCom</h1>
+<p style="color:#6b7fa8;font-size:0.85rem;margin-top:0">Daily Intelligence Report — {today}</p>
+<table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.9rem">
+<thead><tr style="background:#1a3c6e;color:#c8d8f0">
+  <th style="padding:8px 12px;text-align:left">Region</th>
+  <th style="padding:8px 12px;text-align:center">News Items</th>
+  <th style="padding:8px 12px;text-align:center">Risk Level</th>
+  <th style="padding:8px 12px;text-align:center">Enforcement</th>
+</tr></thead>
+<tbody style="background:#0d1529">{rows_html}</tbody>
+</table>
+<p style="margin-top:24px">
+  <a href="{portal_url}/world-report"
+     style="background:#1a3c6e;color:#4a9eff;padding:10px 20px;border-radius:4px;text-decoration:none;font-size:0.9rem">
+    View Full Report →
+  </a>
+</p>
+<p style="color:#3a4a6a;font-size:0.75rem;margin-top:32px">
+  Govisk ExecCom Intelligence Portal · This email was sent to you as a configured report recipient.
+</p>
+</body></html>"""
+
+    text_body = (
+        f"Govisk ExecCom Daily Intelligence Report — {today}\n\n"
+        f"{'Region':<18} {'News':>5}  {'Risk':<6}  Enforcement\n"
+        f"{'-'*52}\n{rows_text}\n"
+        f"View full report: {portal_url}/world-report\n"
+    )
+
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            resp = await client.post(
+                "https://api.resend.com/emails",
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "from": email_from,
+                    "to": recipients,
+                    "subject": subject,
+                    "text": text_body,
+                    "html": html_body,
+                },
+            )
+        if resp.status_code in (200, 201):
+            _log.info(f"daily_email_sent recipients={len(recipients)}")
+            _audit.log("email.daily_report_sent", recipients=recipients, date=today)
+        else:
+            _log.warning(f"daily_email_failed status={resp.status_code} body={resp.text[:300]}")
+    except Exception as exc:
+        _log.warning(f"daily_email_exception: {exc}")
+
+
+async def _save_daily_snapshot():
+    """Save a snapshot of key metrics after a full refresh (improvement 5 — change detection)."""
+    try:
+        # Load FATF data for counts
+        fatf_path = TMP_DIR / "fatf_blacklist.json"
+        fatf_blacklist_count = 0
+        fatf_greylist_count = 0
+        if fatf_path.exists():
+            with open(fatf_path, encoding="utf-8") as f:
+                fatf_data = json.load(f)
+            fatf_blacklist_count = len(fatf_data.get("blacklist", []))
+            fatf_greylist_count = len(fatf_data.get("greylist", []))
+
+        # Collect region metrics from live caches
+        regions = {}
+        for slug in _CYBER_ALL_SLUGS:
+            world_items = _WORLD_LIVE_CACHE.get(slug, {}).get("items", [])
+            cyber_items = _CYBER_LIVE_CACHE.get(slug, {}).get("items", [])
+            high_risk_count = sum(1 for i in world_items if i.get("severity") == "RED")
+            enforcement_count = sum(1 for i in world_items if i.get("type") == "Enforcement")
+            regions[slug] = {
+                "news_count": len(world_items),
+                "high_risk_count": high_risk_count,
+                "enforcement_count": enforcement_count,
+            }
+
+        snapshot = {
+            "date": datetime.now().strftime("%Y-%m-%d"),
+            "fatf_blacklist_count": fatf_blacklist_count,
+            "fatf_greylist_count": fatf_greylist_count,
+            "regions": regions,
+        }
+
+        snapshot_path = TMP_DIR / "daily_snapshot.json"
+        prev_path = TMP_DIR / "daily_snapshot_prev.json"
+
+        # Rotate: current → prev, new → current
+        if snapshot_path.exists():
+            import shutil
+            shutil.copy2(str(snapshot_path), str(prev_path))
+
+        with open(snapshot_path, "w", encoding="utf-8") as f:
+            json.dump(snapshot, f, indent=2)
+
+        _log.info("daily_snapshot_saved", extra={"date": snapshot["date"]})
+    except Exception as exc:
+        _log.warning(f"daily_snapshot_save_failed: {exc}")
+
+
 async def _daily_all_refresh():
     """06:00 full refresh — FATF + world + cyber + all report feeds + daily briefing.
     Order: FATF → world → cyber → report feeds → daily briefing.
@@ -602,6 +858,10 @@ async def _daily_all_refresh():
     await _daily_briefing_refresh()
     elapsed = (datetime.now() - start).total_seconds()
     _log.info(f"daily_all_refresh_complete elapsed={elapsed:.0f}s")
+    # 6. Save metrics snapshot for change detection / trend arrows (improvement 5)
+    await _save_daily_snapshot()
+    # 7. Send daily email report if RESEND_API_KEY is configured (improvement 7)
+    await _send_daily_email_report()
 
 
 # Schedule: (hour, minute, full_refresh)
@@ -768,6 +1028,33 @@ app.add_middleware(
 
 app.mount("/assets", StaticFiles(directory=str(PORTAL_DIR / "assets")), name="assets")
 
+# ── PWA manifest and service worker (improvement 8) ──────────────────────────
+
+@app.get("/manifest.json")
+async def serve_manifest():
+    """Serve the PWA web app manifest."""
+    p = PORTAL_DIR / "manifest.json"
+    if p.exists():
+        return Response(
+            content=p.read_text(encoding="utf-8"),
+            media_type="application/manifest+json",
+        )
+    raise HTTPException(status_code=404, detail="manifest.json not found")
+
+
+@app.get("/sw.js")
+async def serve_service_worker():
+    """Serve the PWA service worker with correct headers."""
+    p = PORTAL_DIR / "sw.js"
+    if p.exists():
+        return Response(
+            content=p.read_text(encoding="utf-8"),
+            media_type="application/javascript",
+            headers={"Service-Worker-Allowed": "/"},
+        )
+    raise HTTPException(status_code=404, detail="sw.js not found")
+
+
 # ── Auth endpoints (public) ───────────────────────────────────────────────────
 
 @app.get("/login", response_class=HTMLResponse)
@@ -801,9 +1088,35 @@ async def auth_login(request: Request, response: Response, body: dict = Body(...
         _login_failures_save()  # BA-1: persist so lockout survives restart
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
+    # TOTP second factor — only enforced when PORTAL_TOTP_SECRET is configured (improvement 3)
+    totp_secret = os.getenv("PORTAL_TOTP_SECRET", "")
+    if totp_secret and _PYOTP_AVAILABLE:
+        totp_code = str(body.get("totp_code", "")).strip()
+        if not totp_code:
+            _LOGIN_FAILURES[ip].append(now)
+            _login_failures_save()
+            _audit.log("login.totp_missing", ip=ip, username=username)
+            raise HTTPException(status_code=401, detail="TOTP code required")
+        try:
+            totp_valid = pyotp.TOTP(totp_secret).verify(totp_code, valid_window=1)
+        except Exception:
+            totp_valid = False
+        if not totp_valid:
+            _LOGIN_FAILURES[ip].append(now)
+            _login_failures_save()
+            _audit.log("login.totp_failed", ip=ip, username=username)
+            raise HTTPException(status_code=401, detail="Invalid TOTP code")
+
     # Success — clear failure counter, create session with role (CC-4)
     _LOGIN_FAILURES.pop(ip, None)
     _login_failures_save()  # BA-1: persist cleared state
+
+    # Session rotation — revoke all existing sessions for this user (improvement 1)
+    # Prevents session fixation attacks
+    for tok in list(_SESSIONS.keys()):
+        if _SESSIONS[tok].get("username") == username:
+            _SESSIONS.pop(tok, None)
+
     token = secrets.token_hex(32)
     registry = _load_user_registry()
     role = registry.get(username, {}).get("role", "analyst")
@@ -834,6 +1147,58 @@ async def auth_logout(request: Request, response: Response):
     _sessions_save()  # CC-6: persist session removal
     response.delete_cookie(_SESSION_COOKIE, path="/")
     return {"status": "ok"}
+
+
+# ── Admin: bcrypt password hashing (improvement 2) ───────────────────────────
+
+@app.post("/api/admin/hash-password")
+async def admin_hash_password(
+    body: dict = Body(...),
+    user: str = Depends(_get_session_user),
+):
+    """Generate a bcrypt hash for a plain-text password.
+    Requires admin role. Store the hash in PORTAL_USERS instead of plain text."""
+    registry = _load_user_registry()
+    role = registry.get(user, {}).get("role", "analyst")
+    if role != "admin":
+        _audit.log("admin.hash_password.denied", user=user, reason="not admin")
+        raise HTTPException(status_code=403, detail="Admin role required")
+    if not _BCRYPT_AVAILABLE:
+        raise HTTPException(status_code=503, detail="bcrypt not installed — add it to requirements.txt")
+    plain = str(body.get("password", ""))
+    if not plain:
+        raise HTTPException(status_code=400, detail="password is required")
+    hashed = _bcrypt.hashpw(plain.encode(), _bcrypt.gensalt()).decode()
+    _audit.log("admin.hash_password", user=user)
+    return {"hash": hashed}
+
+
+# ── Admin: TOTP setup (improvement 3) ────────────────────────────────────────
+
+@app.get("/api/admin/totp-setup")
+async def admin_totp_setup(user: str = Depends(_get_session_user)):
+    """Generate a new TOTP secret and provisioning URI.
+    Requires admin role. Copy the secret into PORTAL_TOTP_SECRET env var on Render."""
+    registry = _load_user_registry()
+    role = registry.get(user, {}).get("role", "analyst")
+    if role != "admin":
+        _audit.log("admin.totp_setup.denied", user=user, reason="not admin")
+        raise HTTPException(status_code=403, detail="Admin role required")
+    if not _PYOTP_AVAILABLE:
+        raise HTTPException(status_code=503, detail="pyotp not installed — add it to requirements.txt")
+    secret = pyotp.random_base32()
+    totp = pyotp.TOTP(secret)
+    uri = totp.provisioning_uri("govisk@execcom", issuer_name="Govisk ExecCom")
+    _audit.log("admin.totp_setup", user=user)
+    return {
+        "secret": secret,
+        "uri": uri,
+        "instructions": (
+            "1. Scan the URI with an authenticator app (e.g. Google Authenticator, Authy). "
+            "2. Set PORTAL_TOTP_SECRET=" + secret + " in Render dashboard. "
+            "3. All subsequent logins will require a TOTP code."
+        ),
+    }
 
 
 REPORT_CONFIG = {
@@ -2123,6 +2488,135 @@ async def save_profile(
         json.dump({**cleaned, "_saved": datetime.utcnow().isoformat()}, f, indent=2)
     _audit.log("profile.save", user=user, keys=list(cleaned.keys()))
     return {"status": "saved", "keys": list(cleaned.keys())}
+
+
+# ── Trends endpoint (improvement 5) ──────────────────────────────────────────
+
+@app.get("/api/trends")
+async def get_trends(user: str = Depends(_get_session_user)):
+    """Return change deltas between today's and yesterday's metric snapshot."""
+    snapshot_path = TMP_DIR / "daily_snapshot.json"
+    prev_path     = TMP_DIR / "daily_snapshot_prev.json"
+    if not snapshot_path.exists() or not prev_path.exists():
+        return {"available": False}
+    try:
+        with open(snapshot_path, encoding="utf-8") as f:
+            curr = json.load(f)
+        with open(prev_path, encoding="utf-8") as f:
+            prev = json.load(f)
+        region_deltas = {}
+        for slug in _CYBER_ALL_SLUGS:
+            c = curr.get("regions", {}).get(slug, {})
+            p = prev.get("regions", {}).get(slug, {})
+            region_deltas[slug] = {
+                "news_delta":        c.get("news_count", 0)        - p.get("news_count", 0),
+                "high_risk_delta":   c.get("high_risk_count", 0)   - p.get("high_risk_count", 0),
+                "enforcement_delta": c.get("enforcement_count", 0) - p.get("enforcement_count", 0),
+            }
+        return {
+            "date":                  curr.get("date"),
+            "prev_date":             prev.get("date"),
+            "fatf_blacklist_delta":  curr.get("fatf_blacklist_count", 0) - prev.get("fatf_blacklist_count", 0),
+            "fatf_greylist_delta":   curr.get("fatf_greylist_count",  0) - prev.get("fatf_greylist_count",  0),
+            "regions":               region_deltas,
+        }
+    except Exception as exc:
+        _log.warning(f"trends_read_failed: {exc}")
+        return {"available": False}
+
+
+# ── PDF export endpoint (improvement 6) ──────────────────────────────────────
+
+@app.get("/api/world-report/pdf")
+async def export_world_report_pdf(user: str = Depends(_get_session_user)):
+    """Generate and return a PDF of the world regulatory intelligence report."""
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from pdf_export import generate_world_report_pdf
+
+        # Build report data from live caches and FATF data
+        fatf_data = {}
+        fatf_path = TMP_DIR / "fatf_blacklist.json"
+        if fatf_path.exists():
+            with open(fatf_path, encoding="utf-8") as f:
+                fatf_data = json.load(f)
+
+        region_data = {}
+        _REGION_LABELS = {
+            "uk": "UK", "north-america": "North America", "latin-america": "Latin America",
+            "europe": "Europe", "asia-pacific": "Asia-Pacific", "africa": "Africa",
+        }
+        for slug in _CYBER_ALL_SLUGS:
+            world_items = _WORLD_LIVE_CACHE.get(slug, {}).get("items", [])
+            red_count   = sum(1 for i in world_items if i.get("severity") == "RED")
+            region_data[slug] = {
+                "label":             _REGION_LABELS.get(slug, slug),
+                "news_count":        len(world_items),
+                "high_risk_count":   red_count,
+                "enforcement_count": sum(1 for i in world_items if i.get("type") == "Enforcement"),
+                "items":             world_items[:5],
+            }
+
+        # Load daily briefing summary
+        briefing_data = {}
+        briefing_path = TMP_DIR / "daily_intelligence.json"
+        if briefing_path.exists():
+            with open(briefing_path, encoding="utf-8") as f:
+                briefing_data = json.load(f)
+
+        report_data = {
+            "date":    datetime.now().strftime("%Y-%m-%d"),
+            "fatf":    fatf_data,
+            "regions": region_data,
+            "briefing": briefing_data,
+        }
+
+        pdf_path = await asyncio.to_thread(generate_world_report_pdf, report_data, TMP_DIR)
+        date_str = datetime.now().strftime("%Y-%m-%d")
+        _audit.log("report.pdf_exported", user=user, date=date_str)
+        return FileResponse(
+            path=str(pdf_path),
+            media_type="application/pdf",
+            filename=f"Govisk_ExecCom_World_Report_{date_str}.pdf",
+        )
+    except ImportError:
+        raise HTTPException(status_code=503, detail="PDF export requires reportlab — check requirements.txt")
+    except Exception as exc:
+        _log.error(f"pdf_export_failed: {exc}", exc_info=True)
+        raise HTTPException(status_code=500, detail="PDF generation failed. Check server logs.")
+
+
+# ── Admin: manual email trigger (improvement 7) ───────────────────────────────
+
+@app.post("/api/admin/send-report-email")
+async def trigger_report_email(user: str = Depends(_get_session_user)):
+    """Manually trigger the daily intelligence report email. Requires admin role."""
+    registry = _load_user_registry()
+    role = registry.get(user, {}).get("role", "analyst")
+    if role != "admin":
+        _audit.log("admin.send_report_email.denied", user=user, reason="not admin")
+        raise HTTPException(status_code=403, detail="Admin role required")
+    _safe_task(_send_daily_email_report(), name="manual_email_report")
+    _audit.log("admin.send_report_email.triggered", user=user)
+    return {"status": "queued", "message": "Daily report email queued — check server logs for delivery status"}
+
+
+# ── Cron-triggered refresh (render.yaml cron job) ─────────────────────────────
+
+@app.post("/api/admin/cron-refresh")
+async def cron_refresh(request: Request):
+    """External cron trigger — validates Bearer token and runs the full daily refresh.
+    Designed for the Render.com cron job defined in render.yaml."""
+    cron_secret = os.getenv("CRON_SECRET", "")
+    if cron_secret:
+        auth_header = request.headers.get("Authorization", "")
+        provided = auth_header.removeprefix("Bearer ").strip()
+        if not secrets.compare_digest(provided.encode(), cron_secret.encode()):
+            _audit.log("cron_refresh.denied", ip=_get_client_ip(request), reason="invalid_secret")
+            raise HTTPException(status_code=401, detail="Invalid cron secret")
+    _safe_task(_daily_all_refresh(), name="cron_refresh")
+    _audit.log("cron_refresh.triggered", ip=_get_client_ip(request))
+    return {"status": "accepted", "message": "Full refresh started in background"}
 
 
 # SOC 2 CC7.2 — Mask internal error details from API consumers
