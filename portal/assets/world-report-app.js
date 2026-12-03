@@ -845,8 +845,12 @@ function _buildEnforcement(enf, cfg) {
 function _buildBriefing(briefing, cfg) {
   if (!briefing) {
     return `<div style="margin-bottom:20px">
-      <div style="font-size:0.75rem;font-weight:700;color:var(--text-1);margin-bottom:8px">Live Daily Intelligence</div>
-      <div class="wr-callout info">Run Update on the main portal to generate live daily intelligence. Click Portal in the navigation.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <div style="font-size:0.75rem;font-weight:700;color:var(--text-1)">Live Daily Intelligence</div>
+        <button id="wr-daily-run-btn" onclick="wrRunDailyUpdate(this)" style="font-size:0.65rem;font-weight:700;padding:4px 12px;border-radius:4px;background:var(--accent-dim,rgba(99,102,241,0.15));color:var(--accent,#6366f1);border:1px solid var(--accent,#6366f1);cursor:pointer;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em">&#x27F3; Run Update</button>
+      </div>
+      <div id="wr-daily-log" style="display:none;font-size:0.65rem;font-family:'IBM Plex Mono',monospace;color:var(--text-3);margin-bottom:8px;max-height:80px;overflow-y:auto;line-height:1.6"></div>
+      <div class="wr-callout info">No daily intelligence yet — click Run Update to fetch live regulatory signals across all regions.</div>
     </div>`;
   }
   const targetRegion = cfg.briefingRegion.toLowerCase();
@@ -856,8 +860,12 @@ function _buildBriefing(briefing, cfg) {
   });
   if (!topics.length) {
     return `<div style="margin-bottom:20px">
-      <div style="font-size:0.75rem;font-weight:700;color:var(--text-1);margin-bottom:8px">Live Daily Intelligence — ${_esc(cfg.name)}</div>
-      <div class="wr-callout info">No live intelligence yet for ${_esc(cfg.name)} — run a daily update to generate.</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <div style="font-size:0.75rem;font-weight:700;color:var(--text-1)">Live Daily Intelligence — ${_esc(cfg.name)}</div>
+        <button id="wr-daily-run-btn" onclick="wrRunDailyUpdate(this)" style="font-size:0.65rem;font-weight:700;padding:4px 12px;border-radius:4px;background:var(--accent-dim,rgba(99,102,241,0.15));color:var(--accent,#6366f1);border:1px solid var(--accent,#6366f1);cursor:pointer;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em">&#x27F3; Run Update</button>
+      </div>
+      <div id="wr-daily-log" style="display:none;font-size:0.65rem;font-family:'IBM Plex Mono',monospace;color:var(--text-3);margin-bottom:8px;max-height:80px;overflow-y:auto;line-height:1.6"></div>
+      <div class="wr-callout info">No live intelligence yet for ${_esc(cfg.name)} — click Run Update to generate.</div>
     </div>`;
   }
 
@@ -1111,6 +1119,62 @@ function _buildWordRegions() {
     html += '<hr class="section-rule"/>';
   });
   return html;
+}
+
+// ── Inline Daily Update ───────────────────────────────────────────────────────
+let _wrDailyRunning = false;
+async function wrRunDailyUpdate(btn) {
+  if (_wrDailyRunning) return;
+  _wrDailyRunning = true;
+  const logEl = document.getElementById('wr-daily-log');
+  if (btn) { btn.disabled = true; btn.textContent = 'Updating…'; }
+  if (logEl) { logEl.style.display = 'block'; logEl.innerHTML = ''; }
+
+  const _line = (type, msg) => {
+    if (!logEl) return;
+    const d = document.createElement('div');
+    d.style.color = type === 'error' ? 'var(--red,#ef4444)' : type === 'complete' ? 'var(--green,#22c55e)' : 'var(--text-3)';
+    d.textContent = msg;
+    logEl.appendChild(d);
+    logEl.scrollTop = logEl.scrollHeight;
+  };
+
+  try {
+    const res = await fetch('/api/daily-update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ no_scan: false }),
+    });
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        try {
+          const ev = JSON.parse(line.slice(6));
+          if (ev.type === 'log' || ev.type === 'progress') _line('log', ev.message);
+          if (ev.type === 'error') { _line('error', ev.message); _toast(ev.message, 'error'); }
+          if (ev.type === 'complete') {
+            _line('complete', 'Done — reloading intelligence…');
+            _toast('Daily intelligence updated', 'success');
+            setTimeout(() => window.location.reload(), 1500);
+          }
+        } catch {}
+      }
+    }
+  } catch (err) {
+    _line('error', 'Connection error: ' + err.message);
+    _toast('Daily update failed', 'error');
+  } finally {
+    _wrDailyRunning = false;
+    if (btn) { btn.disabled = false; btn.textContent = '⟳ Run Update'; }
+  }
 }
 
 // ── Toast ─────────────────────────────────────────────────────────────────────

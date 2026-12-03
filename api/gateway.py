@@ -1837,7 +1837,20 @@ async def run_daily_update(request: Request, user: str = Depends(_get_session_us
                 cwd=str(BASE_DIR),
                 env=env,
             )
-            stdout_bytes, stderr_bytes = await asyncio.wait_for(proc.communicate(), timeout=3600)
+            # Keepalive every 15s — Render proxy has a 30s idle timeout; daily update takes ~5 min.
+            communicate_task = asyncio.create_task(proc.communicate())
+            deadline = asyncio.get_event_loop().time() + 3600
+            while not communicate_task.done():
+                try:
+                    await asyncio.wait_for(asyncio.shield(communicate_task), timeout=15.0)
+                except asyncio.TimeoutError:
+                    if asyncio.get_event_loop().time() > deadline:
+                        proc.kill()
+                        communicate_task.cancel()
+                        yield f"data: {json.dumps({'type': 'error', 'message': 'Daily update timed out (1 hour). Check server logs.'})}\n\n"
+                        return
+                    yield ": keepalive\n\n"
+            stdout_bytes, stderr_bytes = communicate_task.result()
             for line in stdout_bytes.decode(errors="replace").splitlines():
                 if line.strip():
                     yield f"data: {json.dumps({'type': 'log', 'message': line.strip()})}\n\n"
@@ -1850,9 +1863,6 @@ async def run_daily_update(request: Request, user: str = Depends(_get_session_us
                     "Daily update failed. Check server logs.",
                 )
                 yield f"data: {json.dumps({'type': 'error', 'message': err_text})}\n\n"
-        except asyncio.TimeoutError:
-            proc.kill()
-            yield f"data: {json.dumps({'type': 'error', 'message': 'Daily update timed out (1 hour). Check server logs.'})}\n\n"
         except Exception:
             yield f"data: {json.dumps({'type': 'error', 'message': 'Daily update failed. Check server logs.'})}\n\n"
 
