@@ -1398,6 +1398,43 @@ async def _fetch_live_cyber_items(slug: str) -> list:
         return []
 
 
+@app.get("/api/cyber-ticker")
+async def get_cyber_ticker(user: str = Depends(_get_session_user)):
+    """Return compact cyber threat items across all regions for the live intel ticker.
+    Uses the daily-refreshed _CYBER_LIVE_CACHE (populated at 07:00 by scheduler).
+    Falls back to static cyber_reference data when cache is cold."""
+    _REGION_LABELS = {
+        "uk": "UK", "north-america": "North America", "latin-america": "Latin America",
+        "europe": "Europe", "asia-pacific": "Asia-Pacific", "africa": "Africa",
+    }
+    out = []
+    for slug in _CYBER_ALL_SLUGS:
+        cached = _CYBER_LIVE_CACHE.get(slug)
+        if cached and cached.get("items"):
+            items = cached["items"][:2]
+            source = "live"
+        else:
+            try:
+                from cyber_reference import CYBER_NEWS
+                items = (CYBER_NEWS.get(slug) or [])[:2]
+            except Exception:
+                items = []
+            source = "static"
+        region = _REGION_LABELS.get(slug, slug)
+        for item in items:
+            out.append({
+                "region": region,
+                "slug": slug,
+                "headline": item.get("headline", ""),
+                "type": item.get("type", "Threat"),
+                "severity": item.get("severity", "AMBER"),
+                "country": item.get("country", region),
+                "date": item.get("date", ""),
+                "source": source,
+            })
+    return {"items": out, "count": len(out), "regions": len(_CYBER_ALL_SLUGS)}
+
+
 @app.get("/api/cyber-live-news/{slug}")
 async def cyber_live_news(slug: str, user: str = Depends(_get_session_user)):
     """Fetch real-time worldwide cyber attack/hack news via Perplexity for a region."""

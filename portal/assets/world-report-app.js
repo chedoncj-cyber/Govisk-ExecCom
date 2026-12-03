@@ -156,6 +156,9 @@ function _init() {
   // Auto-generate on page load — feeds should be live without requiring a manual click
   setTimeout(() => generateReport(), 300);
 
+  // Load cyber ticker immediately on page open — independent of Generate
+  _loadCyberTicker();
+
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('.wr-filter-btn');
     if (!btn) return;
@@ -929,18 +932,65 @@ function _buildBriefing(briefing, cfg) {
 }
 
 // ── Update Ticker ─────────────────────────────────────────────────────────────
+let _cyberTickerItems = [];  // populated by _loadCyberTicker(), used by _updateTicker()
+
+async function _loadCyberTicker() {
+  try {
+    const r = await fetch('/api/cyber-ticker', { credentials: 'same-origin' });
+    if (r.status === 401) return;
+    if (!r.ok) return;
+    const data = await r.json();
+    _cyberTickerItems = data.items || [];
+    _renderCyberTickerItems();
+  } catch {}
+}
+
+function _renderCyberTickerItems() {
+  const tickerEl = document.getElementById('ticker-scroll');
+  if (!tickerEl || !_cyberTickerItems.length) return;
+  // Build cyber spans — prepend before existing static items
+  const SEV_CLS = { RED: 't-red', AMBER: 't-amber', GREEN: 't-teal' };
+  const cyberHtml = _cyberTickerItems.map(item => {
+    const cls = SEV_CLS[item.severity] || 't-amber';
+    const typeIcon = item.type === 'Ransomware' ? '🔒' : item.type === 'Data Breach' ? '💀' : item.type === 'APT' ? '🎯' : '🛡';
+    return `<span class="ticker-item ${cls}">${typeIcon} ${_esc(item.region)}: ${_esc(item.headline)}</span>`;
+  }).join('');
+  // Replace static placeholder content, preserve any report-generated items already there
+  const existing = tickerEl.innerHTML;
+  const hasReport = existing.includes('Generated');
+  if (hasReport) {
+    // Report already rendered — inject cyber items after first item
+    const parts = existing.split('</span>');
+    parts.splice(1, 0, cyberHtml);
+    tickerEl.innerHTML = parts.join('</span>');
+  } else {
+    tickerEl.innerHTML = cyberHtml + existing;
+  }
+}
+
 function _updateTicker(regions, regionData, enfData) {
   const tickerEl = document.getElementById('ticker-scroll');
   if (!tickerEl) return;
   const items = [];
+
+  // Cyber attack items (pre-fetched by _loadCyberTicker)
+  const SEV_CLS = { RED: 't-red', AMBER: 't-amber', GREEN: 't-teal' };
+  _cyberTickerItems.forEach(item => {
+    const cls = SEV_CLS[item.severity] || 't-amber';
+    const typeIcon = item.type === 'Ransomware' ? '🔒' : item.type === 'Data Breach' ? '💀' : item.type === 'APT' ? '🎯' : '🛡';
+    items.push(`<span class="ticker-item ${cls}">${typeIcon} ${_esc(item.region)}: ${_esc(item.headline)}</span>`);
+  });
+
+  // Regulatory risk + enforcement items from report data
   regions.forEach(r => {
     const cfg  = WR_REGIONS[r];
     const news = regionData[r]?.news || [];
     const high = news.filter(n => n.severity === 'RED').length;
     const enf  = enfData[r]?.cases || [];
     if (high > 0) items.push(`<span class="ticker-item t-red">🔴 ${cfg.name}: ${high} HIGH risk signal${high!==1?'s':''}</span>`);
-    if (enf.length > 0) items.push(`<span class="ticker-item t-amber">⚡ ${cfg.name}: ${enf.length} enforcement action${enf.length!==1?'s':''} — ${enf[0]?.firm || ''}</span>`);
+    if (enf.length > 0) items.push(`<span class="ticker-item t-amber">⚡ ${cfg.name}: ${enf.length} enforcement action${enf.length!==1?'s':''} — ${_esc(enf[0]?.firm || '')}</span>`);
   });
+
   items.push('<span class="ticker-item t-teal">🌐 Govisk ExecCom Region World Report — Generated ' +
     new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span>');
   tickerEl.innerHTML = items.join('');
