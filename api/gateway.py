@@ -865,10 +865,10 @@ async def _daily_all_refresh():
 
 
 # Schedule: (hour, minute, full_refresh)
-# 06:00 = full (FATF + world + cyber + briefing)
-# 12:00 = live feeds only (world + cyber)
-# 19:00 = live feeds only (world + cyber)
-_REFRESH_SCHEDULE = [(6, 0, True), (12, 0, False), (19, 0, False)]
+# 06:00 = full (FATF + world + cyber + report feeds + briefing)
+# 12:00 = full (FATF + world + cyber + report feeds + briefing)
+# 18:00 = full (FATF + world + cyber + report feeds + briefing)
+_REFRESH_SCHEDULE = [(6, 0, True), (12, 0, True), (18, 0, True)]
 
 
 async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
@@ -911,8 +911,8 @@ async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
 
 
 async def _daily_refresh_loop():
-    """Background loop: refresh live feeds at 06:00, 12:00, and 19:00 each day.
-    06:00 runs the full refresh; 12:00 and 19:00 run live news feeds only.
+    """Background loop: full refresh at 06:00, 12:00, and 18:00 each day.
+    All three runs refresh FATF + world + cyber + report feeds + daily briefing.
     Wraps each refresh in try/except with exponential backoff (SRE-3).
     """
     _BACKOFF = [60, 120, 300, 600]  # 1 min, 2 min, 5 min, 10 min
@@ -998,7 +998,7 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
         _safe_task(_daily_all_refresh(), name="missed_run_recovery")
 
     refresh_task = asyncio.create_task(_daily_refresh_loop())
-    _log.info("feed_refresh_loop_started schedule=06:00_full,12:00_live,19:00_live")
+    _log.info("feed_refresh_loop_started schedule=06:00_full,12:00_full,18:00_full")
     yield
     refresh_task.cancel()
     try:
@@ -2361,7 +2361,7 @@ async def refresh_status(user: str = Depends(_get_session_user)):
                 for rtype, entry in _REPORT_LIVE_CACHE.items()
             },
         },
-        "next_scheduled_refresh": "06:00_full,12:00_live,19:00_live",
+        "next_scheduled_refresh": "06:00_full,12:00_full,18:00_full",
     }
 
 

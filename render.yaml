@@ -45,7 +45,7 @@ services:
   - type: cron
     name: govisk-daily-refresh
     runtime: python
-    schedule: "0 6 * * *"
+    schedule: "0 6,12,18 * * *"
     buildCommand: pip install httpx python-dotenv
     startCommand: >
       python -c "
