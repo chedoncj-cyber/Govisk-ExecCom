@@ -26,6 +26,17 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 from dotenv import load_dotenv
 
+# ── Multi-provider routing layer (backward-compatible) ───────────────────────
+try:
+    import sys as _sys_tmp
+    import os as _os_tmp
+    _sys_tmp.path.insert(0, str(__import__("pathlib").Path(__file__).parent.parent / "tools"))
+    from provider_router import router as _provider_router
+    _MULTI_PROVIDER = True
+except ImportError:
+    _provider_router = None  # type: ignore[assignment]
+    _MULTI_PROVIDER = False
+
 # ── Optional security dependencies (backward-compatible) ─────────────────────
 try:
     import bcrypt as _bcrypt
@@ -1756,6 +1767,36 @@ async def _fetch_live_cyber_items(slug: str) -> list:
         items = await asyncio.to_thread(_call_perplexity)
         if not isinstance(items, list):
             items = []
+
+        # ── Multi-provider augmentation ───────────────────────────────────────
+        if _MULTI_PROVIDER and _provider_router is not None:
+            try:
+                extra = await _provider_router.search_all(combined_prompt, slug)
+                existing_keys = {
+                    item.get("headline", "")[:60].lower()
+                    for item in items
+                    if item.get("headline")
+                }
+                for ex in extra:
+                    if len(items) >= 20:
+                        break
+                    key = ex.get("headline", "")[:60].lower()
+                    if key and key not in existing_keys:
+                        items.append({
+                            "headline": ex.get("headline", ""),
+                            "detail":   ex.get("summary", ""),
+                            "severity": "AMBER",
+                            "date":     ex.get("date", ""),
+                            "regulator": ex.get("source", ""),
+                            "country":  slug,
+                            "type":     "Threat Alert",
+                            "tags":     [],
+                            "url":      ex.get("url", ""),
+                        })
+                        existing_keys.add(key)
+            except Exception as _mp_exc:
+                _log.warning(f"cyber_multi_provider_augment_failed slug={slug}: {_mp_exc}")
+
         _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}  # 25 hrs — refreshed daily at 07:00
         return items
     except Exception as e:
@@ -1897,6 +1938,38 @@ async def _fetch_live_world_items(slug: str) -> list:
         items = await asyncio.to_thread(_call_perplexity)
         if not isinstance(items, list):
             items = []
+
+        # ── Multi-provider augmentation ───────────────────────────────────────
+        if _MULTI_PROVIDER and _provider_router is not None:
+            try:
+                extra = await _provider_router.search_all(combined_prompt, slug)
+                # Build a set of existing headlines (first 60 chars) for dedup
+                existing_keys = {
+                    item.get("headline", "")[:60].lower()
+                    for item in items
+                    if item.get("headline")
+                }
+                for ex in extra:
+                    if len(items) >= 20:
+                        break
+                    key = ex.get("headline", "")[:60].lower()
+                    if key and key not in existing_keys:
+                        # Normalise extra results to world-news schema
+                        items.append({
+                            "headline": ex.get("headline", ""),
+                            "detail":   ex.get("summary", ""),
+                            "severity": "AMBER",
+                            "date":     ex.get("date", ""),
+                            "regulator": ex.get("source", ""),
+                            "country":  slug,
+                            "type":     "Update",
+                            "tags":     [],
+                            "url":      ex.get("url", ""),
+                        })
+                        existing_keys.add(key)
+            except Exception as _mp_exc:
+                _log.warning(f"world_multi_provider_augment_failed slug={slug}: {_mp_exc}")
+
         _WORLD_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
         # Persist to disk
         try:
@@ -2114,6 +2187,36 @@ async def _fetch_live_report_items(report_type: str) -> list:
         items = await asyncio.to_thread(_call_perplexity)
         if not isinstance(items, list):
             items = []
+
+        # ── Multi-provider augmentation ───────────────────────────────────────
+        if _MULTI_PROVIDER and _provider_router is not None:
+            try:
+                extra = await _provider_router.search_all(combined_prompt, "uk")
+                existing_keys = {
+                    item.get("headline", "")[:60].lower()
+                    for item in items
+                    if item.get("headline")
+                }
+                for ex in extra:
+                    if len(items) >= 20:
+                        break
+                    key = ex.get("headline", "")[:60].lower()
+                    if key and key not in existing_keys:
+                        items.append({
+                            "headline": ex.get("headline", ""),
+                            "detail":   ex.get("summary", ""),
+                            "severity": "AMBER",
+                            "date":     ex.get("date", ""),
+                            "regulator": ex.get("source", ""),
+                            "country":  "UK",
+                            "type":     "Update",
+                            "tags":     [],
+                            "url":      ex.get("url", ""),
+                        })
+                        existing_keys.add(key)
+            except Exception as _mp_exc:
+                _log.warning(f"report_multi_provider_augment_failed type={report_type}: {_mp_exc}")
+
         _REPORT_LIVE_CACHE[report_type] = {"expires": _time.time() + 90000, "items": items}
         return items
     except Exception as exc:
@@ -2599,6 +2702,33 @@ async def trigger_report_email(user: str = Depends(_get_session_user)):
     _safe_task(_send_daily_email_report(), name="manual_email_report")
     _audit.log("admin.send_report_email.triggered", user=user)
     return {"status": "queued", "message": "Daily report email queued — check server logs for delivery status"}
+
+
+# ── Admin: multi-provider routing status ─────────────────────────────────────
+
+@app.get("/api/admin/provider-status")
+async def provider_status(user: str = Depends(_get_session_user)):
+    """Returns which search and synthesis providers are active and their configured status."""
+    if _MULTI_PROVIDER and _provider_router is not None:
+        status = _provider_router.status()
+    else:
+        status = {
+            "search":    [],
+            "synthesis": [],
+            "region_synthesis_map": {},
+        }
+    return {
+        "multi_provider_enabled": _MULTI_PROVIDER,
+        "providers": status,
+        "env_keys_configured": {
+            "PERPLEXITY_API_KEY":  bool(os.getenv("PERPLEXITY_API_KEY")),
+            "TAVILY_API_KEY":      bool(os.getenv("TAVILY_API_KEY")),
+            "EXA_API_KEY":         bool(os.getenv("EXA_API_KEY")),
+            "GEMINI_API_KEY":      bool(os.getenv("GEMINI_API_KEY")),
+            "MISTRAL_API_KEY":     bool(os.getenv("MISTRAL_API_KEY")),
+            "ALEPH_ALPHA_API_KEY": bool(os.getenv("ALEPH_ALPHA_API_KEY")),
+        },
+    }
 
 
 # ── Cron-triggered refresh (render.yaml cron job) ─────────────────────────────

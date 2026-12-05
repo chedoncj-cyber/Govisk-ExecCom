@@ -41,6 +41,17 @@ services:
       # ── Cron refresh secret (cron job below) ─────────────────────────────
       - key: CRON_SECRET
         sync: false   # random secret shared between cron job and web service
+      # ── Multi-provider routing layer ─────────────────────────────────────
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: EXA_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: ALEPH_ALPHA_API_KEY
+        sync: false
 
   - type: cron
     name: govisk-daily-refresh
