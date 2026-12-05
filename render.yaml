@@ -50,7 +50,7 @@ services:
         sync: false
       - key: MISTRAL_API_KEY
         sync: false
-      - key: ALEPH_ALPHA_API_KEY
+      - key: COHERE_API_KEY
         sync: false
 
   - type: cron

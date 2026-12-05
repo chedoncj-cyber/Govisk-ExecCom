@@ -7,9 +7,9 @@ Search providers (find live news/regulatory content):
   - Exa         — EXA_API_KEY
 
 Synthesis providers (summarise search results into briefing text):
-  - Gemini      — GEMINI_API_KEY
-  - Mistral     — MISTRAL_API_KEY
-  - Aleph Alpha — ALEPH_ALPHA_API_KEY
+  - Gemini        — GEMINI_API_KEY        (Americas, APAC)
+  - Mistral Large — MISTRAL_API_KEY       (UK, Europe — EU-native)
+  - Cohere        — COHERE_API_KEY        (UK, Europe — Command R+)
 
 All API keys are read exclusively from environment variables — never hardcoded.
 
@@ -32,12 +32,12 @@ _TIMEOUT = httpx.Timeout(25.0)
 
 # ── Region → synthesis provider priority ─────────────────────────────────────
 REGION_SYNTHESIS_MAP: dict[str, list[str]] = {
-    "uk":            ["mistral", "aleph_alpha", "gemini"],
-    "europe":        ["aleph_alpha", "mistral", "gemini"],
-    "north-america": ["gemini", "mistral"],
-    "latin-america": ["gemini", "mistral"],
-    "asia-pacific":  ["gemini", "mistral"],
-    "africa":        ["gemini", "mistral"],
+    "uk":            ["mistral", "cohere", "gemini"],
+    "europe":        ["cohere", "mistral", "gemini"],
+    "north-america": ["gemini", "mistral", "cohere"],
+    "latin-america": ["gemini", "mistral", "cohere"],
+    "asia-pacific":  ["gemini", "cohere", "mistral"],
+    "africa":        ["gemini", "cohere", "mistral"],
 }
 
 
@@ -271,7 +271,7 @@ class GeminiSynthesisProvider(BaseSynthesisProvider):
 class MistralSynthesisProvider(BaseSynthesisProvider):
     """
     POST https://api.mistral.ai/v1/chat/completions
-    model: mistral-small-latest
+    model: mistral-large-latest
     Prompt emphasises EU/UK regulatory framing.
     """
     name = "mistral"
@@ -294,7 +294,7 @@ class MistralSynthesisProvider(BaseSynthesisProvider):
                         "Content-Type":  "application/json",
                     },
                     json={
-                        "model": "mistral-small-latest",
+                        "model": "mistral-large-latest",
                         "messages": [{"role": "user", "content": prompt}],
                         "max_tokens": 200,
                     },
@@ -314,44 +314,49 @@ class MistralSynthesisProvider(BaseSynthesisProvider):
             return ""
 
 
-class AlephAlphaSynthesisProvider(BaseSynthesisProvider):
+class CohereSynthesisProvider(BaseSynthesisProvider):
     """
-    POST https://api.aleph-alpha.com/complete
+    POST https://api.cohere.com/v2/chat
+    model: command-r-plus
     Headers: Authorization: Bearer {key}
-    Body: model=luminous-base, prompt, maximum_tokens=200
-    Uses raw httpx — no extra package needed.
+    Strong on UK/EU regulatory and compliance language.
     """
-    name = "aleph_alpha"
+    name = "cohere"
 
     def __init__(self, api_key: str) -> None:
         self._api_key = api_key
 
     async def synthesise(self, content: str, region: str, topic: str) -> str:
         prompt = (
-            f"Summarise these regulatory intelligence items for {region} in 2-3 sentences:\n{content}\n\nSummary:"
+            f"You are a financial regulatory intelligence analyst. "
+            f"Summarise the following regulatory intelligence items for {region} in 2-3 concise sentences, "
+            f"focusing on enforcement actions, compliance risks, and regulatory changes: {content}"
         )
         try:
             async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
                 resp = await client.post(
-                    "https://api.aleph-alpha.com/complete",
+                    "https://api.cohere.com/v2/chat",
                     headers={
                         "Authorization": f"Bearer {self._api_key}",
                         "Content-Type":  "application/json",
                     },
                     json={
-                        "model":          "luminous-base",
-                        "prompt":         prompt,
-                        "maximum_tokens": 200,
+                        "model": "command-r-plus",
+                        "messages": [{"role": "user", "content": prompt}],
                     },
                 )
                 resp.raise_for_status()
                 data = resp.json()
-                completions = data.get("completions", [])
-                text = completions[0].get("completion", "").strip() if completions else ""
-                log.info(f"aleph_alpha_synthesis region={region} chars={len(text)}")
+                text = (
+                    data.get("message", {})
+                    .get("content", [{}])[0]
+                    .get("text", "")
+                    .strip()
+                )
+                log.info(f"cohere_synthesis region={region} chars={len(text)}")
                 return text
         except Exception as exc:
-            log.warning(f"aleph_alpha_synthesis_failed region={region}: {exc}")
+            log.warning(f"cohere_synthesis_failed region={region}: {exc}")
             return ""
 
 
@@ -395,9 +400,9 @@ class ProviderRouter:
         if mistral_key:
             self._synthesis_providers["mistral"] = MistralSynthesisProvider(mistral_key)
 
-        aleph_key = os.getenv("ALEPH_ALPHA_API_KEY", "")
-        if aleph_key:
-            self._synthesis_providers["aleph_alpha"] = AlephAlphaSynthesisProvider(aleph_key)
+        cohere_key = os.getenv("COHERE_API_KEY", "")
+        if cohere_key:
+            self._synthesis_providers["cohere"] = CohereSynthesisProvider(cohere_key)
 
         log.info(
             f"provider_router_init "

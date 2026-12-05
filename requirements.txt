@@ -31,3 +31,4 @@ tavily-python
 exa-py
 google-generativeai
 mistralai
+cohere
