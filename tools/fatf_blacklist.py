@@ -19,8 +19,10 @@ else:
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 BASE_DIR = Path(__file__).parent.parent
-TMP_DIR  = BASE_DIR / ".tmp"
-TMP_DIR.mkdir(exist_ok=True)
+# Mirror gateway.py: use Render persistent disk if available
+_DATA_DIR = Path("/data")
+TMP_DIR   = (_DATA_DIR / ".tmp") if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
+TMP_DIR.mkdir(parents=True, exist_ok=True)
 
 FATF_URL = "https://www.fatf-gafi.org/en/topics/high-risk-and-other-monitored-jurisdictions.html"
 

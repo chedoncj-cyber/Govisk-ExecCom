@@ -811,8 +811,8 @@ async def _save_daily_snapshot():
         if fatf_path.exists():
             with open(fatf_path, encoding="utf-8") as f:
                 fatf_data = json.load(f)
-            fatf_blacklist_count = len(fatf_data.get("blacklist", []))
-            fatf_greylist_count = len(fatf_data.get("greylist", []))
+            fatf_blacklist_count = len(fatf_data.get("black_list", []))
+            fatf_greylist_count = len(fatf_data.get("grey_list", []))
 
         # Collect region metrics from live caches
         regions = {}
@@ -2239,16 +2239,16 @@ async def get_fatf_blacklist(user: str = Depends(_get_session_user)):
     """Return cached FATF blacklist / grey list data (last run of fatf_blacklist.py)."""
     path = TMP_DIR / "fatf_blacklist.json"
     if not path.exists():
-        # Generate on first request using the baseline in the tool
+        # Generate on first request — run script asynchronously (non-blocking)
         try:
-            import subprocess
             script_path = TOOLS_DIR / "fatf_blacklist.py"
-            subprocess.run(
-                [sys.executable, str(script_path)],
+            proc = await asyncio.create_subprocess_exec(
+                sys.executable, str(script_path),
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
                 cwd=str(BASE_DIR),
-                timeout=30,
-                capture_output=True,
             )
+            await asyncio.wait_for(proc.communicate(), timeout=60)
         except Exception:
             pass
     if path.exists():
