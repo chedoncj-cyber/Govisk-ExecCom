@@ -2726,7 +2726,7 @@ async def provider_status(user: str = Depends(_get_session_user)):
             "EXA_API_KEY":         bool(os.getenv("EXA_API_KEY")),
             "GEMINI_API_KEY":      bool(os.getenv("GEMINI_API_KEY")),
             "MISTRAL_API_KEY":     bool(os.getenv("MISTRAL_API_KEY")),
-            "ALEPH_ALPHA_API_KEY": bool(os.getenv("ALEPH_ALPHA_API_KEY")),
+            "COHERE_API_KEY":      bool(os.getenv("COHERE_API_KEY")),
         },
     }
 
