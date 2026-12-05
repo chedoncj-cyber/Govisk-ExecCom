@@ -2495,7 +2495,11 @@ async def build_corpus(
     Returns immediately; build runs asynchronously.
     """
     _audit.log("corpus_build_trigger", source=source, user=user)
-    valid = {"all", "fca", "eu", "global", "apac", "americas", "africa"}
+    valid = {
+        "all", "fca", "eu", "global", "apac", "americas", "africa",
+        "seed", "seed2", "seed-eu", "seed-apac", "seed-americas",
+        "seed-africa", "seed-middle-east", "seed-regional-all",
+    }
     if source not in valid:
         raise HTTPException(status_code=400, detail=f"source must be one of {sorted(valid)}")
 
@@ -2747,6 +2751,47 @@ async def cron_refresh(request: Request):
     _safe_task(_daily_all_refresh(), name="cron_refresh")
     _audit.log("cron_refresh.triggered", ip=_get_client_ip(request))
     return {"status": "accepted", "message": "Full refresh started in background"}
+
+
+@app.post("/api/admin/cron-corpus-seed")
+async def cron_corpus_seed(request: Request, source: str = "seed-regional-all"):
+    """External cron trigger — seed regional handbook corpus.
+    Validates CRON_SECRET Bearer token then runs corpus_builder.py --source <source> in background.
+    Safe sources: seed-eu, seed-apac, seed-americas, seed-africa, seed-middle-east, seed-regional-all."""
+    cron_secret = os.getenv("CRON_SECRET", "")
+    if cron_secret:
+        auth_header = request.headers.get("Authorization", "")
+        provided = auth_header.removeprefix("Bearer ").strip()
+        if not secrets.compare_digest(provided.encode(), cron_secret.encode()):
+            _audit.log("cron_corpus_seed.denied", ip=_get_client_ip(request), reason="invalid_secret")
+            raise HTTPException(status_code=401, detail="Invalid cron secret")
+
+    valid_seed_sources = {
+        "seed", "seed2", "seed-eu", "seed-apac", "seed-americas",
+        "seed-africa", "seed-middle-east", "seed-regional-all",
+    }
+    if source not in valid_seed_sources:
+        raise HTTPException(status_code=400, detail=f"source must be one of {sorted(valid_seed_sources)}")
+
+    tools_dir = Path(__file__).parent.parent / "tools"
+    cmd = [sys.executable, str(tools_dir / "corpus_builder.py"), "--source", source, "--index"]
+
+    async def _run():
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                *cmd,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+                cwd=str(Path(__file__).parent.parent),
+            )
+            _, _ = await asyncio.wait_for(proc.communicate(), timeout=7200)
+        except Exception as exc:
+            _gw_log.error("cron_corpus_seed_error", extra={"error": str(exc)})
+
+    _safe_task(_run(), name="cron_corpus_seed")
+    _audit.log("cron_corpus_seed.triggered", source=source, ip=_get_client_ip(request))
+    return {"status": "accepted", "source": source, "message": f"Corpus seeding started for {source}"}
+
 
 
 # SOC 2 CC7.2 — Mask internal error details from API consumers

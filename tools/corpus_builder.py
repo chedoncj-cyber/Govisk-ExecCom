@@ -3,15 +3,21 @@ Govisk Corpus Builder
 CLI orchestrator that runs all regulatory scrapers and indexes chunks into Qdrant.
 
 Usage:
-    python tools/corpus_builder.py --all                   # run all scrapers
-    python tools/corpus_builder.py --source fca            # UK FCA only
-    python tools/corpus_builder.py --source eu             # EU regulators only
-    python tools/corpus_builder.py --source global         # FATF, BIS, IOSCO, FSB
-    python tools/corpus_builder.py --source apac           # MAS, HKMA, ASIC, RBI
-    python tools/corpus_builder.py --source americas       # SEC, CFTC, FINRA
-    python tools/corpus_builder.py --source africa         # CBN, SARB, GAFILAT
-    python tools/corpus_builder.py --status                # show corpus stats
-    python tools/corpus_builder.py --reindex               # re-embed and re-index existing chunks
+    python tools/corpus_builder.py --all                      # run all scrapers
+    python tools/corpus_builder.py --source fca               # UK FCA only
+    python tools/corpus_builder.py --source eu                # EU regulators only
+    python tools/corpus_builder.py --source global            # FATF, BIS, IOSCO, FSB
+    python tools/corpus_builder.py --source apac              # MAS, HKMA, ASIC, RBI
+    python tools/corpus_builder.py --source americas          # SEC, CFTC, FINRA
+    python tools/corpus_builder.py --source africa            # CBN, SARB, GAFILAT
+    python tools/corpus_builder.py --source seed-eu           # EU handbook AI seed (MiFID/DORA/AMLD6)
+    python tools/corpus_builder.py --source seed-apac         # APAC handbook AI seed (MAS/HKMA/ASIC/RBI)
+    python tools/corpus_builder.py --source seed-americas     # Americas handbook AI seed (SEC/CFTC/FinCEN)
+    python tools/corpus_builder.py --source seed-africa       # Africa handbook AI seed (CBN/SARB/FSCA)
+    python tools/corpus_builder.py --source seed-middle-east  # MENA handbook AI seed (DFSA/ADGM/SAMA)
+    python tools/corpus_builder.py --source seed-regional-all # All regional handbook AI seeds
+    python tools/corpus_builder.py --status                   # show corpus stats
+    python tools/corpus_builder.py --reindex                  # re-embed and re-index existing chunks
 """
 
 import argparse
@@ -30,20 +36,36 @@ from corpus.apac_scraper import APACScraper
 from corpus.americas_scraper import AmericasScraper
 from corpus.africa_scraper import AfricaLatAmScraper
 from corpus.perplexity_seeder import PerplexityCorpusSeeder, GlobalPerplexitySeeder, Round2Seeder
+from corpus.regional_handbook_seeder import (
+    EUHandbookSeeder,
+    APACHandbookSeeder,
+    AmericasHandbookSeeder,
+    AfricaHandbookSeeder,
+    MiddleEastHandbookSeeder,
+)
 
 
 SCRAPERS = {
     # 'seed' uses AI connector to generate corpus from specific rule queries
     # This is the primary source for JS-rendered sites (FCA Handbook, FATF)
-    "seed":     [PerplexityCorpusSeeder, GlobalPerplexitySeeder],
+    "seed":               [PerplexityCorpusSeeder, GlobalPerplexitySeeder],
     # 'seed2' adds GRC, country risk, Africa/APAC/Americas specifics, global standards
-    "seed2":    [Round2Seeder],
-    "fca":      [FCAHandbookScraper, FCAFinalNoticesScraper],
-    "eu":       [EUScraper],
-    "global":   [GlobalScraper],
-    "apac":     [APACScraper],
-    "americas": [AmericasScraper],
-    "africa":   [AfricaLatAmScraper],
+    "seed2":              [Round2Seeder],
+    # Regional handbook seeders — AI-sourced authoritative handbook text per region
+    "seed-eu":            [EUHandbookSeeder],
+    "seed-apac":          [APACHandbookSeeder],
+    "seed-americas":      [AmericasHandbookSeeder],
+    "seed-africa":        [AfricaHandbookSeeder],
+    "seed-middle-east":   [MiddleEastHandbookSeeder],
+    "seed-regional-all":  [EUHandbookSeeder, APACHandbookSeeder, AmericasHandbookSeeder,
+                           AfricaHandbookSeeder, MiddleEastHandbookSeeder],
+    # Web scrapers — live regulatory data from public sources
+    "fca":                [FCAHandbookScraper, FCAFinalNoticesScraper],
+    "eu":                 [EUScraper],
+    "global":             [GlobalScraper],
+    "apac":               [APACScraper],
+    "americas":           [AmericasScraper],
+    "africa":             [AfricaLatAmScraper],
 }
 
 
@@ -101,7 +123,7 @@ async def main():
     parser = argparse.ArgumentParser(description="Govisk Corpus Builder")
     parser.add_argument("--all", action="store_true", help="Run all scrapers")
     parser.add_argument("--source", choices=list(SCRAPERS.keys()),
-                        help="Run one source. Use 'seed' for Perplexity-powered FCA+FATF rules (recommended first run)")
+                        help="Run one source. 'seed' for FCA+FATF, 'seed-regional-all' for all regional handbooks")
     parser.add_argument("--index", action="store_true", help="Embed and index to Qdrant after scraping")
     parser.add_argument("--reindex", action="store_true", help="Re-index all existing chunks to Qdrant")
     parser.add_argument("--status", action="store_true", help="Show corpus statistics")

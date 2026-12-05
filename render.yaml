@@ -75,3 +75,27 @@ services:
         value: "https://govisk-execcom-portal.onrender.com"
       - key: CRON_SECRET
         sync: false   # must match CRON_SECRET in the web service
+
+  - type: cron
+    name: govisk-corpus-weekly-seed
+    runtime: python
+    # Every Sunday at 02:00 UTC — seed all regional handbooks into the data layer
+    schedule: "0 2 * * 0"
+    buildCommand: pip install httpx python-dotenv
+    startCommand: >
+      python -c "
+      import httpx, os;
+      from dotenv import load_dotenv;
+      load_dotenv();
+      r = httpx.post(
+        os.environ['PORTAL_URL'] + '/api/admin/cron-corpus-seed?source=seed-regional-all',
+        headers={'Authorization': 'Bearer ' + os.environ.get('CRON_SECRET', '')},
+        timeout=30
+      );
+      print('corpus-seed', r.status_code, r.text[:200])
+      "
+    envVars:
+      - key: PORTAL_URL
+        value: "https://govisk-execcom-portal.onrender.com"
+      - key: CRON_SECRET
+        sync: false
