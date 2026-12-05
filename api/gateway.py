@@ -1805,10 +1805,15 @@ async def _fetch_live_cyber_items(slug: str) -> list:
 
 
 @app.get("/api/cyber-ticker")
-async def get_cyber_ticker(user: str = Depends(_get_session_user)):
+async def get_cyber_ticker(
+    user: str = Depends(_get_session_user),
+    limit: int = 2,
+):
     """Return compact cyber threat items across all regions for the live intel ticker.
     Uses the daily-refreshed _CYBER_LIVE_CACHE (populated at 07:00 by scheduler).
-    Falls back to static cyber_reference data when cache is cold."""
+    Falls back to static cyber_reference data when cache is cold.
+    limit: items per region (default 2, max 10). Total = limit * number of regions."""
+    per_region = max(1, min(limit, 10))
     _REGION_LABELS = {
         "uk": "UK", "north-america": "North America", "latin-america": "Latin America",
         "europe": "Europe", "asia-pacific": "Asia-Pacific", "africa": "Africa",
@@ -1817,12 +1822,12 @@ async def get_cyber_ticker(user: str = Depends(_get_session_user)):
     for slug in _CYBER_ALL_SLUGS:
         cached = _CYBER_LIVE_CACHE.get(slug)
         if cached and cached.get("items"):
-            items = cached["items"][:2]
+            items = cached["items"][:per_region]
             source = "live"
         else:
             try:
                 from cyber_reference import CYBER_NEWS
-                items = (CYBER_NEWS.get(slug) or [])[:2]
+                items = (CYBER_NEWS.get(slug) or [])[:per_region]
             except Exception:
                 items = []
             source = "static"
