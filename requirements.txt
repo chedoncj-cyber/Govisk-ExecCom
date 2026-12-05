@@ -28,7 +28,6 @@ torch
 
 # ── Multi-provider routing layer ──────────────────────────────────────────────
 tavily-python
-exa-py
 google-generativeai
 mistralai
 cohere

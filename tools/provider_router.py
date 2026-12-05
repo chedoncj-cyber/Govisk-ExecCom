@@ -4,7 +4,7 @@ Multi-provider search and synthesis routing layer for Govisk ExecCom.
 Search providers (find live news/regulatory content):
   - Perplexity  — PERPLEXITY_API_KEY
   - Tavily      — TAVILY_API_KEY
-  - Exa         — EXA_API_KEY
+  - Brave       — BRAVE_API_KEY          (independent index, no Google/Bing dependency)
 
 Synthesis providers (summarise search results into briefing text):
   - Gemini        — GEMINI_API_KEY        (Americas, APAC)
@@ -130,6 +130,52 @@ class PerplexitySearchProvider(BaseSearchProvider):
             return []
 
 
+class BraveSearchProvider(BaseSearchProvider):
+    """
+    GET https://api.search.brave.com/res/v1/web/search
+    Header: X-Subscription-Token — independent index, no Google/Bing dependency.
+    freshness=pw returns results from the past week (ideal for regulatory news).
+    """
+    name = "brave"
+
+    def __init__(self, api_key: str) -> None:
+        self._api_key = api_key
+
+    async def search(self, query: str, region: str) -> list[dict]:
+        try:
+            async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
+                resp = await client.get(
+                    "https://api.search.brave.com/res/v1/web/search",
+                    headers={
+                        "X-Subscription-Token": self._api_key,
+                        "Accept":               "application/json",
+                        "Accept-Encoding":      "gzip",
+                    },
+                    params={
+                        "q":         query,
+                        "count":     10,
+                        "freshness": "pw",   # past week
+                    },
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                raw_results = data.get("web", {}).get("results", [])
+                result = []
+                for item in raw_results:
+                    result.append({
+                        "headline": str(item.get("title", "")),
+                        "summary":  str(item.get("description", ""))[:300],
+                        "url":      str(item.get("url", "")),
+                        "date":     str(item.get("page_age", "")),
+                        "source":   "Brave Search",
+                    })
+                log.info(f"brave_search region={region} results={len(result)}")
+                return result
+        except Exception as exc:
+            log.warning(f"brave_search_failed region={region}: {exc}")
+            return []
+
+
 class TavilySearchProvider(BaseSearchProvider):
     """
     POST https://api.tavily.com/search
@@ -173,56 +219,6 @@ class TavilySearchProvider(BaseSearchProvider):
             log.warning(f"tavily_search_failed region={region}: {exc}")
             return []
 
-
-class ExaSearchProvider(BaseSearchProvider):
-    """
-    POST https://api.exa.ai/search
-    Headers: x-api-key
-    Body: query, numResults=8, type=neural, contents.text=True
-    """
-    name = "exa"
-
-    def __init__(self, api_key: str) -> None:
-        self._api_key = api_key
-
-    async def search(self, query: str, region: str) -> list[dict]:
-        try:
-            async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
-                resp = await client.post(
-                    "https://api.exa.ai/search",
-                    headers={
-                        "x-api-key":    self._api_key,
-                        "Content-Type": "application/json",
-                    },
-                    json={
-                        "query":      query,
-                        "numResults": 8,
-                        "type":       "neural",
-                        "contents":   {"text": True},
-                    },
-                )
-                resp.raise_for_status()
-                data = resp.json()
-                raw_results = data.get("results", [])
-                result = []
-                for item in raw_results:
-                    text = item.get("text") or ""
-                    if isinstance(text, dict):
-                        text = text.get("text", "")
-                    result.append({
-                        "headline": str(item.get("title", "")),
-                        "summary":  str(text)[:300],
-                        "url":      str(item.get("url", "")),
-                        "date":     str(item.get("publishedDate", "")),
-                        "source":   "Exa",
-                    })
-                log.info(
-                    f"exa_search region={region} results={len(result)}"
-                )
-                return result
-        except Exception as exc:
-            log.warning(f"exa_search_failed region={region}: {exc}")
-            return []
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -387,9 +383,9 @@ class ProviderRouter:
         if tavily_key:
             self._search_providers.append(TavilySearchProvider(tavily_key))
 
-        exa_key = os.getenv("EXA_API_KEY", "")
-        if exa_key:
-            self._search_providers.append(ExaSearchProvider(exa_key))
+        brave_key = os.getenv("BRAVE_API_KEY", "")
+        if brave_key:
+            self._search_providers.append(BraveSearchProvider(brave_key))
 
         # ── Synthesis providers ───────────────────────────────────────────────
         gemini_key = os.getenv("GEMINI_API_KEY", "")

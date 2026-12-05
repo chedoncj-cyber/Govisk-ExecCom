@@ -2723,7 +2723,7 @@ async def provider_status(user: str = Depends(_get_session_user)):
         "env_keys_configured": {
             "PERPLEXITY_API_KEY":  bool(os.getenv("PERPLEXITY_API_KEY")),
             "TAVILY_API_KEY":      bool(os.getenv("TAVILY_API_KEY")),
-            "EXA_API_KEY":         bool(os.getenv("EXA_API_KEY")),
+            "BRAVE_API_KEY":       bool(os.getenv("BRAVE_API_KEY")),
             "GEMINI_API_KEY":      bool(os.getenv("GEMINI_API_KEY")),
             "MISTRAL_API_KEY":     bool(os.getenv("MISTRAL_API_KEY")),
             "COHERE_API_KEY":      bool(os.getenv("COHERE_API_KEY")),

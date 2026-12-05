@@ -44,7 +44,7 @@ services:
       # ── Multi-provider routing layer ─────────────────────────────────────
       - key: TAVILY_API_KEY
         sync: false
-      - key: EXA_API_KEY
+      - key: BRAVE_API_KEY
         sync: false
       - key: GEMINI_API_KEY
         sync: false
