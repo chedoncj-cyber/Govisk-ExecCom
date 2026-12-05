@@ -530,6 +530,7 @@ TOOLS_DIR = BASE_DIR / "tools"
 _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
 _CYBER_ALL_SLUGS = ["uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"]
 _REPORT_LIVE_CACHE_PATH = TMP_DIR / "report_live_cache.json"
+_ENFORCEMENT_LIVE_CACHE_PATH = TMP_DIR / "enforcement_live_cache.json"
 
 
 def _load_cyber_cache_from_disk():
@@ -596,6 +597,37 @@ def _save_report_cache_to_disk():
         _log.warning(f"report_cache_disk_save_failed: {exc}")
 
 
+def _load_enforcement_cache_from_disk():
+    """Restore enforcement cache from disk on startup."""
+    if not _ENFORCEMENT_LIVE_CACHE_PATH.exists():
+        return
+    try:
+        with open(_ENFORCEMENT_LIVE_CACHE_PATH, encoding="utf-8") as f:
+            saved = json.load(f)
+        for slug, entry in saved.items():
+            saved_at = datetime.fromisoformat(entry["saved_at"])
+            expires  = saved_at.timestamp() + 90000
+            if expires > time.time():
+                _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": expires, "items": entry["items"]}
+        _log.info("enforcement_cache_loaded_from_disk", extra={"slugs": list(_ENFORCEMENT_LIVE_CACHE.keys())})
+    except Exception as exc:
+        _log.warning(f"enforcement_cache_disk_load_failed: {exc}")
+
+
+def _save_enforcement_cache_to_disk():
+    """Persist enforcement cache to disk."""
+    try:
+        payload = {
+            slug: {"saved_at": datetime.now().isoformat(), "items": entry["items"]}
+            for slug, entry in _ENFORCEMENT_LIVE_CACHE.items()
+        }
+        with open(_ENFORCEMENT_LIVE_CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        _log.info("enforcement_cache_saved_to_disk")
+    except Exception as exc:
+        _log.warning(f"enforcement_cache_disk_save_failed: {exc}")
+
+
 async def _cyber_daily_refresh():
     """Pre-warm cyber live news cache for all regions — called by master 07:00 refresh."""
     _log.info("cyber_daily_refresh_start")
@@ -609,6 +641,21 @@ async def _cyber_daily_refresh():
             _log.warning(f"cyber_daily_refresh_failed slug={slug}: {exc}")
     _save_cyber_cache_to_disk()
     _log.info("cyber_daily_refresh_complete")
+
+
+async def _enforcement_daily_refresh():
+    """Pre-warm enforcement live cache for all regions — called by master daily refresh."""
+    _log.info("enforcement_daily_refresh_start")
+    for slug in _CYBER_ALL_SLUGS:
+        _ENFORCEMENT_LIVE_CACHE.pop(slug, None)
+    for slug in _CYBER_ALL_SLUGS:
+        try:
+            await _fetch_live_enforcement_items(slug)
+            _log.info(f"enforcement_daily_refresh_ok slug={slug}")
+        except Exception as exc:
+            _log.warning(f"enforcement_daily_refresh_failed slug={slug}: {exc}")
+    _save_enforcement_cache_to_disk()
+    _log.info("enforcement_daily_refresh_complete")
 
 
 async def _fatf_daily_refresh():
@@ -863,6 +910,8 @@ async def _daily_all_refresh():
     await _world_daily_refresh()
     # 3. Cyber live hack news — 6 sequential Perplexity calls
     await _cyber_daily_refresh()
+    # 3b. Regional enforcement actions — 6 sequential Perplexity calls
+    await _enforcement_daily_refresh()
     # 4. All 28 report-type feeds — sequential Perplexity calls
     await _report_feeds_daily_refresh()
     # 5. Daily regulatory briefing — 26+ parallel Perplexity calls
@@ -990,6 +1039,7 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
     _load_report_cache_from_disk()
+    _load_enforcement_cache_from_disk()
 
     # GDPR retention enforcement on startup — purge report drafts older than 90 days (CC-3)
     try:
@@ -1603,22 +1653,48 @@ async def get_rule(rule_ref: str, user: str = Depends(_get_session_user)):
 
 
 @app.get("/api/enforcement")
-async def get_all_enforcement(user: str = Depends(_get_session_user)):
-    """Return all enforcement cases deduped and flattened for the portal panel."""
-    try:
-        from fca_reference import ENFORCEMENT_CASES
-        seen = set()
-        result = []
-        for cases in ENFORCEMENT_CASES.values():
-            for c in cases:
-                key = (c["firm"], c["year"])
-                if key not in seen:
-                    seen.add(key)
-                    result.append(c)
-        result.sort(key=lambda x: x["year"], reverse=True)
-        return result
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+async def get_all_enforcement(
+    user: str = Depends(_get_session_user),
+    region: str = "",
+):
+    """Return enforcement cases for all regions (or a specific region).
+    Uses live cache refreshed daily; falls back to REGIONAL_ENFORCEMENT static data.
+    Optional ?region= filter: uk | north-america | latin-america | europe | asia-pacific | africa"""
+    slugs = [region] if region in _CYBER_ALL_SLUGS else _CYBER_ALL_SLUGS
+    seen_keys: set = set()
+    result = []
+
+    for slug in slugs:
+        cached = _ENFORCEMENT_LIVE_CACHE.get(slug)
+        if cached and cached.get("items"):
+            items = cached["items"]
+            src = "live"
+        else:
+            try:
+                sys.path.insert(0, str(TOOLS_DIR))
+                from regional_reference import REGIONAL_ENFORCEMENT
+                static_cases = REGIONAL_ENFORCEMENT.get(slug, {}).get("cases", [])
+                items = [{**c, "region": slug, "source": "static"} for c in static_cases]
+            except Exception:
+                items = []
+            src = "static"
+
+        for item in items:
+            key = (item.get("firm", ""), item.get("date", ""))
+            if key not in seen_keys:
+                seen_keys.add(key)
+                result.append({**item, "region": slug, "data_source": src})
+
+    result.sort(key=lambda x: x.get("date", ""), reverse=True)
+    return {"items": result, "count": len(result), "source": "live" if any(_ENFORCEMENT_LIVE_CACHE) else "static"}
+
+
+@app.post("/api/enforcement/refresh")
+async def refresh_enforcement(user: str = Depends(_get_session_user)):
+    """Trigger a background re-fetch of enforcement data for all regions."""
+    _audit.log("enforcement_refresh_triggered", user=user)
+    _safe_task(_enforcement_daily_refresh(), name="enforcement_refresh")
+    return {"status": "refreshing", "message": "Enforcement data refresh started for all regions"}
 
 
 @app.get("/blacklist", response_class=HTMLResponse)
@@ -1684,7 +1760,132 @@ async def cyber_updates(slug: str, user: str = Depends(_get_session_user)):
 
 
 # ── Live cyber news via Perplexity ────────────────────────────────────────────
-_CYBER_LIVE_CACHE: dict = {}  # slug → {expires: float, items: list}
+_CYBER_LIVE_CACHE: dict = {}        # slug → {expires: float, items: list}
+_ENFORCEMENT_LIVE_CACHE: dict = {}  # slug → {expires: float, items: list}
+
+# ── Enforcement live-search queries (one per region) ─────────────────────────
+_ENFORCEMENT_REGION_QUERIES = {
+    "uk": [
+        "FCA PRA enforcement actions fines penalties UK banks financial firms 2025 2026 final notice site:fca.org.uk OR site:ft.com OR site:reuters.com OR site:bloomberg.com OR site:bbc.co.uk",
+        "FCA final notice fine penalty enforcement UK financial institution 2026 Sky BBC Reuters FT Bloomberg Guardian",
+    ],
+    "north-america": [
+        "SEC CFTC OCC Fed CFPB FinCEN DOJ enforcement fines penalties US Canada banks financial firms 2025 2026 consent order site:sec.gov OR site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:cnbc.com",
+        "US bank regulatory enforcement fine penalty settlement 2026 CNN Bloomberg Reuters WSJ CNBC Fox Business",
+    ],
+    "latin-america": [
+        "BCB BACEN CVM CNBV SFC CMF BCRA enforcement fines penalties banks Latin America Brazil Mexico Colombia 2025 2026 site:reuters.com OR site:bloomberg.com OR site:ft.com",
+        "Latin America financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg BBC CNN FT",
+    ],
+    "europe": [
+        "EBA ESMA ECB BaFin AMF DNB CONSOB enforcement fines penalties EU banks financial firms 2025 2026 site:reuters.com OR site:ft.com OR site:bloomberg.com OR site:euronews.com",
+        "EU European bank regulator enforcement fine penalty action 2026 Reuters FT Bloomberg Euronews DW BBC Sky",
+    ],
+    "asia-pacific": [
+        "MAS ASIC APRA HKMA SFC FSA RBI SEBI JFSA enforcement fines penalties Asia Pacific banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:scmp.com OR site:nikkei.com",
+        "Asia Pacific financial regulator enforcement fine penalty action 2026 Reuters Bloomberg CNBC SCMP Nikkei FT BBC",
+    ],
+    "africa": [
+        "FSCA CBN CMA SARB CBK enforcement fines penalties Africa banks financial firms 2025 2026 site:reuters.com OR site:bloomberg.com OR site:bbc.com OR site:aljazeera.com",
+        "Africa financial regulator enforcement fine penalty action 2026 Reuters Bloomberg BBC Al Jazeera DW FT",
+    ],
+}
+
+_ENFORCEMENT_LIVE_SYSTEM = (
+    "You are a global financial regulatory enforcement intelligence analyst. "
+    "Search real news from Reuters, Bloomberg, FT, BBC News, Sky News, CNN, CNBC, WSJ, AP, "
+    "Al Jazeera, DW, Euronews, Nikkei, SCMP, and official regulator websites. "
+    "Return ONLY a JSON array of recent regulatory enforcement actions, fines, and penalties "
+    "against named financial institutions. Each item must have: "
+    "firm (string — institution name), fine (string — penalty amount with currency), "
+    "regulator (string — regulating body), date (string — YYYY-MM), "
+    "summary (string — 2-3 sentences: what happened, why, and outcome), "
+    "type (string — one of: AML|Conduct|Cyber|Capital|Consumer|Market|Sanctions|Governance|Outsourcing), "
+    "severity (string — RED for major fine/criminal, AMBER for consent order/minor, GREEN for guidance), "
+    "country (string), region (string — uk|north-america|latin-america|europe|asia-pacific|africa), "
+    "source (string — publication name), url (string — source URL or empty). "
+    "Return 5-10 items. Only recent enforcement from 2025-2026. No markdown, no explanation, just the JSON array."
+)
+
+
+async def _fetch_live_enforcement_items(slug: str) -> list:
+    cached = _ENFORCEMENT_LIVE_CACHE.get(slug)
+    if cached and cached["expires"] > time.time():
+        return cached["items"]
+
+    queries = _ENFORCEMENT_REGION_QUERIES.get(slug, _ENFORCEMENT_REGION_QUERIES["uk"])
+    combined_prompt = " | ".join(queries[:2])
+
+    def _call_perplexity():
+        import sys as _sys, json as _json
+        _sys.path.insert(0, str(TOOLS_DIR))
+        from perplexity_scan import get_client
+        client = get_client()
+        resp = client.chat.completions.create(
+            model="sonar",
+            messages=[
+                {"role": "system", "content": _ENFORCEMENT_LIVE_SYSTEM},
+                {"role": "user", "content": combined_prompt},
+            ],
+            max_tokens=2500,
+        )
+        raw = resp.choices[0].message.content.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _json.loads(raw.strip())
+
+    try:
+        items = await asyncio.to_thread(_call_perplexity)
+        if not isinstance(items, list):
+            items = []
+    except Exception as e:
+        _log.warning(f"enforcement_live_perplexity_failed slug={slug}: {e}")
+        items = []
+
+    # Augment with multi-provider search if Perplexity fails or returns few results
+    if _MULTI_PROVIDER and _provider_router is not None and len(items) < 3:
+        try:
+            extra = await _provider_router.search_all(combined_prompt, slug)
+            seen_keys = {item.get("firm", "")[:50].lower() for item in items if item.get("firm")}
+            for ex in extra:
+                if len(items) >= 10:
+                    break
+                key = ex.get("headline", ex.get("firm", ""))[:50].lower()
+                if key and key not in seen_keys:
+                    items.append({
+                        "firm":      ex.get("headline", "Unknown firm"),
+                        "fine":      "Undisclosed",
+                        "regulator": ex.get("source", ""),
+                        "date":      ex.get("date", ""),
+                        "summary":   ex.get("summary", ex.get("body", "")),
+                        "type":      "Conduct",
+                        "severity":  "AMBER",
+                        "country":   slug,
+                        "region":    slug,
+                        "source":    ex.get("source", ""),
+                        "url":       ex.get("url", ""),
+                    })
+                    seen_keys.add(key)
+        except Exception as _mp_exc:
+            _log.warning(f"enforcement_multi_provider_failed slug={slug}: {_mp_exc}")
+
+    # Static fallback if still empty
+    if not items:
+        try:
+            sys.path.insert(0, str(TOOLS_DIR))
+            from regional_reference import REGIONAL_ENFORCEMENT
+            static = REGIONAL_ENFORCEMENT.get(slug, {}).get("cases", [])
+            items = [{**c, "region": slug, "source": "static", "severity": "RED", "type": "Conduct", "url": ""}
+                     for c in static]
+        except Exception:
+            pass
+
+    _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
+    return items
+
+
 _CYBER_REGION_QUERIES = {
     "uk": [
         "cyber attacks hacking UK banks financial services DWP HMRC NHS government 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
