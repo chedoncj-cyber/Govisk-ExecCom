@@ -6,15 +6,25 @@ var REGIONS = ['Africa', 'Americas', 'Asia-Pacific', 'Europe', 'Middle East & No
 // ── Fetch ─────────────────────────────────────────────────────────────────────
 async function loadData() {
   try {
-    var res = await fetch('/api/fatf-blacklist');
+    var controller = new AbortController();
+    var timer = setTimeout(function() { controller.abort(); }, 12000); // 12s timeout
+    var res = await fetch('/api/fatf-blacklist', { signal: controller.signal });
+    clearTimeout(timer);
     if (!res.ok) throw new Error('API returned ' + res.status);
     _data = await res.json();
     render();
     updateStats();
     updateTimestamp();
   } catch (err) {
+    var msg = err.name === 'AbortError'
+      ? 'Request timed out — server may be starting. Retrying…'
+      : 'Failed to load FATF data — ' + err.message;
     document.getElementById('content-area').innerHTML =
-      '<div class="empty-state">Failed to load FATF data — ' + err.message + '</div>';
+      '<div class="empty-state">' + msg + '</div>';
+    // Auto-retry once after 6 seconds on timeout/5xx
+    if (err.name === 'AbortError' || (err.message && err.message.includes('5'))) {
+      setTimeout(loadData, 6000);
+    }
   }
 }
 
@@ -57,10 +67,13 @@ function updateStats() {
 function updateTimestamp() {
   if (!_data || !_data.last_updated) return;
   var d = new Date(_data.last_updated);
-  var method = _data.fetch_method === 'live_scrape' ? 'live' : 'baseline';
-  document.getElementById('last-updated').textContent =
+  var isLive = _data.fetch_method === 'live_scrape';
+  var method = isLive ? 'live' : 'baseline';
+  var colour = isLive ? '#22C55E' : '#F59E0B';
+  document.getElementById('last-updated').innerHTML =
     'Updated: ' + d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) +
-    ' ' + d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }) + ' (' + method + ')';
+    ' ' + d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }) +
+    ' <span style="color:' + colour + ';font-weight:600;margin-left:4px">● ' + method.toUpperCase() + '</span>';
 }
 
 // ── Render ────────────────────────────────────────────────────────────────────

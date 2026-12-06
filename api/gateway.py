@@ -531,6 +531,7 @@ _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
 _CYBER_ALL_SLUGS = ["uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"]
 _REPORT_LIVE_CACHE_PATH = TMP_DIR / "report_live_cache.json"
 _ENFORCEMENT_LIVE_CACHE_PATH = TMP_DIR / "enforcement_live_cache.json"
+_FATF_CACHE: dict = {}   # in-memory: {"data": {...}, "loaded_at": float}
 
 
 def _load_cyber_cache_from_disk():
@@ -595,6 +596,42 @@ def _save_report_cache_to_disk():
         _log.info("report_cache_saved_to_disk")
     except Exception as exc:
         _log.warning(f"report_cache_disk_save_failed: {exc}")
+
+
+def _fatf_bootstrap():
+    """Ensure fatf_blacklist.json always exists and warm _FATF_CACHE.
+    Called at startup — writes BASELINE immediately if file missing, never blocks."""
+    path = TMP_DIR / "fatf_blacklist.json"
+    if not path.exists():
+        try:
+            sys.path.insert(0, str(TOOLS_DIR))
+            from fatf_blacklist import BASELINE, build_summary
+            data = build_summary({**BASELINE, "fetch_method": "baseline"})
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+            _log.info("fatf_bootstrap: wrote baseline to disk")
+        except Exception as exc:
+            _log.warning(f"fatf_bootstrap_failed: {exc}")
+    # Warm in-memory cache
+    try:
+        with open(path, encoding="utf-8") as f:
+            _FATF_CACHE["data"] = json.load(f)
+            _FATF_CACHE["loaded_at"] = time.time()
+        _log.info("fatf_cache_warmed")
+    except Exception as exc:
+        _log.warning(f"fatf_cache_warm_failed: {exc}")
+
+
+def _fatf_reload_cache():
+    """Reload FATF data from disk into _FATF_CACHE (called after refresh)."""
+    path = TMP_DIR / "fatf_blacklist.json"
+    try:
+        with open(path, encoding="utf-8") as f:
+            _FATF_CACHE["data"] = json.load(f)
+            _FATF_CACHE["loaded_at"] = time.time()
+    except Exception as exc:
+        _log.warning(f"fatf_cache_reload_failed: {exc}")
 
 
 def _load_enforcement_cache_from_disk():
@@ -1036,6 +1073,7 @@ def _load_world_cache_from_disk():
 async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _sessions_load()         # CC-6: restore persisted sessions so users aren't logged out on restart
     _login_failures_load()   # BA-1: restore lockouts so a redeploy doesn't bypass brute-force protection
+    _fatf_bootstrap()               # Always have FATF data — writes baseline if missing, warms cache
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
     _load_report_cache_from_disk()
@@ -2442,28 +2480,38 @@ async def report_live_news(report_type: str, user: str = Depends(_get_session_us
 
 @app.get("/api/fatf-blacklist")
 async def get_fatf_blacklist(user: str = Depends(_get_session_user)):
-    """Return cached FATF blacklist / grey list data (last run of fatf_blacklist.py)."""
-    path = TMP_DIR / "fatf_blacklist.json"
-    if not path.exists():
-        # Generate on first request — run script asynchronously (non-blocking)
+    """Return FATF blacklist / grey list data.
+    Always responds instantly — serves from in-memory cache (_FATF_CACHE).
+    Triggers a background refresh if data is older than 25 hours.
+    Never returns 404: baseline data (3 blacklisted, 25 grey-listed) is loaded at startup."""
+    # Warm cache from disk if empty (e.g. first request after cold restart)
+    if not _FATF_CACHE.get("data"):
+        _fatf_bootstrap()
+
+    data = _FATF_CACHE.get("data")
+    if not data:
+        # Last resort: return BASELINE inline without subprocess
         try:
-            script_path = TOOLS_DIR / "fatf_blacklist.py"
-            proc = await asyncio.create_subprocess_exec(
-                sys.executable, str(script_path),
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE,
-                cwd=str(BASE_DIR),
-            )
-            await asyncio.wait_for(proc.communicate(), timeout=60)
-        except Exception:
-            pass
-    if path.exists():
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
-    raise HTTPException(
-        status_code=404,
-        detail="FATF blacklist data not available. Run tools/fatf_blacklist.py to initialise.",
-    )
+            sys.path.insert(0, str(TOOLS_DIR))
+            from fatf_blacklist import BASELINE, build_summary
+            data = build_summary({**BASELINE, "fetch_method": "baseline"})
+            _FATF_CACHE["data"] = data
+            _FATF_CACHE["loaded_at"] = time.time()
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail=f"FATF data temporarily unavailable: {exc}")
+
+    # Background-refresh if cache is older than 25 hours (non-blocking)
+    loaded_at = _FATF_CACHE.get("loaded_at", 0)
+    if time.time() - loaded_at > 90000:
+        _safe_task(_fatf_daily_refresh_and_reload(), name="fatf_background_refresh")
+
+    return data
+
+
+async def _fatf_daily_refresh_and_reload():
+    """Run fatf_blacklist.py in background then reload cache."""
+    await _fatf_daily_refresh()
+    _fatf_reload_cache()
 
 
 @app.post("/api/feeds/refresh-now")
@@ -2492,6 +2540,7 @@ async def refresh_fatf_blacklist(user: str = Depends(_get_session_user)):
                 if line.strip():
                     yield f"data: {json.dumps({'type': 'log', 'message': line.strip()})}\n\n"
             if proc.returncode == 0:
+                _fatf_reload_cache()
                 yield f"data: {json.dumps({'type': 'complete', 'message': 'FATF blacklist refreshed.'})}\n\n"
             else:
                 yield f"data: {json.dumps({'type': 'error', 'message': 'FATF refresh failed.'})}\n\n"
