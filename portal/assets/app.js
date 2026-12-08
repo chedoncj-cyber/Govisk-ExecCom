@@ -1,4 +1,4 @@
-/* ===== CASS Intelligence Reports -- Portal App ===== */
+/* ===== Govisk ExecCom -- Portal App ===== */
 'use strict';
 
 // XSS sanitisation helper — always use for server-originated strings in innerHTML

@@ -1,4 +1,4 @@
-# CASS Intelligence Reports — Portal Launcher
+# Govisk ExecCom — Portal Launcher
 # Run: .\start_portal.ps1
 
 $ErrorActionPreference = "Stop"
@@ -6,7 +6,7 @@ $Root = $PSScriptRoot
 
 Write-Host ""
 Write-Host "  ╔══════════════════════════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "  ║        CASS Intelligence Reports Portal          ║" -ForegroundColor Cyan
+Write-Host "  ║        Govisk ExecCom Portal          ║" -ForegroundColor Cyan
 Write-Host "  ║        FCA · CASS · Cyber · Physical Security    ║" -ForegroundColor Cyan
 Write-Host "  ╚══════════════════════════════════════════════════╝" -ForegroundColor Cyan
 Write-Host ""

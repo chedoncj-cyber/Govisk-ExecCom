@@ -1,4 +1,4 @@
-/* ===== CASS Intelligence — Dual Globe Background ===== */
+/* ===== Govisk ExecCom — Dual Globe Background ===== */
 (function () {
   'use strict';
 

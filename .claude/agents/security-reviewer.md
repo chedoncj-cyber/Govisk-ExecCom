@@ -1,7 +1,7 @@
 ---
 name: security-reviewer
 description: >
-  Security-focused review of the CASS Intelligence Reports API gateway,
+  Security-focused review of the Govisk ExecCom API gateway,
   file handling, input validation, and authentication patterns.
   Run after editing gateway.py or any endpoint that handles user input or file I/O.
 ---

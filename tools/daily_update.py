@@ -1,5 +1,5 @@
 """
-CASS Intelligence Reports — Daily Regulatory Intelligence Update
+Govisk ExecCom — Daily Regulatory Intelligence Update
 Scans 29+ regulatory topics across 6 regions in parallel.
 All queries target official government/regulatory handbook websites.
 
@@ -7,7 +7,7 @@ Regions: UK · North America · Europe · Latin America · Asia-Pacific · Afric
 Writes:  .tmp/daily_intelligence.json
 
 Run:  python tools/daily_update.py [--no-scan]
-Task: Windows Task Scheduler "CASS Intelligence Daily Update" at 07:00
+Task: Windows Task Scheduler "Govisk ExecCom Daily Update" at 07:00
 API:  GET /api/daily-briefing  •  POST /api/daily-update (SSE)
 """
 import argparse

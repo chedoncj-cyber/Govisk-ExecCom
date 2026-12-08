@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-# Project: CASS Intelligence Reports
+# Project: Govisk ExecCom
 
 This project produces regulatory intelligence and security reports for banking and financial services clients, aligned with **FCA guidelines**, **CASS (Client Assets Sourcebook)** rules, and related UK financial regulations.
 

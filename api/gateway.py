@@ -1,5 +1,5 @@
 """
-CASS Intelligence Reports — FastAPI Gateway
+Govisk ExecCom — FastAPI Gateway
 Serves the portal and handles report generation with live SSE progress.
 Run: uvicorn api.gateway:app --reload --port 8080
 """
@@ -1106,7 +1106,7 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
         pass
 
 
-app = FastAPI(title="CASS Intelligence Reports", version="1.0.0", lifespan=_lifespan)
+app = FastAPI(title="Govisk ExecCom", version="1.0.0", lifespan=_lifespan)
 
 # Tighten CORS — read allowed origins from env (comma-separated).
 # Default: localhost dev only. Override via ALLOWED_ORIGINS in .env for prod.

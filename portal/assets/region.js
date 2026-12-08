@@ -1,4 +1,4 @@
-/* ===== CASS Intelligence — Regional MI Page ===== */
+/* ===== Govisk ExecCom — Regional MI Page ===== */
 'use strict';
 
 // ── Region configuration ──────────────────────────────────────────────────────
@@ -103,7 +103,7 @@ function _animateStat(el, target) {
 
 // ── Render hero ───────────────────────────────────────────────────────────────
 function renderHero(cfg) {
-  const intelligenceLabel = _slug === 'uk' ? 'CASS Intelligence' : 'Regulatory Intelligence';
+  const intelligenceLabel = _slug === 'uk' ? 'Govisk ExecCom' : 'Regulatory Intelligence';
   document.title = `${cfg.name} — ${intelligenceLabel}`;
   document.getElementById('page-title').textContent = `${cfg.name} — ${intelligenceLabel}`;
   document.getElementById('rp-breadcrumb').textContent = cfg.name;

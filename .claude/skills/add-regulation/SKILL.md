@@ -9,7 +9,7 @@ description: >
 
 ## What this skill does
 
-You are adding a new regulatory entry to the CASS Intelligence Reports platform.
+You are adding a new regulatory entry to the Govisk ExecCom platform.
 This involves:
 
 1. **Adding the rule to `tools/fca_reference.py`**

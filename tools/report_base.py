@@ -1,5 +1,5 @@
 """
-Shared utilities for all CASS Intelligence Report generators.
+Shared utilities for all Govisk ExecCom Report generators.
 Import this in every report tool to avoid boilerplate repetition.
 """
 
@@ -176,7 +176,7 @@ def start_document(title: str, data: dict, client_name: str) -> Document:
         f"Prepared for: {data.get('firm_name', client_name)}\n"
         f"{reg_id_label(data)}: {data.get('frn', 'N/A')}\n"
         f"Report Date: {date.today().strftime('%d %B %Y')}\n"
-        f"Prepared by: CASS Intelligence Reports"
+        f"Prepared by: Govisk ExecCom"
     )
     p = doc.add_paragraph(
         "CONFIDENTIAL — This report is for the exclusive use of the named firm. "

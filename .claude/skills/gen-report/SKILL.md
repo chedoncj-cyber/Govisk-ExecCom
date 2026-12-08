@@ -1,7 +1,7 @@
 ---
 name: gen-report
 description: >
-  Generate a test report for any of the 13 CASS Intelligence report types
+  Generate a test report for any of the 13 Govisk ExecCom report types
   using sample data directly from the CLI, without needing the web portal.
   Usage: /gen-report <report_type> [firm_name]
   Example: /gen-report cass_health_check "Barclays Bank plc"
@@ -11,7 +11,7 @@ disable-model-invocation: false
 
 ## What this skill does
 
-Generates a CASS Intelligence Report using sample/test data for the specified
+Generates a Govisk ExecCom Report using sample/test data for the specified
 report type. Useful for:
 - Testing new report generators after changes
 - Demonstrating reports to clients
