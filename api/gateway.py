@@ -1964,18 +1964,23 @@ _CYBER_REGION_QUERIES = {
     ],
 }
 
-_CYBER_LIVE_SYSTEM = (
-    "You are a global cybersecurity intelligence analyst monitoring worldwide cyber threats to financial institutions. "
-    "Search real news from Sky News, CNN, BBC News, Reuters, Bloomberg, CNBC, AP, Al Jazeera, FT, The Guardian, "
-    "NBC News, ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, government CERTs and official regulator sites. "
-    "Prioritise stories from major broadcast and wire news channels. "
-    "Return ONLY a JSON array of recent cyber incidents/advisories. Each item must have: "
-    "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
-    "date (YYYY-MM), regulator (source name e.g. Sky News/CNN/BBC/NCSC/CISA/Reuters), "
-    "country (string), type (Ransomware|Data Breach|APT|Vulnerability|Enforcement|Advisory|Threat Alert), "
-    "tags (array of strings), url (source URL if available, else empty string). "
-    "Return 5-8 items. Only recent events from 2026. No markdown, no explanation, just the JSON array."
-)
+def _cyber_live_system() -> str:
+    from datetime import datetime
+    now = datetime.utcnow()
+    return (
+        "You are a global cybersecurity intelligence analyst monitoring worldwide cyber threats to financial institutions. "
+        "Search real news from Sky News, CNN, BBC News, Reuters, Bloomberg, CNBC, AP, Al Jazeera, FT, The Guardian, "
+        "NBC News, ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, government CERTs and official regulator sites. "
+        "Prioritise stories from major broadcast and wire news channels. "
+        "Return ONLY a JSON array of recent cyber incidents/advisories. Each item must have: "
+        "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
+        "date (YYYY-MM), regulator (source name e.g. Sky News/CNN/BBC/NCSC/CISA/Reuters), "
+        "country (string), type (Ransomware|Data Breach|APT|Vulnerability|Enforcement|Advisory|Threat Alert), "
+        "tags (array of strings), url (source URL if available, else empty string). "
+        f"Return 5-8 items. Focus on events from {now.strftime('%B %Y')} or the most recent weeks. "
+        "No markdown, no explanation, just the JSON array."
+    )
+_CYBER_LIVE_SYSTEM = _cyber_live_system()
 
 
 async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
@@ -1997,7 +2002,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         resp = client.chat.completions.create(
             model="sonar",
             messages=[
-                {"role": "system", "content": _CYBER_LIVE_SYSTEM},
+                {"role": "system", "content": _cyber_live_system()},
                 {"role": "user", "content": combined_prompt},
             ],
             max_tokens=2000,
@@ -2024,7 +2029,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
             fb = await asyncio.to_thread(
                 chat_regulatory,
                 [{"role": "user", "content": combined_prompt}],
-                system_prompt=_CYBER_LIVE_SYSTEM,
+                system_prompt=_cyber_live_system(),
                 max_tokens=2000,
                 prefer_web_search=True,
             )

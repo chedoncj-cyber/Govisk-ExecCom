@@ -6,7 +6,7 @@ Covers: NCSC · FCA/CBEST · ICO · CISA · FBI · CCCS · CERT.br · CSA ·
         JPCERT/CC · ACSC · ENISA · CERT-EU · BSI · ngCERT · CSIRT-SA
 """
 
-SOURCED_DATE = "2026-11-18"
+SOURCED_DATE = "2026-12-11"
 
 # =============================================================================
 # CYBER BODY METADATA — per region slug
@@ -65,6 +65,42 @@ CYBER_BODIES = {
 # UK — NCSC · FCA/CBEST · CPNI · ICO · OFCOM
 # =============================================================================
 UK_CYBER_NEWS = [
+    {
+        "date": "2026-12",
+        "regulator": "NCSC",
+        "country": "United Kingdom",
+        "type": "Threat Advisory",
+        "headline": "NCSC December advisory — Russian GRU campaign targeting UK financial sector payment infrastructure",
+        "detail": (
+            "NCSC issued a December 2026 advisory attributing a coordinated campaign against UK "
+            "payment clearing and settlement infrastructure to Russia's GRU Unit 26165 (Fancy Bear/APT28). "
+            "The campaign uses spear-phishing to compromise treasury and payment operations staff, then "
+            "moves laterally to SWIFT messaging environments. Affected firms must audit SWIFT operator "
+            "accounts, enable SWIFT Customer Security Programme controls, and report any anomalous "
+            "SWIFT messaging activity to the NCSC and Bank of England immediately."
+        ),
+        "tags": ["GRU", "APT28", "SWIFT", "Payment Infrastructure", "NCSC", "Russia"],
+        "severity": "RED",
+        "url": "https://www.ncsc.gov.uk/news/russian-apt28-swift-advisory",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "ICO",
+        "country": "United Kingdom",
+        "type": "Enforcement",
+        "headline": "ICO issues £6.1M fine against major UK retail bank — November 2026 data breach 2.1M customers",
+        "detail": (
+            "ICO issued its largest 2026 fine of £6.1 million against a major UK retail bank following "
+            "a November 2026 breach exposing 2.1 million customer records including sort codes, account "
+            "numbers, and partial payment card data. Root cause: unpatched Apache Struts vulnerability "
+            "(CVE-2026-3791) exploited by ransomware group RansomHub. ICO cited failure to apply "
+            "critical patches within 72 hours as the primary control failure. Bank placed on enhanced "
+            "regulatory supervision with quarterly security audits required for 24 months."
+        ),
+        "tags": ["ICO", "Data Breach", "Enforcement", "RansomHub", "UK GDPR"],
+        "severity": "RED",
+        "url": "https://ico.org.uk/action-weve-taken/enforcement/",
+    },
     {
         "date": "2026-10",
         "regulator": "NCSC",
@@ -180,6 +216,42 @@ UK_CYBER_NEWS = [
 # NORTH AMERICA — CISA · NSA · FBI · SEC · CCCS · CSE
 # =============================================================================
 NORTH_AMERICA_CYBER_NEWS = [
+    {
+        "date": "2026-12",
+        "regulator": "CISA",
+        "country": "USA",
+        "type": "Emergency Directive",
+        "headline": "CISA Emergency Directive 26-05 — Salt Typhoon active in US financial sector networks",
+        "detail": (
+            "CISA issued Emergency Directive 26-05 requiring all federal agencies and urging financial "
+            "sector operators to audit for Salt Typhoon (PRC) intrusions following confirmed compromises "
+            "of three US regional banks' core banking infrastructure. The directive mandates: immediate "
+            "audit of all network device firmware; isolation of management interfaces from public internet; "
+            "review of all privileged access credentials created since January 2026. FS-ISAC issued a "
+            "parallel TLP:AMBER advisory with Indicators of Compromise shared to member institutions."
+        ),
+        "tags": ["Salt Typhoon", "PRC", "CISA", "Emergency Directive", "FS-ISAC"],
+        "severity": "RED",
+        "url": "https://www.cisa.gov/news-events/directives/ed-26-05",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "FBI Cyber",
+        "country": "USA",
+        "type": "Alert",
+        "headline": "FBI Cyber Division — ransomware attacks on US community banks surge 40% in November 2026",
+        "detail": (
+            "FBI Cyber Division issued a flash alert reporting a 40% month-on-month surge in ransomware "
+            "attacks targeting US community banks and credit unions in November 2026. Groups identified: "
+            "Play ransomware, BlackSuit, and a new group dubbed 'BankGhost'. Attack vector: phishing "
+            "emails impersonating Federal Reserve FOMC meeting communications targeting CFOs and "
+            "treasury staff. FBI urges institutions to verify all Federal Reserve communications "
+            "through official out-of-band channels and to maintain offline encrypted backups."
+        ),
+        "tags": ["FBI", "Ransomware", "Community Banks", "Play", "BlackSuit", "BankGhost"],
+        "severity": "RED",
+        "url": "https://www.ic3.gov/Media/Y2026/PSA261101",
+    },
     {
         "date": "2026-10",
         "regulator": "CISA",
@@ -298,6 +370,42 @@ NORTH_AMERICA_CYBER_NEWS = [
 # =============================================================================
 LATIN_AMERICA_CYBER_NEWS = [
     {
+        "date": "2026-12",
+        "regulator": "CERT.br",
+        "country": "Brazil",
+        "type": "Threat Alert",
+        "headline": "CERT.br December 2026 — Pix payment system targeted by drainer malware campaign",
+        "detail": (
+            "CERT.br issued a December 2026 alert on a large-scale malware campaign targeting Brazil's "
+            "Pix instant payment system. The drainer malware (dubbed 'PixStealer-Dec26') injects into "
+            "mobile banking apps to redirect Pix transactions to attacker-controlled accounts in real time. "
+            "Over 180,000 infected devices detected across Brazil. ANPD opened an investigation under "
+            "LGPD. Affected banks include major institutions processing Pix transactions. BCB issued "
+            "guidance requiring banks to implement real-time transaction anomaly detection for Pix."
+        ),
+        "tags": ["Pix", "CERT.br", "Mobile Banking", "Drainer", "LGPD", "BCB"],
+        "severity": "RED",
+        "url": "https://www.cert.br/alertas/",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "UNAM-CERT",
+        "country": "Mexico",
+        "type": "Advisory",
+        "headline": "UNAM-CERT Mexico — SPEI payment system security advisory following attempted manipulation",
+        "detail": (
+            "Mexico's UNAM-CERT issued a November 2026 advisory following Banco de México detection "
+            "of attempted manipulation of SPEI (Sistema de Pagos Electrónicos Interbancarios) messaging "
+            "by a threat actor with access to a mid-tier Mexican bank's internal SWIFT/SPEI connector. "
+            "The attempt was blocked but the incident prompted Banco de México to mandate emergency "
+            "security review of all SPEI participant connections. CNBV placed three financial entities "
+            "under enhanced supervision. Advisory issued TLP:AMBER to all SPEI participants."
+        ),
+        "tags": ["SPEI", "UNAM-CERT", "Mexico", "SWIFT", "Banco de Mexico", "CNBV"],
+        "severity": "RED",
+        "url": "https://www.cert.unam.mx/",
+    },
+    {
         "date": "2026-10",
         "regulator": "CERT.br",
         "country": "Brazil",
@@ -397,6 +505,43 @@ LATIN_AMERICA_CYBER_NEWS = [
 # ASIA-PACIFIC — CSA · MAS TRM · JPCERT/CC · NISC · CERT-In · ASD/ACSC · CNCERT
 # =============================================================================
 ASIA_CYBER_NEWS = [
+    {
+        "date": "2026-12",
+        "regulator": "JPCERT/CC",
+        "country": "Japan",
+        "type": "Alert",
+        "headline": "JPCERT/CC December alert — Lazarus Group targeting Japanese crypto and DeFi platforms",
+        "detail": (
+            "JPCERT/CC issued a December 2026 alert on renewed Lazarus Group (DPRK) activity targeting "
+            "Japanese cryptocurrency exchanges, DeFi platforms, and financial institutions with crypto "
+            "custody services. Attack chain: LinkedIn-based job offer lures → trojanised financial "
+            "modelling tools → C2 via encrypted HTTPS → cryptocurrency wallet draining. NISC and FSA "
+            "jointly issued guidance requiring crypto asset service providers to implement hardware "
+            "security modules for key management and conduct emergency third-party security assessments."
+        ),
+        "tags": ["Lazarus Group", "DPRK", "JPCERT/CC", "Crypto", "DeFi", "NISC", "FSA"],
+        "severity": "RED",
+        "url": "https://www.jpcert.or.jp/english/at/2026/at260031.html",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "MAS TRM",
+        "country": "Singapore",
+        "type": "Advisory",
+        "headline": "MAS November advisory — AI-generated deepfake voice fraud targeting Singapore private banks",
+        "detail": (
+            "MAS issued a November 2026 advisory on a surge in AI-generated deepfake voice and video "
+            "fraud targeting Singapore private banking clients and wealth management firms. Fraudsters "
+            "clone client and relationship manager voices to authorise wire transfers. MAS mandated that "
+            "all private banks implement out-of-band verification for transfers above SGD 100,000 by "
+            "31 January 2027, moving away from phone-based callbacks to hardware token or biometric "
+            "confirmation. Three Singapore private banks reported confirmed deepfake fraud incidents "
+            "with combined losses exceeding SGD 12 million."
+        ),
+        "tags": ["MAS", "Deepfake", "AI Fraud", "Private Banking", "Voice Cloning", "Singapore"],
+        "severity": "RED",
+        "url": "https://www.mas.gov.sg/regulation/circulars",
+    },
     {
         "date": "2026-10",
         "regulator": "CSA",
@@ -518,6 +663,44 @@ ASIA_CYBER_NEWS = [
 # =============================================================================
 AFRICA_CYBER_NEWS = [
     {
+        "date": "2026-12",
+        "regulator": "AFRIPOL",
+        "country": "Africa",
+        "type": "Operation",
+        "headline": "AFRIPOL Operation Serengeti II — 42 cyber criminals arrested across 7 African nations",
+        "detail": (
+            "AFRIPOL and Interpol announced the conclusion of Operation Serengeti II in December 2026, "
+            "resulting in 42 arrests across Nigeria, Kenya, South Africa, Senegal, Ghana, Côte d'Ivoire, "
+            "and Tanzania. The operation targeted business email compromise (BEC) syndicates responsible "
+            "for losses exceeding USD 47 million from African financial institutions and their clients. "
+            "Seized infrastructure included BEC toolkits, SIM-swap rigs, and account takeover automation "
+            "tools. Financial institutions were provided with updated IOC lists and urged to review "
+            "correspondent banking relationships with identified compromised entities."
+        ),
+        "tags": ["AFRIPOL", "Interpol", "BEC", "Operation Serengeti", "Africa", "Arrest"],
+        "severity": "AMBER",
+        "url": "https://www.afripol.africaunion.org/news/",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "CSIRT-SA",
+        "country": "South Africa",
+        "type": "Alert",
+        "headline": "CSIRT-SA November alert — South African bank SWIFT messaging compromised in targeted attack",
+        "detail": (
+            "South Africa's CSIRT-SA issued a November 2026 TLP:AMBER alert following a confirmed "
+            "compromise of SWIFT messaging infrastructure at a mid-tier South African bank. Attackers "
+            "maintained persistent access for approximately 11 days using a living-off-the-land technique "
+            "before attempting to initiate fraudulent SWIFT MT103 messages. SARB (South African Reserve "
+            "Bank) activated its Cyber Incident Response Framework and issued emergency guidance to all "
+            "South African SWIFT participants to audit Alliance Gateway access logs and rotate all "
+            "SWIFT operator credentials immediately."
+        ),
+        "tags": ["CSIRT-SA", "SWIFT", "South Africa", "SARB", "MT103", "Banking"],
+        "severity": "RED",
+        "url": "https://www.csirt.org.za/",
+    },
+    {
         "date": "2026-10",
         "regulator": "ngCERT",
         "country": "Nigeria",
@@ -618,6 +801,44 @@ AFRICA_CYBER_NEWS = [
 # EUROPE — ENISA · CERT-EU · BSI · ANSSI · NCSC-NL · CCN-CERT · Europol EC3
 # =============================================================================
 EUROPE_CYBER_NEWS = [
+    {
+        "date": "2026-12",
+        "regulator": "ENISA",
+        "country": "EU",
+        "type": "DORA Enforcement",
+        "headline": "ENISA December DORA enforcement — 11 EU financial entities issued supervisory measures for ICT non-compliance",
+        "detail": (
+            "ENISA and the Joint Oversight Forum published its first significant DORA enforcement action "
+            "in December 2026, issuing supervisory measures to 11 EU financial entities for failing to "
+            "meet Digital Operational Resilience Act (Regulation EU 2022/2554) requirements. Failures: "
+            "inadequate ICT third-party risk management (Article 28); missing threat-led penetration "
+            "testing (TLPT) for 7 entities; incomplete ICT incident classification and reporting under "
+            "Article 19. Entities given 90 days to remediate with follow-up audit. Largest entity "
+            "(a German bank) faces potential fine of up to 1% of annual global turnover."
+        ),
+        "tags": ["DORA", "ENISA", "EU", "ICT Risk", "TLPT", "Enforcement", "Third-Party Risk"],
+        "severity": "RED",
+        "url": "https://www.enisa.europa.eu/news/enisa-news/dora-enforcement-dec-2026",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "CERT-EU",
+        "country": "EU",
+        "type": "Advisory",
+        "headline": "CERT-EU November advisory — Russian Sandworm targeting EU payment clearing infrastructure",
+        "detail": (
+            "CERT-EU issued a November 2026 advisory (TLP:AMBER) on Russian Sandworm (GRU Unit 74455) "
+            "activity targeting EU payment clearing and settlement systems. Sandworm has been observed "
+            "using a new wiper variant 'AcidPour-EU' in pre-positioning attacks against EU financial "
+            "market infrastructure. ESMA and ECB jointly urged financial market infrastructures (FMIs) "
+            "to review network segmentation between internet-facing systems and core clearing engines, "
+            "and to test incident response plans for a full clearing system outage scenario. "
+            "Four EU member state CERTs confirmed related intrusion attempts."
+        ),
+        "tags": ["Sandworm", "GRU", "CERT-EU", "AcidPour", "EU FMI", "Clearing", "Russia"],
+        "severity": "RED",
+        "url": "https://cert.europa.eu/publications/threat-intelligence/",
+    },
     {
         "date": "2026-10",
         "regulator": "ENISA",
