@@ -14,6 +14,7 @@ import argparse
 import io
 import json
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
@@ -811,8 +812,9 @@ def run(no_scan: bool = False) -> dict:
 
     results: list = [None] * n
 
-    # Scan all topics concurrently — preserves order via index mapping
-    workers = min(n, 6)
+    # Scan topics with limited concurrency to avoid rate-limiting all providers simultaneously.
+    # 3 workers = enough parallelism for speed without hitting per-provider RPM caps.
+    workers = min(n, 3)
     with ThreadPoolExecutor(max_workers=workers) as executor:
         future_to_idx = {
             executor.submit(_scan_topic, topic, no_scan): i
@@ -826,6 +828,24 @@ def run(no_scan: bool = False) -> dict:
             status = "✓" if not result.get("error") else "⚠"
             print(f"[daily_update]   {status} [{idx+1}/{n}] {result['title']}{provider_note}")
 
+    # Retry pass — topics that failed due to rate limits get a second attempt after a pause.
+    failed_idxs = [i for i, r in enumerate(results) if r and r.get("error") in ("all_failed", "no_provider")]
+    if failed_idxs and not no_scan:
+        print(f"[daily_update] {len(failed_idxs)} topics rate-limited — retrying in 60s…")
+        time.sleep(60)
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            retry_futures = {
+                executor.submit(_scan_topic, TOPICS[i], no_scan): i
+                for i in failed_idxs
+            }
+            for future in as_completed(retry_futures):
+                idx = retry_futures[future]
+                result = future.result()
+                results[idx] = result
+                provider_note = f" via {result['provider']}" if result.get("provider") else ""
+                status = "✓" if not result.get("error") else "⚠"
+                print(f"[daily_update]   retry {status} [{idx+1}/{n}] {result['title']}{provider_note}")
+
     briefing = {
         "generated_at": datetime.now().isoformat(),
         "generated_date": datetime.now().strftime("%d %b %Y"),
@@ -838,6 +858,15 @@ def run(no_scan: bool = False) -> dict:
     }
 
     out_path = TMP_DIR / "daily_intelligence.json"
+    success_rate = briefing["topics_scanned"] / n if n else 0
+
+    # Preserve last good data if this run was a total failure (< 20% success).
+    # This prevents a bad run from wiping out a previous successful briefing.
+    if success_rate < 0.2 and out_path.exists():
+        print(f"[daily_update] ⚠ Only {briefing['topics_scanned']}/{n} topics scanned (<20%) — keeping previous data.")
+        with open(out_path, encoding="utf-8") as f:
+            return json.load(f)
+
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(briefing, f, indent=2, ensure_ascii=False)
 

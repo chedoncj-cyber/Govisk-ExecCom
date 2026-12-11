@@ -1362,7 +1362,7 @@ function renderRegionSelector() {
   document.getElementById('rs-bar')?.remove();
   const bar = document.createElement('div'); bar.id = 'rs-bar'; bar.className = 'rs-bar';
   bar.innerHTML = `
-    <span class="rs-label" id="rs-label">Report Suite</span>
+    <span class="rs-label" id="rs-label">Report Suite <span id="rs-label-flag">${_regionCfg().flagHtml || _regionCfg().flag}</span></span>
     <div class="rs-pills">
       ${REGIONS.map(r => `<button class="rs-pill${r.slug === selectedRegion ? ' rs-active' : ''}" data-slug="${r.slug}" title="${r.label} — ${r.regs}">${r.flagHtml ? (r.flagHtml + ' ' + r.short.replace(/^\S+\s*/, '')) : r.short}</button>`).join('')}
     </div>
@@ -1381,6 +1381,7 @@ function renderRegionSelector() {
     const _rc = _regionCfg();
     document.getElementById('rs-ctx').textContent = _rc.regs;
     const rfEl = document.getElementById('rs-flag'); if (rfEl) rfEl.innerHTML = _rc.flagHtml || _rc.flag;
+    const rlf = document.getElementById('rs-label-flag'); if (rlf) rlf.innerHTML = _rc.flagHtml || _rc.flag;
     history.replaceState(null, '', `?region=${selectedRegion}`);
     // Update section title and re-render cards with regional labels
     const sTitle = document.querySelector('.section-header .section-title');
@@ -2160,9 +2161,12 @@ const REGION_LABELS = {
 };
 
 // Region panel metadata — icon, accent colour, regulator short-list, anchor id
+const _UK_GLOBE_SVG = '<svg class="rg-globe-xs" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="#012169"/><polygon points="0,0 7,0 60,54 60,60 53,60 0,6" fill="white"/><polygon points="53,0 60,0 60,6 7,60 0,60 0,54" fill="white"/><polygon points="0,0 3,0 30,28 30,32 0,7" fill="#C8102E"/><polygon points="57,0 60,0 60,7 30,32 30,28" fill="#C8102E"/><polygon points="0,53 0,60 3,60 30,32 30,28" fill="#C8102E"/><polygon points="57,60 60,60 60,53 30,28 30,32" fill="#C8102E"/><rect x="22" y="0" width="16" height="60" fill="white"/><rect x="0" y="21" width="60" height="18" fill="white"/><rect x="25" y="0" width="10" height="60" fill="#C8102E"/><rect x="0" y="25" width="60" height="10" fill="#C8102E"/></svg>';
+const _EU_GLOBE_SVG  = '<svg class="rg-globe-xs" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="#003399"/><g fill="#FFCC00" text-anchor="middle" dominant-baseline="central" font-size="6" font-family="serif"><text x="30" y="15">★</text><text x="37.5" y="17">★</text><text x="43" y="22.5">★</text><text x="45" y="30">★</text><text x="43" y="37.5">★</text><text x="37.5" y="43">★</text><text x="30" y="45">★</text><text x="22.5" y="43">★</text><text x="17" y="37.5">★</text><text x="15" y="30">★</text><text x="17" y="22.5">★</text><text x="22.5" y="17">★</text></g></svg>';
+
 const REGIONS_META = {
   'UK': {
-    icon: '🇬🇧',
+    icon: _UK_GLOBE_SVG,
     accent: '#1d6bb5',
     regulators: 'FCA · CASS · SM&CR · Bank of England · CBEST',
     anchorId: 'region-anchor-UK',
@@ -2191,6 +2195,12 @@ const REGIONS_META = {
     regulators: 'PA/SARB · FSCA · CBN · CBK · CMA · GIABA · ESAAMLG · GABAC',
     anchorId: 'region-anchor-Africa',
   },
+  'Europe': {
+    icon: _EU_GLOBE_SVG,
+    accent: '#003399',
+    regulators: 'ESMA · ECB · EBA · AMLA · BaFin · AMF · CBI · CSSF · FINMA · DORA',
+    anchorId: 'region-anchor-Europe',
+  },
 };
 
 function renderRegionsPanel(data) {
@@ -2198,7 +2208,7 @@ function renderRegionsPanel(data) {
   if (!panel) return;
 
   const topics = data.topics || [];
-  const regionOrder = ['UK', 'North America', 'Latin America', 'Asia', 'Africa'];
+  const regionOrder = ['UK', 'North America', 'Latin America', 'Asia', 'Africa', 'Europe'];
 
   // Group topics by region
   const byRegion = {};
@@ -2214,11 +2224,18 @@ function renderRegionsPanel(data) {
     const latest  = group.find(t => t.scanned_at);
     const ts      = latest ? _relativeTime(latest.scanned_at) : '';
 
-    let statusCls, statusText;
+    let statusCls, statusText, errorHint = '';
     if (!total || group.every(t => t.error === 'no_scan')) {
       statusCls = 'rc-status--idle';  statusText = 'Not yet run';
     } else if (failed > 0 && scanned === 0) {
-      statusCls = 'rc-status--error'; statusText = 'Scan failed';
+      const firstErr = group.find(t => t.error && t.error !== 'no_scan')?.error || '';
+      if (firstErr === 'all_failed') {
+        statusCls = 'rc-status--error'; statusText = 'Rate limited — retry in 1 min';
+      } else if (firstErr === 'no_provider') {
+        statusCls = 'rc-status--error'; statusText = 'No API key configured';
+      } else {
+        statusCls = 'rc-status--error'; statusText = 'Scan failed';
+      }
     } else if (failed > 0) {
       statusCls = 'rc-status--partial'; statusText = `${scanned}/${total} scanned`;
     } else {
@@ -2407,7 +2424,7 @@ function renderDailyBriefing(data) {
     (byRegion[r] = byRegion[r] || []).push(t);
   });
 
-  const regionOrder = ['UK', 'North America', 'Latin America', 'Asia', 'Africa'];
+  const regionOrder = ['UK', 'North America', 'Latin America', 'Asia', 'Africa', 'Europe'];
   const multiRegion = Object.keys(byRegion).length > 1;
   let html = '';
 
