@@ -1286,12 +1286,16 @@ const REPORTS = [
 
 // -- Region selector ---------------------------------------------------------
 const REGIONS = [
-  { slug: 'uk',            flag: '🇬🇧', short: '🇬🇧 UK',          label: 'United Kingdom',  regs: 'FCA · CASS · SM&CR · Bank of England · PRA' },
+  { slug: 'uk',            flag: '🇬🇧', short: '🇬🇧 UK',          label: 'United Kingdom',  regs: 'FCA · CASS · SM&CR · Bank of England · PRA',
+    flagHtml: '<svg class="rg-globe-xs" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="#012169"/><polygon points="0,0 7,0 60,54 60,60 53,60 0,6" fill="white"/><polygon points="53,0 60,0 60,6 7,60 0,60 0,54" fill="white"/><polygon points="0,0 3,0 30,28 30,32 0,7" fill="#C8102E"/><polygon points="57,0 60,0 60,7 30,32 30,28" fill="#C8102E"/><polygon points="0,53 0,60 3,60 30,32 30,28" fill="#C8102E"/><polygon points="57,60 60,60 60,53 30,28 30,32" fill="#C8102E"/><rect x="22" y="0" width="16" height="60" fill="white"/><rect x="0" y="21" width="60" height="18" fill="white"/><rect x="25" y="0" width="10" height="60" fill="#C8102E"/><rect x="0" y="25" width="60" height="10" fill="#C8102E"/></svg>',
+  },
   { slug: 'north-america', flag: '🌎',  short: '🌎 N. America',    label: 'North America',   regs: 'Fed · SEC · OCC · FinCEN · OFAC · OSFI · FINTRAC' },
   { slug: 'latin-america', flag: '🌎',  short: '🌎 L. America',    label: 'Latin America',   regs: 'BCB · CVM · BANXICO · CNBV · SFC · CMF · GAFILAT' },
   { slug: 'asia-pacific',  flag: '🌏',  short: '🌏 Asia Pacific',  label: 'Asia-Pacific',    regs: 'MAS · HKMA · FSA · RBI · SEBI · ASIC · APRA' },
   { slug: 'africa',        flag: '🌍',  short: '🌍 Africa',        label: 'Africa',          regs: 'FSCA · CBN · CBK · CMA · GIABA · ESAAMLG' },
-  { slug: 'europe',        flag: '🇪🇺', short: '🇪🇺 Europe',       label: 'Europe',          regs: 'ESMA · ECB · EBA · AMLA · BaFin · AMF · DORA' },
+  { slug: 'europe',        flag: '🇪🇺', short: '🇪🇺 Europe',       label: 'Europe',          regs: 'ESMA · ECB · EBA · AMLA · BaFin · AMF · DORA',
+    flagHtml: '<svg class="rg-globe-xs" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="#003399"/><g fill="#FFCC00" text-anchor="middle" dominant-baseline="central" font-size="6" font-family="serif"><text x="30" y="15">★</text><text x="37.5" y="17">★</text><text x="43" y="22.5">★</text><text x="45" y="30">★</text><text x="43" y="37.5">★</text><text x="37.5" y="43">★</text><text x="30" y="45">★</text><text x="22.5" y="43">★</text><text x="17" y="37.5">★</text><text x="15" y="30">★</text><text x="17" y="22.5">★</text><text x="22.5" y="17">★</text></g></svg>',
+  },
 ];
 
 let selectedRegion = 'uk';
@@ -1342,6 +1346,7 @@ function _injectRSStyles() {
     .rs-pill.rs-active{background:var(--accent);border-color:var(--accent);color:#000}
     .rs-ctx{font-size:.63rem;color:var(--text-3);font-family:'IBM Plex Mono',monospace;letter-spacing:.01em;width:100%;padding:0 2px;margin-top:-2px}
     @media(max-width:620px){.rs-ctx{display:none}}
+    .rg-globe-xs{width:1.15em;height:1.15em;vertical-align:-0.2em;display:inline-block;clip-path:circle(50%)}
   `;
   document.head.appendChild(s);
 }
@@ -1357,9 +1362,9 @@ function renderRegionSelector() {
   document.getElementById('rs-bar')?.remove();
   const bar = document.createElement('div'); bar.id = 'rs-bar'; bar.className = 'rs-bar';
   bar.innerHTML = `
-    <span class="rs-label" id="rs-label"><span id="rs-flag">${_regionCfg().flag}</span> Report Suite</span>
+    <span class="rs-label" id="rs-label">Report Suite</span>
     <div class="rs-pills">
-      ${REGIONS.map(r => `<button class="rs-pill${r.slug === selectedRegion ? ' rs-active' : ''}" data-slug="${r.slug}" title="${r.label} — ${r.regs}">${r.short}</button>`).join('')}
+      ${REGIONS.map(r => `<button class="rs-pill${r.slug === selectedRegion ? ' rs-active' : ''}" data-slug="${r.slug}" title="${r.label} — ${r.regs}">${r.flagHtml ? (r.flagHtml + ' ' + r.short.replace(/^\S+\s*/, '')) : r.short}</button>`).join('')}
     </div>
     <span class="rs-ctx" id="rs-ctx">${_regionCfg().regs}</span>`;
   // Insert ABOVE the section-header (before the "Report Suite" title), not just before the grid
@@ -1375,15 +1380,15 @@ function renderRegionSelector() {
     btn.classList.add('rs-active');
     const _rc = _regionCfg();
     document.getElementById('rs-ctx').textContent = _rc.regs;
-    document.getElementById('rs-flag').textContent = _rc.flag;
+    const rfEl = document.getElementById('rs-flag'); if (rfEl) rfEl.innerHTML = _rc.flagHtml || _rc.flag;
     history.replaceState(null, '', `?region=${selectedRegion}`);
     // Update section title and re-render cards with regional labels
     const sTitle = document.querySelector('.section-header .section-title');
     const rc = _regionCfg();
-    if (sTitle) sTitle.textContent = rc.slug === 'uk' ? 'Report Suite' : `Report Suite — ${rc.short}`;
+    if (sTitle) sTitle.innerHTML = rc.slug === 'uk' ? 'Report Suite' : `Report Suite — ${rc.flagHtml ? (rc.flagHtml + ' ' + rc.short.replace(/^\S+\s*/, '')) : rc.short}`;
     renderCards();
     updateFilterBadges();
-    _twemoji(document.getElementById('rs-flag'));
+    const rfTw = document.getElementById('rs-flag'); if (rfTw) _twemoji(rfTw);
   }));
   _twemoji(bar);
 }
