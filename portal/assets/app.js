@@ -1286,12 +1286,12 @@ const REPORTS = [
 
 // -- Region selector ---------------------------------------------------------
 const REGIONS = [
-  { slug: 'uk',            flag: '🌍', short: '🌍 UK',          label: 'United Kingdom',  regs: 'FCA · CASS · SM&CR · Bank of England · PRA' },
+  { slug: 'uk',            flag: '🇬🇧', short: '🇬🇧 UK',          label: 'United Kingdom',  regs: 'FCA · CASS · SM&CR · Bank of England · PRA' },
   { slug: 'north-america', flag: '🌎',  short: '🌎 N. America',    label: 'North America',   regs: 'Fed · SEC · OCC · FinCEN · OFAC · OSFI · FINTRAC' },
   { slug: 'latin-america', flag: '🌎',  short: '🌎 L. America',    label: 'Latin America',   regs: 'BCB · CVM · BANXICO · CNBV · SFC · CMF · GAFILAT' },
   { slug: 'asia-pacific',  flag: '🌏',  short: '🌏 Asia Pacific',  label: 'Asia-Pacific',    regs: 'MAS · HKMA · FSA · RBI · SEBI · ASIC · APRA' },
   { slug: 'africa',        flag: '🌍',  short: '🌍 Africa',        label: 'Africa',          regs: 'FSCA · CBN · CBK · CMA · GIABA · ESAAMLG' },
-  { slug: 'europe',        flag: '🌍', short: '🌍 Europe',       label: 'Europe',          regs: 'ESMA · ECB · EBA · AMLA · BaFin · AMF · DORA' },
+  { slug: 'europe',        flag: '🇪🇺', short: '🇪🇺 Europe',       label: 'Europe',          regs: 'ESMA · ECB · EBA · AMLA · BaFin · AMF · DORA' },
 ];
 
 let selectedRegion = 'uk';
@@ -1339,7 +1339,7 @@ function _injectRSStyles() {
     .rs-pills{display:flex;flex-wrap:wrap;gap:6px;flex:1}
     .rs-pill{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:20px;border:1px solid var(--border-dim);background:var(--surface-1);color:var(--text-2);font-size:.70rem;font-weight:600;cursor:pointer;transition:all .14s;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
     .rs-pill:hover{border-color:var(--accent);color:var(--accent)}
-    .rs-pill.rs-active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .rs-pill.rs-active{background:var(--accent);border-color:var(--accent);color:#000}
     .rs-ctx{font-size:.63rem;color:var(--text-3);font-family:'IBM Plex Mono',monospace;letter-spacing:.01em;width:100%;padding:0 2px;margin-top:-2px}
     @media(max-width:620px){.rs-ctx{display:none}}
   `;
