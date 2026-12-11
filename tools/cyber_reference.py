@@ -66,7 +66,7 @@ CYBER_BODIES = {
 # =============================================================================
 UK_CYBER_NEWS = [
     {
-        "date": "2026-12",
+        "date": "2026-12-09",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Ransomware",
@@ -86,7 +86,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/collection/ransomware",
     },
     {
-        "date": "2026-12",
+        "date": "2026-12-05",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Data Breach",
@@ -106,7 +106,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/news/dwp-cyber-incident-advisory",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-14",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Phishing",
@@ -125,7 +125,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/collection/phishing",
     },
     {
-        "date": "2026-12",
+        "date": "2026-12-11",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "DDoS Attack",
@@ -144,7 +144,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/collection/ddos",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-21",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Supply Chain Attack",
@@ -164,7 +164,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/collection/supply-chain-security",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-07",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Data Breach",
@@ -184,7 +184,7 @@ UK_CYBER_NEWS = [
         "url": "https://ico.org.uk/action-weve-taken/enforcement/",
     },
     {
-        "date": "2026-12",
+        "date": "2026-12-08",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Threat Advisory",
@@ -202,7 +202,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/news/russian-apt28-swift-advisory",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-18",
         "regulator": "ICO",
         "country": "United Kingdom",
         "type": "Enforcement",
@@ -220,7 +220,7 @@ UK_CYBER_NEWS = [
         "url": "https://ico.org.uk/action-weve-taken/enforcement/",
     },
     {
-        "date": "2026-10",
+        "date": "2026-10-15",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Threat Advisory",
@@ -238,7 +238,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/collection/ransomware",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-10",
         "regulator": "NCSC",
         "country": "United Kingdom",
         "type": "Annual Report",
@@ -256,7 +256,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ncsc.gov.uk/section/annual-review/2026",
     },
     {
-        "date": "2026-08",
+        "date": "2026-08-13",
         "regulator": "ICO",
         "country": "United Kingdom",
         "type": "Enforcement",
@@ -274,7 +274,7 @@ UK_CYBER_NEWS = [
         "url": "https://ico.org.uk/action-weve-taken/enforcement/",
     },
     {
-        "date": "2026-07",
+        "date": "2026-07-08",
         "regulator": "FCA/CBEST",
         "country": "United Kingdom",
         "type": "Framework Update",
@@ -293,7 +293,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.fca.org.uk/firms/cyber-resilience/cbest",
     },
     {
-        "date": "2026-06",
+        "date": "2026-06-03",
         "regulator": "OFCOM",
         "country": "United Kingdom",
         "type": "Enforcement",
@@ -311,7 +311,7 @@ UK_CYBER_NEWS = [
         "url": "https://www.ofcom.org.uk/phones-and-broadband/telecoms-security",
     },
     {
-        "date": "2026-05",
+        "date": "2026-05-20",
         "regulator": "CPNI",
         "country": "United Kingdom",
         "type": "Guidance",
@@ -335,7 +335,7 @@ UK_CYBER_NEWS = [
 # =============================================================================
 NORTH_AMERICA_CYBER_NEWS = [
     {
-        "date": "2026-12",
+        "date": "2026-12-08",
         "regulator": "CISA",
         "country": "USA",
         "type": "Emergency Directive",
@@ -353,7 +353,7 @@ NORTH_AMERICA_CYBER_NEWS = [
         "url": "https://www.cisa.gov/news-events/directives/ed-26-05",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-06",
         "regulator": "FBI Cyber",
         "country": "USA",
         "type": "Alert",
@@ -371,7 +371,7 @@ NORTH_AMERICA_CYBER_NEWS = [
         "url": "https://www.ic3.gov/Media/Y2026/PSA261101",
     },
     {
-        "date": "2026-10",
+        "date": "2026-10-14",
         "regulator": "CISA",
         "country": "USA",
         "type": "Known Exploited Vulnerabilities",
@@ -390,7 +390,7 @@ NORTH_AMERICA_CYBER_NEWS = [
         "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-11",
         "regulator": "FBI Cyber",
         "country": "USA",
         "type": "Threat Advisory",
@@ -409,7 +409,7 @@ NORTH_AMERICA_CYBER_NEWS = [
         "url": "https://www.ic3.gov/",
     },
     {
-        "date": "2026-08",
+        "date": "2026-08-11",
         "regulator": "CISA/NSA",
         "country": "USA",
         "type": "Joint Advisory",
@@ -428,7 +428,7 @@ NORTH_AMERICA_CYBER_NEWS = [
         "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-18",
         "regulator": "SEC",
         "country": "USA",
         "type": "Enforcement",
@@ -446,7 +446,7 @@ NORTH_AMERICA_CYBER_NEWS = [
         "url": "https://www.sec.gov/enforce/cyber-enforcement",
     },
     {
-        "date": "2026-07",
+        "date": "2026-07-15",
         "regulator": "CCCS",
         "country": "Canada",
         "type": "Threat Bulletin",
@@ -464,7 +464,7 @@ NORTH_AMERICA_CYBER_NEWS = [
         "url": "https://www.cyber.gc.ca/en/alerts-advisories",
     },
     {
-        "date": "2026-06",
+        "date": "2026-06-04",
         "regulator": "CSE",
         "country": "Canada",
         "type": "Annual Assessment",
@@ -488,7 +488,7 @@ NORTH_AMERICA_CYBER_NEWS = [
 # =============================================================================
 LATIN_AMERICA_CYBER_NEWS = [
     {
-        "date": "2026-12",
+        "date": "2026-12-10",
         "regulator": "CERT.br",
         "country": "Brazil",
         "type": "Threat Alert",
@@ -506,7 +506,7 @@ LATIN_AMERICA_CYBER_NEWS = [
         "url": "https://www.cert.br/alertas/",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-18",
         "regulator": "UNAM-CERT",
         "country": "Mexico",
         "type": "Advisory",
@@ -524,7 +524,7 @@ LATIN_AMERICA_CYBER_NEWS = [
         "url": "https://www.cert.unam.mx/",
     },
     {
-        "date": "2026-10",
+        "date": "2026-10-07",
         "regulator": "CERT.br",
         "country": "Brazil",
         "type": "Malware Alert",
@@ -543,7 +543,7 @@ LATIN_AMERICA_CYBER_NEWS = [
         "url": "https://www.cert.br/alertas/",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-12",
         "regulator": "CGCYBER",
         "country": "Mexico",
         "type": "Critical Alert",
@@ -562,7 +562,7 @@ LATIN_AMERICA_CYBER_NEWS = [
         "url": "https://www.gob.mx/sedena/acciones-y-programas/ciberdefensa",
     },
     {
-        "date": "2026-08",
+        "date": "2026-08-05",
         "regulator": "ANPD",
         "country": "Brazil",
         "type": "Enforcement",
@@ -580,7 +580,7 @@ LATIN_AMERICA_CYBER_NEWS = [
         "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias",
     },
     {
-        "date": "2026-07",
+        "date": "2026-07-22",
         "regulator": "CSIRT-CO",
         "country": "Colombia",
         "type": "Alert",
@@ -599,7 +599,7 @@ LATIN_AMERICA_CYBER_NEWS = [
         "url": "https://www.colcert.gov.co/",
     },
     {
-        "date": "2026-06",
+        "date": "2026-06-09",
         "regulator": "GAFILAT",
         "country": "Regional",
         "type": "Advisory",
@@ -624,7 +624,7 @@ LATIN_AMERICA_CYBER_NEWS = [
 # =============================================================================
 ASIA_CYBER_NEWS = [
     {
-        "date": "2026-12",
+        "date": "2026-12-11",
         "regulator": "JPCERT/CC",
         "country": "Japan",
         "type": "Alert",
@@ -642,7 +642,7 @@ ASIA_CYBER_NEWS = [
         "url": "https://www.jpcert.or.jp/english/at/2026/at260031.html",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-25",
         "regulator": "MAS TRM",
         "country": "Singapore",
         "type": "Advisory",
@@ -661,7 +661,7 @@ ASIA_CYBER_NEWS = [
         "url": "https://www.mas.gov.sg/regulation/circulars",
     },
     {
-        "date": "2026-10",
+        "date": "2026-10-14",
         "regulator": "CSA",
         "country": "Singapore",
         "type": "Threat Alert",
@@ -680,7 +680,7 @@ ASIA_CYBER_NEWS = [
         "url": "https://www.csa.gov.sg/singcert/Advisories",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-09",
         "regulator": "JPCERT/CC",
         "country": "Japan",
         "type": "APT Alert",
@@ -699,7 +699,7 @@ ASIA_CYBER_NEWS = [
         "url": "https://www.jpcert.or.jp/english/at/",
     },
     {
-        "date": "2026-08",
+        "date": "2026-08-06",
         "regulator": "CERT-In",
         "country": "India",
         "type": "Emergency Directive",
@@ -718,7 +718,7 @@ ASIA_CYBER_NEWS = [
         "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01",
     },
     {
-        "date": "2026-08",
+        "date": "2026-08-19",
         "regulator": "ASD/ACSC",
         "country": "Australia",
         "type": "Joint Advisory",
@@ -737,7 +737,7 @@ ASIA_CYBER_NEWS = [
         "url": "https://www.cyber.gov.au/resources-business-and-government/advisories",
     },
     {
-        "date": "2026-07",
+        "date": "2026-07-11",
         "regulator": "MAS TRM",
         "country": "Singapore",
         "type": "Notice",
@@ -756,7 +756,7 @@ ASIA_CYBER_NEWS = [
         "url": "https://www.mas.gov.sg/regulation/notices/",
     },
     {
-        "date": "2026-06",
+        "date": "2026-06-03",
         "regulator": "CNCERT",
         "country": "China",
         "type": "Threat Assessment",
@@ -781,7 +781,7 @@ ASIA_CYBER_NEWS = [
 # =============================================================================
 AFRICA_CYBER_NEWS = [
     {
-        "date": "2026-12",
+        "date": "2026-12-10",
         "regulator": "AFRIPOL",
         "country": "Africa",
         "type": "Operation",
@@ -800,7 +800,7 @@ AFRICA_CYBER_NEWS = [
         "url": "https://www.afripol.africaunion.org/news/",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-20",
         "regulator": "CSIRT-SA",
         "country": "South Africa",
         "type": "Alert",
@@ -819,7 +819,7 @@ AFRICA_CYBER_NEWS = [
         "url": "https://www.csirt.org.za/",
     },
     {
-        "date": "2026-10",
+        "date": "2026-10-08",
         "regulator": "ngCERT",
         "country": "Nigeria",
         "type": "Emergency Alert",
@@ -838,7 +838,7 @@ AFRICA_CYBER_NEWS = [
         "url": "https://www.ngcert.gov.ng/",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-15",
         "regulator": "CSIRT-SA",
         "country": "South Africa",
         "type": "Ransomware Advisory",
@@ -857,7 +857,7 @@ AFRICA_CYBER_NEWS = [
         "url": "https://www.csirt.org.za/",
     },
     {
-        "date": "2026-08",
+        "date": "2026-08-12",
         "regulator": "KE-CIRT/CC",
         "country": "Kenya",
         "type": "Fraud Alert",
@@ -876,7 +876,7 @@ AFRICA_CYBER_NEWS = [
         "url": "https://www.ca.go.ke/consumers/kecirtcc",
     },
     {
-        "date": "2026-07",
+        "date": "2026-07-22",
         "regulator": "AFRIPOL",
         "country": "Regional",
         "type": "Operation",
@@ -895,7 +895,7 @@ AFRICA_CYBER_NEWS = [
         "url": "https://www.afripol.africaunion.org/",
     },
     {
-        "date": "2026-06",
+        "date": "2026-06-06",
         "regulator": "ESAAMLG",
         "country": "Regional",
         "type": "Advisory",
@@ -920,7 +920,7 @@ AFRICA_CYBER_NEWS = [
 # =============================================================================
 EUROPE_CYBER_NEWS = [
     {
-        "date": "2026-12",
+        "date": "2026-12-09",
         "regulator": "ENISA",
         "country": "EU",
         "type": "DORA Enforcement",
@@ -939,7 +939,7 @@ EUROPE_CYBER_NEWS = [
         "url": "https://www.enisa.europa.eu/news/enisa-news/dora-enforcement-dec-2026",
     },
     {
-        "date": "2026-11",
+        "date": "2026-11-14",
         "regulator": "CERT-EU",
         "country": "EU",
         "type": "Advisory",
@@ -958,7 +958,7 @@ EUROPE_CYBER_NEWS = [
         "url": "https://cert.europa.eu/publications/threat-intelligence/",
     },
     {
-        "date": "2026-10",
+        "date": "2026-10-10",
         "regulator": "ENISA",
         "country": "EU",
         "type": "Annual Threat Landscape",
@@ -977,7 +977,7 @@ EUROPE_CYBER_NEWS = [
         "url": "https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-18",
         "regulator": "CERT-EU",
         "country": "EU",
         "type": "Critical Advisory",
@@ -996,7 +996,7 @@ EUROPE_CYBER_NEWS = [
         "url": "https://cert.europa.eu/publications/threat-intelligence/",
     },
     {
-        "date": "2026-09",
+        "date": "2026-09-24",
         "regulator": "BSI",
         "country": "Germany",
         "type": "Warning",
@@ -1015,7 +1015,7 @@ EUROPE_CYBER_NEWS = [
         "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Cyber-Sicherheitswarnungen/cyber-sicherheitswarnungen_node.html",
     },
     {
-        "date": "2026-08",
+        "date": "2026-08-19",
         "regulator": "Europol EC3",
         "country": "EU",
         "type": "Operation",
@@ -1034,7 +1034,7 @@ EUROPE_CYBER_NEWS = [
         "url": "https://www.europol.europa.eu/media-press/newsroom/news/",
     },
     {
-        "date": "2026-07",
+        "date": "2026-07-15",
         "regulator": "ANSSI",
         "country": "France",
         "type": "Threat Advisory",
@@ -1054,7 +1054,7 @@ EUROPE_CYBER_NEWS = [
         "url": "https://www.ssi.gouv.fr/en/publication/",
     },
     {
-        "date": "2026-06",
+        "date": "2026-06-24",
         "regulator": "ENISA/DORA NCAs",
         "country": "EU",
         "type": "Regulatory Intelligence",

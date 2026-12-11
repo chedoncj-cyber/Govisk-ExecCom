@@ -154,6 +154,20 @@ async function _loadLiveIntelTicker() {
 function _fmtDate(d) {
   return new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 }
+// Format a feed item date — handles YYYY-MM-DD (full) and YYYY-MM (month-only)
+function _fmtItemDate(d) {
+  if (!d) return '';
+  const parts = d.split('-');
+  if (parts.length === 3) {
+    const dt = new Date(d + 'T00:00:00Z');
+    return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+  if (parts.length === 2) {
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return `${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+  }
+  return d;
+}
 function _esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -600,7 +614,7 @@ function _renderThreatMatrix(regions, regionData) {
         <span style="font-size:0.95rem">${_esc(n.regionFlag)}</span>
         <span style="font-size:0.65rem;color:${n.regionAccent};font-family:'IBM Plex Mono',monospace;font-weight:600;display:block">${_esc(n.regionName)}</span>
       </td>
-      <td style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--text-3)">${_esc(n.date || '—')}</td>
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--text-3)">${_esc(_fmtItemDate(n.date) || '—')}</td>
       <td>${refText}</td>
       <td>
         <span style="font-size:0.6rem;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--surface-3);color:var(--text-3);font-family:'IBM Plex Mono',monospace;text-transform:uppercase">${_esc(n.type || '—')}</span>
@@ -766,7 +780,7 @@ function _buildFeedItems(news, filterSev) {
       <div class="wr-feed-dot"></div>
       <div class="wr-feed-body">
         <div class="wr-feed-meta">
-          ${liveBadge}<span class="wr-feed-date">${_esc(n.date || '')}</span>
+          ${liveBadge}<span class="wr-feed-date">${_esc(_fmtItemDate(n.date))}</span>
           ${regBadge}${country}
           ${n.type ? `<span class="wr-feed-type">${_esc(n.type)}</span>` : ''}
           ${refBadge}
