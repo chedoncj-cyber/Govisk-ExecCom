@@ -1933,9 +1933,9 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
 
 _CYBER_REGION_QUERIES = {
     "uk": [
-        "cyber attacks hacking UK banks financial services DWP HMRC NHS government 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
-        "UK ransomware data breach financial institution government department critical infrastructure 2026 site:bbc.co.uk OR site:sky.com OR site:independent.co.uk OR site:thetimes.co.uk OR site:ncsc.gov.uk OR site:theguardian.com",
-        "NCSC UK cyber attack DWP HMRC government department financial services 2026 CNN Sky BBC Reuters Bloomberg FT Guardian",
+        "UK cyber attack hacked ransomware data breach bank financial services NHS DWP HMRC 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "UK ransomware attack DDoS hack data breach financial institution critical infrastructure disruption November December 2026 site:bbc.co.uk OR site:sky.com OR site:independent.co.uk OR site:thetimes.co.uk OR site:ncsc.gov.uk",
+        "NCSC UK cyber incident attack breach disruption bank payment system 2026 Sky BBC Reuters Bloomberg FT Guardian CNN AP",
     ],
     "north-america": [
         "cyber attacks US Canada banks financial sector 2026 site:cisa.gov OR site:cnn.com OR site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:cnbc.com OR site:nytimes.com",
@@ -1968,16 +1968,20 @@ def _cyber_live_system() -> str:
     from datetime import datetime
     now = datetime.utcnow()
     return (
-        "You are a global cybersecurity intelligence analyst monitoring worldwide cyber threats to financial institutions. "
-        "Search real news from Sky News, CNN, BBC News, Reuters, Bloomberg, CNBC, AP, Al Jazeera, FT, The Guardian, "
-        "NBC News, ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, government CERTs and official regulator sites. "
-        "Prioritise stories from major broadcast and wire news channels. "
-        "Return ONLY a JSON array of recent cyber incidents/advisories. Each item must have: "
-        "headline (string), detail (1-2 sentences max), severity (RED|AMBER|GREEN), "
-        "date (YYYY-MM), regulator (source name e.g. Sky News/CNN/BBC/NCSC/CISA/Reuters), "
-        "country (string), type (Ransomware|Data Breach|APT|Vulnerability|Enforcement|Advisory|Threat Alert), "
+        "You are a global cybersecurity intelligence analyst monitoring actual cyber attacks, hacks, ransomware incidents, "
+        "data breaches, and DDoS attacks targeting financial institutions and critical infrastructure worldwide. "
+        "PRIORITISE actual attack incidents — ransomware hits, data breaches, hacks, DDoS attacks, compromised banks — "
+        "over advisories or regulatory updates. Search real news from Sky News, BBC News, CNN, Reuters, Bloomberg, "
+        "CNBC, AP, Al Jazeera, FT, The Guardian, NBC News, ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, "
+        "government CERTs (NCSC, CISA, ENISA, JPCERT/CC, ASD/ACSC, ngCERT) and official regulator sites. "
+        "Return ONLY a JSON array of recent cyber incidents. Each item must have: "
+        "headline (string — lead with the ATTACK not the advisory), "
+        "detail (1-2 sentences max describing the actual incident), "
+        "severity (RED for active attacks/breaches, AMBER for advisories/warnings, GREEN for resolved/minor), "
+        "date (YYYY-MM), regulator (source name e.g. NCSC/CISA/BBC/Reuters), "
+        "country (string), type (Ransomware|Data Breach|APT Attack|DDoS|Supply Chain|Phishing|Vulnerability|Advisory), "
         "tags (array of strings), url (source URL if available, else empty string). "
-        f"Return 5-8 items. Focus on events from {now.strftime('%B %Y')} or the most recent weeks. "
+        f"Return 6-10 items. Focus on actual attacks from {now.strftime('%B %Y')} or the most recent weeks. "
         "No markdown, no explanation, just the JSON array."
     )
 _CYBER_LIVE_SYSTEM = _cyber_live_system()

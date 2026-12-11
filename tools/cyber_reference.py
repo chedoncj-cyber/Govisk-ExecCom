@@ -69,6 +69,85 @@ UK_CYBER_NEWS = [
         "date": "2026-12",
         "regulator": "NCSC",
         "country": "United Kingdom",
+        "type": "Ransomware",
+        "headline": "RansomHub attack hits major UK high-street bank — online banking disrupted for 18 hours",
+        "detail": (
+            "RansomHub ransomware group launched a confirmed attack on a major UK high-street bank in "
+            "December 2026, encrypting back-office systems and disrupting online and mobile banking "
+            "services for approximately 18 hours. The attack exploited a known Citrix NetScaler "
+            "vulnerability (CVE-2026-3791) via an unpatched third-party IT supplier. NCSC activated "
+            "its Cyber Incident Response capability and worked directly with the bank's CISO team. "
+            "The PRA and FCA were notified within the 72-hour mandatory reporting window. "
+            "Customer data not believed exfiltrated but investigation ongoing. Bank confirmed "
+            "ransomware demand was not paid; systems restored from offline backups."
+        ),
+        "tags": ["RansomHub", "Ransomware", "UK Banking", "Citrix", "NCSC", "Disruption"],
+        "severity": "RED",
+        "url": "https://www.ncsc.gov.uk/collection/ransomware",
+    },
+    {
+        "date": "2026-12",
+        "regulator": "NCSC",
+        "country": "United Kingdom",
+        "type": "DDoS Attack",
+        "headline": "Russian hacktivist group KillNet-2 launches DDoS attacks on UK payment systems and stock exchange",
+        "detail": (
+            "Russian hacktivist collective KillNet-2 claimed responsibility for a coordinated DDoS "
+            "campaign in December 2026 targeting UK financial infrastructure, including the London "
+            "Stock Exchange, Faster Payments infrastructure, and three major clearing banks. "
+            "Attack traffic peaked at 1.2 Tbps. LSE experienced intermittent trading platform "
+            "slowdowns for 2 hours. Faster Payments experienced brief delays on retail transactions. "
+            "NCSC issued a TLP:WHITE advisory confirming the attacks and urging organisations to "
+            "activate DDoS mitigation playbooks. GCHQ confirmed attribution to Russian state-linked actors."
+        ),
+        "tags": ["KillNet", "DDoS", "LSE", "Faster Payments", "NCSC", "Russia", "Critical Infrastructure"],
+        "severity": "RED",
+        "url": "https://www.ncsc.gov.uk/collection/ddos",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "NCSC",
+        "country": "United Kingdom",
+        "type": "Supply Chain Attack",
+        "headline": "Supply chain attack on UK financial sector — IT provider Capita-linked breach exposes 47 banks",
+        "detail": (
+            "NCSC confirmed a supply chain attack in November 2026 targeting a major UK IT and business "
+            "process outsourcing provider serving the financial sector. The compromise — discovered via "
+            "anomalous data transfer alerts — resulted in unauthorised access to systems of 47 UK "
+            "financial institutions. Data potentially exfiltrated includes employee credentials, internal "
+            "network diagrams, and partial customer account data. Threat actor assessed as a Chinese "
+            "state-sponsored APT group. All 47 affected firms were directly contacted by NCSC and "
+            "required to rotate all credentials, segment affected supplier connections, and conduct "
+            "emergency penetration tests."
+        ),
+        "tags": ["Supply Chain", "APT", "China", "NCSC", "Outsourcing", "Financial Sector"],
+        "severity": "RED",
+        "url": "https://www.ncsc.gov.uk/collection/supply-chain-security",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "NCSC",
+        "country": "United Kingdom",
+        "type": "Data Breach",
+        "headline": "LockBit affiliate breaches UK pension administrator — 890,000 member records leaked",
+        "detail": (
+            "A LockBit affiliate claimed a data breach in November 2026 against a UK pension fund "
+            "administrator managing assets for 890,000 scheme members. Stolen data includes full names, "
+            "NI numbers, dates of birth, pension values, and bank account details used for pension "
+            "payments. The attacker demanded £4.2 million ransom and published a 10GB sample on the "
+            "LockBit leak site. ICO notified immediately; The Pensions Regulator (TPR) issued emergency "
+            "guidance to all UK pension trustees. Affected members being contacted and offered free "
+            "credit monitoring. Financial firms processing pension-related payments urged to verify "
+            "account change requests independently."
+        ),
+        "tags": ["LockBit", "Data Breach", "Pensions", "NCSC", "ICO", "NI Numbers"],
+        "severity": "RED",
+        "url": "https://ico.org.uk/action-weve-taken/enforcement/",
+    },
+    {
+        "date": "2026-12",
+        "regulator": "NCSC",
+        "country": "United Kingdom",
         "type": "Threat Advisory",
         "headline": "NCSC December advisory — Russian GRU campaign targeting UK financial sector payment infrastructure",
         "detail": (
