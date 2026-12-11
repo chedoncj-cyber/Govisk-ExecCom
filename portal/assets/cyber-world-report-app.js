@@ -10,10 +10,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(6,182,212,0.12)',
     countries: 'United Kingdom',
     apiUrl: '/api/cyber-updates/uk',
-    mapSvg: `<svg class="wr-region-map" viewBox="0 0 56 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 76 L12 70 L20 56 L10 50 L10 42 L14 38 L12 30 L10 22 L6 16 L4 10 L10 4 L18 2 L28 3 L38 7 L42 13 L40 20 L46 26 L48 36 L50 48 L48 56 L54 62 L46 68 L38 74 L28 78 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M4 28 L10 25 L12 30 L8 34 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-    </svg>`,
+    flagSvg: `<svg class="rg-flag-svg" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><polygon points="0,0 7,0 60,36 60,40 53,40 0,4" fill="white"/><polygon points="53,0 60,0 60,4 7,40 0,40 0,36" fill="white"/><polygon points="0,0 3,0 30,19 30,21 0,5" fill="#C8102E"/><polygon points="57,0 60,0 60,5 30,21 30,19" fill="#C8102E"/><polygon points="0,35 0,40 3,40 30,21 30,19" fill="#C8102E"/><polygon points="57,40 60,40 60,35 30,19 30,21" fill="#C8102E"/><rect x="22" y="0" width="16" height="40" fill="white"/><rect x="0" y="14" width="60" height="12" fill="white"/><rect x="25" y="0" width="10" height="40" fill="#C8102E"/><rect x="0" y="17" width="60" height="6" fill="#C8102E"/></svg>`,
   },
   'north-america': {
     flag: '🌎',
@@ -38,10 +35,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(139,92,246,0.12)',
     countries: 'EU · Germany · France · Netherlands · Spain',
     apiUrl: '/api/cyber-updates/europe',
-    mapSvg: `<svg class="wr-region-map" viewBox="0 0 80 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 44 L5 58 L2 70 L6 76 L14 78 L24 74 L32 72 L38 70 L40 76 L42 82 L44 86 L42 90 L48 85 L52 76 L54 68 L56 62 L62 65 L66 60 L70 55 L74 46 L76 36 L72 26 L70 18 L74 8 L64 2 L54 2 L44 8 L36 18 L32 24 L28 30 L26 36 L18 40 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M42 90 L44 86 L48 85" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>`,
+    flagSvg: `<svg class="rg-flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#003399"/><g fill="#FFCC00" text-anchor="middle" dominant-baseline="central" font-size="5" font-family="serif"><text x="30" y="8">★</text><text x="36" y="9.6">★</text><text x="40.4" y="14">★</text><text x="42" y="20">★</text><text x="40.4" y="26">★</text><text x="36" y="30.4">★</text><text x="30" y="32">★</text><text x="24" y="30.4">★</text><text x="19.6" y="26">★</text><text x="18" y="20">★</text><text x="19.6" y="14">★</text><text x="24" y="9.6">★</text></g></svg>`,
   },
   'asia-pacific': {
     flag: '🌏',
@@ -661,11 +655,7 @@ function _renderAllRegions(regions, regionData) {
       </div>
 
       <div class="wr-region-hero" style="--region-accent:${cfg.accent};--region-accent-dim:${cfg.accentDim}">
-        <div class="wr-region-flag">
-          ${cfg.mapSvg
-            ? `<span class="wr-region-map-front" style="color:${cfg.accent}">${cfg.mapSvg}</span>`
-            : _esc(cfg.flag)}
-        </div>
+        <div class="wr-region-flag">${cfg.flagSvg || _esc(cfg.flag)}</div>
         <div class="wr-region-body">
           <div class="wr-region-kicker">Cyber Intelligence</div>
           <div class="wr-region-name">${_esc(cfg.name)}</div>

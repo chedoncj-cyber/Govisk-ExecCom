@@ -13,6 +13,7 @@ const WR_REGIONS = {
     apiUrl: '/api/fca-updates',
     briefingRegion: 'UK',
     isUK: true,
+    flagSvg: `<svg class="rg-flag-svg" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><polygon points="0,0 7,0 60,36 60,40 53,40 0,4" fill="white"/><polygon points="53,0 60,0 60,4 7,40 0,40 0,36" fill="white"/><polygon points="0,0 3,0 30,19 30,21 0,5" fill="#C8102E"/><polygon points="57,0 60,0 60,5 30,21 30,19" fill="#C8102E"/><polygon points="0,35 0,40 3,40 30,21 30,19" fill="#C8102E"/><polygon points="57,40 60,40 60,35 30,19 30,21" fill="#C8102E"/><rect x="22" y="0" width="16" height="40" fill="white"/><rect x="0" y="14" width="60" height="12" fill="white"/><rect x="25" y="0" width="10" height="40" fill="#C8102E"/><rect x="0" y="17" width="60" height="6" fill="#C8102E"/></svg>`,
   },
   'north-america': {
     flag: '🌎',
@@ -43,6 +44,7 @@ const WR_REGIONS = {
     countries: 'EU · Germany · France · Netherlands · Italy · Spain',
     apiUrl: '/api/regional-updates/europe',
     briefingRegion: 'Europe',
+    flagSvg: `<svg class="rg-flag-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#003399"/><g fill="#FFCC00" text-anchor="middle" dominant-baseline="central" font-size="5" font-family="serif"><text x="30" y="8">★</text><text x="36" y="9.6">★</text><text x="40.4" y="14">★</text><text x="42" y="20">★</text><text x="40.4" y="26">★</text><text x="36" y="30.4">★</text><text x="30" y="32">★</text><text x="24" y="30.4">★</text><text x="19.6" y="26">★</text><text x="18" y="20">★</text><text x="19.6" y="14">★</text><text x="24" y="9.6">★</text></g></svg>`,
   },
   'asia-pacific': {
     flag: '🌏',
@@ -665,7 +667,7 @@ function _renderAllRegions(regions, regionData, enfData, briefing) {
 
       <!-- Region Hero -->
       <div class="wr-region-hero" style="--region-accent:${cfg.accent};--region-accent-dim:${cfg.accentDim}">
-        <div class="wr-region-flag">${_esc(cfg.flag)}</div>
+        <div class="wr-region-flag">${cfg.flagSvg || _esc(cfg.flag)}</div>
         <div class="wr-region-body">
           <div class="wr-region-kicker">Regional Intelligence</div>
           <div class="wr-region-name">${_esc(cfg.name)}</div>
