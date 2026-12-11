@@ -765,11 +765,11 @@ async def _report_feeds_daily_refresh():
     """Pre-warm report-specific live news cache for all 28 report types."""
     _log.info("report_feeds_refresh_start")
     for rtype in list(REPORT_CONFIG.keys()):
-        _REPORT_LIVE_CACHE.pop(rtype, None)
-    for rtype in list(REPORT_CONFIG.keys()):
         try:
-            await _fetch_live_report_items(rtype)
+            await asyncio.wait_for(_fetch_live_report_items(rtype, force=True), timeout=60.0)
             _log.info(f"report_feeds_refresh_ok type={rtype}")
+        except asyncio.TimeoutError:
+            _log.warning(f"report_feeds_refresh_timeout type={rtype} — stale cache preserved")
         except Exception as exc:
             _log.warning(f"report_feeds_refresh_failed type={rtype}: {exc}")
     _save_report_cache_to_disk()
@@ -1875,7 +1875,8 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
         return _json.loads(raw.strip())
 
     try:
-        items = await asyncio.to_thread(_call_perplexity)
+        async with _perplexity_sem:
+            items = await asyncio.to_thread(_call_perplexity)
         if not isinstance(items, list):
             items = []
     except Exception as e:
@@ -2009,7 +2010,8 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         return _json.loads(raw.strip())
 
     try:
-        result = await asyncio.to_thread(_call_perplexity)
+        async with _perplexity_sem:
+            result = await asyncio.to_thread(_call_perplexity)
         if isinstance(result, list):
             items = result
     except Exception as e:
@@ -2066,9 +2068,24 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         except Exception as _mp_exc:
             _log.warning(f"cyber_multi_provider_augment_failed slug={slug}: {_mp_exc}")
 
-    # ── 4. Only update cache with real data — preserve yesterday on failure ────
+    # ── 4. Static fallback — feeds never return empty ─────────────────────────
+    _is_static = False
+    if not items:
+        try:
+            sys.path.insert(0, str(TOOLS_DIR))
+            from cyber_reference import CYBER_NEWS as _cn
+            _static = _cn.get(slug, [])
+            if _static:
+                items = [{**i, "source": "static"} for i in _static]
+                _is_static = True
+                _log.info(f"cyber_static_fallback_used slug={slug} count={len(items)}")
+        except Exception:
+            pass
+
+    # ── 5. Only update cache with real data — static gets 1h TTL to retry soon ─
     if items:
-        _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
+        ttl = 3600 if _is_static else 90000
+        _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + ttl, "items": items}
     return _CYBER_LIVE_CACHE.get(slug, {}).get("items", [])
 
 
@@ -2210,7 +2227,8 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
         return _json.loads(raw.strip())
 
     try:
-        result = await asyncio.to_thread(_call_perplexity)
+        async with _perplexity_sem:
+            result = await asyncio.to_thread(_call_perplexity)
         if isinstance(result, list):
             items = result
     except Exception as e:
@@ -2267,9 +2285,28 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
         except Exception as _mp_exc:
             _log.warning(f"world_multi_provider_augment_failed slug={slug}: {_mp_exc}")
 
-    # ── 4. Only update cache with real data — preserve yesterday on failure ────
+    # ── 4. Static fallback — feeds never return empty ─────────────────────────
+    _is_static = False
+    if not items:
+        try:
+            sys.path.insert(0, str(TOOLS_DIR))
+            if slug == "uk":
+                from fca_reference import FCA_NEWS as _fn
+                items = [{**i, "source": "static"} for i in _fn] if _fn else []
+            else:
+                from regional_reference import REGIONAL_NEWS as _rn
+                _static = _rn.get(slug, [])
+                items = [{**i, "source": "static"} for i in _static] if _static else []
+            if items:
+                _is_static = True
+                _log.info(f"world_static_fallback_used slug={slug} count={len(items)}")
+        except Exception:
+            pass
+
+    # ── 5. Only update cache with real data — static gets 1h TTL to retry soon ─
     if items:
-        _WORLD_LIVE_CACHE[slug] = {"expires": _time.time() + 90000, "items": items}
+        ttl = 3600 if _is_static else 90000
+        _WORLD_LIVE_CACHE[slug] = {"expires": _time.time() + ttl, "items": items}
         try:
             payload = {s: {"saved_at": datetime.now().isoformat(), "items": e["items"]}
                        for s, e in _WORLD_LIVE_CACHE.items()}
@@ -2447,17 +2484,19 @@ _REPORT_LIVE_SYSTEM = (
 )
 
 
-async def _fetch_live_report_items(report_type: str) -> list:
+async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> list:
     import time as _time
     cached = _REPORT_LIVE_CACHE.get(report_type)
-    if cached and cached["expires"] > _time.time():
+    if cached and cached["expires"] > _time.time() and not force:
         return cached["items"]
 
     queries = _REPORT_LIVE_QUERIES.get(report_type)
     if not queries:
         return []
     combined_prompt = " | ".join(queries[:2])
+    items: list = []
 
+    # ── 1. Perplexity (live web search, primary) ──────────────────────────────
     def _call_perplexity():
         import sys as _sys, json as _json
         _sys.path.insert(0, str(TOOLS_DIR))
@@ -2479,44 +2518,68 @@ async def _fetch_live_report_items(report_type: str) -> list:
         return _json.loads(raw.strip())
 
     try:
-        items = await asyncio.to_thread(_call_perplexity)
-        if not isinstance(items, list):
-            items = []
+        async with _perplexity_sem:
+            result = await asyncio.to_thread(_call_perplexity)
+        if isinstance(result, list):
+            items = result
+    except Exception as e:
+        _log.warning(f"report_perplexity_failed type={report_type}: {e}")
 
-        # ── Multi-provider augmentation ───────────────────────────────────────
-        if _MULTI_PROVIDER and _provider_router is not None:
-            try:
-                extra = await _provider_router.search_all(combined_prompt, "uk")
-                existing_keys = {
-                    item.get("headline", "")[:60].lower()
-                    for item in items
-                    if item.get("headline")
-                }
-                for ex in extra:
-                    if len(items) >= 20:
-                        break
-                    key = ex.get("headline", "")[:60].lower()
-                    if key and key not in existing_keys:
-                        items.append({
-                            "headline": ex.get("headline", ""),
-                            "detail":   ex.get("summary", ""),
-                            "severity": "AMBER",
-                            "date":     ex.get("date", ""),
-                            "regulator": ex.get("source", ""),
-                            "country":  "UK",
-                            "type":     "Update",
-                            "tags":     [],
-                            "url":      ex.get("url", ""),
-                        })
-                        existing_keys.add(key)
-            except Exception as _mp_exc:
-                _log.warning(f"report_multi_provider_augment_failed type={report_type}: {_mp_exc}")
+    # ── 2. chat_regulatory fallback chain ────────────────────────────────────
+    if not items:
+        try:
+            from ai_connector import chat_regulatory
+            fb = await asyncio.to_thread(
+                chat_regulatory,
+                [{"role": "user", "content": combined_prompt}],
+                system_prompt=_REPORT_LIVE_SYSTEM,
+                max_tokens=2000,
+                prefer_web_search=True,
+            )
+            raw = fb.get("content", "").strip()
+            if raw.startswith("```"):
+                raw = raw.split("```")[1]
+                if raw.startswith("json"):
+                    raw = raw[4:]
+            parsed = json.loads(raw.strip())
+            if isinstance(parsed, list) and parsed:
+                items = parsed
+                _log.info(f"report_fallback_ok type={report_type} provider={fb.get('provider')}")
+        except Exception as exc:
+            _log.warning(f"report_fallback_failed type={report_type}: {exc}")
 
+    # ── 3. Multi-provider augmentation ───────────────────────────────────────
+    if _MULTI_PROVIDER and _provider_router is not None:
+        try:
+            extra = await _provider_router.search_all(combined_prompt, "uk")
+            existing_keys = {
+                item.get("headline", "")[:60].lower()
+                for item in items if item.get("headline")
+            }
+            for ex in extra:
+                if len(items) >= 20:
+                    break
+                key = ex.get("headline", "")[:60].lower()
+                if key and key not in existing_keys:
+                    items.append({
+                        "headline":  ex.get("headline", ""),
+                        "detail":    ex.get("summary", ""),
+                        "severity":  "AMBER",
+                        "date":      ex.get("date", ""),
+                        "regulator": ex.get("source", ""),
+                        "country":   "UK",
+                        "type":      "Update",
+                        "tags":      [],
+                        "url":       ex.get("url", ""),
+                    })
+                    existing_keys.add(key)
+        except Exception as _mp_exc:
+            _log.warning(f"report_multi_provider_augment_failed type={report_type}: {_mp_exc}")
+
+    # ── 4. Only update cache with real data ───────────────────────────────────
+    if items:
         _REPORT_LIVE_CACHE[report_type] = {"expires": _time.time() + 90000, "items": items}
-        return items
-    except Exception as exc:
-        _log.warning(f"report_live_news_failed type={report_type}: {exc}")
-        return []
+    return _REPORT_LIVE_CACHE.get(report_type, {}).get("items", [])
 
 
 @app.get("/api/report-live-news/{report_type}")
