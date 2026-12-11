@@ -666,7 +666,7 @@ def _save_enforcement_cache_to_disk():
 
 
 async def _cyber_daily_refresh():
-    """Pre-warm cyber live news cache for all regions — called by master 07:00 refresh."""
+    """Pre-warm cyber live news cache for all regions — called by master 06:00/12:00/18:00 refresh."""
     _log.info("cyber_daily_refresh_start")
     for slug in _CYBER_ALL_SLUGS:
         try:
@@ -678,6 +678,20 @@ async def _cyber_daily_refresh():
             _log.warning(f"cyber_daily_refresh_failed slug={slug}: {exc}")
     _save_cyber_cache_to_disk()
     _log.info("cyber_daily_refresh_complete")
+
+
+async def _cyber_only_refresh():
+    """Lightweight cyber-only refresh — runs every 2 hours to pick up breaking attack news."""
+    _log.info("cyber_only_refresh_start")
+    for slug in _CYBER_ALL_SLUGS:
+        try:
+            await asyncio.wait_for(_fetch_live_cyber_items(slug, force=True), timeout=90.0)
+        except asyncio.TimeoutError:
+            _log.warning(f"cyber_only_refresh_timeout slug={slug}")
+        except Exception as exc:
+            _log.warning(f"cyber_only_refresh_failed slug={slug}: {exc}")
+    _save_cyber_cache_to_disk()
+    _log.info("cyber_only_refresh_complete")
 
 
 async def _enforcement_daily_refresh():
@@ -961,11 +975,23 @@ async def _daily_all_refresh():
     await _send_daily_email_report()
 
 
-# Schedule: (hour, minute, full_refresh)
-# 06:00 = full (FATF + world + cyber + report feeds + briefing)
-# 12:00 = full (FATF + world + cyber + report feeds + briefing)
-# 18:00 = full (FATF + world + cyber + report feeds + briefing)
-_REFRESH_SCHEDULE = [(6, 0, True), (12, 0, True), (18, 0, True)]
+# Schedule: (hour, minute, mode)
+#   "full"        = FATF + world + cyber + report feeds + briefing  (3×/day)
+#   "cyber_only"  = cyber feeds only, lightweight, picks up breaking attack news (8×/day)
+#
+# 02:00 cyber_only  |  04:00 cyber_only  |  06:00 full
+# 08:00 cyber_only  |  10:00 cyber_only  |  12:00 full
+# 14:00 cyber_only  |  16:00 cyber_only  |  18:00 full
+# 20:00 cyber_only  |  22:00 cyber_only
+_REFRESH_SCHEDULE = [
+    (2,  0, "cyber_only"), (4,  0, "cyber_only"),
+    (6,  0, "full"),
+    (8,  0, "cyber_only"), (10, 0, "cyber_only"),
+    (12, 0, "full"),
+    (14, 0, "cyber_only"), (16, 0, "cyber_only"),
+    (18, 0, "full"),
+    (20, 0, "cyber_only"), (22, 0, "cyber_only"),
+]
 
 
 async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
@@ -1008,8 +1034,7 @@ async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
 
 
 async def _daily_refresh_loop():
-    """Background loop: full refresh at 06:00, 12:00, and 18:00 each day.
-    All three runs refresh FATF + world + cyber + report feeds + daily briefing.
+    """Background loop: full refresh 3×/day + cyber-only refresh every 2 hours.
     Wraps each refresh in try/except with exponential backoff (SRE-3).
     """
     _BACKOFF = [60, 120, 300, 600]  # 1 min, 2 min, 5 min, 10 min
@@ -1018,23 +1043,25 @@ async def _daily_refresh_loop():
     while True:
         now = datetime.now()
         next_dt = None
-        next_full = False
-        for hour, minute, full in _REFRESH_SCHEDULE:
+        next_mode = "full"
+        for hour, minute, mode in _REFRESH_SCHEDULE:
             candidate = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
             if candidate <= now:
                 candidate += timedelta(days=1)
             if next_dt is None or candidate < next_dt:
                 next_dt = candidate
-                next_full = full
+                next_mode = mode
         wait_seconds = (next_dt - now).total_seconds()
         _log.info(
             f"feed_refresh_loop next_run={next_dt.strftime('%Y-%m-%d %H:%M')} "
-            f"type={'full' if next_full else 'live_only'} sleeping={wait_seconds:.0f}s"
+            f"mode={next_mode} sleeping={wait_seconds:.0f}s"
         )
         await asyncio.sleep(wait_seconds)
         try:
-            if next_full:
+            if next_mode == "full":
                 await _daily_all_refresh()
+            elif next_mode == "cyber_only":
+                await _cyber_only_refresh()
             else:
                 await _live_feeds_refresh()
             _failures = 0  # reset on success
@@ -2093,7 +2120,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
 
     # ── 5. Only update cache with real data — static gets 1h TTL to retry soon ─
     if items:
-        ttl = 3600 if _is_static else 90000
+        ttl = 3600 if _is_static else 7200  # live data: 2h TTL so breaking news hits on next refresh
         _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + ttl, "items": items}
     return _CYBER_LIVE_CACHE.get(slug, {}).get("items", [])
 
