@@ -16,7 +16,7 @@ from docx.oxml import OxmlElement
 BASE_DIR = Path(__file__).parent.parent
 _DATA_DIR = Path("/data")
 TMP_DIR = (_DATA_DIR / ".tmp") if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
-LOG_DIR  = (_DATA_DIR / "logs")  if _DATA_DIR.exists() else (BASE_DIR / ".tmp")
+LOG_DIR  = (_DATA_DIR / "logs")  if _DATA_DIR.exists() else (BASE_DIR / "logs")
 TMP_DIR.mkdir(exist_ok=True)
 LOG_DIR.mkdir(exist_ok=True)
 sys.path.insert(0, str(Path(__file__).parent))

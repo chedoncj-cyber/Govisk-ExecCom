@@ -2540,30 +2540,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.getElementById('modal-backdrop').addEventListener('click', e => {
+  document.getElementById('modal-backdrop')?.addEventListener('click', e => {
     if (e.target === e.currentTarget) closeModal();
   });
-  document.getElementById('btn-close-modal').addEventListener('click', closeModal);
-  document.getElementById('btn-generate').addEventListener('click', generate);
+  document.getElementById('btn-close-modal')?.addEventListener('click', closeModal);
+  document.getElementById('btn-generate')?.addEventListener('click', generate);
 
   // Quick search trigger button
-  document.getElementById('qs-trigger').addEventListener('click', openQuickSearch);
+  document.getElementById('qs-trigger')?.addEventListener('click', openQuickSearch);
 
   // Quick search input events
   const qsInput = document.getElementById('qs-input');
-  qsInput.addEventListener('input', () => renderQsResults(qsInput.value));
-  qsInput.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); _qsMove(1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); _qsMove(-1); }
-    else if (e.key === 'Enter') {
-      e.preventDefault();
-      const focused = document.querySelector('.qs-item.qs-focus') || document.querySelector('.qs-item');
-      if (focused) { closeQuickSearch(); openModal(focused.dataset.id); }
-    } else if (e.key === 'Escape') { closeQuickSearch(); }
-  });
+  if (qsInput) {
+    qsInput.addEventListener('input', () => renderQsResults(qsInput.value));
+    qsInput.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); _qsMove(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); _qsMove(-1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const focused = document.querySelector('.qs-item.qs-focus') || document.querySelector('.qs-item');
+        if (focused) { closeQuickSearch(); openModal(focused.dataset.id); }
+      } else if (e.key === 'Escape') { closeQuickSearch(); }
+    });
+  }
 
   // Click outside panel to close quick search
-  document.getElementById('qs-overlay').addEventListener('mousedown', e => {
+  document.getElementById('qs-overlay')?.addEventListener('mousedown', e => {
     if (e.target === e.currentTarget) closeQuickSearch();
   });
 
@@ -2579,7 +2581,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (_qsOpen) { closeQuickSearch(); return; }
       closeModal();
     }
-    if (e.key === 'Enter' && document.getElementById('modal-backdrop').classList.contains('open')) {
+    if (e.key === 'Enter' && document.getElementById('modal-backdrop')?.classList.contains('open')) {
       const focused = document.activeElement;
       if (focused && focused.tagName === 'TEXTAREA') return;
       const btn = document.getElementById('btn-generate');

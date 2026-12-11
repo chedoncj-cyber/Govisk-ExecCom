@@ -1,7 +1,7 @@
 ﻿// ── Data & State ──────────────────────────────────────────────────────────────
 var _data        = null;
 var _activeRegion = 'all';
-var REGIONS = ['Africa', 'Americas', 'Asia-Pacific', 'Europe', 'Middle East & North Africa'];
+var BL_REGIONS = ['Africa', 'Americas', 'Asia-Pacific', 'Europe', 'Middle East & North Africa'];
 
 // ── Fetch ─────────────────────────────────────────────────────────────────────
 async function loadData() {
@@ -147,7 +147,7 @@ function render() {
 
 function updateRegionTabCounts() {
   if (!_data) return;
-  REGIONS.forEach(function(region) {
+  BL_REGIONS.forEach(function(region) {
     var blackCount = _data.black_list.filter(function(c) { return c.region === region; }).length;
     var greyCount  = _data.grey_list.filter(function(c) { return c.region === region; }).length;
     var total = blackCount + greyCount;
