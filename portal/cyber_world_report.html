@@ -582,10 +582,9 @@
       .wr-region-block { page-break-inside: avoid; }
     }
 
-    /* ── Cyber Globe (right side) ── */
-    #cyber-globe-wrap {
+    /* ── Cyber Globes (left + right) ── */
+    .cyber-globe-wrap {
       position: fixed;
-      right: 28px;
       top: 50%;
       transform: translateY(-50%);
       z-index: 6;
@@ -596,7 +595,9 @@
       gap: 8px;
       opacity: 0.88;
     }
-    #cyber-globe-canvas {
+    #cyber-globe-wrap-right { right: 28px; }
+    #cyber-globe-wrap-left  { left: 28px; }
+    .cyber-globe-canvas {
       display: block;
       border-radius: 50%;
       box-shadow:
@@ -611,8 +612,8 @@
       text-transform: uppercase;
       color: rgba(0,255,110,0.55);
     }
-    @media (max-width: 1200px) { #cyber-globe-wrap { display: none; } }
-    @media print { #cyber-globe-wrap { display: none !important; } }
+    @media (max-width: 1200px) { .cyber-globe-wrap { display: none; } }
+    @media print { .cyber-globe-wrap { display: none !important; } }
 
     /* ── Responsive ── */
     @media (max-width: 600px) {
@@ -631,9 +632,13 @@
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
 
-<!-- ── Cyber Binary Globe ── -->
-<div id="cyber-globe-wrap">
-  <canvas id="cyber-globe-canvas"></canvas>
+<!-- ── Cyber Binary Globes (left + right) ── -->
+<div id="cyber-globe-wrap-left" class="cyber-globe-wrap">
+  <canvas class="cyber-globe-canvas"></canvas>
+  <span class="cyber-globe-label">Threat Intelligence</span>
+</div>
+<div id="cyber-globe-wrap-right" class="cyber-globe-wrap">
+  <canvas class="cyber-globe-canvas"></canvas>
   <span class="cyber-globe-label">Cyber Intelligence</span>
 </div>
 

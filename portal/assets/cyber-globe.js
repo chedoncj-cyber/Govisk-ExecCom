@@ -2,52 +2,13 @@
 (function () {
   'use strict';
 
-  const canvas = document.getElementById('cyber-globe-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
   const SIZE   = 320;
   const CX     = SIZE / 2;
   const CY     = SIZE / 2;
   const R      = 142;
-
-  canvas.width  = SIZE;
-  canvas.height = SIZE;
-
   const BINARY = '10101010111100001101010101111110';
-  let rotDeg = 0;
 
-  // ── Math helpers ──────────────────────────────────────────────────────────────
-  function toSphere(lat, lng) {
-    const phi   = (90 - lat)  * Math.PI / 180;
-    const theta = (lng + rotDeg) * Math.PI / 180;
-    return {
-      x: Math.sin(phi) * Math.cos(theta),
-      y: Math.cos(phi),
-      z: Math.sin(phi) * Math.sin(theta)
-    };
-  }
-
-  function proj(lat, lng) {
-    const p = toSphere(lat, lng);
-    return { sx: CX + p.x * R, sy: CY - p.y * R, z: p.z };
-  }
-
-  function clipHemi(pts) {
-    if (!pts.length) return [];
-    const out = [];
-    for (let i = 0, n = pts.length; i < n; i++) {
-      const a = pts[i], b = pts[(i + 1) % n];
-      if (a.z >= 0) out.push(a);
-      if ((a.z >= 0) !== (b.z >= 0)) {
-        const t = a.z / (a.z - b.z);
-        out.push({ sx: a.sx + t * (b.sx - a.sx), sy: a.sy + t * (b.sy - a.sy), z: 0 });
-      }
-    }
-    return out;
-  }
-
-  // ── Continent polygon data ────────────────────────────────────────────────────
+  // ── Continent polygon data (shared, read-only) ────────────────────────────────
   const CONTINENTS = [
     {
       label: 'AFRICA',
@@ -139,177 +100,194 @@
     }
   ];
 
-  // ── Draw a continent with binary code fill ────────────────────────────────────
-  function drawContinent(visible) {
-    if (visible.length < 3) return;
+  // ── Globe factory — one instance per canvas ───────────────────────────────────
+  function makeGlobe(canvas, initialRot) {
+    if (!canvas) return;
+    canvas.width  = SIZE;
+    canvas.height = SIZE;
+    const ctx = canvas.getContext('2d');
+    let rotDeg = initialRot || 0;
 
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const p of visible) {
-      if (p.sx < minX) minX = p.sx;
-      if (p.sx > maxX) maxX = p.sx;
-      if (p.sy < minY) minY = p.sy;
-      if (p.sy > maxY) maxY = p.sy;
+    function toSphere(lat, lng) {
+      const phi   = (90 - lat)  * Math.PI / 180;
+      const theta = (lng + rotDeg) * Math.PI / 180;
+      return {
+        x: Math.sin(phi) * Math.cos(theta),
+        y: Math.cos(phi),
+        z: Math.sin(phi) * Math.sin(theta)
+      };
     }
 
-    ctx.save();
+    function proj(lat, lng) {
+      const p = toSphere(lat, lng);
+      return { sx: CX + p.x * R, sy: CY - p.y * R, z: p.z };
+    }
 
-    // Clip to the projected polygon
-    ctx.beginPath();
-    ctx.moveTo(visible[0].sx, visible[0].sy);
-    for (let i = 1; i < visible.length; i++) ctx.lineTo(visible[i].sx, visible[i].sy);
-    ctx.closePath();
-    ctx.clip();
-
-    // Dark land background
-    ctx.fillStyle = 'rgba(0, 18, 8, 0.72)';
-    ctx.fillRect(minX - 1, minY - 1, maxX - minX + 2, maxY - minY + 2);
-
-    // Binary text fill — rows of characters, shifted by rotation
-    const FONT_H  = 6;
-    const LINE_H  = 7.5;
-    const CHAR_W  = 4.2;
-    ctx.font = `${FONT_H}px "IBM Plex Mono", "Courier New", monospace`;
-    ctx.textBaseline = 'top';
-
-    const rowOffset  = (rotDeg * 1.4) % LINE_H;
-    const colOffset  = (rotDeg * 0.9) % CHAR_W;
-    let baseCharIdx  = Math.floor(rotDeg * 2.3) % BINARY.length;
-
-    for (let y = minY - rowOffset; y < maxY + LINE_H; y += LINE_H) {
-      let charIdx = (baseCharIdx + Math.floor((y - minY) * 1.7)) % BINARY.length;
-      let x = minX - colOffset;
-      while (x < maxX + CHAR_W) {
-        const ch = BINARY[((charIdx % BINARY.length) + BINARY.length) % BINARY.length];
-        // '1' brighter, '0' dimmer — gives matrix depth
-        ctx.fillStyle = ch === '1'
-          ? 'rgba(0, 255, 110, 0.75)'
-          : 'rgba(0, 200, 80,  0.28)';
-        ctx.fillText(ch, x, y);
-        charIdx++;
-        x += CHAR_W;
+    function clipHemi(pts) {
+      if (!pts.length) return [];
+      const out = [];
+      for (let i = 0, n = pts.length; i < n; i++) {
+        const a = pts[i], b = pts[(i + 1) % n];
+        if (a.z >= 0) out.push(a);
+        if ((a.z >= 0) !== (b.z >= 0)) {
+          const t = a.z / (a.z - b.z);
+          out.push({ sx: a.sx + t * (b.sx - a.sx), sy: a.sy + t * (b.sy - a.sy), z: 0 });
+        }
       }
-      baseCharIdx = (baseCharIdx + 5) % BINARY.length;
+      return out;
     }
 
-    ctx.restore();
+    function drawContinent(visible) {
+      if (visible.length < 3) return;
 
-    // Continent outline — bright cyber green
-    ctx.beginPath();
-    ctx.moveTo(visible[0].sx, visible[0].sy);
-    for (let i = 1; i < visible.length; i++) ctx.lineTo(visible[i].sx, visible[i].sy);
-    ctx.closePath();
-    ctx.strokeStyle = 'rgba(0, 255, 110, 0.70)';
-    ctx.lineWidth   = 1.1;
-    ctx.stroke();
-  }
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of visible) {
+        if (p.sx < minX) minX = p.sx;
+        if (p.sx > maxX) maxX = p.sx;
+        if (p.sy < minY) minY = p.sy;
+        if (p.sy > maxY) maxY = p.sy;
+      }
 
-  // ── Lat / lng grid ────────────────────────────────────────────────────────────
-  function drawGrid() {
-    ctx.strokeStyle = 'rgba(0, 255, 110, 0.055)';
-    ctx.lineWidth   = 0.6;
-
-    // Latitude rings
-    for (let lat = -60; lat <= 60; lat += 30) {
+      ctx.save();
       ctx.beginPath();
-      let first = true;
-      for (let lng = 0; lng <= 360; lng += 3) {
-        const p = proj(lat, lng);
-        if (p.z >= -0.05) {
-          if (first) { ctx.moveTo(p.sx, p.sy); first = false; }
-          else ctx.lineTo(p.sx, p.sy);
-        } else { first = true; }
+      ctx.moveTo(visible[0].sx, visible[0].sy);
+      for (let i = 1; i < visible.length; i++) ctx.lineTo(visible[i].sx, visible[i].sy);
+      ctx.closePath();
+      ctx.clip();
+
+      ctx.fillStyle = 'rgba(0, 18, 8, 0.72)';
+      ctx.fillRect(minX - 1, minY - 1, maxX - minX + 2, maxY - minY + 2);
+
+      const FONT_H = 6, LINE_H = 7.5, CHAR_W = 4.2;
+      ctx.font = `${FONT_H}px "IBM Plex Mono", "Courier New", monospace`;
+      ctx.textBaseline = 'top';
+
+      const rowOffset = (rotDeg * 1.4) % LINE_H;
+      const colOffset = (rotDeg * 0.9) % CHAR_W;
+      let baseCharIdx = Math.floor(rotDeg * 2.3) % BINARY.length;
+
+      for (let y = minY - rowOffset; y < maxY + LINE_H; y += LINE_H) {
+        let charIdx = (baseCharIdx + Math.floor((y - minY) * 1.7)) % BINARY.length;
+        let x = minX - colOffset;
+        while (x < maxX + CHAR_W) {
+          const ch = BINARY[((charIdx % BINARY.length) + BINARY.length) % BINARY.length];
+          ctx.fillStyle = ch === '1'
+            ? 'rgba(0, 255, 110, 0.75)'
+            : 'rgba(0, 200, 80,  0.28)';
+          ctx.fillText(ch, x, y);
+          charIdx++;
+          x += CHAR_W;
+        }
+        baseCharIdx = (baseCharIdx + 5) % BINARY.length;
       }
+
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.moveTo(visible[0].sx, visible[0].sy);
+      for (let i = 1; i < visible.length; i++) ctx.lineTo(visible[i].sx, visible[i].sy);
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(0, 255, 110, 0.70)';
+      ctx.lineWidth   = 1.1;
       ctx.stroke();
     }
 
-    // Meridian lines
-    for (let lng = 0; lng < 360; lng += 30) {
-      ctx.beginPath();
-      let first = true;
-      for (let lat = -80; lat <= 80; lat += 4) {
-        const p = proj(lat, lng);
-        if (p.z >= -0.05) {
-          if (first) { ctx.moveTo(p.sx, p.sy); first = false; }
-          else ctx.lineTo(p.sx, p.sy);
-        } else { first = true; }
+    function drawGrid() {
+      ctx.strokeStyle = 'rgba(0, 255, 110, 0.055)';
+      ctx.lineWidth   = 0.6;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        let first = true;
+        for (let lng = 0; lng <= 360; lng += 3) {
+          const p = proj(lat, lng);
+          if (p.z >= -0.05) {
+            if (first) { ctx.moveTo(p.sx, p.sy); first = false; }
+            else ctx.lineTo(p.sx, p.sy);
+          } else { first = true; }
+        }
+        ctx.stroke();
       }
+      for (let lng = 0; lng < 360; lng += 30) {
+        ctx.beginPath();
+        let first = true;
+        for (let lat = -80; lat <= 80; lat += 4) {
+          const p = proj(lat, lng);
+          if (p.z >= -0.05) {
+            if (first) { ctx.moveTo(p.sx, p.sy); first = false; }
+            else ctx.lineTo(p.sx, p.sy);
+          } else { first = true; }
+        }
+        ctx.stroke();
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, SIZE, SIZE);
+
+      const bg = ctx.createRadialGradient(CX - R * 0.28, CY - R * 0.32, R * 0.08, CX, CY, R);
+      bg.addColorStop(0,   'rgba(0, 28, 14, 0.97)');
+      bg.addColorStop(0.6, 'rgba(0, 15,  8, 0.98)');
+      bg.addColorStop(1,   'rgba(0,  6,  3, 0.99)');
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, 0, Math.PI * 2);
+      ctx.fillStyle = bg;
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, 0, Math.PI * 2);
+      ctx.clip();
+      drawGrid();
+      for (const cont of CONTINENTS) {
+        const pts     = cont.coords.map(([lat, lng]) => proj(lat, lng));
+        const visible = clipHemi(pts);
+        drawContinent(visible);
+      }
+      ctx.restore();
+
+      const glow = ctx.createRadialGradient(CX, CY, R * 0.82, CX, CY, R * 1.22);
+      glow.addColorStop(0,    'rgba(0, 255, 110, 0.00)');
+      glow.addColorStop(0.35, 'rgba(0, 255, 110, 0.14)');
+      glow.addColorStop(0.7,  'rgba(0, 255, 110, 0.06)');
+      glow.addColorStop(1,    'rgba(0, 255, 110, 0.00)');
+      ctx.beginPath();
+      ctx.arc(CX, CY, R * 1.1, 0, Math.PI * 2);
+      ctx.strokeStyle = glow;
+      ctx.lineWidth   = 18;
       ctx.stroke();
-    }
-  }
 
-  // ── Main draw ─────────────────────────────────────────────────────────────────
-  function draw() {
-    ctx.clearRect(0, 0, SIZE, SIZE);
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(0, 255, 110, 0.38)';
+      ctx.lineWidth   = 1.2;
+      ctx.stroke();
 
-    // ── Globe sphere background ──
-    const bg = ctx.createRadialGradient(CX - R * 0.28, CY - R * 0.32, R * 0.08, CX, CY, R);
-    bg.addColorStop(0, 'rgba(0, 28, 14, 0.97)');
-    bg.addColorStop(0.6, 'rgba(0, 15,  8, 0.98)');
-    bg.addColorStop(1,   'rgba(0,  6,  3, 0.99)');
-
-    ctx.beginPath();
-    ctx.arc(CX, CY, R, 0, Math.PI * 2);
-    ctx.fillStyle = bg;
-    ctx.fill();
-
-    // Clip all rendering to the sphere
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(CX, CY, R, 0, Math.PI * 2);
-    ctx.clip();
-
-    drawGrid();
-
-    for (const cont of CONTINENTS) {
-      const pts     = cont.coords.map(([lat, lng]) => proj(lat, lng));
-      const visible = clipHemi(pts);
-      drawContinent(visible);
+      const spec = ctx.createRadialGradient(
+        CX - R * 0.38, CY - R * 0.42, 0,
+        CX - R * 0.38, CY - R * 0.42, R * 0.52
+      );
+      spec.addColorStop(0, 'rgba(0, 255, 110, 0.07)');
+      spec.addColorStop(1, 'rgba(0, 255, 110, 0.00)');
+      ctx.beginPath();
+      ctx.arc(CX, CY, R, 0, Math.PI * 2);
+      ctx.fillStyle = spec;
+      ctx.fill();
     }
 
-    ctx.restore();
-
-    // ── Outer glow ──
-    const glow = ctx.createRadialGradient(CX, CY, R * 0.82, CX, CY, R * 1.22);
-    glow.addColorStop(0,   'rgba(0, 255, 110, 0.00)');
-    glow.addColorStop(0.35,'rgba(0, 255, 110, 0.14)');
-    glow.addColorStop(0.7, 'rgba(0, 255, 110, 0.06)');
-    glow.addColorStop(1,   'rgba(0, 255, 110, 0.00)');
-
-    ctx.beginPath();
-    ctx.arc(CX, CY, R * 1.1, 0, Math.PI * 2);
-    ctx.strokeStyle = glow;
-    ctx.lineWidth   = 18;
-    ctx.stroke();
-
-    // ── Crisp edge ring ──
-    ctx.beginPath();
-    ctx.arc(CX, CY, R, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(0, 255, 110, 0.38)';
-    ctx.lineWidth   = 1.2;
-    ctx.stroke();
-
-    // ── Specular highlight ──
-    const spec = ctx.createRadialGradient(
-      CX - R * 0.38, CY - R * 0.42, 0,
-      CX - R * 0.38, CY - R * 0.42, R * 0.52
-    );
-    spec.addColorStop(0,   'rgba(0, 255, 110, 0.07)');
-    spec.addColorStop(1,   'rgba(0, 255, 110, 0.00)');
-    ctx.beginPath();
-    ctx.arc(CX, CY, R, 0, Math.PI * 2);
-    ctx.fillStyle = spec;
-    ctx.fill();
-  }
-
-  // ── Render loop ───────────────────────────────────────────────────────────────
-  let lastTs = 0;
-  function loop(ts) {
-    const dt  = Math.min(ts - lastTs, 50);
-    lastTs    = ts;
-    rotDeg    = (rotDeg + dt * 0.012) % 360;
-    draw();
+    let lastTs = 0;
+    function loop(ts) {
+      const dt = Math.min(ts - lastTs, 50);
+      lastTs   = ts;
+      rotDeg   = (rotDeg + dt * 0.012) % 360;
+      draw();
+      requestAnimationFrame(loop);
+    }
     requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
+
+  // ── Initialise all cyber globe canvases ───────────────────────────────────────
+  document.querySelectorAll('.cyber-globe-canvas').forEach(function (el, i) {
+    makeGlobe(el, i * 180);
+  });
 
 })();
