@@ -582,6 +582,38 @@
       .wr-region-block { page-break-inside: avoid; }
     }
 
+    /* ── Cyber Globe (right side) ── */
+    #cyber-globe-wrap {
+      position: fixed;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.88;
+    }
+    #cyber-globe-canvas {
+      display: block;
+      border-radius: 50%;
+      box-shadow:
+        0 0 32px rgba(0,255,110,0.18),
+        0 0 64px rgba(0,255,110,0.08);
+    }
+    .cyber-globe-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.52rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(0,255,110,0.55);
+    }
+    @media (max-width: 1200px) { #cyber-globe-wrap { display: none; } }
+    @media print { #cyber-globe-wrap { display: none !important; } }
+
     /* ── Responsive ── */
     @media (max-width: 600px) {
       .wr-controls-bar { padding: 10px 16px; }
@@ -598,6 +630,12 @@
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
+
+<!-- ── Cyber Binary Globe ── -->
+<div id="cyber-globe-wrap">
+  <canvas id="cyber-globe-canvas"></canvas>
+  <span class="cyber-globe-label">Cyber Intelligence</span>
+</div>
 
 <!-- ── Alert Ticker ── -->
 <div class="intel-ticker" id="intel-ticker">
@@ -868,5 +906,6 @@
 
 <div class="toast-stack" id="toast-stack"></div>
   <script src="/assets/cyber-world-report-app.js"></script>
+  <script src="/assets/cyber-globe.js?v=20261211"></script>
 </body>
 </html>
