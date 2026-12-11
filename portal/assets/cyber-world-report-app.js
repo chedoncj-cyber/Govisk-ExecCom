@@ -11,8 +11,8 @@ const CYBER_REGIONS = {
     countries: 'United Kingdom',
     apiUrl: '/api/cyber-updates/uk',
     mapSvg: `<svg class="wr-region-map" viewBox="0 0 56 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 76 L12 70 L20 56 L10 50 L10 42 L14 38 L12 30 L10 22 L6 16 L4 10 L10 4 L18 2 L28 3 L38 7 L42 13 L40 20 L46 26 L48 36 L50 48 L48 56 L54 62 L46 68 L38 74 L28 78 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M4 28 L10 25 L12 30 L8 34 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M20 76 L12 70 L20 56 L10 50 L10 42 L14 38 L12 30 L10 22 L6 16 L4 10 L10 4 L18 2 L28 3 L38 7 L42 13 L40 20 L46 26 L48 36 L50 48 L48 56 L54 62 L46 68 L38 74 L28 78 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M4 28 L10 25 L12 30 L8 34 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
     </svg>`,
   },
   'north-america': {
@@ -39,8 +39,8 @@ const CYBER_REGIONS = {
     countries: 'EU · Germany · France · Netherlands · Spain',
     apiUrl: '/api/cyber-updates/europe',
     mapSvg: `<svg class="wr-region-map" viewBox="0 0 80 92" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 44 L5 58 L2 70 L6 76 L14 78 L24 74 L32 72 L38 70 L40 76 L42 82 L44 86 L42 90 L48 85 L52 76 L54 68 L56 62 L62 65 L66 60 L70 55 L74 46 L76 36 L72 26 L70 18 L74 8 L64 2 L54 2 L44 8 L36 18 L32 24 L28 30 L26 36 L18 40 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M42 90 L44 86 L48 85" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M8 44 L5 58 L2 70 L6 76 L14 78 L24 74 L32 72 L38 70 L40 76 L42 82 L44 86 L42 90 L48 85 L52 76 L54 68 L56 62 L62 65 L66 60 L70 55 L74 46 L76 36 L72 26 L70 18 L74 8 L64 2 L54 2 L44 8 L36 18 L32 24 L28 30 L26 36 L18 40 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M42 90 L44 86 L48 85" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
     </svg>`,
   },
   'asia-pacific': {
@@ -661,8 +661,11 @@ function _renderAllRegions(regions, regionData) {
       </div>
 
       <div class="wr-region-hero" style="--region-accent:${cfg.accent};--region-accent-dim:${cfg.accentDim}">
-        ${cfg.mapSvg ? `<div class="wr-region-map-wrap" style="color:${cfg.accent}">${cfg.mapSvg}</div>` : ''}
-        <div class="wr-region-flag">${_esc(cfg.flag)}</div>
+        <div class="wr-region-flag">
+          ${cfg.mapSvg
+            ? `<span class="wr-region-map-front" style="color:${cfg.accent}">${cfg.mapSvg}</span>`
+            : _esc(cfg.flag)}
+        </div>
         <div class="wr-region-body">
           <div class="wr-region-kicker">Cyber Intelligence</div>
           <div class="wr-region-name">${_esc(cfg.name)}</div>
