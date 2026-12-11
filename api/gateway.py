@@ -669,11 +669,11 @@ async def _cyber_daily_refresh():
     """Pre-warm cyber live news cache for all regions — called by master 07:00 refresh."""
     _log.info("cyber_daily_refresh_start")
     for slug in _CYBER_ALL_SLUGS:
-        _CYBER_LIVE_CACHE.pop(slug, None)
-    for slug in _CYBER_ALL_SLUGS:
         try:
-            await _fetch_live_cyber_items(slug)
+            await asyncio.wait_for(_fetch_live_cyber_items(slug, force=True), timeout=90.0)
             _log.info(f"cyber_daily_refresh_ok slug={slug}")
+        except asyncio.TimeoutError:
+            _log.warning(f"cyber_daily_refresh_timeout slug={slug} — stale cache preserved")
         except Exception as exc:
             _log.warning(f"cyber_daily_refresh_failed slug={slug}: {exc}")
     _save_cyber_cache_to_disk()
@@ -684,11 +684,11 @@ async def _enforcement_daily_refresh():
     """Pre-warm enforcement live cache for all regions — called by master daily refresh."""
     _log.info("enforcement_daily_refresh_start")
     for slug in _CYBER_ALL_SLUGS:
-        _ENFORCEMENT_LIVE_CACHE.pop(slug, None)
-    for slug in _CYBER_ALL_SLUGS:
         try:
-            await _fetch_live_enforcement_items(slug)
+            await asyncio.wait_for(_fetch_live_enforcement_items(slug, force=True), timeout=90.0)
             _log.info(f"enforcement_daily_refresh_ok slug={slug}")
+        except asyncio.TimeoutError:
+            _log.warning(f"enforcement_daily_refresh_timeout slug={slug} — stale cache preserved")
         except Exception as exc:
             _log.warning(f"enforcement_daily_refresh_failed slug={slug}: {exc}")
     _save_enforcement_cache_to_disk()
@@ -751,11 +751,11 @@ async def _world_daily_refresh():
     """Pre-warm world live regulatory news cache for all regions."""
     _log.info("world_daily_refresh_start")
     for slug in _CYBER_ALL_SLUGS:
-        _WORLD_LIVE_CACHE.pop(slug, None)
-    for slug in _CYBER_ALL_SLUGS:
         try:
-            await _fetch_live_world_items(slug)
+            await asyncio.wait_for(_fetch_live_world_items(slug, force=True), timeout=90.0)
             _log.info(f"world_daily_refresh_ok slug={slug}")
+        except asyncio.TimeoutError:
+            _log.warning(f"world_daily_refresh_timeout slug={slug} — stale cache preserved")
         except Exception as exc:
             _log.warning(f"world_daily_refresh_failed slug={slug}: {exc}")
     _log.info("world_daily_refresh_complete")
@@ -1846,9 +1846,9 @@ _ENFORCEMENT_LIVE_SYSTEM = (
 )
 
 
-async def _fetch_live_enforcement_items(slug: str) -> list:
+async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> list:
     cached = _ENFORCEMENT_LIVE_CACHE.get(slug)
-    if cached and cached["expires"] > time.time():
+    if cached and cached["expires"] > time.time() and not force:
         return cached["items"]
 
     queries = _ENFORCEMENT_REGION_QUERIES.get(slug, _ENFORCEMENT_REGION_QUERIES["uk"])
@@ -1920,8 +1920,14 @@ async def _fetch_live_enforcement_items(slug: str) -> list:
         except Exception:
             pass
 
-    _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
-    return items
+    # Only overwrite live cache when we have real data; static fallback kept for endpoint use
+    # but don't displace a healthy stale cache with a static-only result
+    existing = _ENFORCEMENT_LIVE_CACHE.get(slug)
+    if items and (not existing or any(i.get("source") != "static" for i in items)):
+        _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
+    elif not existing:
+        _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": time.time() + 3600, "items": items}
+    return _ENFORCEMENT_LIVE_CACHE.get(slug, {}).get("items", items)
 
 
 _CYBER_REGION_QUERIES = {
@@ -1971,20 +1977,21 @@ _CYBER_LIVE_SYSTEM = (
 )
 
 
-async def _fetch_live_cyber_items(slug: str) -> list:
+async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
     import time
     cached = _CYBER_LIVE_CACHE.get(slug)
-    if cached and cached["expires"] > time.time():
+    if cached and cached["expires"] > time.time() and not force:
         return cached["items"]
 
     queries = _CYBER_REGION_QUERIES.get(slug, _CYBER_REGION_QUERIES["uk"])
     combined_prompt = " | ".join(queries[:2])
+    items: list = []
 
+    # ── 1. Perplexity (live web search, primary) ──────────────────────────────
     def _call_perplexity():
-        import sys as _sys
+        import sys as _sys, json as _json
         _sys.path.insert(0, str(TOOLS_DIR))
         from perplexity_scan import get_client
-        import os as _os, json as _json
         client = get_client()
         resp = client.chat.completions.create(
             model="sonar",
@@ -1995,7 +2002,6 @@ async def _fetch_live_cyber_items(slug: str) -> list:
             max_tokens=2000,
         )
         raw = resp.choices[0].message.content.strip()
-        # Strip markdown fences if present
         if raw.startswith("```"):
             raw = raw.split("```")[1]
             if raw.startswith("json"):
@@ -2003,44 +2009,67 @@ async def _fetch_live_cyber_items(slug: str) -> list:
         return _json.loads(raw.strip())
 
     try:
-        items = await asyncio.to_thread(_call_perplexity)
-        if not isinstance(items, list):
-            items = []
-
-        # ── Multi-provider augmentation ───────────────────────────────────────
-        if _MULTI_PROVIDER and _provider_router is not None:
-            try:
-                extra = await _provider_router.search_all(combined_prompt, slug)
-                existing_keys = {
-                    item.get("headline", "")[:60].lower()
-                    for item in items
-                    if item.get("headline")
-                }
-                for ex in extra:
-                    if len(items) >= 20:
-                        break
-                    key = ex.get("headline", "")[:60].lower()
-                    if key and key not in existing_keys:
-                        items.append({
-                            "headline": ex.get("headline", ""),
-                            "detail":   ex.get("summary", ""),
-                            "severity": "AMBER",
-                            "date":     ex.get("date", ""),
-                            "regulator": ex.get("source", ""),
-                            "country":  slug,
-                            "type":     "Threat Alert",
-                            "tags":     [],
-                            "url":      ex.get("url", ""),
-                        })
-                        existing_keys.add(key)
-            except Exception as _mp_exc:
-                _log.warning(f"cyber_multi_provider_augment_failed slug={slug}: {_mp_exc}")
-
-        _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}  # 25 hrs — refreshed daily at 07:00
-        return items
+        result = await asyncio.to_thread(_call_perplexity)
+        if isinstance(result, list):
+            items = result
     except Exception as e:
-        _log.warning(f"cyber_live_news failed for {slug}: {e}")
-        return []
+        _log.warning(f"cyber_perplexity_failed slug={slug}: {e}")
+
+    # ── 2. chat_regulatory fallback chain (Anthropic/Groq/Cerebras/Cohere…) ───
+    if not items:
+        try:
+            from ai_connector import chat_regulatory
+            fb = await asyncio.to_thread(
+                chat_regulatory,
+                [{"role": "user", "content": combined_prompt}],
+                system_prompt=_CYBER_LIVE_SYSTEM,
+                max_tokens=2000,
+                prefer_web_search=True,
+            )
+            raw = fb.get("content", "").strip()
+            if raw.startswith("```"):
+                raw = raw.split("```")[1]
+                if raw.startswith("json"):
+                    raw = raw[4:]
+            parsed = json.loads(raw.strip())
+            if isinstance(parsed, list) and parsed:
+                items = parsed
+                _log.info(f"cyber_fallback_ok slug={slug} provider={fb.get('provider')}")
+        except Exception as exc:
+            _log.warning(f"cyber_fallback_failed slug={slug}: {exc}")
+
+    # ── 3. Multi-provider augmentation (add more items when primary succeeded) ─
+    if _MULTI_PROVIDER and _provider_router is not None:
+        try:
+            extra = await _provider_router.search_all(combined_prompt, slug)
+            existing_keys = {
+                item.get("headline", "")[:60].lower()
+                for item in items if item.get("headline")
+            }
+            for ex in extra:
+                if len(items) >= 20:
+                    break
+                key = ex.get("headline", "")[:60].lower()
+                if key and key not in existing_keys:
+                    items.append({
+                        "headline":  ex.get("headline", ""),
+                        "detail":    ex.get("summary", ""),
+                        "severity":  "AMBER",
+                        "date":      ex.get("date", ""),
+                        "regulator": ex.get("source", ""),
+                        "country":   slug,
+                        "type":      "Threat Alert",
+                        "tags":      [],
+                        "url":       ex.get("url", ""),
+                    })
+                    existing_keys.add(key)
+        except Exception as _mp_exc:
+            _log.warning(f"cyber_multi_provider_augment_failed slug={slug}: {_mp_exc}")
+
+    # ── 4. Only update cache with real data — preserve yesterday on failure ────
+    if items:
+        _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
+    return _CYBER_LIVE_CACHE.get(slug, {}).get("items", [])
 
 
 @app.get("/api/cyber-ticker")
@@ -2149,15 +2178,17 @@ _WORLD_LIVE_SYSTEM = (
 )
 
 
-async def _fetch_live_world_items(slug: str) -> list:
+async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
     import time as _time
     cached = _WORLD_LIVE_CACHE.get(slug)
-    if cached and cached["expires"] > _time.time():
+    if cached and cached["expires"] > _time.time() and not force:
         return cached["items"]
 
     queries = _WORLD_LIVE_REGION_QUERIES.get(slug, _WORLD_LIVE_REGION_QUERIES["uk"])
     combined_prompt = " | ".join(queries[:2])
+    items: list = []
 
+    # ── 1. Perplexity (live web search, primary) ──────────────────────────────
     def _call_perplexity():
         import sys as _sys, json as _json
         _sys.path.insert(0, str(TOOLS_DIR))
@@ -2179,43 +2210,66 @@ async def _fetch_live_world_items(slug: str) -> list:
         return _json.loads(raw.strip())
 
     try:
-        items = await asyncio.to_thread(_call_perplexity)
-        if not isinstance(items, list):
-            items = []
+        result = await asyncio.to_thread(_call_perplexity)
+        if isinstance(result, list):
+            items = result
+    except Exception as e:
+        _log.warning(f"world_perplexity_failed slug={slug}: {e}")
 
-        # ── Multi-provider augmentation ───────────────────────────────────────
-        if _MULTI_PROVIDER and _provider_router is not None:
-            try:
-                extra = await _provider_router.search_all(combined_prompt, slug)
-                # Build a set of existing headlines (first 60 chars) for dedup
-                existing_keys = {
-                    item.get("headline", "")[:60].lower()
-                    for item in items
-                    if item.get("headline")
-                }
-                for ex in extra:
-                    if len(items) >= 20:
-                        break
-                    key = ex.get("headline", "")[:60].lower()
-                    if key and key not in existing_keys:
-                        # Normalise extra results to world-news schema
-                        items.append({
-                            "headline": ex.get("headline", ""),
-                            "detail":   ex.get("summary", ""),
-                            "severity": "AMBER",
-                            "date":     ex.get("date", ""),
-                            "regulator": ex.get("source", ""),
-                            "country":  slug,
-                            "type":     "Update",
-                            "tags":     [],
-                            "url":      ex.get("url", ""),
-                        })
-                        existing_keys.add(key)
-            except Exception as _mp_exc:
-                _log.warning(f"world_multi_provider_augment_failed slug={slug}: {_mp_exc}")
+    # ── 2. chat_regulatory fallback chain (Anthropic/Groq/Cerebras/Cohere…) ───
+    if not items:
+        try:
+            from ai_connector import chat_regulatory
+            fb = await asyncio.to_thread(
+                chat_regulatory,
+                [{"role": "user", "content": combined_prompt}],
+                system_prompt=_WORLD_LIVE_SYSTEM,
+                max_tokens=2000,
+                prefer_web_search=True,
+            )
+            raw = fb.get("content", "").strip()
+            if raw.startswith("```"):
+                raw = raw.split("```")[1]
+                if raw.startswith("json"):
+                    raw = raw[4:]
+            parsed = json.loads(raw.strip())
+            if isinstance(parsed, list) and parsed:
+                items = parsed
+                _log.info(f"world_fallback_ok slug={slug} provider={fb.get('provider')}")
+        except Exception as exc:
+            _log.warning(f"world_fallback_failed slug={slug}: {exc}")
 
-        _WORLD_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
-        # Persist to disk
+    # ── 3. Multi-provider augmentation (add more items when primary succeeded) ─
+    if _MULTI_PROVIDER and _provider_router is not None:
+        try:
+            extra = await _provider_router.search_all(combined_prompt, slug)
+            existing_keys = {
+                item.get("headline", "")[:60].lower()
+                for item in items if item.get("headline")
+            }
+            for ex in extra:
+                if len(items) >= 20:
+                    break
+                key = ex.get("headline", "")[:60].lower()
+                if key and key not in existing_keys:
+                    items.append({
+                        "headline":  ex.get("headline", ""),
+                        "detail":    ex.get("summary", ""),
+                        "severity":  "AMBER",
+                        "date":      ex.get("date", ""),
+                        "regulator": ex.get("source", ""),
+                        "country":   slug,
+                        "type":      "Update",
+                        "tags":      [],
+                        "url":       ex.get("url", ""),
+                    })
+                    existing_keys.add(key)
+        except Exception as _mp_exc:
+            _log.warning(f"world_multi_provider_augment_failed slug={slug}: {_mp_exc}")
+
+    # ── 4. Only update cache with real data — preserve yesterday on failure ────
+    if items:
+        _WORLD_LIVE_CACHE[slug] = {"expires": _time.time() + 90000, "items": items}
         try:
             payload = {s: {"saved_at": datetime.now().isoformat(), "items": e["items"]}
                        for s, e in _WORLD_LIVE_CACHE.items()}
@@ -2223,10 +2277,7 @@ async def _fetch_live_world_items(slug: str) -> list:
                 json.dump(payload, f, ensure_ascii=False, indent=2)
         except Exception:
             pass
-        return items
-    except Exception as exc:
-        _log.warning(f"world_live_news failed for {slug}: {exc}")
-        return []
+    return _WORLD_LIVE_CACHE.get(slug, {}).get("items", [])
 
 
 @app.get("/api/world-live-news/{slug}")

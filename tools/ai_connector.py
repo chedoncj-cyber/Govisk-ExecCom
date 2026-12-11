@@ -204,7 +204,7 @@ def _make_client(provider: Provider) -> OpenAI:
     }
     if provider.name == "OpenRouter":
         kwargs["default_headers"] = {
-            "HTTP-Referer": "https://cass-intelligence.co.uk",
+            "HTTP-Referer": "https://govisk-execcom-portal.onrender.com",
             "X-Title": "Govisk ExecCom",
         }
     elif provider.name == "Anthropic":
