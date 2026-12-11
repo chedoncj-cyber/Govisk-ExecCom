@@ -87,7 +87,68 @@ document.addEventListener('DOMContentLoaded', () => {
     const slug = filterEl.id.replace('wr-filter-', '');
     filterFeed(slug, btn.dataset.sev, btn);
   });
+
+  // Live intel ticker — load on page open and refresh every 10 minutes
+  _loadLiveIntelTicker();
+  setInterval(_loadLiveIntelTicker, 10 * 60 * 1000);
 });
+
+// ── Live Intel Ticker — fetches real attack headlines for all regions ─────────
+const _ALL_SLUGS = ['uk', 'north-america', 'europe', 'asia-pacific', 'africa', 'latin-america'];
+const _SLUG_FLAG = {
+  'uk':            '🇬🇧',
+  'north-america': '🌎',
+  'europe':        '🇪🇺',
+  'asia-pacific':  '🌏',
+  'africa':        '🌍',
+  'latin-america': '🌎',
+};
+const _SEV_CLASS = { RED: 't-red', AMBER: 't-amber', GREEN: 't-teal' };
+const _SEV_DOT   = { RED: '🔴', AMBER: '⚠️', GREEN: '🟢' };
+
+async function _loadLiveIntelTicker() {
+  const tickerEl = document.getElementById('ticker-scroll');
+  if (!tickerEl) return;
+
+  const results = await Promise.allSettled(
+    _ALL_SLUGS.map(slug =>
+      fetch(`/api/cyber-live-news/${slug}`)
+        .then(r => r.ok ? r.json() : null)
+        .catch(() => null)
+    )
+  );
+
+  const html = [];
+  results.forEach((res, i) => {
+    const slug  = _ALL_SLUGS[i];
+    const flag  = _SLUG_FLAG[slug];
+    const data  = res.status === 'fulfilled' ? res.value : null;
+    const items = data?.items || [];
+    items.slice(0, 3).forEach(item => {
+      const sev   = (item.severity || 'AMBER').toUpperCase();
+      const cls   = _SEV_CLASS[sev] || 't-amber';
+      const dot   = _SEV_DOT[sev]  || '⚠️';
+      const src   = item.regulator ? ` [${_esc(item.regulator)}]` : '';
+      html.push(
+        `<span class="ticker-item ${cls}">${dot} ${flag}${src} ${_esc(item.headline)}</span>`
+      );
+    });
+  });
+
+  if (!html.length) {
+    // Keep static fallback if all fetches failed
+    return;
+  }
+
+  // Always append a live-updated timestamp at the end
+  html.push(
+    `<span class="ticker-item t-teal">🔐 Govisk Cyber Intelligence — Live Global Feed · Updated ` +
+    new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) +
+    ` UTC</span>`
+  );
+
+  tickerEl.innerHTML = html.join('');
+}
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function _fmtDate(d) {
