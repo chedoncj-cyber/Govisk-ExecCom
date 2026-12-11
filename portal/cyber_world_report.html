@@ -416,8 +416,15 @@
       background: radial-gradient(ellipse 60% 100% at 85% 50%, var(--region-accent-dim, rgba(6,182,212,0.08)), transparent);
       pointer-events: none;
     }
-    .wr-region-flag { font-size: 2.6rem; flex-shrink: 0; }
-    .wr-region-body { flex: 1; min-width: 0; }
+    .wr-region-map-wrap {
+      position: absolute; right: 16px; bottom: 6px;
+      opacity: 0.55; pointer-events: none; z-index: 0;
+    }
+    .wr-region-map { width: 72px; height: 86px; display: block; }
+    @media (max-width: 600px) { .wr-region-map-wrap { display: none; } }
+    @media print { .wr-region-map-wrap { opacity: 0.25; } }
+    .wr-region-flag { font-size: 2.6rem; flex-shrink: 0; position: relative; z-index: 1; }
+    .wr-region-body { flex: 1; min-width: 0; position: relative; z-index: 1; }
     .wr-region-kicker {
       font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--region-accent, var(--cyan));
@@ -425,7 +432,7 @@
     }
     .wr-region-name { font-size: 1.3rem; font-weight: 700; color: var(--text-1); letter-spacing: -0.02em; margin-bottom: 6px; }
     .wr-region-regulators { font-size: 0.65rem; color: var(--text-3); font-family: 'IBM Plex Mono', monospace; line-height: 1.6; }
-    .wr-region-tags { display: flex; gap: 6px; align-items: center; flex-shrink: 0; flex-direction: column; }
+    .wr-region-tags { display: flex; gap: 6px; align-items: center; flex-shrink: 0; flex-direction: column; position: relative; z-index: 1; }
     .wr-region-tag {
       font-size: 0.6rem; font-weight: 700; padding: 3px 10px;
       border-radius: 20px; letter-spacing: 0.07em; text-transform: uppercase;
