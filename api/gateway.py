@@ -1960,9 +1960,9 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
 
 _CYBER_REGION_QUERIES = {
     "uk": [
-        "UK cyber attack hacked ransomware data breach bank financial services NHS DWP HMRC 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
-        "UK ransomware attack DDoS hack data breach financial institution critical infrastructure disruption November December 2026 site:bbc.co.uk OR site:sky.com OR site:independent.co.uk OR site:thetimes.co.uk OR site:ncsc.gov.uk",
-        "NCSC UK cyber incident attack breach disruption bank payment system 2026 Sky BBC Reuters Bloomberg FT Guardian CNN AP",
+        "DWP cyber attack data breach HMRC NHS UK government department hacked 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
+        "UK cyber attack ransomware DDoS hack data breach bank financial services DWP HMRC NHS critical infrastructure 2026 site:bbc.co.uk OR site:sky.com OR site:independent.co.uk OR site:thetimes.co.uk OR site:ncsc.gov.uk",
+        "NCSC UK cyber incident DWP HMRC NHS attack breach disruption bank payment system 2026 Sky BBC Reuters Bloomberg FT Guardian CNN AP",
     ],
     "north-america": [
         "cyber attacks US Canada banks financial sector 2026 site:cisa.gov OR site:cnn.com OR site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:cnbc.com OR site:nytimes.com",

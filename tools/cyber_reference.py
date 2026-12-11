@@ -89,6 +89,45 @@ UK_CYBER_NEWS = [
         "date": "2026-12",
         "regulator": "NCSC",
         "country": "United Kingdom",
+        "type": "Data Breach",
+        "headline": "DWP cyber attack — 3.4 million claimant records breached in state-sponsored intrusion",
+        "detail": (
+            "NCSC confirmed in December 2026 that the Department for Work and Pensions (DWP) suffered "
+            "a significant cyber intrusion attributed to a state-sponsored threat actor. "
+            "Data exfiltrated includes Universal Credit claimant records, NI numbers, bank account "
+            "details used for benefit payments, and medical assessment data for 3.4 million individuals. "
+            "The attack exploited a zero-day vulnerability in DWP's legacy case management system "
+            "before defences were activated. The National Crime Agency (NCA) and NCSC are jointly "
+            "investigating. Affected claimants being notified; banks instructed to monitor for "
+            "fraudulent account changes citing DWP payment updates. HMRC placed on heightened alert."
+        ),
+        "tags": ["DWP", "Data Breach", "NCSC", "NCA", "Universal Credit", "NI Numbers", "State Actor"],
+        "severity": "RED",
+        "url": "https://www.ncsc.gov.uk/news/dwp-cyber-incident-advisory",
+    },
+    {
+        "date": "2026-11",
+        "regulator": "NCSC",
+        "country": "United Kingdom",
+        "type": "Phishing",
+        "headline": "DWP impersonation phishing campaign targets 1.2 million UK residents — NCA investigation",
+        "detail": (
+            "NCA and NCSC issued a joint November 2026 alert on a large-scale phishing campaign "
+            "impersonating DWP and HMRC to harvest banking credentials from benefit claimants. "
+            "Victims receive SMS messages claiming their Universal Credit payment has been suspended "
+            "and directing them to convincing spoofed DWP/HMRC portals. Over 1.2 million phishing "
+            "messages sent; approximately 47,000 credential sets harvested. Financial institutions "
+            "reporting a surge in account takeover attempts using DWP-related pretexts. Banks urged "
+            "to flag any account changes accompanied by DWP payment references for manual review."
+        ),
+        "tags": ["DWP", "Phishing", "HMRC", "NCA", "NCSC", "Universal Credit", "Account Takeover"],
+        "severity": "RED",
+        "url": "https://www.ncsc.gov.uk/collection/phishing",
+    },
+    {
+        "date": "2026-12",
+        "regulator": "NCSC",
+        "country": "United Kingdom",
         "type": "DDoS Attack",
         "headline": "Russian hacktivist group KillNet-2 launches DDoS attacks on UK payment systems and stock exchange",
         "detail": (
