@@ -1948,7 +1948,7 @@ body {
 .ticker-scroll {
   display: flex;
   white-space: nowrap;
-  animation: ticker-move 180s linear infinite;
+  animation: ticker-move 150s linear infinite;
   font-size: 0.70rem;
   color: rgba(255,255,255,0.75);
   font-family: 'IBM Plex Mono', monospace;
