@@ -698,7 +698,11 @@ PORTAL_DIR = BASE_DIR / "portal"
 TOOLS_DIR = BASE_DIR / "tools"
 
 _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
-_CYBER_ALL_SLUGS = ["uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"]
+_CYBER_ALL_SLUGS = [
+    "uk", "north-america", "latin-america", "europe", "asia-pacific", "africa",
+    "middle-east", "south-asia", "southeast-asia", "eastern-europe",
+    "nordic-baltic", "caribbean", "oceania",
+]
 _REPORT_LIVE_CACHE_PATH = TMP_DIR / "report_live_cache.json"
 _ENFORCEMENT_LIVE_CACHE_PATH = TMP_DIR / "enforcement_live_cache.json"
 _FATF_CACHE: dict = {}   # in-memory: {"data": {...}, "loaded_at": float}
@@ -993,6 +997,10 @@ async def _send_daily_email_report():
     _REGION_LABELS = {
         "uk": "UK", "north-america": "North America", "latin-america": "Latin America",
         "europe": "Europe", "asia-pacific": "Asia-Pacific", "africa": "Africa",
+        "middle-east": "Middle East & MENA", "south-asia": "South Asia",
+        "southeast-asia": "Southeast Asia", "eastern-europe": "Eastern Europe & CIS",
+        "nordic-baltic": "Nordic & Baltic", "caribbean": "Caribbean & Offshore",
+        "oceania": "Oceania & Pacific",
     }
     rows_html = ""
     rows_text = ""
@@ -1876,7 +1884,7 @@ async def regional_updates(region: str, user: str = Depends(_get_session_user)):
     try:
         from regional_reference import REGIONAL_NEWS, REGION_META, SOURCED_DATE
         if region not in REGIONAL_NEWS:
-            raise HTTPException(status_code=404, detail=f"Unknown region '{region}'. Valid: north-america, latin-america, asia-pacific, africa, europe")
+            raise HTTPException(status_code=404, detail=f"Unknown region '{region}'. Valid: {', '.join(REGIONAL_NEWS.keys())}")
         return {
             "sourced_date": SOURCED_DATE,
             "region": region,
@@ -1997,7 +2005,7 @@ async def cyber_updates(slug: str, user: str = Depends(_get_session_user)):
         if slug not in CYBER_NEWS:
             raise HTTPException(
                 status_code=404,
-                detail=f"Unknown region '{slug}'. Valid: uk, north-america, latin-america, europe, asia-pacific, africa",
+                detail=f"Unknown region '{slug}'. Valid: {', '.join(CYBER_NEWS.keys())}",
             )
         return {
             "sourced_date": SOURCED_DATE,
@@ -2042,6 +2050,34 @@ _ENFORCEMENT_REGION_QUERIES = {
     "africa": [
         "FSCA CBN CMA SARB CBK enforcement fines penalties Africa banks financial firms 2025 2026 site:reuters.com OR site:bloomberg.com OR site:bbc.com OR site:aljazeera.com",
         "Africa financial regulator enforcement fine penalty action 2026 Reuters Bloomberg BBC Al Jazeera DW FT",
+    ],
+    "middle-east": [
+        "DFSA CBUAE SAMA CBB QFC enforcement fines penalties UAE Saudi Arabia Bahrain Qatar banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:arabianbusiness.com OR site:zawya.com",
+        "Middle East financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Arabian Business Zawya Gulf News",
+    ],
+    "south-asia": [
+        "RBI SEBI FIU-IND SBP SECP Bangladesh Bank enforcement fines penalties India Pakistan banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:economictimes.indiatimes.com OR site:business-standard.com",
+        "India Pakistan Bangladesh financial regulator enforcement fine penalty bank 2026 Economic Times Business Standard Reuters Bloomberg FT",
+    ],
+    "southeast-asia": [
+        "MAS BNM OJK SEC BSP enforcement fines penalties Singapore Malaysia Indonesia Thailand Philippines banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:channelnewsasia.com OR site:thestar.com.my",
+        "Southeast Asia ASEAN financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Channel News Asia The Star Nikkei",
+    ],
+    "eastern-europe": [
+        "CBR NBU AFSA enforcement fines penalties Russia Ukraine Kazakhstan banks financial firms 2025 2026 site:reuters.com OR site:bloomberg.com OR site:kyivpost.com OR site:interfax.com",
+        "Eastern Europe CIS financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Interfax Kyiv Post Moscow Times",
+    ],
+    "nordic-baltic": [
+        "Finansinspektionen Finanstilsynet FIN-FSA FCIS enforcement fines penalties Sweden Norway Denmark Finland Baltic banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:dn.se OR site:yle.fi",
+        "Nordic Baltic financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Reuter Scandinavia FT Yle Aftonbladet",
+    ],
+    "caribbean": [
+        "CIMA FSC BMA SCB CFATF enforcement fines penalties Cayman BVI Bermuda Bahamas banks offshore 2025 2026 site:reuters.com OR site:bloomberg.com OR site:caymancompass.com OR site:royalgazette.com",
+        "Caribbean offshore financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Cayman Compass Royal Gazette Trinidad Express",
+    ],
+    "oceania": [
+        "APRA AUSTRAC ASIC RBNZ FMA enforcement fines penalties Australia New Zealand banks financial firms 2025 2026 site:reuters.com OR site:bloomberg.com OR site:afr.com OR site:smh.com.au",
+        "Australia New Zealand financial regulator enforcement fine penalty bank 2026 Australian Financial Review SMH Bloomberg Reuters NZ Herald",
     ],
 }
 
@@ -2327,6 +2363,10 @@ async def get_cyber_ticker(
     _REGION_LABELS = {
         "uk": "UK", "north-america": "North America", "latin-america": "Latin America",
         "europe": "Europe", "asia-pacific": "Asia-Pacific", "africa": "Africa",
+        "middle-east": "Middle East & MENA", "south-asia": "South Asia",
+        "southeast-asia": "Southeast Asia", "eastern-europe": "Eastern Europe & CIS",
+        "nordic-baltic": "Nordic & Baltic", "caribbean": "Caribbean & Offshore",
+        "oceania": "Oceania & Pacific",
     }
     out = []
     for slug in _CYBER_ALL_SLUGS:

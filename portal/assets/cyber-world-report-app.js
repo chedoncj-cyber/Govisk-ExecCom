@@ -60,11 +60,69 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(194,134,10,0.12)',
     countries: 'UAE · Saudi Arabia · Bahrain · Qatar · Israel · Kuwait',
     apiUrl: '/api/cyber-updates/middle-east',
-    regulators: 'UAECTRA · NESA · CITC · BahrainCSS · QCERT · NCSC-IL · MENAFATF',
+    regulators: 'UAECTRA · NESA · aeCERT · CITC · QCERT · NCSC-IL',
+  },
+  'south-asia': {
+    flag: '🌏',
+    name: 'South Asia',
+    accent: '#f97316',
+    accentDim: 'rgba(249,115,22,0.12)',
+    countries: 'India · Pakistan · Bangladesh · Sri Lanka · Nepal',
+    apiUrl: '/api/cyber-updates/south-asia',
+    regulators: 'CERT-In · C3i Hub · PakCERT · Bangladesh CIRT · NASSCOM',
+  },
+  'southeast-asia': {
+    flag: '🌏',
+    name: 'Southeast Asia',
+    accent: '#10b981',
+    accentDim: 'rgba(16,185,129,0.12)',
+    countries: 'Singapore · Malaysia · Indonesia · Thailand · Philippines · Vietnam',
+    apiUrl: '/api/cyber-updates/southeast-asia',
+    regulators: 'CSA · MyCERT · ID-SIRTII/CC · ThaiCERT · DICT-CIRT',
+  },
+  'eastern-europe': {
+    flag: '🌍',
+    name: 'Eastern Europe & CIS',
+    accent: '#6366f1',
+    accentDim: 'rgba(99,102,241,0.12)',
+    countries: 'Russia · Ukraine · Kazakhstan · Georgia · Belarus',
+    apiUrl: '/api/cyber-updates/eastern-europe',
+    regulators: 'BI.ZONE · CERT-UA · KZ-CERT · GRENA · Europol EC3',
+  },
+  'nordic-baltic': {
+    flag: '🇸🇪',
+    name: 'Nordic & Baltic',
+    accent: '#0ea5e9',
+    accentDim: 'rgba(14,165,233,0.12)',
+    countries: 'Sweden · Norway · Denmark · Finland · Iceland · Estonia · Latvia · Lithuania',
+    apiUrl: '/api/cyber-updates/nordic-baltic',
+    regulators: 'NCSC-NO · NCSC-SE · NCSC-FI · CERT-EE · CERT-LV · CERT-LT',
+  },
+  'caribbean': {
+    flag: '🌊',
+    name: 'Caribbean & Offshore Centers',
+    accent: '#06b6d4',
+    accentDim: 'rgba(6,182,212,0.12)',
+    countries: 'Cayman Islands · BVI · Bermuda · Bahamas · Trinidad & Tobago · Jamaica',
+    apiUrl: '/api/cyber-updates/caribbean',
+    regulators: 'EC-CERT · CIRT-TT · JPCSA · OAS/CICTE · CARICOM IMPACS',
+  },
+  'oceania': {
+    flag: '🦘',
+    name: 'Oceania & Pacific',
+    accent: '#84cc16',
+    accentDim: 'rgba(132,204,22,0.12)',
+    countries: 'Australia · New Zealand · Fiji · Papua New Guinea · Pacific Islands',
+    apiUrl: '/api/cyber-updates/oceania',
+    regulators: 'ASD/ACSC · CERT NZ · GCSB · AFP Cyber · PIFSC',
   },
 };
 
-const REGION_ORDER = ['uk','north-america','latin-america','europe','asia-pacific','africa','middle-east'];
+const REGION_ORDER = [
+  'uk','north-america','latin-america','europe','asia-pacific',
+  'africa','middle-east','south-asia','southeast-asia',
+  'eastern-europe','nordic-baltic','caribbean','oceania',
+];
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let _charts = {};
