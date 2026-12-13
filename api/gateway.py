@@ -702,6 +702,9 @@ _CYBER_ALL_SLUGS = [
     "uk", "north-america", "latin-america", "europe", "asia-pacific", "africa",
     "middle-east", "south-asia", "southeast-asia", "eastern-europe",
     "nordic-baltic", "caribbean", "oceania",
+    "central-america", "north-africa", "west-africa", "east-africa",
+    "southern-africa", "central-africa", "central-asia", "caucasus",
+    "indian-ocean", "pacific-islands",
 ]
 _REPORT_LIVE_CACHE_PATH = TMP_DIR / "report_live_cache.json"
 _ENFORCEMENT_LIVE_CACHE_PATH = TMP_DIR / "enforcement_live_cache.json"
@@ -1001,6 +1004,11 @@ async def _send_daily_email_report():
         "southeast-asia": "Southeast Asia", "eastern-europe": "Eastern Europe & CIS",
         "nordic-baltic": "Nordic & Baltic", "caribbean": "Caribbean & Offshore",
         "oceania": "Oceania & Pacific",
+        "central-america": "Central America", "north-africa": "North Africa",
+        "west-africa": "West Africa", "east-africa": "East Africa",
+        "southern-africa": "Southern Africa", "central-africa": "Central Africa",
+        "central-asia": "Central Asia", "caucasus": "Caucasus",
+        "indian-ocean": "Indian Ocean Islands", "pacific-islands": "Pacific Islands",
     }
     rows_html = ""
     rows_text = ""
@@ -2079,6 +2087,46 @@ _ENFORCEMENT_REGION_QUERIES = {
         "APRA AUSTRAC ASIC RBNZ FMA enforcement fines penalties Australia New Zealand banks financial firms 2025 2026 site:reuters.com OR site:bloomberg.com OR site:afr.com OR site:smh.com.au",
         "Australia New Zealand financial regulator enforcement fine penalty bank 2026 Australian Financial Review SMH Bloomberg Reuters NZ Herald",
     ],
+    "central-america": [
+        "SUGEF CNBS SSF SBP Panama CONASSIF enforcement fines penalties Costa Rica Honduras El Salvador Panama banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:prensa.com OR site:nacion.com",
+        "Central America financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg La Nacion La Prensa El Economista",
+    ],
+    "north-africa": [
+        "CBE BAM BCT Bank Al-Maghrib enforcement fines penalties Egypt Morocco Tunisia Algeria banks financial firms 2025 2026 site:reuters.com OR site:bloomberg.com OR site:ahramonline.org OR site:arabicpost.net",
+        "North Africa financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Al Ahram Middle East Eye Arab News",
+    ],
+    "west-africa": [
+        "CBN BoG BCEAO GIABA enforcement fines penalties Nigeria Ghana Senegal Cote Ivoire banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:businessday.ng OR site:myjoyonline.com",
+        "West Africa Nigeria Ghana financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg BusinessDay Vanguard The Nation Ghana Business News",
+    ],
+    "east-africa": [
+        "CBK BoU BNR NBE enforcement fines penalties Kenya Uganda Rwanda Ethiopia Tanzania banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:businessdailyafrica.com OR site:monitor.co.ug",
+        "East Africa Kenya financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Business Daily Africa Daily Monitor New Times Rwanda",
+    ],
+    "southern-africa": [
+        "FSCA SARB NAMFISA NBFIRA RBZ enforcement fines penalties South Africa Namibia Botswana Zimbabwe banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:businesslive.co.za OR site:dailymaverick.co.za",
+        "Southern Africa South Africa financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Business Live Daily Maverick Fin24 Herald Zimbabwe",
+    ],
+    "central-africa": [
+        "COBAC BEAC GABAC BCC enforcement fines penalties Cameroon DRC Gabon Congo banks CEMAC 2025 2026 site:reuters.com OR site:bloomberg.com OR site:cameroon-tribune.cm OR site:radiookapi.net",
+        "Central Africa COBAC CEMAC financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Cameroon Tribune Radio Okapi Congo Planet",
+    ],
+    "central-asia": [
+        "AFSA NBU NBKR NBT enforcement fines penalties Kazakhstan Uzbekistan Kyrgyzstan Tajikistan banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:kaztag.kz OR site:kun.uz",
+        "Central Asia Kazakhstan Uzbekistan financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg KazTag Kun.uz Kabar Interfax Kazakhstan",
+    ],
+    "caucasus": [
+        "NBG CBA CBAR enforcement fines penalties Georgia Armenia Azerbaijan banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:civil.ge OR site:azertag.az",
+        "Caucasus Georgia Armenia Azerbaijan financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Civil Georgia Azertag Armenpress OC Media",
+    ],
+    "indian-ocean": [
+        "FSC BOM FSA-Seychelles MMA enforcement fines penalties Mauritius Seychelles Maldives banks offshore 2025 2026 site:reuters.com OR site:bloomberg.com OR site:lexpress.mu OR site:seychellesnewsagency.com",
+        "Indian Ocean Islands Mauritius Seychelles financial regulator enforcement fine penalty 2026 Reuters Bloomberg L'Express Seychelles News Agency Maldives Times",
+    ],
+    "pacific-islands": [
+        "RBF BPNG RBV CBSI FMA enforcement fines penalties Fiji PNG Vanuatu Solomon Islands Samoa banks 2025 2026 site:reuters.com OR site:bloomberg.com OR site:fijitimes.com OR site:rnz.co.nz",
+        "Pacific Islands financial regulator enforcement fine penalty bank 2026 Reuters Bloomberg Fiji Times RNZ Pacific PNG Post Courier Vanuatu Daily Post",
+    ],
 }
 
 _ENFORCEMENT_LIVE_SYSTEM = (
@@ -2367,6 +2415,11 @@ async def get_cyber_ticker(
         "southeast-asia": "Southeast Asia", "eastern-europe": "Eastern Europe & CIS",
         "nordic-baltic": "Nordic & Baltic", "caribbean": "Caribbean & Offshore",
         "oceania": "Oceania & Pacific",
+        "central-america": "Central America", "north-africa": "North Africa",
+        "west-africa": "West Africa", "east-africa": "East Africa",
+        "southern-africa": "Southern Africa", "central-africa": "Central Africa",
+        "central-asia": "Central Asia", "caucasus": "Caucasus",
+        "indian-ocean": "Indian Ocean Islands", "pacific-islands": "Pacific Islands",
     }
     out = []
     for slug in _CYBER_ALL_SLUGS:
@@ -3302,6 +3355,10 @@ async def export_world_report_pdf(user: str = Depends(_get_session_user)):
         _REGION_LABELS = {
             "uk": "UK", "north-america": "North America", "latin-america": "Latin America",
             "europe": "Europe", "asia-pacific": "Asia-Pacific", "africa": "Africa",
+            "middle-east": "Middle East & MENA", "south-asia": "South Asia",
+            "southeast-asia": "Southeast Asia", "eastern-europe": "Eastern Europe & CIS",
+            "nordic-baltic": "Nordic & Baltic", "caribbean": "Caribbean & Offshore",
+            "oceania": "Oceania & Pacific",
         }
         for slug in _CYBER_ALL_SLUGS:
             world_items = _WORLD_LIVE_CACHE.get(slug, {}).get("items", [])

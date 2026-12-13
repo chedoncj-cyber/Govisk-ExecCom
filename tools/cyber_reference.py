@@ -1112,3 +1112,1026 @@ CYBER_REGION_META = {
         "bodies": "ENISA · CERT-EU · BSI · ANSSI · NCSC-NL · CCN-CERT · Europol EC3",
     },
 }
+
+# ===========================================================================
+# NEW REGIONS — CYBER BODIES
+# ===========================================================================
+
+CYBER_BODIES["middle-east"] = [
+    {"name": "UAE Cyber Security Council / TRA", "full": "UAE Telecommunications & Digital Government Regulatory Authority", "url": "https://www.csc.gov.ae/en"},
+    {"name": "NESA",        "full": "National Electronic Security Authority (UAE)",             "url": "https://nesa.ae/"},
+    {"name": "aeCERT",      "full": "UAE Computer Emergency Response Team",                     "url": "https://www.aecert.ae/"},
+    {"name": "NCA",         "full": "Saudi National Cybersecurity Authority",                   "url": "https://nca.gov.sa/en"},
+    {"name": "CITC",        "full": "Saudi Communications, Space & Technology Commission",      "url": "https://www.cst.gov.sa/en"},
+    {"name": "QCERT",       "full": "Qatar Computer Emergency Response Team",                   "url": "https://www.mcit.gov.qa/en/departments/qcert"},
+    {"name": "NCSC-IL",     "full": "Israel National Cyber Directorate",                        "url": "https://www.gov.il/en/departments/the-national-cyber-directorate"},
+]
+
+CYBER_BODIES["south-asia"] = [
+    {"name": "CERT-In",     "full": "Indian Computer Emergency Response Team",                  "url": "https://www.cert-in.org.in/"},
+    {"name": "C3i Hub",     "full": "IIT Kanpur Cybersecurity Centre of Excellence",            "url": "https://c3ihub.org/"},
+    {"name": "PakCERT",     "full": "Pakistan CERT (NTC)",                                      "url": "https://www.ntc.net.pk/pakCERT.php"},
+    {"name": "BGD e-GOV CIRT", "full": "Bangladesh Computer Incident Response Team",           "url": "https://www.bgdecert.gov.bd/"},
+    {"name": "DSCI",        "full": "Data Security Council of India (NASSCOM)",                 "url": "https://www.dsci.in/"},
+]
+
+CYBER_BODIES["southeast-asia"] = [
+    {"name": "CSA",         "full": "Cyber Security Agency of Singapore",                       "url": "https://www.csa.gov.sg/"},
+    {"name": "ID-SIRTII/CC","full": "Indonesia Security Incident Response Team on Internet Infrastructure", "url": "https://idsirtii.or.id/"},
+    {"name": "ThaiCERT",    "full": "Thailand Computer Emergency Response Team (ETDA)",         "url": "https://www.thaicert.or.th/"},
+    {"name": "MyCERT",      "full": "Malaysian Computer Emergency Response Team",               "url": "https://www.mycert.org.my/"},
+    {"name": "DICT-CIRT",   "full": "Philippines Department of ICT Cyber Incident Response Team","url": "https://www.dict.gov.ph/"},
+]
+
+CYBER_BODIES["eastern-europe"] = [
+    {"name": "CERT-UA",     "full": "Ukraine Computer Emergency Response Team",                 "url": "https://cert.gov.ua/"},
+    {"name": "BI.ZONE",     "full": "Sberbank Cyber Security Centre (Russia)",                  "url": "https://bi.zone/"},
+    {"name": "KZ-CERT",     "full": "Kazakhstan CERT (MTSZI)",                                  "url": "https://www.kz-cert.kz/"},
+    {"name": "Europol EC3", "full": "European Cybercrime Centre (liaison)",                     "url": "https://www.europol.europa.eu/about-europol/european-cybercrime-centre-ec3"},
+]
+
+CYBER_BODIES["nordic-baltic"] = [
+    {"name": "NCSC-NO",     "full": "Norwegian National Cyber Security Centre",                 "url": "https://www.nsm.no/ncsc-no/"},
+    {"name": "NCSC-SE",     "full": "Swedish National Cyber Security Centre (SÄPO/MUST)",       "url": "https://www.ncsc.se/"},
+    {"name": "NCSC-FI",     "full": "Finnish National Cyber Security Centre (Traficom)",        "url": "https://www.kyberturvallisuuskeskus.fi/en/"},
+    {"name": "CERT-EE",     "full": "Estonian Information System Authority",                    "url": "https://www.ria.ee/en/cyber-security/cert-ee.html"},
+    {"name": "CERT-LV",     "full": "CERT Latvia",                                              "url": "https://www.cert.lv/en"},
+    {"name": "CERT-LT / NKSC", "full": "National Cyber Security Centre of Lithuania",          "url": "https://www.nksc.lt/en/"},
+]
+
+CYBER_BODIES["caribbean"] = [
+    {"name": "EC-CERT",     "full": "Eastern Caribbean CERT (OECS)",                            "url": "https://www.oecs.org/"},
+    {"name": "CIRT-TT",     "full": "Trinidad and Tobago CSIRT",                                "url": "https://www.ttcsirt.org/"},
+    {"name": "JPCSA",       "full": "Jamaica Cyber Incident Response (MICAF)",                  "url": "https://micaf.gov.jm/cyber-security"},
+    {"name": "OAS/CICTE",   "full": "OAS Cybersecurity Programme (Americas)",                   "url": "https://www.oas.org/en/sms/cicte/"},
+]
+
+CYBER_BODIES["oceania"] = [
+    {"name": "ASD/ACSC",    "full": "Australian Signals Directorate / Cyber Security Centre",   "url": "https://www.cyber.gov.au/"},
+    {"name": "CERT NZ",     "full": "New Zealand Computer Emergency Response Team",             "url": "https://www.cert.govt.nz/"},
+    {"name": "GCSB",        "full": "New Zealand Government Communications Security Bureau",    "url": "https://www.gcsb.govt.nz/"},
+    {"name": "AFP Cyber",   "full": "Australian Federal Police Cybercrime Operations",          "url": "https://www.afp.gov.au/what-we-do/crime-types/cyber-crime"},
+    {"name": "PIFSC",       "full": "Pacific Islands Financial Supervision Commission",         "url": "https://www.pifsc.org/"},
+]
+
+# ===========================================================================
+# NEW REGIONS — CYBER NEWS
+# ===========================================================================
+
+MIDDLE_EAST_CYBER_NEWS = [
+    {
+        "date": "2026-11-14",
+        "regulator": "NCA (Saudi Arabia)",
+        "country": "Saudi Arabia",
+        "type": "APT / State-Sponsored Threat",
+        "headline": "NCA attributes destructive wiper malware campaign against Saudi financial sector to Iranian APT-34",
+        "detail": (
+            "Saudi Arabia's National Cybersecurity Authority has issued a threat intelligence advisory "
+            "attributing a wiper malware campaign targeting three Saudi commercial banks to Iranian APT-34 "
+            "(OilRig). The campaign used spear-phishing emails impersonating SAMA regulatory communications "
+            "to deliver the payload. SAMA has instructed all licensed banks to implement emergency email "
+            "authentication controls (DMARC enforcement) and conduct immediate endpoint scans."
+        ),
+        "tags": ["APT", "Wiper Malware", "Iran", "Financial Sector", "SAMA"],
+        "severity": "RED",
+        "url": "https://nca.gov.sa/en/threats",
+    },
+    {
+        "date": "2026-10-22",
+        "regulator": "CBUAE",
+        "country": "UAE",
+        "type": "Regulatory — Cyber Obligation",
+        "headline": "CBUAE issues Cyber Resilience Regulation mandating 4-hour incident notification for Tier 1 banks",
+        "detail": (
+            "The Central Bank of the UAE has enacted binding Cyber Resilience Regulations requiring all "
+            "Category A licensed banks and payment firms to notify CBUAE within four hours of a material "
+            "cyber incident affecting customer data or payment systems. The regulation aligns with DORA "
+            "Article 19 notification timelines. Banks must maintain a dedicated 24/7 Cyber Incident "
+            "Hotline registered with CBUAE."
+        ),
+        "tags": ["Operational Resilience", "Incident Notification", "DORA-aligned", "Banking"],
+        "severity": "AMBER",
+        "url": "https://www.centralbank.ae/en/regulatory-and-supervisory-framework",
+    },
+    {
+        "date": "2026-09-18",
+        "regulator": "DFSA",
+        "country": "UAE (DIFC)",
+        "type": "Cyber Governance",
+        "headline": "DFSA publishes Technology Risk Module mandating annual TLPT for systemically important firms",
+        "detail": (
+            "The Dubai Financial Services Authority has introduced a new Technology Risk Module (TRM) into "
+            "the DFSA Rulebook, requiring all systemically important firms to conduct Threat-Led Penetration "
+            "Testing annually using CBEST or TIBER-EU methodology. Firms with assets exceeding USD 10 "
+            "billion must use DFSA-accredited testing firms. The TRM also introduces binding cloud "
+            "outsourcing notification requirements with a 20-business-day pre-implementation notice period."
+        ),
+        "tags": ["TLPT", "Technology Risk", "Operational Resilience", "Cloud", "CBEST"],
+        "severity": "AMBER",
+        "url": "https://www.dfsa.ae/rules-and-materials/rulebooks/ter",
+    },
+    {
+        "date": "2026-07-09",
+        "regulator": "NCSC-IL",
+        "country": "Israel",
+        "type": "Ransomware / Geopolitical",
+        "headline": "NCSC-IL warns Israeli banks of coordinated DDoS and ransomware campaigns linked to geopolitical escalation",
+        "detail": (
+            "Israel's National Cyber Directorate has issued a critical advisory warning the financial "
+            "sector of coordinated multi-vector cyber attacks including DDoS and ransomware deployment "
+            "timed to geopolitical events. Three Israeli fintech firms experienced service disruption. "
+            "NCSC-IL has activated its Financial Sector Cyber Coordination Protocol, requiring mandatory "
+            "daily threat indicator sharing with the Bank of Israel's operational resilience unit."
+        ),
+        "tags": ["Ransomware", "DDoS", "Geopolitical Risk", "Critical Infrastructure"],
+        "severity": "RED",
+        "url": "https://www.gov.il/en/departments/the-national-cyber-directorate",
+    },
+]
+
+SOUTH_ASIA_CYBER_NEWS = [
+    {
+        "date": "2026-11-08",
+        "regulator": "CERT-In / RBI",
+        "country": "India",
+        "type": "Regulatory — Mandatory Reporting",
+        "headline": "CERT-In 6-hour breach reporting rule extended to payment aggregators and NBFCs",
+        "detail": (
+            "India's CERT-In has extended its mandatory 6-hour cyber incident reporting obligation to cover "
+            "all SEBI-registered intermediaries, NBFCs with assets exceeding INR 1,000 crore, and licensed "
+            "payment aggregators. The extension follows a 2025 review identifying significant underreporting "
+            "in the fintech segment. RBI has aligned its own breach notification circular to match the "
+            "CERT-In timeline."
+        ),
+        "tags": ["Breach Reporting", "CERT-In", "NBFC", "Fintech", "Regulatory"],
+        "severity": "RED",
+        "url": "https://www.cert-in.org.in/",
+    },
+    {
+        "date": "2026-10-14",
+        "regulator": "RBI",
+        "country": "India",
+        "type": "Cyber Governance",
+        "headline": "RBI Master Direction on IT Governance mandates zero-trust architecture roadmap for all scheduled banks",
+        "detail": (
+            "The Reserve Bank of India's updated Master Direction on IT Governance and Risk requires all "
+            "Scheduled Commercial Banks to submit board-approved Zero Trust Architecture roadmaps by "
+            "June 2027. The direction follows findings from the 2026 Annual RBI Cyber Security Assessment "
+            "that 60% of banks continued to rely on perimeter-based security models. Banks must achieve "
+            "measurable micro-segmentation milestones annually."
+        ),
+        "tags": ["Zero Trust", "IT Governance", "RBI", "Banking", "Architecture"],
+        "severity": "AMBER",
+        "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx",
+    },
+    {
+        "date": "2026-08-21",
+        "regulator": "Bangladesh Bank",
+        "country": "Bangladesh",
+        "type": "SWIFT / Financial Crime",
+        "headline": "Bangladesh Bank SWIFT system targeted by APT actor — USD 12M fraudulent transfer attempt blocked",
+        "detail": (
+            "Bangladesh Bank has disclosed that its SWIFT messaging infrastructure was targeted by an APT "
+            "actor using credentials harvested through a supply chain compromise of a third-party SWIFT "
+            "service bureau. The attempted transfer of USD 12 million to Southeast Asian intermediary "
+            "accounts was blocked by SWIFT's Payment Controls Service. The incident echoes the 2016 "
+            "Bangladesh Bank cyber heist and has prompted SWIFT to issue emergency CSP customer advisories."
+        ),
+        "tags": ["SWIFT", "APT", "Supply Chain", "Financial Crime", "Payment Fraud"],
+        "severity": "RED",
+        "url": "https://www.bb.org.bd/",
+    },
+    {
+        "date": "2026-06-18",
+        "regulator": "SBP",
+        "country": "Pakistan",
+        "type": "Mobile Banking Fraud",
+        "headline": "SBP issues emergency directive on SIM-swap fraud targeting Raast instant payment system users",
+        "detail": (
+            "State Bank of Pakistan has issued an emergency directive requiring all banks offering Raast "
+            "instant payment services to implement SIM-swap verification checks before processing transfers "
+            "above PKR 25,000. The directive follows a surge in SIM-swap fraud exploiting mobile number "
+            "portability weaknesses, with reported losses exceeding PKR 2.3 billion across the sector "
+            "in Q2 2026. Banks must deploy real-time SIM age verification APIs within 90 days."
+        ),
+        "tags": ["SIM Swap", "Mobile Banking", "Payment Fraud", "Raast", "Consumer Protection"],
+        "severity": "AMBER",
+        "url": "https://www.sbp.org.pk/",
+    },
+]
+
+SOUTHEAST_ASIA_CYBER_NEWS = [
+    {
+        "date": "2026-11-19",
+        "regulator": "CSA / MAS",
+        "country": "Singapore",
+        "type": "APT / Financial Sector",
+        "headline": "CSA and MAS issue joint advisory on APT-UNC3524 targeting Singapore private banking platforms",
+        "detail": (
+            "Singapore's Cyber Security Agency and MAS have issued a joint intelligence advisory identifying "
+            "persistent intrusion activity by APT-UNC3524 targeting wealth management platforms of Singapore "
+            "private banks. The threat actor employs living-off-the-land techniques using legitimate remote "
+            "management tools to avoid detection. MAS has invoked its Technology and Cyber Risk Notice "
+            "requiring all affected firm segments to conduct immediate compromise assessments."
+        ),
+        "tags": ["APT", "Wealth Management", "Private Banking", "Nation-State", "CSA", "MAS"],
+        "severity": "RED",
+        "url": "https://www.csa.gov.sg/resources/advisories",
+    },
+    {
+        "date": "2026-10-07",
+        "regulator": "OJK",
+        "country": "Indonesia",
+        "type": "Data Breach / Regulatory",
+        "headline": "OJK mandates post-breach audit following exposure of 15 million customer records at Indonesian state bank",
+        "detail": (
+            "Indonesia's OJK has ordered a mandatory independent cyber audit of a state-owned bank "
+            "following a data breach exposing 15 million customer records including identity numbers and "
+            "account balances on a darknet forum. The breach was attributed to an unpatched API "
+            "vulnerability in the bank's mobile banking backend. OJK has introduced emergency data breach "
+            "notification requirements pending passage of the Personal Data Protection Law secondary regulations."
+        ),
+        "tags": ["Data Breach", "API Security", "Personal Data", "OJK", "Regulatory Action"],
+        "severity": "RED",
+        "url": "https://www.ojk.go.id/en/berita-dan-kegiatan/siaran-pers",
+    },
+    {
+        "date": "2026-09-11",
+        "regulator": "BNM",
+        "country": "Malaysia",
+        "type": "Cyber Governance",
+        "headline": "BNM RMiT Policy revised to require annual cyber resilience assessments mapped to NIST CSF 2.0",
+        "detail": (
+            "Bank Negara Malaysia has revised its Risk Management in Technology (RMiT) Policy Document to "
+            "require all licensed financial institutions to conduct annual cyber resilience assessments mapped "
+            "explicitly to NIST Cybersecurity Framework version 2.0. Assessment results must be presented "
+            "to the Board Risk Committee and submitted as a structured report to BNM by 31 March each year. "
+            "Third-party assessors must be pre-approved by BNM."
+        ),
+        "tags": ["RMiT", "NIST CSF 2.0", "Cyber Governance", "BNM", "Board Oversight"],
+        "severity": "AMBER",
+        "url": "https://www.bnm.gov.my/policy-documents",
+    },
+]
+
+EASTERN_EUROPE_CYBER_NEWS = [
+    {
+        "date": "2026-11-21",
+        "regulator": "CERT-UA / NATO CCDCOE",
+        "country": "Ukraine",
+        "type": "Wartime APT / Critical Infrastructure",
+        "headline": "CERT-UA tracks Sandworm (APT44) destructive campaign against Ukrainian banking SWIFT infrastructure",
+        "detail": (
+            "Ukraine's CERT-UA has published technical indicators attributing a destructive campaign "
+            "targeting Ukrainian commercial bank SWIFT operator workstations to Sandworm (APT44, GRU Unit "
+            "74455). The campaign deployed a new AcidRain wiper variant targeting network-attached storage "
+            "used as SWIFT transaction archives. CERT-UA and NATO CCDCOE have shared indicators with "
+            "Five Eyes partners and all SWIFT Customer Security Programme members."
+        ),
+        "tags": ["Sandworm", "APT44", "SWIFT", "Wiper", "GRU", "Wartime Cyber", "Ukraine"],
+        "severity": "RED",
+        "url": "https://cert.gov.ua/",
+    },
+    {
+        "date": "2026-10-15",
+        "regulator": "AFSA / KZ-CERT",
+        "country": "Kazakhstan",
+        "type": "Ransomware",
+        "headline": "LockBit 4.0 affiliate campaign targets two Kazakhstani commercial banks — AFSA activates incident protocol",
+        "detail": (
+            "Kazakhstan's AFSA has activated its financial sector cyber incident protocol following confirmed "
+            "ransomware attacks against two Kazakhstani commercial banks by a LockBit 4.0 affiliate. "
+            "Customer-facing services were disrupted for approximately 36 hours. AFSA has mandated all "
+            "licensed banks to validate offline backup integrity and test restoration procedures within "
+            "30 days. KZ-CERT has shared decryption intelligence with allied CERTs."
+        ),
+        "tags": ["LockBit", "Ransomware", "Kazakhstan", "Banking", "Incident Response"],
+        "severity": "RED",
+        "url": "https://www.kz-cert.kz/",
+    },
+    {
+        "date": "2026-08-04",
+        "regulator": "CBR",
+        "country": "Russia",
+        "type": "Financial Crime / Cyber",
+        "headline": "Central Bank of Russia reports surge in social engineering fraud targeting retail payment apps post-sanctions",
+        "detail": (
+            "The Bank of Russia's FinCERT unit has reported a 340% year-on-year increase in social "
+            "engineering fraud exploiting the absence of international verification services following "
+            "sanctions-related disconnections. Attackers exploit gaps in real-time cross-border transaction "
+            "screening. CBR has mandated enhanced behavioural analytics for retail payment authentication."
+        ),
+        "tags": ["Social Engineering", "Payment Fraud", "Sanctions Impact", "FinCERT", "Russia"],
+        "severity": "AMBER",
+        "url": "https://www.cbr.ru/eng/",
+    },
+]
+
+NORDIC_BALTIC_CYBER_NEWS = [
+    {
+        "date": "2026-11-13",
+        "regulator": "NCSC-NO / Finanstilsynet",
+        "country": "Norway",
+        "type": "DORA / Regulatory",
+        "headline": "Norway's Finanstilsynet issues first DORA-equivalent TLPT findings — four major banks require remediation",
+        "detail": (
+            "Norway's Financial Supervisory Authority has published thematic findings from its inaugural "
+            "cycle of DORA-aligned Threat-Led Penetration Testing across the eight largest Norwegian banks. "
+            "Four institutions received findings requiring remediation, including inadequate detection "
+            "capabilities in core banking API layers and gaps in cloud security posture for Azure-hosted "
+            "workloads. Finanstilsynet has set a 90-day remediation window with mandatory re-test."
+        ),
+        "tags": ["DORA", "TLPT", "Banking", "Cloud Security", "Norway"],
+        "severity": "AMBER",
+        "url": "https://www.finanstilsynet.no/en/",
+    },
+    {
+        "date": "2026-10-28",
+        "regulator": "NCSC-SE / FI",
+        "country": "Sweden",
+        "type": "APT / State-Sponsored",
+        "headline": "Sweden NCSC attributes intrusion campaign against Riksbank and pension funds to Russian APT-29",
+        "detail": (
+            "Sweden's National Cyber Security Centre has attributed a persistent intrusion campaign to a "
+            "Russian SVR-affiliated threat actor (Cozy Bear / APT29) targeting Sveriges Riksbank and three "
+            "pension fund administrators. The campaign used OAuth token theft via Microsoft 365 to establish "
+            "persistent access. FI has issued an emergency bulletin requiring all asset managers to audit "
+            "Microsoft 365 conditional access policies."
+        ),
+        "tags": ["APT29", "SVR", "Russia", "OAuth", "Pension Funds", "Microsoft 365"],
+        "severity": "RED",
+        "url": "https://www.ncsc.se/",
+    },
+    {
+        "date": "2026-09-05",
+        "regulator": "CERT-EE / Finantsinspektsioon",
+        "country": "Estonia",
+        "type": "AI-Enabled Fraud",
+        "headline": "Estonian CERT-EE warns of AI-generated deepfake fraud targeting e-banking authentication in Baltic states",
+        "detail": (
+            "Estonia's RIA/CERT-EE has issued a cross-Baltic advisory on a surge in deepfake video calls "
+            "impersonating bank executives and customers to defeat video-KYC re-authentication procedures. "
+            "The threat actor uses commercially available AI voice and video synthesis tools to generate "
+            "real-time synthetic media during calls. Baltic supervisors have jointly recommended that banks "
+            "implement liveness detection challenges and step-up authentication for high-value transaction authorisations."
+        ),
+        "tags": ["Deepfake", "AI Fraud", "Video KYC", "Authentication", "Baltic States"],
+        "severity": "RED",
+        "url": "https://www.ria.ee/en/cyber-security/cert-ee.html",
+    },
+    {
+        "date": "2026-07-16",
+        "regulator": "NCSC-FI / FIN-FSA",
+        "country": "Finland",
+        "type": "Ransomware",
+        "headline": "Finnish financial sector targeted in Cl0p ransomware campaign exploiting managed file transfer vulnerabilities",
+        "detail": (
+            "Finland's NCSC has confirmed that three Finnish financial institutions were affected by a "
+            "Cl0p ransomware affiliate campaign exploiting zero-day vulnerabilities in a secure managed "
+            "file transfer solution used for interbank settlement document exchange. Data was exfiltrated "
+            "but not encrypted. FIN-FSA has mandated all licensed entities to audit managed file transfer "
+            "solutions for similar supply chain exposure and report findings within 15 business days."
+        ),
+        "tags": ["Cl0p", "Ransomware", "MFT", "Supply Chain", "Zero-Day", "Finland"],
+        "severity": "AMBER",
+        "url": "https://www.kyberturvallisuuskeskus.fi/en/",
+    },
+]
+
+CARIBBEAN_CYBER_NEWS = [
+    {
+        "date": "2026-11-06",
+        "regulator": "BMA",
+        "country": "Bermuda",
+        "type": "Ransomware / Insurance Sector",
+        "headline": "BMA activates cyber incident protocol after ransomware attack disrupts Bermuda reinsurance market data exchange",
+        "detail": (
+            "The Bermuda Monetary Authority has activated its Cyber Incident Response Protocol following "
+            "a ransomware attack on a centralised reinsurance market data exchange platform used by 23 "
+            "BMA-licensed (re)insurers. The attack disrupted premium settlement and claims data exchange "
+            "for 72 hours. BMA has required all affected entities to file Material Cyber Incident reports "
+            "and conduct post-incident forensic reviews."
+        ),
+        "tags": ["Ransomware", "Reinsurance", "Market Infrastructure", "BMA", "Bermuda"],
+        "severity": "RED",
+        "url": "https://www.bma.bm/",
+    },
+    {
+        "date": "2026-10-20",
+        "regulator": "CIMA",
+        "country": "Cayman Islands",
+        "type": "Crypto / Smart Contract Exploit",
+        "headline": "CIMA-licensed DeFi protocol exploited for USD 48M via oracle manipulation attack",
+        "detail": (
+            "The Cayman Islands Monetary Authority has opened a formal enforcement investigation into a "
+            "Cayman-registered DeFi protocol after a smart contract oracle manipulation attack resulted "
+            "in USD 48 million in customer losses. CIMA is assessing whether the protocol's AML/CFT "
+            "obligations were met and whether the exploit constitutes a notifiable cyber incident under "
+            "the VASP Regulations 2026."
+        ),
+        "tags": ["DeFi", "Oracle Manipulation", "Smart Contract", "Crypto", "VASP", "Cayman"],
+        "severity": "RED",
+        "url": "https://www.cima.ky/",
+    },
+    {
+        "date": "2026-08-12",
+        "regulator": "CIRT-TT / CBTT",
+        "country": "Trinidad & Tobago",
+        "type": "BEC / Financial Crime",
+        "headline": "Trinidad CIRT-TT reports surge in Business Email Compromise targeting Caribbean correspondent banking",
+        "detail": (
+            "Trinidad and Tobago's national CIRT has reported a 280% increase in Business Email Compromise "
+            "attacks targeting Caribbean banks' correspondent banking email workflows. Attackers intercept "
+            "payment instruction emails and substitute beneficiary account details, with average losses of "
+            "USD 340,000 per incident. CBTT has issued guidance requiring dual-channel beneficiary "
+            "verification for all international wire transfers above TTD 100,000."
+        ),
+        "tags": ["BEC", "Correspondent Banking", "Wire Fraud", "Email Security", "Caribbean"],
+        "severity": "AMBER",
+        "url": "https://www.ttcsirt.org/",
+    },
+]
+
+OCEANIA_CYBER_NEWS = [
+    {
+        "date": "2026-11-25",
+        "regulator": "ASD/ACSC",
+        "country": "Australia",
+        "type": "Critical Infrastructure / Legislative",
+        "headline": "ACSC activates Critical Infrastructure Act powers requiring 12-hour incident notification from Australian banks",
+        "detail": (
+            "Australia's ASD/ACSC has invoked its powers under the Security of Critical Infrastructure "
+            "Act 2022 to mandate 12-hour cyber incident notification from all Big Four banks and "
+            "systemically important financial market infrastructures following intelligence about a "
+            "credible nation-state threat campaign targeting payment clearing systems. ACSC is sharing "
+            "threat indicators in real time through the Cyber Threat Intelligence Sharing platform."
+        ),
+        "tags": ["Critical Infrastructure Act", "ACSC", "12-Hour Notification", "Nation-State", "Banking"],
+        "severity": "RED",
+        "url": "https://www.cyber.gov.au/",
+    },
+    {
+        "date": "2026-10-09",
+        "regulator": "APRA",
+        "country": "Australia",
+        "type": "CPS 234 / Governance",
+        "headline": "APRA CPS 234 thematic review finds 40% of non-major banks have material third-party ICT control gaps",
+        "detail": (
+            "APRA's thematic review of CPS 234 (Information Security) compliance among Tier 2 and Tier 3 "
+            "authorised deposit-taking institutions found that 40% had material gaps in their assessment "
+            "of third-party ICT provider security capabilities. Common deficiencies included accepting "
+            "vendor SOC 2 reports older than 12 months and failure to test third-party incident response "
+            "integration. APRA has issued targeted remediation letters."
+        ),
+        "tags": ["CPS 234", "Third-Party Risk", "ICT Security", "APRA", "ADI"],
+        "severity": "AMBER",
+        "url": "https://www.apra.gov.au/prudential-standards",
+    },
+    {
+        "date": "2026-09-23",
+        "regulator": "GCSB / RBNZ",
+        "country": "New Zealand",
+        "type": "APT / Financial Sector",
+        "headline": "GCSB attributes intrusion into NZ registered bank to Chinese state-sponsored APT-40",
+        "detail": (
+            "New Zealand's GCSB has publicly attributed a persistent intrusion into a New Zealand-registered "
+            "bank's corporate network to APT-40 (a Chinese state-sponsored actor). The actor maintained "
+            "access for approximately four months, exfiltrating corporate strategy documents and "
+            "correspondent banking relationship data. RBNZ has issued a supervisory directive requiring "
+            "all registered banks to review network detection and response capabilities."
+        ),
+        "tags": ["APT-40", "China", "Nation-State", "New Zealand", "Banking", "GCSB"],
+        "severity": "RED",
+        "url": "https://www.gcsb.govt.nz/",
+    },
+    {
+        "date": "2026-07-30",
+        "regulator": "AUSTRAC",
+        "country": "Australia",
+        "type": "AI-Enabled Financial Crime",
+        "headline": "AUSTRAC typology report identifies AI-generated synthetic identity fraud as fastest-growing AML-cyber threat",
+        "detail": (
+            "AUSTRAC has published a financial intelligence typology report on AI-enabled synthetic identity "
+            "fraud, identifying cases where generative AI tools are used to create entirely fictitious "
+            "identities with consistent digital footprints across social media, credit reference, and "
+            "document databases. The report notes that conventional CDD processes fail to detect synthetic "
+            "identities at a rate of approximately 23% in tested scenarios. AUSTRAC recommends biometric "
+            "liveness detection as a countermeasure."
+        ),
+        "tags": ["Synthetic Identity", "AI Fraud", "AML", "Typology", "AUSTRAC", "GenAI"],
+        "severity": "AMBER",
+        "url": "https://www.austrac.gov.au/business/how-comply-and-report/guidance-and-education/financial-crime-guides",
+    },
+]
+
+# ---------------------------------------------------------------------------
+# UPDATE COMBINED LOOKUP DICTS — CYBER
+# ---------------------------------------------------------------------------
+
+CYBER_NEWS["middle-east"]    = MIDDLE_EAST_CYBER_NEWS
+CYBER_NEWS["south-asia"]     = SOUTH_ASIA_CYBER_NEWS
+CYBER_NEWS["southeast-asia"] = SOUTHEAST_ASIA_CYBER_NEWS
+CYBER_NEWS["eastern-europe"] = EASTERN_EUROPE_CYBER_NEWS
+CYBER_NEWS["nordic-baltic"]  = NORDIC_BALTIC_CYBER_NEWS
+CYBER_NEWS["caribbean"]      = CARIBBEAN_CYBER_NEWS
+CYBER_NEWS["oceania"]        = OCEANIA_CYBER_NEWS
+
+CYBER_REGION_META["middle-east"] = {
+    "title": "Middle East & North Africa — Cyber Intelligence",
+    "bodies": "UAECTRA · NESA · aeCERT · NCA (Saudi) · CITC · QCERT · NCSC-IL",
+}
+CYBER_REGION_META["south-asia"] = {
+    "title": "South Asia — Cyber Intelligence",
+    "bodies": "CERT-In · C3i Hub · PakCERT · BGD e-GOV CIRT · DSCI",
+}
+CYBER_REGION_META["southeast-asia"] = {
+    "title": "Southeast Asia — Cyber Intelligence",
+    "bodies": "CSA Singapore · ID-SIRTII/CC · ThaiCERT · MyCERT · DICT-CIRT Philippines",
+}
+CYBER_REGION_META["eastern-europe"] = {
+    "title": "Eastern Europe & Central Asia — Cyber Intelligence",
+    "bodies": "CERT-UA · BI.ZONE · KZ-CERT · Europol EC3",
+}
+CYBER_REGION_META["nordic-baltic"] = {
+    "title": "Nordic & Baltic States — Cyber Intelligence",
+    "bodies": "NCSC-NO · NCSC-SE · NCSC-FI · CERT-EE · CERT-LV · CERT-LT/NKSC",
+}
+CYBER_REGION_META["caribbean"] = {
+    "title": "Caribbean & Offshore Centres — Cyber Intelligence",
+    "bodies": "EC-CERT · CIRT-TT · JPCSA · OAS/CICTE",
+}
+CYBER_REGION_META["oceania"] = {
+    "title": "Oceania & Pacific — Cyber Intelligence",
+    "bodies": "ASD/ACSC · CERT NZ · GCSB · AFP Cyber · PIFSC",
+}
+
+# ===========================================================================
+# WAVE 2 — 10 MORE REGIONS — CYBER
+# ===========================================================================
+
+CYBER_BODIES["central-america"] = [
+    {"name": "SUGEF CIRT",    "full": "Costa Rica SUGEF Cyber Incident Response Unit",             "url": "https://www.sugef.fi.cr/"},
+    {"name": "MICITT CSIRT",  "full": "Costa Rica Ministry of ICT CSIRT",                          "url": "https://www.micitt.go.cr/"},
+    {"name": "OAS/CICTE",     "full": "OAS Cybersecurity Programme for Americas",                  "url": "https://www.oas.org/en/sms/cicte/"},
+    {"name": "CIRT-Panama",   "full": "Panama CERT (AIG)",                                         "url": "https://www.aig.gob.pa/"},
+]
+
+CYBER_BODIES["north-africa"] = [
+    {"name": "CERT-EG",       "full": "Egypt National CERT (NTRA)",                                "url": "https://www.ntra.gov.eg/"},
+    {"name": "maCERT",        "full": "Morocco Computer Emergency Response Team (DGSSI)",          "url": "https://www.dgssi.gov.ma/"},
+    {"name": "ANSI",          "full": "Tunisia National Information Security Authority",            "url": "https://www.ansi.tn/"},
+    {"name": "DZ-CERT",       "full": "Algeria Computer Emergency Response Team",                  "url": "https://www.ics-cert.dz/"},
+]
+
+CYBER_BODIES["west-africa"] = [
+    {"name": "NGCERT",        "full": "Nigeria Computer Emergency Response Team",                  "url": "https://www.ngcert.gov.ng/"},
+    {"name": "NCF",           "full": "Nigeria Cybersecurity Fund (CBN/NCC)",                      "url": "https://www.cbn.gov.ng/"},
+    {"name": "CERT-GH",       "full": "Ghana CERT (Ghana Cyber Security Authority)",               "url": "https://www.csa.gov.gh/"},
+    {"name": "CI-CERT",       "full": "Cote d'Ivoire CERT (ANSCI)",                                "url": "https://www.ansci.ci/"},
+    {"name": "GIABA",         "full": "ECOWAS AML/CFT FATF-style body (cyber-financial crime)",    "url": "https://www.giaba.org/"},
+]
+
+CYBER_BODIES["east-africa"] = [
+    {"name": "KE-CIRT/CC",    "full": "Kenya Computer Incident Response Team Coordination Centre", "url": "https://www.ke-cirt.go.ke/"},
+    {"name": "NITA-U",        "full": "National Information Technology Authority Uganda",           "url": "https://www.nita.go.ug/"},
+    {"name": "BNR-CIRT",      "full": "Rwanda National Bank Cyber Incident Response",              "url": "https://www.bnr.rw/"},
+    {"name": "ETHCERT",       "full": "Ethiopian Information Network Security Agency",              "url": "https://www.insa.gov.et/"},
+    {"name": "TZNCERT",       "full": "Tanzania National Computer Emergency Response Team",        "url": "https://www.tzncert.go.tz/"},
+]
+
+CYBER_BODIES["southern-africa"] = [
+    {"name": "CSIRT-SA",       "full": "South Africa Government CSIRT",                            "url": "https://www.gov.za/csirt"},
+    {"name": "SARB Prudential","full": "SARB Prudential Authority Cyber Risk Supervision",         "url": "https://www.resbank.co.za/en/home/what-we-do/prudential-authority"},
+    {"name": "RBZ-CERT",       "full": "Zimbabwe Reserve Bank CERT",                               "url": "https://www.rbz.co.zw/"},
+    {"name": "BOZ Cyber",      "full": "Bank of Zambia Cyber Risk Unit",                           "url": "https://www.boz.zm/"},
+    {"name": "NAMCERT",        "full": "Namibia CERT (MICT)",                                      "url": "https://www.mict.gov.na/"},
+]
+
+CYBER_BODIES["central-africa"] = [
+    {"name": "COBAC Cyber",   "full": "COBAC Banking Supervision Cyber Risk Unit",                 "url": "https://www.beac.int/"},
+    {"name": "ANTIC",         "full": "Cameroon National Agency for ICT",                          "url": "https://www.antic.cm/"},
+    {"name": "BCC Fintech",   "full": "DRC Central Bank Financial Technology Supervisory Unit",    "url": "https://www.bcc.cd/"},
+]
+
+CYBER_BODIES["central-asia"] = [
+    {"name": "KZ-CERT",       "full": "Kazakhstan CERT (MTSZI / AIFC)",                            "url": "https://www.kz-cert.kz/"},
+    {"name": "AFSA CyberLab", "full": "Astana International Financial Centre Cyber Lab",           "url": "https://afsa.kz/en/"},
+    {"name": "UzCERT",        "full": "Uzbekistan Computer Emergency Response Team",               "url": "https://www.uzcert.uz/"},
+    {"name": "SCO RATS",      "full": "Shanghai Cooperation Organisation Regional Anti-Terrorist Structure (cyber)", "url": "https://ecrats.org/en/"},
+]
+
+CYBER_BODIES["caucasus"] = [
+    {"name": "CERT-GE",        "full": "Georgia CERT (Data Exchange Agency)",                      "url": "https://www.dea.gov.ge/"},
+    {"name": "CERT-AM",        "full": "Armenia CERT (UITE)",                                      "url": "https://www.cert.am/"},
+    {"name": "AzCERT",         "full": "Azerbaijan E-Government Development Center CERT",          "url": "https://www.e-cirt.az/"},
+    {"name": "CBAR CyberUnit", "full": "Central Bank of Azerbaijan Cyber Risk Supervision Unit",   "url": "https://www.cbar.az/en/"},
+]
+
+CYBER_BODIES["indian-ocean"] = [
+    {"name": "CERT-MU",       "full": "Mauritius Computer Emergency Response Team",                "url": "https://www.cert-mu.org.mu/"},
+    {"name": "FSC CyberUnit", "full": "Mauritius Financial Services Commission Cyber Risk Unit",   "url": "https://www.fscmauritius.org/"},
+    {"name": "FSA-SC Cyber",  "full": "Seychelles FSA Cyber Oversight",                            "url": "https://www.fsaseychelles.sc/"},
+    {"name": "MNDF Cyber",    "full": "Maldives National Defence Force Cyber Wing",                "url": "https://www.mndf.gov.mv/"},
+]
+
+CYBER_BODIES["pacific-islands"] = [
+    {"name": "PIRT",          "full": "Pacific Islands Regional CERT (PITA / ITU)",                "url": "https://www.itu.int/en/ITU-D/Regional-Presence/AsiaPacific/"},
+    {"name": "RBF CyberUnit", "full": "Reserve Bank of Fiji Cyber Risk Unit",                     "url": "https://www.rbf.gov.fj/"},
+    {"name": "BPNG Cyber",    "full": "Bank of Papua New Guinea ICT Risk Unit",                    "url": "https://www.bankpng.gov.pg/"},
+    {"name": "PIFSC",         "full": "Pacific Islands Financial Supervision Commission",          "url": "https://www.pifsc.org/"},
+    {"name": "RBV Cyber",     "full": "Reserve Bank of Vanuatu Cyber Risk Oversight",             "url": "https://www.rbv.gov.vu/"},
+]
+
+# ---------------------------------------------------------------------------
+# WAVE 2 CYBER NEWS
+# ---------------------------------------------------------------------------
+
+CENTRAL_AMERICA_CYBER_NEWS = [
+    {
+        "date": "2026-11-14",
+        "regulator": "MICITT CSIRT",
+        "country": "Costa Rica",
+        "type": "Ransomware / State Attack",
+        "headline": "Costa Rica MICITT CSIRT confirms Akira ransomware targeting financial ministry systems",
+        "detail": (
+            "Costa Rica's MICITT CSIRT has confirmed the Akira ransomware group targeting financial "
+            "ministry IT systems, echoing the 2022 Conti national emergency. OAS/CICTE has deployed "
+            "incident response support. SUGEF has issued emergency guidance for financial institutions "
+            "to validate network segmentation from government system connections."
+        ),
+        "tags": ["Ransomware", "Akira", "Government", "Critical Infrastructure", "OAS"],
+        "severity": "RED",
+        "url": "https://www.oas.org/en/sms/cicte/",
+    },
+    {
+        "date": "2026-09-18",
+        "regulator": "SSF El Salvador",
+        "country": "El Salvador",
+        "type": "Crypto / Cyber Risk",
+        "headline": "IMF audit of Chivo Bitcoin wallet identifies API authentication and key management gaps",
+        "detail": (
+            "An IMF-requested technical audit of Chivo Wallet's infrastructure has identified significant "
+            "cybersecurity gaps including outdated API authentication and insufficient cryptographic key "
+            "management. The SSF has mandated engagement of a qualified cybersecurity firm to implement "
+            "PCI DSS-aligned controls and ISO 27001 certification by mid-2027."
+        ),
+        "tags": ["Bitcoin", "Chivo", "API Security", "PCI DSS", "El Salvador", "IMF"],
+        "severity": "AMBER",
+        "url": "https://www.ssf.gob.sv/",
+    },
+]
+
+NORTH_AFRICA_CYBER_NEWS = [
+    {
+        "date": "2026-11-20",
+        "regulator": "CERT-EG / CBE",
+        "country": "Egypt",
+        "type": "APT / State-Sponsored",
+        "headline": "Egypt CERT-EG attributes LittleLooter malware campaign against Egyptian banks to APT-C-23",
+        "detail": (
+            "Egypt's National CERT has attributed a persistent intrusion campaign against three Egyptian "
+            "commercial banks to APT-C-23 using Arabic-language financial document lures to deploy "
+            "LittleLooter malware. CBE has issued emergency hardening requirements for internet-facing "
+            "banking portals and mandatory multi-factor authentication for privileged access."
+        ),
+        "tags": ["APT", "Banking", "Spear-Phishing", "Egypt", "LittleLooter"],
+        "severity": "RED",
+        "url": "https://www.ntra.gov.eg/",
+    },
+    {
+        "date": "2026-10-08",
+        "regulator": "maCERT / DGSSI",
+        "country": "Morocco",
+        "type": "Cyber Governance",
+        "headline": "Morocco DGSSI issues National Cybersecurity Directive aligning financial sector with NIS2 standards",
+        "detail": (
+            "Morocco's DGSSI has issued a National Cybersecurity Directive requiring operators of "
+            "essential services (including all licensed banks) to implement NIS2-equivalent security "
+            "measures by 2027. Requirements include mandatory incident notification within 24 hours, "
+            "supply chain risk assessments, and annual penetration testing. BAM has co-signed."
+        ),
+        "tags": ["NIS2", "Cyber Governance", "Incident Notification", "Morocco", "DGSSI"],
+        "severity": "AMBER",
+        "url": "https://www.dgssi.gov.ma/",
+    },
+]
+
+WEST_AFRICA_CYBER_NEWS = [
+    {
+        "date": "2026-11-25",
+        "regulator": "CBN / NGCERT",
+        "country": "Nigeria",
+        "type": "BEC / Financial Fraud",
+        "headline": "NGCERT and CBN report USD 180M in BEC losses targeting Nigerian bank SWIFT correspondent networks",
+        "detail": (
+            "Nigeria's NGCERT and CBN have published a joint threat report identifying USD 180 million "
+            "in losses from Business Email Compromise attacks targeting correspondent banking SWIFT "
+            "payment networks in 2026. CBN has mandated dual-authorisation for all SWIFT MT103 messages "
+            "above NGN 10 million."
+        ),
+        "tags": ["BEC", "SWIFT", "Correspondent Banking", "Nigeria", "Financial Fraud"],
+        "severity": "RED",
+        "url": "https://www.ngcert.gov.ng/",
+    },
+    {
+        "date": "2026-10-14",
+        "regulator": "CSA Ghana",
+        "country": "Ghana",
+        "type": "Mobile Money Fraud",
+        "headline": "Ghana CSA warns of SIM-swap attacks targeting Mobile Money interoperability platform",
+        "detail": (
+            "Ghana's Cyber Security Authority has issued a warning about a surge in SIM-swap attacks "
+            "targeting the newly expanded Mobile Money interoperability platform. CSA and BoG have "
+            "jointly mandated 48-hour SIM-change verification delays for all mobile money operators."
+        ),
+        "tags": ["SIM Swap", "Mobile Money", "Social Engineering", "Ghana", "CSA"],
+        "severity": "AMBER",
+        "url": "https://www.csa.gov.gh/",
+    },
+]
+
+EAST_AFRICA_CYBER_NEWS = [
+    {
+        "date": "2026-11-18",
+        "regulator": "KE-CIRT/CC / CBK",
+        "country": "Kenya",
+        "type": "API Fraud / Fintech",
+        "headline": "Kenya KE-CIRT warns of mass API credential exploitation targeting digital banking platforms",
+        "detail": (
+            "Kenya's KE-CIRT/CC has issued a critical advisory on mass exploitation of API credentials "
+            "targeting digital banking platforms and mobile money APIs via credential stuffing. CBK has "
+            "mandated FIDO2/passkey authentication for all digital banking APIs handling transactions "
+            "above KES 1,000."
+        ),
+        "tags": ["API Security", "Credential Stuffing", "Digital Banking", "Kenya", "KE-CIRT"],
+        "severity": "RED",
+        "url": "https://www.ke-cirt.go.ke/",
+    },
+    {
+        "date": "2026-09-28",
+        "regulator": "INSA Ethiopia",
+        "country": "Ethiopia",
+        "type": "State-Sponsored / APT",
+        "headline": "Ethiopian INSA reports Chinese APT campaign targeting newly liberalised banking sector entrants",
+        "detail": (
+            "Ethiopia's INSA has reported a Chinese APT conducting reconnaissance against newly licensed "
+            "foreign banks, focused on extracting trade finance data and customer account information. "
+            "INSA has issued mandatory security baseline requirements for all newly licensed foreign banks "
+            "within 30 days of commencing operations."
+        ),
+        "tags": ["APT", "China", "Banking", "Trade Finance", "Ethiopia", "INSA"],
+        "severity": "RED",
+        "url": "https://www.insa.gov.et/",
+    },
+]
+
+SOUTHERN_AFRICA_CYBER_NEWS = [
+    {
+        "date": "2026-11-28",
+        "regulator": "SARB / FSCA",
+        "country": "South Africa",
+        "type": "Ransomware / Banking",
+        "headline": "SARB activates FSSCI after ransomware disrupts interbank settlement at two South African banks",
+        "detail": (
+            "SARB has activated the Financial Sector Cyber Security Committee incident protocol after "
+            "ransomware attacks disrupted interbank settlement at two mid-tier commercial banks via a "
+            "vulnerability in a shared third-party settlement reconciliation system. SARB has instructed "
+            "all banks to validate patch status of outsourced settlement infrastructure within 72 hours."
+        ),
+        "tags": ["Ransomware", "Settlement", "Third-Party Risk", "SARB", "South Africa", "FSSCI"],
+        "severity": "RED",
+        "url": "https://www.resbank.co.za/en/home/what-we-do/prudential-authority",
+    },
+    {
+        "date": "2026-10-14",
+        "regulator": "FSCA",
+        "country": "South Africa",
+        "type": "Crypto / CASP Cyber",
+        "headline": "FSCA-licensed CASP loses USD 23M in hot wallet exploit — mandatory cold storage rules proposed",
+        "detail": (
+            "An FSCA-licensed Crypto Asset Service Provider has suffered a USD 23 million hot wallet "
+            "exploit through a compromised multisig signing key. FSCA has opened an emergency "
+            "supervisory investigation and proposed mandatory cold storage rules requiring at least "
+            "95% of customer digital assets in offline custody."
+        ),
+        "tags": ["Crypto", "CASP", "Hot Wallet", "Cold Storage", "FSCA", "South Africa"],
+        "severity": "RED",
+        "url": "https://www.fsca.co.za/",
+    },
+]
+
+CENTRAL_AFRICA_CYBER_NEWS = [
+    {
+        "date": "2026-10-22",
+        "regulator": "COBAC / ANTIC",
+        "country": "Cameroon",
+        "type": "Mobile Money Fraud",
+        "headline": "COBAC and ANTIC report coordinated SIM-swap campaign across CEMAC mobile money corridor",
+        "detail": (
+            "COBAC and Cameroon's ANTIC have published a coordinated alert on a SIM-swap fraud campaign "
+            "targeting mobile money users across the CEMAC corridor exploiting inconsistent KYC at "
+            "mobile network operator retail agents. COBAC has issued emergency guidance requiring "
+            "24-hour SIM-change cooling periods for all mobile money providers."
+        ),
+        "tags": ["SIM Swap", "Mobile Money", "CEMAC", "COBAC", "ANTIC", "Cameroon"],
+        "severity": "AMBER",
+        "url": "https://www.beac.int/",
+    },
+]
+
+CENTRAL_ASIA_CYBER_NEWS = [
+    {
+        "date": "2026-11-10",
+        "regulator": "AFSA / KZ-CERT",
+        "country": "Kazakhstan",
+        "type": "VASP / Insider Threat",
+        "headline": "Kazakhstan AFSA-licensed crypto exchange loses USD 31M in cold wallet theft via insider threat",
+        "detail": (
+            "AFSA has suspended a licensed VASP's licence following a USD 31 million cold wallet theft "
+            "attributed to an insider threat from a former IT administrator. AFSA has issued mandatory "
+            "personnel security requirements including background checks for infrastructure access roles "
+            "and dual-control signing for all asset movements above USD 500,000."
+        ),
+        "tags": ["VASP", "Insider Threat", "Cold Wallet", "Kazakhstan", "AFSA", "Crypto"],
+        "severity": "RED",
+        "url": "https://afsa.kz/en/",
+    },
+    {
+        "date": "2026-09-05",
+        "regulator": "UzCERT",
+        "country": "Uzbekistan",
+        "type": "APT / Banking",
+        "headline": "UzCERT attributes Lazarus Group (DPRK) campaign targeting newly privatised Uzbek banks",
+        "detail": (
+            "UzCERT has published technical indicators attributing a campaign targeting IT infrastructure "
+            "of newly privatised Uzbek banks to Lazarus Group (DPRK APT38) using SWIFT-targeting "
+            "BeagleBoyz TTPs. NBU has issued emergency SWIFT Customer Security Programme "
+            "self-attestation requirements ahead of schedule."
+        ),
+        "tags": ["Lazarus", "DPRK", "SWIFT", "APT38", "Uzbekistan", "Banking"],
+        "severity": "RED",
+        "url": "https://www.uzcert.uz/",
+    },
+]
+
+CAUCASUS_CYBER_NEWS = [
+    {
+        "date": "2026-11-02",
+        "regulator": "CERT-GE / NBG",
+        "country": "Georgia",
+        "type": "Wartime Cyber / DDoS",
+        "headline": "GRU-linked DDoS campaign targets TBC Bank and Bank of Georgia during EU accession vote",
+        "detail": (
+            "Georgia's CERT-GE has attributed a sustained DDoS campaign against TBC Bank and Bank of "
+            "Georgia to Russian GRU-linked threat actors, timed to coincide with Georgian government EU "
+            "accession votes. Both banks maintained core services through CDN mitigation. CERT-GE has "
+            "requested EU ENISA and NATO CCDCOE analytical support."
+        ),
+        "tags": ["DDoS", "GRU", "Russia", "Georgia", "Banking", "Geopolitical", "NATO CCDCOE"],
+        "severity": "RED",
+        "url": "https://www.dea.gov.ge/",
+    },
+    {
+        "date": "2026-09-18",
+        "regulator": "CBA Armenia",
+        "country": "Armenia",
+        "type": "AI-Enabled Fraud",
+        "headline": "CBA Armenia warns of AI-generated Armenian-language voice phishing targeting retail banking",
+        "detail": (
+            "Central Bank of Armenia has issued an advisory on AI-generated vishing attacks using "
+            "Armenian-language deepfake audio impersonating bank customer service agents, harvesting "
+            "OTP codes and credentials. CBA has recommended step-up authentication for high-value "
+            "transactions and training customers to verify bank identity through official callback procedures."
+        ),
+        "tags": ["AI Fraud", "Vishing", "Deepfake", "Armenia", "CBA", "OTP"],
+        "severity": "AMBER",
+        "url": "https://www.cba.am/en/",
+    },
+]
+
+INDIAN_OCEAN_CYBER_NEWS = [
+    {
+        "date": "2026-11-08",
+        "regulator": "CERT-MU / FSC",
+        "country": "Mauritius",
+        "type": "Offshore Sector / Data Breach",
+        "headline": "Mauritius CERT-MU discloses breach of GBC administration platform affecting 4,000 structures",
+        "detail": (
+            "Mauritius CERT-MU has disclosed a cyber breach affecting a licensed Management Company's "
+            "client administration platform, exposing data on approximately 4,000 global business "
+            "company structures including UBO records and banking instructions. FSC has opened a "
+            "supervisory investigation and mandated ISO 27001 certification for all management "
+            "companies within 18 months."
+        ),
+        "tags": ["Data Breach", "Offshore", "Management Company", "UBO", "Mauritius", "FSC"],
+        "severity": "RED",
+        "url": "https://www.cert-mu.org.mu/",
+    },
+    {
+        "date": "2026-09-25",
+        "regulator": "FSA Seychelles",
+        "country": "Seychelles",
+        "type": "Crypto Exchange Hack",
+        "headline": "Seychelles-registered exchange loses USD 67M in hot wallet exploit — FSA activates emergency protocol",
+        "detail": (
+            "The FSA of Seychelles has activated emergency supervisory procedures after a "
+            "Seychelles-registered crypto exchange suffered a USD 67 million hot wallet exploit. "
+            "The FSA has frozen the exchange's licence pending investigation — the exchange had not "
+            "completed registration under the new VASP regime."
+        ),
+        "tags": ["Crypto", "Hot Wallet", "VASP", "Seychelles", "FSA", "Exchange Hack"],
+        "severity": "RED",
+        "url": "https://www.fsaseychelles.sc/",
+    },
+]
+
+PACIFIC_ISLANDS_CYBER_NEWS = [
+    {
+        "date": "2026-11-04",
+        "regulator": "ACSC / PIRT",
+        "country": "Pacific (Regional)",
+        "type": "APT / Critical Infrastructure",
+        "headline": "ACSC and ITU PIRT warn Pacific Island banks of Volt Typhoon pre-positioning activity",
+        "detail": (
+            "Australia's ASD/ACSC and the ITU Pacific Regional Office have jointly warned Pacific "
+            "Island financial institutions of pre-positioning activity by China-linked Volt Typhoon, "
+            "targeting undersea cable infrastructure and banking system access. The advisory recommends "
+            "Pacific central banks implement immediate network segmentation audits."
+        ),
+        "tags": ["Volt Typhoon", "APT", "China", "Pacific", "Critical Infrastructure", "ACSC"],
+        "severity": "RED",
+        "url": "https://www.cyber.gov.au/",
+    },
+    {
+        "date": "2026-09-15",
+        "regulator": "RBF",
+        "country": "Fiji",
+        "type": "Mobile Banking Fraud",
+        "headline": "Reserve Bank of Fiji reports 410% increase in fake banking app fraud targeting rural mobile users",
+        "detail": (
+            "Fiji's Reserve Bank has reported a 410% increase in mobile banking fraud related to "
+            "counterfeit banking applications distributed via WhatsApp and social media. RBF has "
+            "mandated all licensed banks to register official app distribution channels and implement "
+            "app integrity verification within 90 days."
+        ),
+        "tags": ["Fake App", "Mobile Banking", "Social Media", "Fiji", "RBF", "OTP"],
+        "severity": "AMBER",
+        "url": "https://www.rbf.gov.fj/",
+    },
+]
+
+# ---------------------------------------------------------------------------
+# UPDATE COMBINED LOOKUP DICTS — WAVE 2 CYBER
+# ---------------------------------------------------------------------------
+
+CYBER_NEWS["central-america"]  = CENTRAL_AMERICA_CYBER_NEWS
+CYBER_NEWS["north-africa"]     = NORTH_AFRICA_CYBER_NEWS
+CYBER_NEWS["west-africa"]      = WEST_AFRICA_CYBER_NEWS
+CYBER_NEWS["east-africa"]      = EAST_AFRICA_CYBER_NEWS
+CYBER_NEWS["southern-africa"]  = SOUTHERN_AFRICA_CYBER_NEWS
+CYBER_NEWS["central-africa"]   = CENTRAL_AFRICA_CYBER_NEWS
+CYBER_NEWS["central-asia"]     = CENTRAL_ASIA_CYBER_NEWS
+CYBER_NEWS["caucasus"]         = CAUCASUS_CYBER_NEWS
+CYBER_NEWS["indian-ocean"]     = INDIAN_OCEAN_CYBER_NEWS
+CYBER_NEWS["pacific-islands"]  = PACIFIC_ISLANDS_CYBER_NEWS
+
+CYBER_REGION_META["central-america"] = {
+    "title": "Central America — Cyber Intelligence",
+    "bodies": "MICITT CSIRT · SUGEF CIRT · CIRT-Panama · OAS/CICTE",
+}
+CYBER_REGION_META["north-africa"] = {
+    "title": "North Africa — Cyber Intelligence",
+    "bodies": "CERT-EG (NTRA) · maCERT (DGSSI) · ANSI Tunisia · DZ-CERT",
+}
+CYBER_REGION_META["west-africa"] = {
+    "title": "West Africa — Cyber Intelligence",
+    "bodies": "NGCERT Nigeria · NCF (CBN) · CERT-GH · CI-CERT · GIABA",
+}
+CYBER_REGION_META["east-africa"] = {
+    "title": "East Africa — Cyber Intelligence",
+    "bodies": "KE-CIRT/CC · NITA-U Uganda · BNR-CIRT Rwanda · ETHCERT · TZNCERT",
+}
+CYBER_REGION_META["southern-africa"] = {
+    "title": "Southern Africa — Cyber Intelligence",
+    "bodies": "CSIRT-SA · SARB Prudential · RBZ-CERT · BOZ Cyber · NAMCERT",
+}
+CYBER_REGION_META["central-africa"] = {
+    "title": "Central Africa — Cyber Intelligence",
+    "bodies": "COBAC Cyber · ANTIC Cameroon · BCC Fintech Unit",
+}
+CYBER_REGION_META["central-asia"] = {
+    "title": "Central Asia — Cyber Intelligence",
+    "bodies": "KZ-CERT · AFSA CyberLab · UzCERT · SCO RATS",
+}
+CYBER_REGION_META["caucasus"] = {
+    "title": "Caucasus — Cyber Intelligence",
+    "bodies": "CERT-GE · CERT-AM · AzCERT · CBAR CyberUnit",
+}
+CYBER_REGION_META["indian-ocean"] = {
+    "title": "Indian Ocean Islands — Cyber Intelligence",
+    "bodies": "CERT-MU · FSC CyberUnit · FSA-SC Cyber · MNDF Cyber",
+}
+CYBER_REGION_META["pacific-islands"] = {
+    "title": "Pacific Islands — Cyber Intelligence",
+    "bodies": "PIRT · RBF CyberUnit · BPNG Cyber · PIFSC · RBV Cyber",
+}

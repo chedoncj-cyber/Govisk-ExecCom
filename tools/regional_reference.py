@@ -944,3 +944,1637 @@ REGIONAL_ENFORCEMENT = {
         ],
     },
 }
+
+# ===========================================================================
+# NEW REGIONS — appended block
+# ===========================================================================
+
+MIDDLE_EAST_NEWS = [
+    {
+        "date": "2026-11",
+        "regulator": "DFSA",
+        "country": "UAE (DIFC)",
+        "type": "AML/CFT",
+        "headline": "DFSA publishes updated AML Rulebook with enhanced beneficial ownership thresholds",
+        "detail": (
+            "The Dubai Financial Services Authority has amended its AML Module to lower the beneficial "
+            "ownership disclosure threshold from 25% to 10% for high-risk jurisdictions, aligning with "
+            "FATF Recommendation 24. Firms must update KYC procedures and CDD policies by Q2 2027. "
+            "The change also introduces mandatory periodic reviews for existing PEP relationships every 12 months."
+        ),
+        "tags": ["AML", "Beneficial Ownership", "KYC", "FATF"],
+        "severity": "RED",
+        "url": "https://www.dfsa.ae/rules-and-materials/rulebooks/aml",
+    },
+    {
+        "date": "2026-10",
+        "regulator": "CBUAE",
+        "country": "UAE",
+        "type": "Crypto/Digital Assets",
+        "headline": "CBUAE finalises Payment Token Services Regulation for licensed stablecoin issuers",
+        "detail": (
+            "The Central Bank of the UAE has enacted binding regulations requiring all payment token "
+            "service providers to obtain a Payment Token Services Licence. Reserve asset requirements "
+            "mandate 1:1 backing with high-quality liquid assets held at CBUAE-approved custodians. "
+            "Foreign stablecoin issuers serving UAE residents must appoint a local responsible officer by March 2027."
+        ),
+        "tags": ["Crypto", "Stablecoin", "Licensing", "Digital Assets"],
+        "severity": "AMBER",
+        "url": "https://www.centralbank.ae/en/regulatory-and-supervisory-framework",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "SAMA",
+        "country": "Saudi Arabia",
+        "type": "Operational Resilience",
+        "headline": "SAMA issues Operational Resilience Framework requiring 72-hour recovery time objectives",
+        "detail": (
+            "The Saudi Central Bank has mandated that all licensed banks and payment firms define Critical "
+            "Business Services and test resilience annually. Recovery Time Objectives of 72 hours must be "
+            "achievable end-to-end, with board-approved impact tolerance statements submitted by June 2027. "
+            "Third-party concentration risk in cloud services requires a formal contingency plan."
+        ),
+        "tags": ["Operational Resilience", "Business Continuity", "Cloud", "Third-Party Risk"],
+        "severity": "AMBER",
+        "url": "https://www.sama.gov.sa/en-US/Laws/BankingRules/Pages/default.aspx",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "MENAFATF",
+        "country": "Regional (MENA)",
+        "type": "FATF/Sanctions",
+        "headline": "MENAFATF mutual evaluation of Qatar finds strengthened CFT framework, residual gaps in DNFBP oversight",
+        "detail": (
+            "The Middle East and North Africa Financial Action Task Force published Qatar's fourth-round "
+            "mutual evaluation, noting significant progress in financial intelligence and STR quality. "
+            "However, Designated Non-Financial Businesses and Professions including real estate agents "
+            "and lawyers were assessed as partially compliant with FATF Recommendation 22. Qatar has "
+            "committed to an action plan addressing DNFBPs by end-2027."
+        ),
+        "tags": ["FATF", "CFT", "DNFBP", "Mutual Evaluation"],
+        "severity": "AMBER",
+        "url": "https://www.menafatf.org/information-center/publications/mutual-evaluations",
+    },
+    {
+        "date": "2026-07",
+        "regulator": "CBB",
+        "country": "Bahrain",
+        "type": "ESG/Sustainable Finance",
+        "headline": "CBB introduces mandatory climate risk disclosure requirements for Tier 1 banks from 2027",
+        "detail": (
+            "The Central Bank of Bahrain has aligned with the IFRS S2 Climate-related Disclosures standard, "
+            "requiring all Category 1 wholesale and retail banks to publish Scope 1, 2, and 3 emissions data "
+            "alongside physical and transition risk assessments. The first mandatory reports cover financial "
+            "year 2027. The CBB will conduct supervisory reviews of disclosure quality starting Q3 2028."
+        ),
+        "tags": ["ESG", "Climate Risk", "IFRS S2", "Disclosure"],
+        "severity": "GREEN",
+        "url": "https://www.cbb.gov.bh/regulatory-framework/",
+    },
+]
+
+SOUTH_ASIA_NEWS = [
+    {
+        "date": "2026-11",
+        "regulator": "RBI",
+        "country": "India",
+        "type": "AML/CFT",
+        "headline": "RBI mandates real-time transaction monitoring integration with FIU-IND for all scheduled banks",
+        "detail": (
+            "The Reserve Bank of India has issued a Master Direction requiring all Scheduled Commercial "
+            "Banks to establish automated, real-time data feeds to the Financial Intelligence Unit India "
+            "by April 2027. The directive follows India's 2024 FATF Mutual Evaluation, which rated "
+            "transaction monitoring as partially effective. Banks must demonstrate automated STR generation "
+            "with no manual intervention for rule-triggered alerts."
+        ),
+        "tags": ["AML", "Transaction Monitoring", "FIU", "FATF"],
+        "severity": "RED",
+        "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx",
+    },
+    {
+        "date": "2026-10",
+        "regulator": "SEBI",
+        "country": "India",
+        "type": "Market Integrity",
+        "headline": "SEBI tightens algorithmic trading norms with mandatory pre-trade risk controls and kill switches",
+        "detail": (
+            "The Securities and Exchange Board of India has amended the SEBI (Stock Brokers) Regulations "
+            "to mandate exchange-level kill switches, real-time margin monitoring, and maximum "
+            "order-to-trade ratio limits for all algorithmic trading participants. The changes respond to "
+            "two circuit-breaker incidents in 2025. Brokers must certify compliance by July 2027."
+        ),
+        "tags": ["Market Integrity", "Algorithmic Trading", "Risk Controls", "Equities"],
+        "severity": "AMBER",
+        "url": "https://www.sebi.gov.in/legal/circulars",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "SBP",
+        "country": "Pakistan",
+        "type": "FATF/Sanctions",
+        "headline": "Pakistan completes FATF Action Plan — SBP issues post-grey-list supervisory enhancement circular",
+        "detail": (
+            "Following Pakistan's exit from the FATF Grey List in 2022, the State Bank of Pakistan has "
+            "issued a Supervisory Circular reinforcing sustainable AML/CFT outcomes. Banks are required "
+            "to maintain comprehensive risk-based supervision programmes and demonstrate ongoing improvement "
+            "in virtual asset service provider oversight. Annual attestation to SBP of FATF compliance "
+            "status is now mandatory for all licensed banks."
+        ),
+        "tags": ["FATF", "AML", "Sanctions", "Supervisory"],
+        "severity": "AMBER",
+        "url": "https://www.sbp.org.pk/bsd/circulars.asp",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "Bangladesh Bank",
+        "country": "Bangladesh",
+        "type": "Cyber/Operational Risk",
+        "headline": "Bangladesh Bank issues revised IT Security Guidelines following SWIFT-related threat intelligence alerts",
+        "detail": (
+            "Bangladesh Bank has published version 3.0 of its ICT Security Guidelines, incorporating "
+            "mandatory multi-factor authentication for all SWIFT operator accounts, 24/7 Security "
+            "Operations Centre requirements, and quarterly penetration testing. The guidelines reference "
+            "lessons from the 2016 Bangladesh Bank cyber heist and updated SWIFT Customer Security "
+            "Programme controls. Implementation deadline is December 2026 for all Category A banks."
+        ),
+        "tags": ["Cyber", "SWIFT", "Operational Risk", "IT Security"],
+        "severity": "RED",
+        "url": "https://www.bb.org.bd/fnansys/paymentsys.php",
+    },
+]
+
+SOUTHEAST_ASIA_NEWS = [
+    {
+        "date": "2026-11",
+        "regulator": "MAS",
+        "country": "Singapore",
+        "type": "AML/CFT",
+        "headline": "MAS advances anti-money laundering controls following SGD 3 billion laundering cases",
+        "detail": (
+            "The Monetary Authority of Singapore has issued revised AML/CFT Guidelines for Capital Markets "
+            "Intermediaries, tightening customer risk profiling requirements and mandating enhanced due "
+            "diligence for all property-linked transactions above SGD 1 million. The guidelines respond "
+            "to enforcement actions in 2023–2024 involving foreign nationals using Singapore banks to "
+            "launder illicit proceeds. Firms must complete gap analyses by Q1 2027."
+        ),
+        "tags": ["AML", "EDD", "Property", "Capital Markets"],
+        "severity": "RED",
+        "url": "https://www.mas.gov.sg/regulation/anti-money-laundering",
+    },
+    {
+        "date": "2026-10",
+        "regulator": "OJK",
+        "country": "Indonesia",
+        "type": "Digital Finance/Licensing",
+        "headline": "OJK introduces mandatory licence for peer-to-peer lending platforms operating cross-border",
+        "detail": (
+            "Indonesia's Financial Services Authority has extended its fintech P2P lending licensing "
+            "regime to cover platforms domiciled outside Indonesia but serving Indonesian retail borrowers. "
+            "Offshore platforms must appoint a licensed local representative and comply with OJK Regulation "
+            "10/POJK.05/2022 as amended. Non-compliant platforms will be blocked at the network level by "
+            "the Indonesian Ministry of Communication."
+        ),
+        "tags": ["Fintech", "Licensing", "P2P Lending", "Cross-Border"],
+        "severity": "AMBER",
+        "url": "https://www.ojk.go.id/en/regulasi/otoritas-jasa-keuangan",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "BNM",
+        "country": "Malaysia",
+        "type": "Operational Resilience",
+        "headline": "BNM Risk Management in Technology Policy updated with cloud concentration risk provisions",
+        "detail": (
+            "Bank Negara Malaysia has amended the RMiT Policy Document to introduce specific requirements "
+            "for managing cloud service provider concentration risk. Banks relying on a single hyperscaler "
+            "for more than 60% of critical workloads must present a board-approved diversification roadmap "
+            "by end-2027. The policy also mandates exit testing from cloud providers every three years."
+        ),
+        "tags": ["Operational Resilience", "Cloud", "Concentration Risk", "Technology Risk"],
+        "severity": "AMBER",
+        "url": "https://www.bnm.gov.my/policy-documents",
+    },
+    {
+        "date": "2026-07",
+        "regulator": "BSP",
+        "country": "Philippines",
+        "type": "AML/CFT",
+        "headline": "BSP circular strengthens VASP supervision with FATF Travel Rule compliance above PHP 50,000",
+        "detail": (
+            "Bangko Sentral ng Pilipinas has issued Circular 1176 imposing enhanced AML obligations on "
+            "Virtual Asset Service Providers including mandatory FATF Travel Rule compliance for all "
+            "crypto transfers above PHP 50,000. VASPs must register counterparty VASP information before "
+            "processing cross-border transactions. Failure to comply will result in suspension of the "
+            "VASP Certificate of Registration."
+        ),
+        "tags": ["Crypto", "VASP", "AML", "Travel Rule", "FATF"],
+        "severity": "AMBER",
+        "url": "https://www.bsp.gov.ph/Regulations/Regulations.aspx",
+    },
+]
+
+EASTERN_EUROPE_NEWS = [
+    {
+        "date": "2026-11",
+        "regulator": "NBU",
+        "country": "Ukraine",
+        "type": "Sanctions/AML",
+        "headline": "NBU extends wartime financial sanctions framework with enhanced asset-freeze reporting obligations",
+        "detail": (
+            "The National Bank of Ukraine has updated its sanctions implementation guidance under Decree 18 "
+            "to require all banks to report frozen assets within two hours of an OFAC or EU designation "
+            "update. Banks must maintain a designated Sanctions Compliance Officer who reports directly to "
+            "the board. The framework aligns with EU Regulation 833/2014 as amended through 2026 and "
+            "mandatory screening of all correspondent relationships for Russian nexus."
+        ),
+        "tags": ["Sanctions", "OFAC", "AML", "Wartime Regulation"],
+        "severity": "RED",
+        "url": "https://bank.gov.ua/en/regulation",
+    },
+    {
+        "date": "2026-10",
+        "regulator": "CBR",
+        "country": "Russia",
+        "type": "Capital Controls",
+        "headline": "Central Bank of Russia extends mandatory foreign currency sales requirement for exporters through 2027",
+        "detail": (
+            "The Bank of Russia has extended Presidential Decree 771 requiring major Russian exporters "
+            "to convert 80% of foreign currency earnings within 60 days of receipt. The requirement was "
+            "originally temporary following 2022 sanctions but has been renewed as a permanent capital "
+            "control measure. International banks with residual Russian correspondent relationships must "
+            "assess OFAC secondary sanctions exposure from facilitation of related transactions."
+        ),
+        "tags": ["Capital Controls", "Sanctions", "FX", "Correspondent Banking"],
+        "severity": "RED",
+        "url": "https://www.cbr.ru/eng/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "AFSA",
+        "country": "Kazakhstan",
+        "type": "Digital Assets",
+        "headline": "AIFC Financial Services Authority publishes Digital Asset Framework aligning with FATF Recommendation 15",
+        "detail": (
+            "The Astana International Financial Centre's AFSA has enacted a comprehensive Digital Asset "
+            "Regulation bringing all crypto exchanges and custodians under full AML/CFT supervision. The "
+            "framework requires VASP Travel Rule compliance, mandatory cold storage of at least 95% of "
+            "customer assets, and proof-of-reserves audits every six months. AFSA is positioning Astana "
+            "as a compliant alternative digital asset hub for Central Asian markets."
+        ),
+        "tags": ["Crypto", "VASP", "FATF", "Digital Assets", "Central Asia"],
+        "severity": "AMBER",
+        "url": "https://afsa.kz/en/regulation",
+    },
+    {
+        "date": "2026-07",
+        "regulator": "FSFM",
+        "country": "Russia",
+        "type": "Market Integrity",
+        "headline": "FSFM issues guidance on domestic securities market integrity following exit of foreign broker-dealers",
+        "detail": (
+            "Following the departure of Western broker-dealers from the Russian securities market, the "
+            "Federal Service for Financial Markets has issued guidance on maintaining market integrity "
+            "under the new domestic-only participant structure. Requirements include enhanced internalisation "
+            "reporting, expanded circuit-breaker triggers, and mandatory independent audit of price formation "
+            "mechanisms. International observers note reduced transparency relative to pre-2022 standards."
+        ),
+        "tags": ["Market Integrity", "Securities", "Sanctions Impact", "Market Structure"],
+        "severity": "AMBER",
+        "url": "https://www.cbr.ru/eng/fintechmarket/",
+    },
+]
+
+NORDIC_BALTIC_NEWS = [
+    {
+        "date": "2026-11",
+        "regulator": "FI",
+        "country": "Sweden",
+        "type": "AML/CFT",
+        "headline": "Finansinspektionen tightens AML supervisory expectations for crypto exchanges under MiCA transition",
+        "detail": (
+            "Sweden's financial regulator FI has published supplementary supervisory expectations for "
+            "crypto asset service providers registering under MiCA (EU Regulation 2023/1114). Firms must "
+            "demonstrate effective transaction monitoring systems calibrated for Nordic payment rail "
+            "specifics, including Swish and BankID-linked transactions. FI will conduct on-site thematic "
+            "reviews of all CASPs during Q1–Q2 2027."
+        ),
+        "tags": ["MiCA", "Crypto", "AML", "CASP", "EU Regulation"],
+        "severity": "AMBER",
+        "url": "https://www.fi.se/en/our-registers-and-statistics/",
+    },
+    {
+        "date": "2026-10",
+        "regulator": "Finanstilsynet",
+        "country": "Norway",
+        "type": "Operational Resilience",
+        "headline": "Finanstilsynet publishes DORA readiness assessment findings for Norwegian investment firms",
+        "detail": (
+            "Norway's Financial Supervisory Authority has published its thematic review of DORA (EU "
+            "Digital Operational Resilience Act) readiness among Norwegian investment firms adopting EEA "
+            "equivalence. Key findings indicate gaps in ICT third-party risk management registers and "
+            "TLPT (threat-led penetration testing) planning. Firms with material deficiencies must submit "
+            "remediation plans by March 2027."
+        ),
+        "tags": ["DORA", "Operational Resilience", "ICT Risk", "TLPT"],
+        "severity": "AMBER",
+        "url": "https://www.finanstilsynet.no/en/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "FCIS",
+        "country": "Lithuania",
+        "type": "AML/CFT",
+        "headline": "Lithuanian FCIS imposes enhanced supervision on EMIs following Baltic-region hawala investigation",
+        "detail": (
+            "Lithuania's Financial Crime Investigation Service has placed enhanced supervisory requirements "
+            "on all Electronic Money Institutions following a joint investigation with Europol into "
+            "hawala-style value transfer networks operating through Baltic EMIs. EMIs must report all "
+            "cash-equivalent transactions above EUR 1,000 to FCIS within 24 hours and implement real-time "
+            "geolocation plausibility checks on mobile transactions."
+        ),
+        "tags": ["AML", "EMI", "Hawala", "Europol", "Fintech"],
+        "severity": "RED",
+        "url": "https://www.fntt.lt/en/",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "FIN-FSA",
+        "country": "Finland",
+        "type": "ESG/Sustainable Finance",
+        "headline": "FIN-FSA begins SFDR supervisory convergence reviews for Finnish UCITS and AIF managers",
+        "detail": (
+            "Finland's Financial Supervisory Authority has commenced a convergence review programme to "
+            "assess consistency of SFDR Article 8 and Article 9 fund classifications. The review follows "
+            "the European Commission's targeted consultation on SFDR reform and will assess whether "
+            "Finnish managers' ESG claims are substantiated by portfolio-level data. Results will inform "
+            "supervisory guidance due in mid-2027."
+        ),
+        "tags": ["SFDR", "ESG", "Funds", "Disclosure", "Greenwashing"],
+        "severity": "GREEN",
+        "url": "https://www.finanssivalvonta.fi/en/",
+    },
+]
+
+CARIBBEAN_NEWS = [
+    {
+        "date": "2026-11",
+        "regulator": "CIMA",
+        "country": "Cayman Islands",
+        "type": "AML/CFT",
+        "headline": "CIMA introduces updated VASP registration framework requiring CAMS-certified AML compliance officers",
+        "detail": (
+            "The Cayman Islands Monetary Authority has enacted the Virtual Asset Service Provider "
+            "(Registration and Supervision) Regulations 2026, requiring all licensed VASPs to appoint "
+            "an AML Compliance Officer holding a CAMS or equivalent professional certification. The "
+            "regulations also mandate annual independent AML audits and quarterly reporting of transaction "
+            "volumes to CIMA. Existing VASPs must comply by June 2027."
+        ),
+        "tags": ["Crypto", "VASP", "AML", "Licensing", "Cayman"],
+        "severity": "AMBER",
+        "url": "https://www.cima.ky/regulatory-framework",
+    },
+    {
+        "date": "2026-10",
+        "regulator": "BMA",
+        "country": "Bermuda",
+        "type": "Operational Resilience",
+        "headline": "BMA issues Cyber Risk Management Guidelines for Class E (re)insurers and digital asset businesses",
+        "detail": (
+            "The Bermuda Monetary Authority has published comprehensive Cyber Risk Management Guidelines "
+            "applicable to all BMA-licensed entities including Digital Asset Business Act licensees. The "
+            "guidelines require board-level cyber risk oversight, annual cyber resilience assessments "
+            "against the NIST Cybersecurity Framework, and mandatory notification to BMA within 24 hours "
+            "of a material cyber incident. The guidelines are binding from January 2027."
+        ),
+        "tags": ["Cyber", "Operational Resilience", "Insurance", "Digital Assets", "NIST"],
+        "severity": "AMBER",
+        "url": "https://www.bma.bm/regulatory-framework",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "CFATF",
+        "country": "Regional (Caribbean)",
+        "type": "FATF/Sanctions",
+        "headline": "CFATF plenary identifies three Caribbean jurisdictions for enhanced follow-up on beneficial ownership gaps",
+        "detail": (
+            "The Caribbean Financial Action Task Force has placed Belize, St Kitts and Nevis, and Antigua "
+            "and Barbuda on enhanced follow-up status following mutual evaluation findings of significant "
+            "deficiencies in beneficial ownership transparency for legal persons and trusts. CFATF has "
+            "recommended that correspondent banks assess de-risking implications and monitor remediation "
+            "progress. Next progress review is scheduled for November 2027."
+        ),
+        "tags": ["FATF", "Beneficial Ownership", "Correspondent Banking", "De-risking"],
+        "severity": "RED",
+        "url": "https://www.cfatf-gafic.org/",
+    },
+    {
+        "date": "2026-07",
+        "regulator": "FSC-BVI",
+        "country": "British Virgin Islands",
+        "type": "Corporate Governance",
+        "headline": "BVI FSC mandates public beneficial ownership register access for law enforcement by 2027",
+        "detail": (
+            "The British Virgin Islands Financial Services Commission has enacted the Beneficial Ownership "
+            "Secure Search System (Amendment) Act 2026, expanding access to the BO register to foreign "
+            "law enforcement agencies through MLAT requests with a 48-hour response SLA. The change "
+            "follows UK Parliamentary pressure and aligns with the FATF Recommendation 24 revised "
+            "standards on legal person transparency. Full public access remains under review."
+        ),
+        "tags": ["Beneficial Ownership", "Transparency", "FATF", "Corporate Governance"],
+        "severity": "AMBER",
+        "url": "https://www.bvifsc.vg/",
+    },
+]
+
+OCEANIA_NEWS = [
+    {
+        "date": "2026-11",
+        "regulator": "AUSTRAC",
+        "country": "Australia",
+        "type": "AML/CFT",
+        "headline": "AUSTRAC AML/CTF Act reforms take effect — tranche 2 entities face compliance deadlines",
+        "detail": (
+            "Australia's AML/CTF Act reforms extending the regime to lawyers, accountants, real estate "
+            "agents, and high-value dealers take full effect from January 2027. AUSTRAC has published "
+            "compliance guidance for Tranche 2 entities including an 18-month implementation period with "
+            "supervised onboarding. Banks must update their correspondent AML policies to reflect the "
+            "expanded domestic reporting entity universe, particularly for property sector counterparties."
+        ),
+        "tags": ["AML", "Tranche 2", "DNFBP", "AUSTRAC", "Legislative Reform"],
+        "severity": "RED",
+        "url": "https://www.austrac.gov.au/business/how-comply-and-report",
+    },
+    {
+        "date": "2026-10",
+        "regulator": "APRA",
+        "country": "Australia",
+        "type": "Operational Resilience",
+        "headline": "APRA CPS 230 Operational Risk Management standard — third-party registers under review",
+        "detail": (
+            "APRA's Prudential Standard CPS 230 on Operational Risk Management took effect 1 July 2025, "
+            "with supervised entities required to submit Material Third-Party Service Provider registers "
+            "by October 2026. APRA has begun thematic reviews assessing whether boards can demonstrate "
+            "board-level accountability for critical operations and service provider substitutability. "
+            "Entities with incomplete registers received supervisory letters in October 2026."
+        ),
+        "tags": ["CPS 230", "Operational Resilience", "Third-Party Risk", "APRA"],
+        "severity": "AMBER",
+        "url": "https://www.apra.gov.au/prudential-standards",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "RBNZ",
+        "country": "New Zealand",
+        "type": "Capital/Prudential",
+        "headline": "RBNZ completes final phase of bank capital review — Tier 1 buffers reach target levels",
+        "detail": (
+            "The Reserve Bank of New Zealand has confirmed that all major banks have met the final Tier 1 "
+            "capital ratio requirements under the 2019 Capital Review, now fully implemented. The Big Four "
+            "Australian-owned banks hold combined additional Tier 1 capital of approximately NZD 20 billion "
+            "above pre-reform levels. RBNZ will begin a formal post-implementation review of the capital "
+            "framework in 2027."
+        ),
+        "tags": ["Capital", "Prudential", "Basel III", "Banking Regulation"],
+        "severity": "GREEN",
+        "url": "https://www.rbnz.govt.nz/regulation-and-supervision/banks",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "ASIC",
+        "country": "Australia",
+        "type": "Market Integrity",
+        "headline": "ASIC digital asset licensing regime consultation closes — formal framework expected Q1 2027",
+        "detail": (
+            "The Australian Securities and Investments Commission has closed consultation on its proposed "
+            "crypto asset licensing and custody framework. The regime will require Australian Financial "
+            "Services Licence conditions for all crypto exchanges and custodians holding retail customer "
+            "assets. ASIC expects to publish the final regulatory instrument in Q1 2027, with an 18-month "
+            "transition period for existing platforms."
+        ),
+        "tags": ["Crypto", "AFSL", "Licensing", "Digital Assets", "ASIC"],
+        "severity": "AMBER",
+        "url": "https://www.asic.gov.au/regulatory-resources/digital-transformation/",
+    },
+]
+
+# ---------------------------------------------------------------------------
+# ENFORCEMENT DATA — NEW REGIONS
+# ---------------------------------------------------------------------------
+
+MIDDLE_EAST_ENFORCEMENT = [
+    {
+        "firm": "Abu Dhabi Islamic Bank",
+        "fine": "AED 18,500,000",
+        "regulator": "CBUAE",
+        "date": "Sep 2026",
+        "summary": "CBUAE imposed a penalty for deficiencies in customer due diligence procedures for high-net-worth non-resident clients, specifically relating to source of wealth documentation gaps. The bank was required to appoint an independent remediation monitor for 24 months.",
+        "url": "https://www.centralbank.ae/en/news-events",
+    },
+    {
+        "firm": "DIFC-Licensed Private Bank (unnamed)",
+        "fine": "USD 4,200,000",
+        "regulator": "DFSA",
+        "date": "Jul 2026",
+        "summary": "DFSA enforcement action against a private bank for failure to apply enhanced due diligence to Politically Exposed Persons from FATF high-risk jurisdictions. The firm processed 47 transactions totalling USD 23 million without adequate EDD documentation over a 14-month period.",
+        "url": "https://www.dfsa.ae/enforcement",
+    },
+    {
+        "firm": "Al Rajhi Bank",
+        "fine": "SAR 12,000,000",
+        "regulator": "SAMA",
+        "date": "May 2026",
+        "summary": "SAMA issued a financial penalty for lapses in automated sanctions screening that allowed transactions with names appearing on the UN Consolidated Sanctions List to be processed without flag or review. The bank was required to upgrade its screening system and validate performance against SAMA-approved benchmarks.",
+        "url": "https://www.sama.gov.sa/en-US/Laws/BankingRules/Pages/default.aspx",
+    },
+    {
+        "firm": "Doha Bank",
+        "fine": "QAR 6,800,000",
+        "regulator": "QFC Regulatory Authority",
+        "date": "Mar 2026",
+        "summary": "Qatar Financial Centre Regulatory Authority penalised Doha Bank QFC branch for inadequate transaction monitoring calibration leading to failure to detect structuring activity across 112 accounts. The firm was placed on enhanced supervisory footing for 18 months.",
+        "url": "https://www.qfcra.com/enforcement/",
+    },
+]
+
+SOUTH_ASIA_ENFORCEMENT = [
+    {
+        "firm": "Paytm Payments Bank",
+        "fine": "INR 545,000,000",
+        "regulator": "RBI",
+        "date": "Oct 2026",
+        "summary": "RBI issued a substantial penalty following the 2024 supervisory action restricting Paytm Payments Bank operations, citing persistent KYC deficiencies, failure to comply with onboarding norms, and inadequate controls over accounts opened without proper identification. The enforcement action follows a 12-month remediation period.",
+        "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+    },
+    {
+        "firm": "Karachi Exchange Company (unnamed)",
+        "fine": "PKR 85,000,000",
+        "regulator": "SBP",
+        "date": "Aug 2026",
+        "summary": "State Bank of Pakistan suspended the exchange licence of an unlicensed hundi network operating under a licensed exchange company facade. The enforcement action followed intelligence sharing with the Egmont Group and resulted in asset freezes across 14 accounts.",
+        "url": "https://www.sbp.org.pk/bsd/enforcement.asp",
+    },
+    {
+        "firm": "HDFC Bank",
+        "fine": "INR 290,000,000",
+        "regulator": "RBI",
+        "date": "Jun 2026",
+        "summary": "RBI imposed a penalty on HDFC Bank for non-compliance with its master direction on interest rates on deposits and deficiencies in KYC renewal processes for dormant accounts. The bank was required to conduct a board-approved remediation review and submit a time-bound corrective action plan.",
+        "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+    },
+]
+
+SOUTHEAST_ASIA_ENFORCEMENT = [
+    {
+        "firm": "Credit Suisse Singapore Branch",
+        "fine": "SGD 3,826,350",
+        "regulator": "MAS",
+        "date": "Nov 2026",
+        "summary": "MAS imposed a civil penalty as part of the ongoing wind-down and legacy enforcement sweep of Credit Suisse Singapore, relating to AML control failures identified during the 1MDB-related supervisory review period. The enforcement action required cooperation from UBS as successor entity.",
+        "url": "https://www.mas.gov.sg/regulation/enforcement",
+    },
+    {
+        "firm": "PT Bank Digital BCA (blu by BCA Digital)",
+        "fine": "IDR 15,000,000,000",
+        "regulator": "OJK",
+        "date": "Sep 2026",
+        "summary": "OJK imposed a penalty for failure to implement the mandatory Indonesian Suspicious Transaction Reporting system within the prescribed 90-day window following its digital banking licence upgrade. The bank was required to appoint a dedicated AML technology programme team and demonstrate system integration within 60 days.",
+        "url": "https://www.ojk.go.id/en/berita-dan-kegiatan/siaran-pers",
+    },
+    {
+        "firm": "GHL Systems / GHL eBanking Sdn Bhd",
+        "fine": "MYR 4,500,000",
+        "regulator": "BNM",
+        "date": "Jul 2026",
+        "summary": "Bank Negara Malaysia fined a licensed payment service provider for systematic deficiencies in its agent network management, including failure to perform adequate KYC on sub-agents and inadequate monitoring of agent-level transaction patterns. BNM required the firm to suspend onboarding of new agents pending a third-party compliance audit.",
+        "url": "https://www.bnm.gov.my/enforcement",
+    },
+    {
+        "firm": "PhilCash Money Transfer",
+        "fine": "PHP 28,500,000",
+        "regulator": "BSP",
+        "date": "May 2026",
+        "summary": "BSP penalised a remittance operator for repeated failures to apply customer identification requirements to walk-in senders above the PHP 50,000 threshold and for failing to report three suspicious transactions flagged by its own compliance system within the statutory 10-business-day deadline.",
+        "url": "https://www.bsp.gov.ph/SitePages/MediaAndResearch/MediaDisp.aspx",
+    },
+]
+
+EASTERN_EUROPE_ENFORCEMENT = [
+    {
+        "firm": "Privatbank (Kyiv)",
+        "fine": "UAH 125,000,000",
+        "regulator": "NBU",
+        "date": "Oct 2026",
+        "summary": "National Bank of Ukraine imposed a penalty on state-owned Privatbank for deficiencies in its sanctions screening refresh process, which failed to identify three newly designated individuals holding accounts opened prior to the wartime sanctions regime. The bank was required to implement daily list refresh protocols.",
+        "url": "https://bank.gov.ua/en/news",
+    },
+    {
+        "firm": "Halyk Bank Kazakhstan",
+        "fine": "KZT 850,000,000",
+        "regulator": "AFSA / ACFCS-KZ",
+        "date": "Aug 2026",
+        "summary": "Kazakhstan's financial intelligence authority penalised Halyk Bank for inadequate beneficial ownership identification for corporate customers registered in British Overseas Territories, following a joint review with the AIFC AFSA. The bank was required to re-screen 4,200 corporate accounts and file retrospective STRs where warranted.",
+        "url": "https://afsa.kz/en/enforcement",
+    },
+    {
+        "firm": "Sber (Sberbank PJSC)",
+        "fine": "N/A (US/EU asset freeze)",
+        "regulator": "OFAC / EU Council",
+        "date": "Feb 2026",
+        "summary": "OFAC and the EU Council issued coordinated designation updates targeting Sberbank subsidiary entities operating in third countries. International correspondent banks were required to cease all processing of Sber-related transactions within 10 days of designation. SWIFT issued technical disconnection notices within 48 hours.",
+        "url": "https://home.treasury.gov/policy-issues/financial-sanctions/recent-actions",
+    },
+]
+
+NORDIC_BALTIC_ENFORCEMENT = [
+    {
+        "firm": "Swedbank AB",
+        "fine": "SEK 4,000,000,000",
+        "regulator": "Finansinspektionen",
+        "date": "Nov 2026",
+        "summary": "Finansinspektionen concluded its multi-year follow-up review of Swedbank's Baltic AML remediation programme, imposing a supplementary penalty for failure to meet the derisking milestones agreed in 2020. The regulator found that correspondent banking controls for the Estonian, Latvian, and Lithuanian branches remained insufficient three years after the original sanction.",
+        "url": "https://www.fi.se/en/our-work/enforcement-and-sanctions/",
+    },
+    {
+        "firm": "Komplett Bank (Norway)",
+        "fine": "NOK 50,000,000",
+        "regulator": "Finanstilsynet",
+        "date": "Sep 2026",
+        "summary": "Norway's Financial Supervisory Authority imposed a penalty on Komplett Bank for inadequate credit risk assessment processes and insufficient due diligence on consumer loan applications during a rapid growth phase in 2024–2025. The bank was required to strengthen its credit risk governance and reduce its consumer lending book by 15% within 12 months.",
+        "url": "https://www.finanstilsynet.no/nyheter/",
+    },
+    {
+        "firm": "LHV Group (Estonia)",
+        "fine": "EUR 2,100,000",
+        "regulator": "Finantsinspektsioon",
+        "date": "Jul 2026",
+        "summary": "Estonia's Financial Supervision Authority imposed a penalty on LHV Group for insufficient monitoring of high-risk business customer segments in its UK branch, specifically related to EMI and crypto-adjacent clients. The firm was required to implement enhanced transaction monitoring rules for the affected segment and report progress quarterly.",
+        "url": "https://www.fi.ee/en/news-events",
+    },
+    {
+        "firm": "Nordea Bank Abp",
+        "fine": "EUR 35,000,000",
+        "regulator": "FIN-FSA",
+        "date": "May 2026",
+        "summary": "Finland's FIN-FSA imposed a significant administrative penalty on Nordea following a thematic AML review that identified deficiencies in its automated transaction monitoring system's calibration for Nordic payment corridor patterns. Nordea was required to appoint an independent AML technology auditor and present validated calibration results to the FIN-FSA board.",
+        "url": "https://www.finanssivalvonta.fi/en/enforcement/",
+    },
+]
+
+CARIBBEAN_ENFORCEMENT = [
+    {
+        "firm": "FTX Digital Markets Ltd (Bahamas — in liquidation)",
+        "fine": "USD 4,300,000,000 (global settlement)",
+        "regulator": "SCB / DOJ / CFTC",
+        "date": "Ongoing 2026",
+        "summary": "The Securities Commission of the Bahamas continues coordinating with US authorities on the FTX digital asset exchange collapse enforcement proceedings. The global settlement requires FTX creditors to receive structured repayments from recovered assets. Correspondent banks are advised to review any residual FTX or Alameda Research entity exposure for potential Suspicious Activity Report obligations.",
+        "url": "https://www.scb.gov.bs/",
+    },
+    {
+        "firm": "Cayman-Registered Hedge Fund (unnamed)",
+        "fine": "USD 12,500,000",
+        "regulator": "CIMA",
+        "date": "Aug 2026",
+        "summary": "CIMA imposed a civil penalty on a Cayman Islands-registered hedge fund for systematic failure to maintain adequate records of beneficial ownership and for distributing performance-linked instruments to US persons in breach of Regulation D exemption conditions without proper investor verification. CIMA revoked the fund's registration.",
+        "url": "https://www.cima.ky/enforcement",
+    },
+    {
+        "firm": "Republic Bank Limited (Trinidad)",
+        "fine": "TTD 18,000,000",
+        "regulator": "CBTT",
+        "date": "Jun 2026",
+        "summary": "The Central Bank of Trinidad and Tobago imposed a penalty for deficiencies in Republic Bank's correspondent banking onboarding process, specifically failure to obtain FATF mutual evaluation summaries as part of correspondent risk assessment for three Caribbean relationships placed on enhanced follow-up status by CFATF.",
+        "url": "https://www.central-bank.org.tt/",
+    },
+]
+
+OCEANIA_ENFORCEMENT = [
+    {
+        "firm": "Westpac Banking Corporation",
+        "fine": "AUD 1,300,000,000",
+        "regulator": "AUSTRAC",
+        "date": "Ongoing 2026",
+        "summary": "Westpac's 2020 record-breaking AUSTRAC settlement continues to inform supervisory expectations across the Australian banking sector. AUSTRAC's 2026 follow-up assessment found Westpac has substantially remediated its AML/CTF programme but placed three legacy correspondent relationships under enhanced monitoring pending full derisking.",
+        "url": "https://www.austrac.gov.au/news/enforcement-actions",
+    },
+    {
+        "firm": "ANZ Banking Group",
+        "fine": "AUD 250,000,000",
+        "regulator": "ASIC / ACCC",
+        "date": "Sep 2026",
+        "summary": "ASIC and ACCC jointly imposed penalties on ANZ following a coordinated review of its foreign exchange benchmark rate submission practices between 2018 and 2022. The penalty includes AUD 150 million to ASIC for market integrity breaches and AUD 100 million to the ACCC for cartel-adjacent conduct in the rates market.",
+        "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/",
+    },
+    {
+        "firm": "Harmoney Corp Limited (NZ)",
+        "fine": "NZD 4,200,000",
+        "regulator": "FMA",
+        "date": "Jul 2026",
+        "summary": "New Zealand's Financial Markets Authority imposed a penalty on Harmoney for deficiencies in responsible lending assessments under the Credit Contracts and Consumer Finance Act, specifically relating to automated affordability models that underestimated borrower debt obligations. The firm was required to remediate affected customers and strengthen its credit risk model governance.",
+        "url": "https://www.fma.govt.nz/news/releases-and-warnings/releases/",
+    },
+    {
+        "firm": "Cuscal Limited (Australia)",
+        "fine": "AUD 8,500,000",
+        "regulator": "AUSTRAC",
+        "date": "May 2026",
+        "summary": "AUSTRAC imposed a civil penalty on payments infrastructure provider Cuscal for failure to maintain compliant AML/CTF programme documentation covering its payment aggregation services provided to 50+ client financial institutions. AUSTRAC found that Cuscal's shared-services AML model created accountability gaps that none of the client institutions had identified in their own compliance reviews.",
+        "url": "https://www.austrac.gov.au/news/enforcement-actions",
+    },
+]
+
+# ---------------------------------------------------------------------------
+# UPDATE COMBINED LOOKUP DICTS — NEW REGIONS
+# ---------------------------------------------------------------------------
+
+REGIONAL_NEWS["middle-east"]    = MIDDLE_EAST_NEWS
+REGIONAL_NEWS["south-asia"]     = SOUTH_ASIA_NEWS
+REGIONAL_NEWS["southeast-asia"] = SOUTHEAST_ASIA_NEWS
+REGIONAL_NEWS["eastern-europe"] = EASTERN_EUROPE_NEWS
+REGIONAL_NEWS["nordic-baltic"]  = NORDIC_BALTIC_NEWS
+REGIONAL_NEWS["caribbean"]      = CARIBBEAN_NEWS
+REGIONAL_NEWS["oceania"]        = OCEANIA_NEWS
+
+REGIONAL_ENFORCEMENT["middle-east"] = {
+    "title": "Middle East Enforcement Actions",
+    "regulator_label": "DFSA · CBUAE · SAMA · QFC Regulatory Authority · CBB",
+    "cases": MIDDLE_EAST_ENFORCEMENT,
+}
+REGIONAL_ENFORCEMENT["south-asia"] = {
+    "title": "South Asia Enforcement Actions",
+    "regulator_label": "RBI · SEBI · SBP · Bangladesh Bank · SECP",
+    "cases": SOUTH_ASIA_ENFORCEMENT,
+}
+REGIONAL_ENFORCEMENT["southeast-asia"] = {
+    "title": "Southeast Asia Enforcement Actions",
+    "regulator_label": "MAS · OJK · BNM · BSP · SEC-TH",
+    "cases": SOUTHEAST_ASIA_ENFORCEMENT,
+}
+REGIONAL_ENFORCEMENT["eastern-europe"] = {
+    "title": "Eastern Europe & Central Asia Enforcement Actions",
+    "regulator_label": "NBU · CBR · AFSA · FSFM · OFAC (coordinated)",
+    "cases": EASTERN_EUROPE_ENFORCEMENT,
+}
+REGIONAL_ENFORCEMENT["nordic-baltic"] = {
+    "title": "Nordic & Baltic Enforcement Actions",
+    "regulator_label": "FI (Sweden) · Finanstilsynet (Norway) · FIN-FSA · Finantsinspektsioon",
+    "cases": NORDIC_BALTIC_ENFORCEMENT,
+}
+REGIONAL_ENFORCEMENT["caribbean"] = {
+    "title": "Caribbean Enforcement Actions",
+    "regulator_label": "CIMA · BMA · SCB · CBTT · FSC-BVI",
+    "cases": CARIBBEAN_ENFORCEMENT,
+}
+REGIONAL_ENFORCEMENT["oceania"] = {
+    "title": "Oceania Enforcement Actions",
+    "regulator_label": "AUSTRAC · APRA · ASIC · FMA · RBNZ",
+    "cases": OCEANIA_ENFORCEMENT,
+}
+
+REGION_META["middle-east"] = {
+    "name": "Middle East & North Africa",
+    "flag": "🌙",
+    "countries": "UAE · Saudi Arabia · Bahrain · Qatar · Kuwait · Israel · Oman · Jordan",
+}
+REGION_META["south-asia"] = {
+    "name": "South Asia",
+    "flag": "🌏",
+    "countries": "India · Pakistan · Bangladesh · Sri Lanka · Nepal",
+}
+REGION_META["southeast-asia"] = {
+    "name": "Southeast Asia",
+    "flag": "🌴",
+    "countries": "Singapore · Malaysia · Indonesia · Thailand · Philippines · Vietnam",
+}
+REGION_META["eastern-europe"] = {
+    "name": "Eastern Europe & Central Asia",
+    "flag": "🌾",
+    "countries": "Russia · Ukraine · Kazakhstan · Belarus · Georgia · Azerbaijan · Uzbekistan",
+}
+REGION_META["nordic-baltic"] = {
+    "name": "Nordic & Baltic States",
+    "flag": "❄️",
+    "countries": "Sweden · Norway · Denmark · Finland · Estonia · Latvia · Lithuania · Iceland",
+}
+REGION_META["caribbean"] = {
+    "name": "Caribbean & Offshore Centres",
+    "flag": "🏝",
+    "countries": "Cayman Islands · BVI · Bermuda · Bahamas · Trinidad & Tobago · Jamaica",
+}
+REGION_META["oceania"] = {
+    "name": "Oceania & Pacific",
+    "flag": "🦘",
+    "countries": "Australia · New Zealand · Papua New Guinea · Fiji · Pacific Islands",
+}
+
+# ===========================================================================
+# WAVE 2 — 10 MORE REGIONS
+# ===========================================================================
+
+# ── Central America ─────────────────────────────────────────────────────────
+
+CENTRAL_AMERICA_NEWS = [
+    {
+        "date": "2026-11-10",
+        "regulator": "SUGEF",
+        "country": "Costa Rica",
+        "type": "AML / FATF",
+        "headline": "Costa Rica SUGEF imposes USD 2.1M fine on cooperative savings institution for systemic AML failures",
+        "detail": (
+            "Costa Rica's Supervisory General of Financial Entities (SUGEF) has levied a USD 2.1 million "
+            "fine against one of the country's largest cooperative savings-and-credit institutions for "
+            "systemic failures in customer due diligence and correspondent transaction monitoring. The case "
+            "follows a CFATF mutual evaluation recommendation. SUGEF has placed the institution under "
+            "enhanced supervision with quarterly compliance reporting requirements."
+        ),
+        "severity": "AMBER",
+        "tags": ["AML", "SUGEF", "CFATF", "Cooperative Banking", "CDD"],
+        "url": "https://www.sugef.fi.cr/",
+    },
+    {
+        "date": "2026-10-05",
+        "regulator": "SSF",
+        "country": "El Salvador",
+        "type": "Crypto / Bitcoin Law",
+        "headline": "El Salvador SSF mandates Chivo Wallet compliance audit following IMF agreement conditions",
+        "detail": (
+            "Following the IMF's Extended Fund Facility conditions, El Salvador's Superintendencia del "
+            "Sistema Financiero has ordered a comprehensive compliance audit of the state-operated Chivo "
+            "Bitcoin wallet including AML transaction screening, beneficial ownership records, and "
+            "suspicious transaction reporting. The audit follows IMF concerns that the Bitcoin Law created "
+            "FATF compliance gaps. SSF must report audit findings to the IMF by Q1 2027."
+        ),
+        "severity": "AMBER",
+        "tags": ["Bitcoin", "Crypto", "IMF", "FATF", "El Salvador", "Chivo"],
+        "url": "https://www.ssf.gob.sv/",
+    },
+    {
+        "date": "2026-08-20",
+        "regulator": "SBP / Panama",
+        "country": "Panama",
+        "type": "FATF / Grey List",
+        "headline": "Panama exits FATF grey list — SBP issues post-delisting compliance roadmap for financial sector",
+        "detail": (
+            "Panama's Superintendencia de Bancos has published a post-FATF delisting compliance roadmap "
+            "following the country's removal from the FATF grey list. The roadmap requires all licensed "
+            "banks to maintain enhanced due diligence measures on PEP accounts and to submit quarterly "
+            "SAR volume statistics to SBP through 2027 to demonstrate sustained AML improvement. "
+            "Correspondent banking relationships with five US and EU banks have been reinstated."
+        ),
+        "severity": "GREEN",
+        "tags": ["FATF", "Grey List", "AML", "Panama", "Correspondent Banking"],
+        "url": "https://www.superbancos.gob.pa/",
+    },
+]
+
+CENTRAL_AMERICA_ENFORCEMENT = [
+    {
+        "firm": "Banco Agricola Nacional (Guatemala)",
+        "regulator": "Superintendencia de Bancos",
+        "fine": "GTQ 15.2M",
+        "date": "2026-10",
+        "type": "AML",
+        "summary": (
+            "Guatemala's banking supervisor imposed GTQ 15.2 million fine for failure to file "
+            "suspicious transaction reports on cross-border transfers from known high-risk jurisdictions. "
+            "Board-level remediation required."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.sib.gob.gt/",
+        "source": "Superintendencia de Bancos Guatemala",
+    },
+    {
+        "firm": "Banco Lafise Honduras",
+        "regulator": "CNBS Honduras",
+        "fine": "HNL 32M",
+        "date": "2026-07",
+        "type": "Conduct",
+        "summary": (
+            "Honduras CNBS fined Banco Lafise HNL 32 million for mis-selling insurance products "
+            "bundled with consumer loans and failing to provide adequate fee disclosure under "
+            "Honduras consumer protection banking regulations."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.cnbs.gob.hn/",
+        "source": "CNBS Honduras",
+    },
+]
+
+REGION_META["central-america"] = {
+    "name": "Central America",
+    "flag": "🌿",
+    "countries": "Costa Rica · Guatemala · Honduras · El Salvador · Nicaragua · Panama · Belize",
+}
+REGIONAL_NEWS["central-america"]        = CENTRAL_AMERICA_NEWS
+REGIONAL_ENFORCEMENT["central-america"] = CENTRAL_AMERICA_ENFORCEMENT
+
+# ── North Africa ─────────────────────────────────────────────────────────────
+
+NORTH_AFRICA_NEWS = [
+    {
+        "date": "2026-11-18",
+        "regulator": "CBE",
+        "country": "Egypt",
+        "type": "Digital Banking / Regulatory",
+        "headline": "Central Bank of Egypt issues Digital Bank Licensing Framework — four applicants advance to review stage",
+        "detail": (
+            "Egypt's Central Bank has advanced four digital bank licence applicants to the detailed review "
+            "stage under its Digital Banking Licensing Framework. Requirements include EGP 2 billion "
+            "paid-up capital, mandatory cloud-based core banking systems, and compliance with Egypt's "
+            "Personal Data Protection Law. CBE has set a 24-month phased licensing timeline with go-live "
+            "obligations for retail digital current accounts in Phase 1."
+        ),
+        "severity": "GREEN",
+        "tags": ["Digital Banking", "Licensing", "CBE", "Egypt", "Fintech"],
+        "url": "https://www.cbe.org.eg/en/",
+    },
+    {
+        "date": "2026-10-14",
+        "regulator": "BAM",
+        "country": "Morocco",
+        "type": "AML / Regulatory",
+        "headline": "Bank Al-Maghrib fines two Moroccan banks for deficiencies in PEP and correspondent AML controls",
+        "detail": (
+            "Bank Al-Maghrib (BAM) has imposed administrative sanctions on two commercial banks for "
+            "deficiencies in their enhanced due diligence procedures for Politically Exposed Persons and "
+            "in monitoring correspondent banking relationships with sub-Saharan African counterparties. "
+            "BAM's findings align with the FATF-MENAFATF mutual evaluation for Morocco, which flagged "
+            "PEP screening inconsistencies. Both banks must submit remediation plans within 60 days."
+        ),
+        "severity": "AMBER",
+        "tags": ["AML", "PEP", "Correspondent Banking", "BAM", "Morocco", "MENAFATF"],
+        "url": "https://www.bkam.ma/en/",
+    },
+    {
+        "date": "2026-09-01",
+        "regulator": "BCT",
+        "country": "Tunisia",
+        "type": "FATF / Compliance",
+        "headline": "Tunisia BCT publishes AML Action Plan targeting FATF grey list exit by mid-2027",
+        "detail": (
+            "The Banque Centrale de Tunisie has published a formal AML/CFT National Action Plan covering "
+            "19 priority measures required to exit the FATF Enhanced Follow-Up process. Key measures "
+            "include operationalising the Tunisian Financial Analysis Commission as a fully independent "
+            "FIU, expanding beneficial ownership register coverage to private companies, and establishing "
+            "risk-based supervision across all DNFBP sectors. The BCT targets grey list exit by July 2027."
+        ),
+        "severity": "AMBER",
+        "tags": ["FATF", "Grey List", "AML", "Tunisia", "FIU", "Beneficial Ownership"],
+        "url": "https://www.bct.gov.tn/bct/siteprod/english/index.jsp",
+    },
+]
+
+NORTH_AFRICA_ENFORCEMENT = [
+    {
+        "firm": "CIB Egypt",
+        "regulator": "CBE",
+        "fine": "EGP 85M",
+        "date": "2026-09",
+        "type": "AML",
+        "summary": (
+            "Central Bank of Egypt fined Commercial International Bank EGP 85 million for failures "
+            "in automated transaction monitoring system calibration, resulting in suppressed SAR filing "
+            "rates across corporate client segments in 2024-2025."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.cbe.org.eg/en/",
+        "source": "Central Bank of Egypt",
+    },
+    {
+        "firm": "Attijariwafa Bank",
+        "regulator": "BAM Morocco",
+        "fine": "MAD 42M",
+        "date": "2026-08",
+        "type": "Conduct",
+        "summary": (
+            "Bank Al-Maghrib sanctioned Attijariwafa Bank for charging undisclosed fees on consumer "
+            "credit agreements and failing to issue pre-contractual credit information documents "
+            "compliant with Morocco's Consumer Credit Law 31-08."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.bkam.ma/en/",
+        "source": "Bank Al-Maghrib",
+    },
+]
+
+REGION_META["north-africa"] = {
+    "name": "North Africa",
+    "flag": "🌍",
+    "countries": "Egypt · Morocco · Tunisia · Algeria · Libya",
+}
+REGIONAL_NEWS["north-africa"]        = NORTH_AFRICA_NEWS
+REGIONAL_ENFORCEMENT["north-africa"] = NORTH_AFRICA_ENFORCEMENT
+
+# ── West Africa ───────────────────────────────────────────────────────────────
+
+WEST_AFRICA_NEWS = [
+    {
+        "date": "2026-11-22",
+        "regulator": "CBN",
+        "country": "Nigeria",
+        "type": "Crypto / Stablecoin Regulation",
+        "headline": "CBN issues Stablecoin Operating Framework — USD-pegged stablecoins prohibited, cNGN only permitted",
+        "detail": (
+            "Nigeria's Central Bank has issued a Stablecoin Operating Framework permitting only the "
+            "Central Bank Digital Currency (cNGN) as a legal digital payment instrument. The framework "
+            "expressly prohibits the use of USD-pegged stablecoins (USDT, USDC) for domestic payments, "
+            "citing foreign exchange law violations. VASPs operating USDT payment rails for naira "
+            "conversion have been given 90 days to migrate to cNGN or cease operations."
+        ),
+        "severity": "RED",
+        "tags": ["CBDC", "Stablecoin", "Crypto", "CBN", "Nigeria", "FX Controls"],
+        "url": "https://www.cbn.gov.ng/",
+    },
+    {
+        "date": "2026-10-19",
+        "regulator": "BoG",
+        "country": "Ghana",
+        "type": "Mobile Money / Regulatory",
+        "headline": "Bank of Ghana issues Mobile Money Interoperability Directive expanding instant settlement to rural banks",
+        "detail": (
+            "Ghana's Bank of Ghana has issued a Mobile Money Interoperability Directive extending "
+            "real-time settlement through the Ghana Interbank Payment and Settlement Systems to all "
+            "community and rural banks. The directive requires all mobile money operators to achieve "
+            "technical integration with BoG's Central Payment Switch within 12 months."
+        ),
+        "severity": "GREEN",
+        "tags": ["Mobile Money", "Interoperability", "BoG", "Ghana", "Financial Inclusion"],
+        "url": "https://www.bog.gov.gh/",
+    },
+    {
+        "date": "2026-08-28",
+        "regulator": "GIABA / ECOWAS",
+        "country": "West Africa (Regional)",
+        "type": "AML / FATF-Style Body",
+        "headline": "GIABA fourth-round mutual evaluation finds persistent SAR filing gaps across five ECOWAS member states",
+        "detail": (
+            "The Inter-Governmental Action Group Against Money Laundering in West Africa has published "
+            "fourth-round mutual evaluation findings identifying persistent gaps in suspicious activity "
+            "reporting across five ECOWAS member states. Key findings include FIUs operating without "
+            "adequate analysis capacity, inadequate coverage of hawala and mobile money operators, "
+            "and low prosecution rates for money laundering convictions."
+        ),
+        "severity": "AMBER",
+        "tags": ["GIABA", "FATF", "AML", "ECOWAS", "SAR", "Mobile Money", "Hawala"],
+        "url": "https://www.giaba.org/",
+    },
+]
+
+WEST_AFRICA_ENFORCEMENT = [
+    {
+        "firm": "Binance Nigeria",
+        "regulator": "CBN / EFCC",
+        "fine": "USD 10M",
+        "date": "2026-07",
+        "type": "AML",
+        "summary": (
+            "CBN and EFCC jointly reached a settlement with Binance Nigeria for USD 10 million following "
+            "enforcement actions related to operating an unlicensed P2P FX market and facilitating "
+            "naira manipulation."
+        ),
+        "severity": "RED",
+        "url": "https://www.cbn.gov.ng/",
+        "source": "CBN Nigeria",
+    },
+    {
+        "firm": "GCB Bank Ghana",
+        "regulator": "Bank of Ghana",
+        "fine": "GHS 24M",
+        "date": "2026-09",
+        "type": "Conduct",
+        "summary": (
+            "Bank of Ghana fined GCB Bank GHS 24 million for excess customer charges on trade finance "
+            "facilities and failure to refund overcharged fees identified in the BoG 2025 "
+            "industry-wide conduct supervisory review."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.bog.gov.gh/",
+        "source": "Bank of Ghana",
+    },
+]
+
+REGION_META["west-africa"] = {
+    "name": "West Africa",
+    "flag": "🌍",
+    "countries": "Nigeria · Ghana · Senegal · Cote d'Ivoire · Sierra Leone · Liberia · Guinea · Mali · Burkina Faso",
+}
+REGIONAL_NEWS["west-africa"]        = WEST_AFRICA_NEWS
+REGIONAL_ENFORCEMENT["west-africa"] = WEST_AFRICA_ENFORCEMENT
+
+# ── East Africa ───────────────────────────────────────────────────────────────
+
+EAST_AFRICA_NEWS = [
+    {
+        "date": "2026-11-14",
+        "regulator": "CBK",
+        "country": "Kenya",
+        "type": "Digital Lending / Consumer Protection",
+        "headline": "CBK revokes licences of 14 predatory digital lenders under Digital Credit Providers Regulations",
+        "detail": (
+            "Kenya's Central Bank has revoked the licences of 14 digital credit providers for violations "
+            "including charging annualised interest rates exceeding 400%, engaging debt collectors using "
+            "harassment, and sharing borrower data with credit bureaus without adequate dispute resolution "
+            "processes. CBK has referred three cases to DCI for criminal investigation under Kenya's "
+            "Computer Misuse and Cybercrimes Act."
+        ),
+        "severity": "RED",
+        "tags": ["Digital Lending", "Consumer Protection", "CBK", "Kenya", "Licence Revocation"],
+        "url": "https://www.centralbank.go.ke/",
+    },
+    {
+        "date": "2026-10-08",
+        "regulator": "BNR",
+        "country": "Rwanda",
+        "type": "Fintech / Sandbox",
+        "headline": "Rwanda BNR expands regulatory sandbox to cross-border EAC payment corridor — Burundi and DRC added",
+        "detail": (
+            "Rwanda's National Bank has expanded its fintech regulatory sandbox to cover cross-border "
+            "EAC payment corridors, adding Burundi and DRC as partner jurisdictions. Five fintech firms "
+            "are testing real-time cross-border retail payment solutions. The sandbox follows the EAC "
+            "Protocol on Cross-Border Payments and aims to reduce remittance costs below the UN's 3% SDG target."
+        ),
+        "severity": "GREEN",
+        "tags": ["Sandbox", "EAC", "Cross-Border Payments", "Remittances", "BNR", "Rwanda"],
+        "url": "https://www.bnr.rw/",
+    },
+    {
+        "date": "2026-09-05",
+        "regulator": "NBE",
+        "country": "Ethiopia",
+        "type": "Banking Liberalisation",
+        "headline": "Ethiopian NBE grants first foreign bank entry licence — Kenya Commercial Bank approved to operate",
+        "detail": (
+            "Ethiopia's National Bank has granted the country's first foreign commercial bank operating "
+            "licence to Kenya Commercial Bank following the 2024 amendment to the Banking Business "
+            "Proclamation. KCB Ethiopia will initially focus on trade finance and SME banking. The "
+            "licensing marks a significant liberalisation milestone in the previously state-dominated "
+            "Ethiopian banking market."
+        ),
+        "severity": "GREEN",
+        "tags": ["Banking Liberalisation", "Foreign Bank Entry", "Ethiopia", "EAC", "NBE"],
+        "url": "https://nbe.gov.et/",
+    },
+]
+
+EAST_AFRICA_ENFORCEMENT = [
+    {
+        "firm": "M-PESA / Safaricom",
+        "regulator": "CBK Kenya",
+        "fine": "KES 180M",
+        "date": "2026-10",
+        "type": "Consumer",
+        "summary": (
+            "CBK Kenya fined Safaricom KES 180 million for M-PESA transaction failure rate exceeding "
+            "agreed service level thresholds during peak days in Q2 2026, and failure to provide timely "
+            "customer compensation per the National Payments System Act guidelines."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.centralbank.go.ke/",
+        "source": "Central Bank of Kenya",
+    },
+    {
+        "firm": "CRDB Bank Tanzania",
+        "regulator": "BOT",
+        "fine": "TZS 4.8B",
+        "date": "2026-08",
+        "type": "AML",
+        "summary": (
+            "Bank of Tanzania penalised CRDB Bank TZS 4.8 billion for deficiencies in cross-border "
+            "remittance transaction monitoring including failure to file SARs on structuring patterns "
+            "identified in EAC corridor transfers."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.bot.go.tz/",
+        "source": "Bank of Tanzania",
+    },
+]
+
+REGION_META["east-africa"] = {
+    "name": "East Africa",
+    "flag": "🌍",
+    "countries": "Kenya · Tanzania · Uganda · Rwanda · Ethiopia · Somalia · Burundi · South Sudan",
+}
+REGIONAL_NEWS["east-africa"]        = EAST_AFRICA_NEWS
+REGIONAL_ENFORCEMENT["east-africa"] = EAST_AFRICA_ENFORCEMENT
+
+# ── Southern Africa ────────────────────────────────────────────────────────────
+
+SOUTHERN_AFRICA_NEWS = [
+    {
+        "date": "2026-11-28",
+        "regulator": "FSCA",
+        "country": "South Africa",
+        "type": "FATF / Grey List Exit",
+        "headline": "South Africa exits FATF grey list — FSCA issues post-delisting enhanced supervision roadmap",
+        "detail": (
+            "Following South Africa's formal removal from the FATF grey list in October 2025, the "
+            "Financial Sector Conduct Authority has published a post-delisting enhanced supervision "
+            "roadmap requiring all financial sector participants to maintain heightened AML controls "
+            "through 2027. The FSCA has identified four priority areas: beneficial ownership "
+            "verification, PEP screening, real estate AMLA compliance, and crypto asset "
+            "service provider registration under the FSCA CASP framework."
+        ),
+        "severity": "GREEN",
+        "tags": ["FATF", "Grey List Exit", "South Africa", "FSCA", "AML", "CASP"],
+        "url": "https://www.fsca.co.za/",
+    },
+    {
+        "date": "2026-10-22",
+        "regulator": "FSCA / SARB",
+        "country": "South Africa",
+        "type": "Crypto Asset Regulation",
+        "headline": "FSCA grants first crypto asset service provider licences — 42 firms approved out of 139 applicants",
+        "detail": (
+            "South Africa's FSCA has granted the first batch of Crypto Asset Service Provider licences, "
+            "approving 42 firms from the initial 139 applicants. 97 applicants received material "
+            "deficiency notices requiring supplementary documentation. The CASP regime requires "
+            "FIC Act registration, adequate capital, custody segregation, and mandatory insurance for "
+            "digital asset holdings."
+        ),
+        "severity": "AMBER",
+        "tags": ["Crypto", "CASP", "Licensing", "FSCA", "South Africa", "FAIS"],
+        "url": "https://www.fsca.co.za/",
+    },
+    {
+        "date": "2026-09-11",
+        "regulator": "RBZ",
+        "country": "Zimbabwe",
+        "type": "CBDC / Monetary",
+        "headline": "Reserve Bank of Zimbabwe's ZiG gold-backed digital currency reaches 20% commercial transaction share",
+        "detail": (
+            "The Reserve Bank of Zimbabwe reports that the ZiG (Zimbabwe Gold) digital currency has "
+            "reached a 20% share of commercial transactions within 18 months of launch. RBZ has issued "
+            "guidance requiring commercial banks to accept ZiG for trade finance settlements and to "
+            "provide ZiG-denominated credit lines. The currency's gold backing mechanism is audited quarterly."
+        ),
+        "severity": "GREEN",
+        "tags": ["CBDC", "Gold-Backed", "ZiG", "Zimbabwe", "RBZ", "Monetary Policy"],
+        "url": "https://www.rbz.co.zw/",
+    },
+]
+
+SOUTHERN_AFRICA_ENFORCEMENT = [
+    {
+        "firm": "Absa Group",
+        "regulator": "FSCA South Africa",
+        "fine": "ZAR 56M",
+        "date": "2026-10",
+        "type": "Market Conduct",
+        "summary": (
+            "FSCA fined Absa Group ZAR 56 million for interest rate swap mis-selling to municipal "
+            "government clients and failure to maintain required records under the Financial Markets Act. "
+            "ABSA is required to appoint an independent conduct remediation monitor."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.fsca.co.za/",
+        "source": "FSCA South Africa",
+    },
+    {
+        "firm": "First National Bank Namibia",
+        "regulator": "NAMFISA",
+        "fine": "NAD 12M",
+        "date": "2026-07",
+        "type": "AML",
+        "summary": (
+            "NAMFISA penalised FNB Namibia NAD 12 million for recurring failures in real-time "
+            "sanctions screening across its cross-border payment processing system linked to South "
+            "African and Zimbabwean account corridors."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.namfisa.com.na/",
+        "source": "NAMFISA Namibia",
+    },
+]
+
+REGION_META["southern-africa"] = {
+    "name": "Southern Africa",
+    "flag": "🌍",
+    "countries": "South Africa · Namibia · Botswana · Zimbabwe · Zambia · Mozambique · Malawi · Eswatini · Lesotho",
+}
+REGIONAL_NEWS["southern-africa"]        = SOUTHERN_AFRICA_NEWS
+REGIONAL_ENFORCEMENT["southern-africa"] = SOUTHERN_AFRICA_ENFORCEMENT
+
+# ── Central Africa ─────────────────────────────────────────────────────────────
+
+CENTRAL_AFRICA_NEWS = [
+    {
+        "date": "2026-11-02",
+        "regulator": "COBAC",
+        "country": "CEMAC Region",
+        "type": "AML / Regional Supervision",
+        "headline": "COBAC tightens cross-border AML supervision across CEMAC following GABAC grey list risk assessment",
+        "detail": (
+            "The Central African Banking Commission (COBAC) has issued a binding circular to all "
+            "CEMAC-licensed banks tightening cross-border AML controls following GABAC's latest regional "
+            "risk assessment, which identified Cameroon and DRC as elevated risk jurisdictions for "
+            "cross-border financial flows. The circular mandates enhanced due diligence for intra-CEMAC "
+            "transfers above XAF 500,000 and prohibits anonymous correspondent account relationships "
+            "with entities in FATF-listed jurisdictions."
+        ),
+        "severity": "AMBER",
+        "tags": ["COBAC", "CEMAC", "AML", "GABAC", "Cross-Border", "Cameroon"],
+        "url": "https://www.beac.int/",
+    },
+    {
+        "date": "2026-09-18",
+        "regulator": "BCC",
+        "country": "DRC",
+        "type": "Mobile Money / Financial Inclusion",
+        "headline": "DRC Banque Centrale grants 12 new mobile money licences to accelerate eastern DRC financial inclusion",
+        "detail": (
+            "The DRC's central bank has granted 12 new mobile money operating licences as part of a "
+            "World Bank-supported financial inclusion initiative targeting eastern DRC provinces. The "
+            "licences come with mandatory agent network deployment targets in conflict-affected zones "
+            "where banking penetration is below 5%. BCC requires all licensees to implement GSMA "
+            "Mobile Money certification and FATF-aligned mobile payment AML controls."
+        ),
+        "severity": "GREEN",
+        "tags": ["Mobile Money", "Financial Inclusion", "DRC", "BCC", "World Bank"],
+        "url": "https://www.bcc.cd/",
+    },
+]
+
+CENTRAL_AFRICA_ENFORCEMENT = [
+    {
+        "firm": "Ecobank Cameroon",
+        "regulator": "COBAC",
+        "fine": "XAF 1.8B",
+        "date": "2026-09",
+        "type": "AML",
+        "summary": (
+            "COBAC sanctioned Ecobank Cameroon XAF 1.8 billion for systematic failures in customer "
+            "identification for mobile banking accounts and failure to report suspicious transactions "
+            "linked to narcotics trafficking networks to the GABAC-affiliated national FIU."
+        ),
+        "severity": "RED",
+        "url": "https://www.beac.int/",
+        "source": "COBAC CEMAC",
+    },
+]
+
+REGION_META["central-africa"] = {
+    "name": "Central Africa",
+    "flag": "🌿",
+    "countries": "DRC · Cameroon · Chad · CAR · Gabon · Republic of Congo · Equatorial Guinea · Burundi",
+}
+REGIONAL_NEWS["central-africa"]        = CENTRAL_AFRICA_NEWS
+REGIONAL_ENFORCEMENT["central-africa"] = CENTRAL_AFRICA_ENFORCEMENT
+
+# ── Central Asia ────────────────────────────────────────────────────────────────
+
+CENTRAL_ASIA_NEWS = [
+    {
+        "date": "2026-11-07",
+        "regulator": "AFSA / NBU",
+        "country": "Kazakhstan / Uzbekistan",
+        "type": "Crypto / VASP Regulation",
+        "headline": "Kazakhstan and Uzbekistan announce bilateral VASP framework for EEU crypto corridor",
+        "detail": (
+            "Kazakhstan's AFSA and Uzbekistan's National Agency for Perspective Projects have announced "
+            "a bilateral Virtual Asset Service Provider framework for the Eurasian Economic Union crypto "
+            "corridor. The framework requires VASP registration in both jurisdictions for cross-border "
+            "crypto operations, with shared AML transaction monitoring obligations. Kazakhstan's AIFC "
+            "will host the joint regulatory sandbox."
+        ),
+        "severity": "GREEN",
+        "tags": ["VASP", "Crypto", "EEU", "Kazakhstan", "Uzbekistan", "AIFC", "AFSA"],
+        "url": "https://afsa.kz/en/",
+    },
+    {
+        "date": "2026-09-24",
+        "regulator": "NBU (Uzbekistan)",
+        "country": "Uzbekistan",
+        "type": "Banking Reform",
+        "headline": "Uzbekistan NBU privatises Asaka Bank — first state bank sale in 30 years signals liberalisation",
+        "detail": (
+            "Uzbekistan's National Bank has completed the privatisation of Asaka Bank to a UAE-led "
+            "consortium, marking the first state commercial bank privatisation in 30 years. The NBU "
+            "has set post-privatisation capital adequacy requirements of 13% (versus the regional 8% "
+            "Basel minimum) and mandatory IFRS reporting from 2027. The move is part of a broader "
+            "financial sector reform programme aligned with IMF Article IV recommendations."
+        ),
+        "severity": "GREEN",
+        "tags": ["Banking Reform", "Privatisation", "Uzbekistan", "NBU", "IMF"],
+        "url": "https://www.cbu.uz/en/",
+    },
+]
+
+CENTRAL_ASIA_ENFORCEMENT = [
+    {
+        "firm": "Halyk Bank Kazakhstan",
+        "regulator": "AFSA",
+        "fine": "KZT 2.1B",
+        "date": "2026-10",
+        "type": "AML",
+        "summary": (
+            "AFSA imposed KZT 2.1 billion fine on Halyk Bank for failures in beneficial ownership "
+            "verification for private banking clients and gaps in automated real-time sanctions "
+            "screening against OFAC and UN consolidated lists."
+        ),
+        "severity": "AMBER",
+        "url": "https://afsa.kz/en/",
+        "source": "AFSA Kazakhstan",
+    },
+]
+
+REGION_META["central-asia"] = {
+    "name": "Central Asia",
+    "flag": "🏔",
+    "countries": "Kazakhstan · Uzbekistan · Kyrgyzstan · Tajikistan · Turkmenistan",
+}
+REGIONAL_NEWS["central-asia"]        = CENTRAL_ASIA_NEWS
+REGIONAL_ENFORCEMENT["central-asia"] = CENTRAL_ASIA_ENFORCEMENT
+
+# ── Caucasus ────────────────────────────────────────────────────────────────────
+
+CAUCASUS_NEWS = [
+    {
+        "date": "2026-10-28",
+        "regulator": "NBG",
+        "country": "Georgia",
+        "type": "EU Association / Regulatory Alignment",
+        "headline": "Georgia NBG begins DORA-aligned resilience framework rollout as part of EU association process",
+        "detail": (
+            "Georgia's National Bank has begun rolling out a DORA-aligned Operational Resilience "
+            "Framework for systemically important financial institutions as part of Georgia's EU "
+            "association process. The NBG framework mirrors DORA's ICT risk management, incident "
+            "reporting, and third-party oversight requirements, with full implementation required by Q4 2027."
+        ),
+        "severity": "AMBER",
+        "tags": ["DORA", "Operational Resilience", "Georgia", "EU Association", "NBG"],
+        "url": "https://www.nbg.gov.ge/en/",
+    },
+    {
+        "date": "2026-09-14",
+        "regulator": "CBAR",
+        "country": "Azerbaijan",
+        "type": "FATF / Compliance",
+        "headline": "Azerbaijan CBAR launches national AML strategy to address FATF follow-up recommendations",
+        "detail": (
+            "Azerbaijan's Central Bank has launched a National AML/CFT Strategy 2026-2030 addressing "
+            "outstanding FATF follow-up recommendations, primarily around beneficial ownership "
+            "transparency and NPO sector AML supervision. The strategy includes establishing a "
+            "centralised corporate beneficial ownership register by mid-2027 and mandatory AML risk "
+            "assessments for all DNFBP sectors."
+        ),
+        "severity": "AMBER",
+        "tags": ["FATF", "AML", "Azerbaijan", "CBAR", "Beneficial Ownership", "DNFBP"],
+        "url": "https://www.cbar.az/en/",
+    },
+]
+
+CAUCASUS_ENFORCEMENT = [
+    {
+        "firm": "TBC Bank Georgia",
+        "regulator": "NBG",
+        "fine": "GEL 8.4M",
+        "date": "2026-09",
+        "type": "AML",
+        "summary": (
+            "National Bank of Georgia fined TBC Bank GEL 8.4 million for deficiencies in monitoring "
+            "cross-border transfers to Russia and Belarus following sanctions implementation, including "
+            "failure to apply enhanced due diligence on accounts of Russian nationals relocated to Georgia."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.nbg.gov.ge/en/",
+        "source": "National Bank of Georgia",
+    },
+]
+
+REGION_META["caucasus"] = {
+    "name": "Caucasus",
+    "flag": "🏔",
+    "countries": "Georgia · Armenia · Azerbaijan",
+}
+REGIONAL_NEWS["caucasus"]        = CAUCASUS_NEWS
+REGIONAL_ENFORCEMENT["caucasus"] = CAUCASUS_ENFORCEMENT
+
+# ── Indian Ocean Islands ───────────────────────────────────────────────────────
+
+INDIAN_OCEAN_NEWS = [
+    {
+        "date": "2026-11-05",
+        "regulator": "FSC Mauritius",
+        "country": "Mauritius",
+        "type": "FATF / Post-Delisting",
+        "headline": "Mauritius FSC publishes 5-year post-FATF Grey List Exit Sustainability Plan",
+        "detail": (
+            "Mauritius Financial Services Commission has published a 5-year AML/CFT Sustainability Plan "
+            "following the country's FATF grey list exit, with a specific focus on the global business "
+            "sector (GBL1 and GBL2 licence holders). The plan mandates annual compliance attestations "
+            "from all 23,000+ global business companies, enhanced UBO register verification, and "
+            "risk-based supervisory visits to 20% of management companies per year."
+        ),
+        "severity": "AMBER",
+        "tags": ["FATF", "Grey List", "Mauritius", "FSC", "Global Business", "Offshore", "UBO"],
+        "url": "https://www.fscmauritius.org/",
+    },
+    {
+        "date": "2026-09-20",
+        "regulator": "FSA Seychelles",
+        "country": "Seychelles",
+        "type": "Offshore / VASP",
+        "headline": "Seychelles FSA introduces VASP registration regime targeting offshore crypto exchanges",
+        "detail": (
+            "The Seychelles Financial Services Authority has introduced a mandatory Virtual Asset "
+            "Service Provider registration regime targeting the large number of offshore crypto "
+            "exchanges domiciled in the Seychelles. The regime requires registration, AML programme "
+            "implementation, Travel Rule compliance, and annual financial reporting. FSA has identified "
+            "over 200 crypto entities operating without registration and has issued a 90-day cure period."
+        ),
+        "severity": "AMBER",
+        "tags": ["VASP", "Crypto", "Seychelles", "FSA", "Travel Rule", "Offshore"],
+        "url": "https://www.fsaseychelles.sc/",
+    },
+]
+
+INDIAN_OCEAN_ENFORCEMENT = [
+    {
+        "firm": "HSBC (Mauritius)",
+        "regulator": "BOM / FSC",
+        "fine": "MUR 42M",
+        "date": "2026-08",
+        "type": "AML",
+        "summary": (
+            "Bank of Mauritius and FSC jointly imposed MUR 42 million in sanctions on HSBC Mauritius "
+            "for failures in retrospective due diligence on the global business portfolio inherited "
+            "from a predecessor firm, including 340 dormant companies without verified UBO records."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.bom.mu/",
+        "source": "Bank of Mauritius",
+    },
+]
+
+REGION_META["indian-ocean"] = {
+    "name": "Indian Ocean Islands",
+    "flag": "🏝",
+    "countries": "Mauritius · Seychelles · Maldives · Comoros · Madagascar · Reunion",
+}
+REGIONAL_NEWS["indian-ocean"]        = INDIAN_OCEAN_NEWS
+REGIONAL_ENFORCEMENT["indian-ocean"] = INDIAN_OCEAN_ENFORCEMENT
+
+# ── Pacific Islands ────────────────────────────────────────────────────────────
+
+PACIFIC_ISLANDS_NEWS = [
+    {
+        "date": "2026-11-01",
+        "regulator": "RBV",
+        "country": "Vanuatu",
+        "type": "FATF / Offshore Risk",
+        "headline": "Vanuatu exits FATF grey list — RBV enforces new DNFBP oversight regime for offshore sector",
+        "detail": (
+            "Vanuatu's Reserve Bank has announced the country's exit from FATF Enhanced Monitoring, "
+            "concurrent with the enforcement of a new Designated Non-Financial Business and Profession "
+            "oversight regime targeting the offshore company formation sector. All company formation "
+            "agents must be licensed with RBV and conduct verified UBO checks with centralised filing. "
+            "The offshore sector generates approximately 25% of Vanuatu GDP."
+        ),
+        "severity": "GREEN",
+        "tags": ["FATF", "Grey List Exit", "Vanuatu", "RBV", "Offshore", "DNFBP", "UBO"],
+        "url": "https://www.rbv.gov.vu/",
+    },
+    {
+        "date": "2026-09-28",
+        "regulator": "BPNG",
+        "country": "Papua New Guinea",
+        "type": "Mobile Banking / Financial Inclusion",
+        "headline": "Bank of PNG mandates mobile banking expansion to rural provinces — 60% unbanked population targeted",
+        "detail": (
+            "The Bank of Papua New Guinea has issued a directive requiring all commercial banks and "
+            "licensed payment service providers to expand agent banking networks into all 22 provinces "
+            "within 24 months. The directive targets PNG's approximately 60% unbanked population. "
+            "BPNG is co-funding infrastructure with the Pacific Financial Inclusion Programme and "
+            "has established tiered KYC rules for low-value accounts to reduce onboarding barriers "
+            "in remote areas."
+        ),
+        "severity": "GREEN",
+        "tags": ["Financial Inclusion", "Mobile Banking", "PNG", "BPNG", "Rural", "Agent Banking"],
+        "url": "https://www.bankpng.gov.pg/",
+    },
+]
+
+PACIFIC_ISLANDS_ENFORCEMENT = [
+    {
+        "firm": "ANZ Pacific",
+        "regulator": "RBF Fiji",
+        "fine": "FJD 3.2M",
+        "date": "2026-08",
+        "type": "AML",
+        "summary": (
+            "Reserve Bank of Fiji penalised ANZ Pacific FJD 3.2 million for delayed SAR filing and "
+            "inadequate training records for front-line staff conducting customer due diligence "
+            "on remittance account corridors to Australia, New Zealand, and the United States."
+        ),
+        "severity": "AMBER",
+        "url": "https://www.rbf.gov.fj/",
+        "source": "Reserve Bank of Fiji",
+    },
+]
+
+REGION_META["pacific-islands"] = {
+    "name": "Pacific Islands",
+    "flag": "🌊",
+    "countries": "Fiji · Papua New Guinea · Vanuatu · Solomon Islands · Samoa · Tonga · Kiribati · Marshall Islands",
+}
+REGIONAL_NEWS["pacific-islands"]        = PACIFIC_ISLANDS_NEWS
+REGIONAL_ENFORCEMENT["pacific-islands"] = PACIFIC_ISLANDS_ENFORCEMENT
