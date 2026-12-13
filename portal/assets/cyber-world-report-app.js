@@ -53,9 +53,18 @@ const CYBER_REGIONS = {
     countries: 'South Africa · Nigeria · Kenya',
     apiUrl: '/api/cyber-updates/africa',
   },
+  'middle-east': {
+    flag: '🌙',
+    name: 'Middle East & North Africa',
+    accent: '#c2860a',
+    accentDim: 'rgba(194,134,10,0.12)',
+    countries: 'UAE · Saudi Arabia · Bahrain · Qatar · Israel · Kuwait',
+    apiUrl: '/api/cyber-updates/middle-east',
+    regulators: 'UAECTRA · NESA · CITC · BahrainCSS · QCERT · NCSC-IL · MENAFATF',
+  },
 };
 
-const REGION_ORDER = ['uk','north-america','latin-america','europe','asia-pacific','africa'];
+const REGION_ORDER = ['uk','north-america','latin-america','europe','asia-pacific','africa','middle-east'];
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let _charts = {};
@@ -388,6 +397,9 @@ function _renderReport(dateVal, regionVal, regions, regionData) {
   document.getElementById('wr-chart1-badge').textContent =
     totalCritical > 0 ? `${totalCritical} CRITICAL` : 'ALL CLEAR';
 
+  // Populate drill-down store so modal cards work immediately
+  try { _storeCyberDrillData(regions, regionData); } catch (_e) {}
+
   _reportState.generated = true;
   setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
 }
@@ -607,22 +619,25 @@ function _renderThreatMatrix(regions, regionData) {
   }
 
   tbody.innerHTML = allRed.map(n => {
-    const srcUrl = n.url || '';
-    const refText = srcUrl
+    const srcUrl  = n.url || n.source_url || '';
+    const srcLink = srcUrl
       ? `<a href="${_esc(srcUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);font-size:0.68rem">${_esc(n.regulator || 'Source')} ↗</a>`
       : `<span style="font-size:0.68rem;color:var(--text-3)">${_esc(n.regulator || '—')}</span>`;
+    const headlineEl = srcUrl
+      ? `<a href="${_esc(srcUrl)}" target="_blank" rel="noopener noreferrer" class="wr-threat-headline" style="color:inherit;text-decoration:none" title="Open article">${_esc(n.headline || '')}</a>`
+      : `<div class="wr-threat-headline">${_esc(n.headline || '')}</div>`;
     return `<tr>
       <td>
         <span style="font-size:0.95rem">${_esc(n.regionFlag)}</span>
         <span style="font-size:0.65rem;color:${n.regionAccent};font-family:'IBM Plex Mono',monospace;font-weight:600;display:block">${_esc(n.regionName)}</span>
       </td>
       <td style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--text-3)">${_esc(_fmtItemDate(n.date) || '—')}</td>
-      <td>${refText}</td>
+      <td>${srcLink}</td>
       <td>
         <span style="font-size:0.6rem;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--surface-3);color:var(--text-3);font-family:'IBM Plex Mono',monospace;text-transform:uppercase">${_esc(n.type || '—')}</span>
       </td>
       <td>
-        <div class="wr-threat-headline">${_esc(n.headline || '')}</div>
+        ${headlineEl}
         ${n.tags && n.tags.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${n.tags.slice(0,3).map(t => `<span class="wr-feed-tag">${_esc(t)}</span>`).join('')}</div>` : ''}
       </td>
       <td>
@@ -978,4 +993,189 @@ function _buildWordRegions() {
     html += `<hr class="section-rule"/>`;
   });
   return html;
+}
+
+// ── Cyber Drill-Down Data Store ───────────────────────────────────────────────
+let _cyberDrill = null;
+
+function _storeCyberDrillData(regions, regionData) {
+  const allNews        = [];
+  const criticalNews   = [];
+  const ransomwareNews = [];
+  const cveNews        = [];
+  regions.forEach(r => {
+    const cfg  = CYBER_REGIONS[r];
+    const news = regionData[r]?.news || [];
+    news.forEach(n => {
+      const item = { ...n, _region: cfg?.name || r, _regionSlug: r };
+      allNews.push(item);
+      if (n.severity === 'RED') criticalNews.push(item);
+      if ((n.tags || []).some(t => /ransomware/i.test(t)) || /ransomware/i.test(n.headline || ''))
+        ransomwareNews.push(item);
+      if ((n.tags || []).some(t => /cve/i.test(t)) || /cve|vulnerab/i.test(n.type || '') || /cve/i.test(n.headline || ''))
+        cveNews.push(item);
+    });
+  });
+  _cyberDrill = { allNews, criticalNews, ransomwareNews, cveNews, regions };
+}
+
+// ── Cyber Drill-Down Modal ────────────────────────────────────────────────────
+function cwrShowDrillModal(type) {
+  if (!_cyberDrill) { return; }
+  const overlay = document.getElementById('cwr-drill-overlay');
+  const titleEl = document.getElementById('cwr-drill-title');
+  const metaEl  = document.getElementById('cwr-drill-meta');
+  const bodyEl  = document.getElementById('cwr-drill-body');
+  if (!overlay) return;
+
+  overlay._drillType = type;
+
+  if (type === 'total') {
+    titleEl.textContent = 'All Threat Advisories';
+    metaEl.textContent  = `${_cyberDrill.allNews.length} items across ${_cyberDrill.regions.length} region(s)`;
+    bodyEl.innerHTML    = _cwrDrillTableNews(_cyberDrill.allNews);
+  } else if (type === 'critical') {
+    titleEl.textContent = 'Critical Threats';
+    metaEl.textContent  = `${_cyberDrill.criticalNews.length} CRITICAL severity threats requiring immediate action`;
+    bodyEl.innerHTML    = _cwrDrillTableNews(_cyberDrill.criticalNews);
+  } else if (type === 'ransomware') {
+    titleEl.textContent = 'Ransomware Alerts';
+    metaEl.textContent  = `${_cyberDrill.ransomwareNews.length} active ransomware campaign(s)`;
+    bodyEl.innerHTML    = _cwrDrillTableNews(_cyberDrill.ransomwareNews);
+  } else if (type === 'cve') {
+    titleEl.textContent = 'Active CVEs & Vulnerabilities';
+    metaEl.textContent  = `${_cyberDrill.cveNews.length} vulnerability intelligence item(s)`;
+    bodyEl.innerHTML    = _cwrDrillTableNews(_cyberDrill.cveNews);
+  } else if (type === 'regions') {
+    titleEl.textContent = 'Regions Monitored';
+    metaEl.textContent  = `${_cyberDrill.regions.length} cyber jurisdiction(s) in this report`;
+    bodyEl.innerHTML    = _cwrDrillTableRegions(_cyberDrill.regions, _cyberDrill.allNews);
+  }
+
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function cwrCloseDrillModal(e) {
+  if (e && e.target !== document.getElementById('cwr-drill-overlay')) return;
+  const overlay = document.getElementById('cwr-drill-overlay');
+  if (overlay) overlay.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') cwrCloseDrillModal();
+});
+
+function _cwrEsc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function _cwrDrillTableNews(items) {
+  if (!items.length) return `<div class="cwr-drill-empty">No items to display.</div>`;
+  const rows = items.map((n, i) => {
+    const sev = n.severity || 'GREEN';
+    const src = n.url || n.source_url || '';
+    const srcLink = src
+      ? `<a class="cwr-drill-src-link" href="${_cwrEsc(src)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+      : '—';
+    return `<tr>
+      <td style="color:#64748b;font-size:0.68rem;width:28px">${i + 1}</td>
+      <td><span class="cwr-sev-badge cwr-sev-${sev}">${sev}</span></td>
+      <td style="font-weight:600">${_cwrEsc(n.headline || n.title || '—')}<br>
+        <span style="font-size:0.68rem;color:#64748b">${_cwrEsc(n.detail || n.summary || '')}</span>
+      </td>
+      <td style="white-space:nowrap">${_cwrEsc(n._region || '—')}</td>
+      <td style="white-space:nowrap">${_cwrEsc(n.date || '—')}</td>
+      <td>${_cwrEsc(n.type || '—')}</td>
+      <td>${srcLink}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="cwr-drill-table">
+    <thead><tr>
+      <th>#</th><th>Risk</th><th>Headline / Detail</th><th>Region</th><th>Date</th><th>Type</th><th>Source</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function _cwrDrillTableRegions(regions, allNews) {
+  const rows = regions.map((r, i) => {
+    const cfg  = CYBER_REGIONS[r];
+    const news = allNews.filter(n => n._regionSlug === r);
+    const high = news.filter(n => n.severity === 'RED').length;
+    return `<tr>
+      <td style="width:28px;color:#64748b;font-size:0.68rem">${i + 1}</td>
+      <td style="font-size:1.2rem">${_cwrEsc(cfg?.flag || '🌐')}</td>
+      <td style="font-weight:700">${_cwrEsc(cfg?.name || r)}</td>
+      <td style="font-size:0.72rem;color:#64748b">${_cwrEsc(cfg?.countries || '—')}</td>
+      <td style="text-align:center">${news.length}</td>
+      <td style="text-align:center;color:#ef4444;font-weight:700">${high}</td>
+      <td style="font-size:0.68rem;color:#64748b">${_cwrEsc(cfg?.regulators || '—')}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="cwr-drill-table">
+    <thead><tr>
+      <th>#</th><th></th><th>Region</th><th>Countries</th>
+      <th style="text-align:center">Advisories</th>
+      <th style="text-align:center">Critical</th>
+      <th>Cyber Bodies</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+// ── Cyber Drill Export — Word ─────────────────────────────────────────────────
+function cwrDrillExportWord() {
+  const overlay  = document.getElementById('cwr-drill-overlay');
+  const type     = overlay?._drillType;
+  const title    = document.getElementById('cwr-drill-title')?.textContent || 'Cyber Intelligence List';
+  const meta     = document.getElementById('cwr-drill-meta')?.textContent  || '';
+  const bodyHtml = document.getElementById('cwr-drill-body')?.innerHTML    || '';
+  const dateStr  = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+
+  const wordHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"/>
+<style>
+  body  { font-family:Calibri,Arial,sans-serif; font-size:11pt; color:#1a1a2e; margin:2cm; }
+  h1    { font-size:18pt; color:#06B6D4; border-bottom:2pt solid #06B6D4; padding-bottom:6pt; }
+  p     { font-size:9pt; color:#64748b; margin:2pt 0 10pt; }
+  table { border-collapse:collapse; width:100%; margin:10pt 0; font-size:9.5pt; }
+  th    { background:#0e1a2b; color:white; padding:5pt 7pt; text-align:left; font-size:8pt; }
+  td    { border:1pt solid #cbd5e1; padding:4pt 7pt; vertical-align:top; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  a     { color:#2563eb; }
+  .cwr-sev-badge { font-size:7.5pt; font-weight:bold; padding:1pt 4pt; }
+  .cwr-sev-RED   { background:#fee2e2; color:#991b1b; }
+  .cwr-sev-AMBER { background:#fef3c7; color:#92400e; }
+  .cwr-sev-GREEN { background:#dcfce7; color:#166534; }
+  .cwr-drill-src-link { color:#2563eb; font-size:8.5pt; }
+  .confidential  { font-size:8pt; color:#94a3b8; border-top:1pt solid #e2e8f0; margin-top:16pt; padding-top:6pt; }
+</style>
+</head>
+<body>
+  <div style="font-size:8pt;font-weight:bold;color:#06B6D4;letter-spacing:1pt;text-transform:uppercase;margin-bottom:4pt">CONFIDENTIAL — GOVISK CYBER INTELLIGENCE WORLD REPORT</div>
+  <h1>${_cwrEsc(title)}</h1>
+  <p>${_cwrEsc(meta)}<br>Generated: ${dateStr}</p>
+  <hr style="border:none;border-top:1pt solid #e2e8f0;margin:10pt 0"/>
+  ${bodyHtml.replace(/class="cwr-drill-table"/g,'style="border-collapse:collapse;width:100%;margin:10pt 0;font-size:9.5pt"')}
+  <div class="confidential">CONFIDENTIAL · Govisk Cyber Intelligence World Report · ${dateStr} · Not for external distribution</div>
+</body></html>`;
+
+  const blob = new Blob([wordHtml], { type: 'application/msword;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `govisk_cyber_${(type || 'list')}_${new Date().toISOString().slice(0,10)}.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function cwrDrillExportPDF() {
+  window.print();
 }

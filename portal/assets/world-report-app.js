@@ -66,9 +66,20 @@ const WR_REGIONS = {
     apiUrl: '/api/regional-updates/africa',
     briefingRegion: 'Africa',
   },
+  'middle-east': {
+    flag: '🌙',
+    name: 'Middle East & North Africa',
+    accent: '#c2860a',
+    accentDim: 'rgba(194,134,10,0.12)',
+    regulators: 'DFSA · CBUAE · ADGM · SAMA · CBB · QFC · QFCA · CMA-SA · ISA · MENAFATF · FATF',
+    countries: 'UAE · Saudi Arabia · Bahrain · Qatar · Israel · Kuwait',
+    apiUrl: '/api/regional-updates/middle-east',
+    briefingRegion: 'Middle East',
+    flagSvg: `<svg class="rg-flag-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="clip-path:circle(50%)"><rect width="60" height="60" fill="#1a3a2a"/><text x="30" y="38" text-anchor="middle" font-size="26" fill="#c2860a">🌙</text><circle cx="22" cy="17" r="13" fill="rgba(255,255,255,0.08)"/></svg>`,
+  },
 };
 
-const REGION_ORDER = ['uk','north-america','latin-america','europe','asia-pacific','africa'];
+const REGION_ORDER = ['uk','north-america','latin-america','europe','asia-pacific','africa','middle-east'];
 
 // ── Static FATF Fallback Data ─────────────────────────────────────────────────
 const FATF_STATIC = {
@@ -426,6 +437,9 @@ function _renderReport(dateVal, regionVal, regions, fatf, briefing, regionData, 
   // Badge
   const badgeEl = document.getElementById('wr-chart1-badge');
   if (badgeEl) badgeEl.textContent = totalHigh > 0 ? `${totalHigh} HIGH RISK` : 'ALL CLEAR';
+
+  // Populate drill-down store so modal cards work immediately
+  try { _storeDrillData(regions, regionData, enfData, fatf); } catch (_e) {}
 
   _reportState.generated = true;
   setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
@@ -845,17 +859,24 @@ function _buildEnforcement(enf, cfg) {
       <span style="font-size:0.6rem;font-weight:700;padding:2px 9px;border-radius:4px;background:var(--red-dim);color:var(--red);font-family:'IBM Plex Mono',monospace">${cases.length} recent action${cases.length !== 1 ? 's' : ''}</span>
     </div>
     <div class="wr-enf-grid">
-      ${cases.map(c => `<div class="wr-enf-card">
-        <div class="wr-enf-top">
-          <div class="wr-enf-firm">${_esc(c.firm)}</div>
-          <div class="wr-enf-fine">${_esc(c.fine)}</div>
-        </div>
-        <div class="wr-enf-summary">${_esc(c.summary)}</div>
-        <div class="wr-enf-footer">
-          <span>${_esc(c.date)}</span>
-          <span class="wr-enf-regulator">${_esc(c.regulator)}</span>
-        </div>
-      </div>`).join('')}
+      ${cases.map(c => {
+        const enfSrc = c.url || c.source_url || '';
+        const enfFirm = enfSrc
+          ? `<a href="${_esc(enfSrc)}" target="_blank" rel="noopener noreferrer" class="wr-enf-firm" style="color:inherit;text-decoration:none" title="Open source article">${_esc(c.firm)} ↗</a>`
+          : `<div class="wr-enf-firm">${_esc(c.firm)}</div>`;
+        return `<div class="wr-enf-card">
+          <div class="wr-enf-top">
+            ${enfFirm}
+            <div class="wr-enf-fine">${_esc(c.fine)}</div>
+          </div>
+          <div class="wr-enf-summary">${_esc(c.summary)}</div>
+          <div class="wr-enf-footer">
+            <span>${_esc(c.date)}</span>
+            <span class="wr-enf-regulator">${_esc(c.regulator)}</span>
+            ${enfSrc ? `<a href="${_esc(enfSrc)}" target="_blank" rel="noopener noreferrer" style="font-size:0.65rem;color:var(--accent,#14B8A6);text-decoration:none;margin-left:auto">Source ↗</a>` : ''}
+          </div>
+        </div>`;
+      }).join('')}
     </div>
   </div>`;
 }
@@ -1241,6 +1262,246 @@ async function wrRunDailyUpdate(btn) {
     _wrDailyRunning = false;
     if (btn) { btn.disabled = false; btn.textContent = '⟳ Run Update'; }
   }
+}
+
+// ── Drill-Down Data Store ─────────────────────────────────────────────────────
+// Populated after each _renderReport() call so modal can access the live data.
+let _drill = null;
+
+function _storeDrillData(regions, regionData, enfData, fatf) {
+  const allNews = [];
+  const enfCases = [];
+  regions.forEach(r => {
+    const cfg  = WR_REGIONS[r];
+    const news = regionData[r]?.news || [];
+    news.forEach(n => allNews.push({ ...n, _region: cfg?.name || r, _regionSlug: r }));
+    (enfData[r]?.cases || []).forEach(c => enfCases.push({ ...c, _region: cfg?.name || r }));
+  });
+  _drill = { allNews, enfCases, fatf, regions };
+}
+
+// ── Drill-Down Modal ──────────────────────────────────────────────────────────
+function wrShowDrillModal(type) {
+  if (!_drill) { _toast('Generate a report first, then click the card.', 'amber'); return; }
+  const overlay = document.getElementById('wr-drill-overlay');
+  const titleEl = document.getElementById('wr-drill-title');
+  const metaEl  = document.getElementById('wr-drill-meta');
+  const bodyEl  = document.getElementById('wr-drill-body');
+  if (!overlay) return;
+
+  overlay._drillType = type;
+
+  if (type === 'total') {
+    titleEl.textContent = 'All Intelligence Items';
+    metaEl.textContent  = `${_drill.allNews.length} items across ${_drill.regions.length} region(s)`;
+    bodyEl.innerHTML    = _drillTableNews(_drill.allNews);
+
+  } else if (type === 'high') {
+    const high = _drill.allNews.filter(n => n.severity === 'RED');
+    titleEl.textContent = 'High Risk Signals';
+    metaEl.textContent  = `${high.length} HIGH severity items requiring immediate attention`;
+    bodyEl.innerHTML    = _drillTableNews(high);
+
+  } else if (type === 'enforcement') {
+    titleEl.textContent = 'Enforcement Actions';
+    metaEl.textContent  = `${_drill.enfCases.length} enforcement case(s) across all regions`;
+    bodyEl.innerHTML    = _drillTableEnf(_drill.enfCases);
+
+  } else if (type === 'fatf') {
+    const black = _drill.fatf?.black_list || FATF_STATIC.black_list;
+    const grey  = _drill.fatf?.grey_list  || FATF_STATIC.grey_list;
+    titleEl.textContent = 'FATF Listed Jurisdictions';
+    metaEl.textContent  = `${black.length} Black List · ${grey.length} Grey List · Updated ${_drill.fatf?.updated || FATF_STATIC.updated}`;
+    bodyEl.innerHTML    = _drillTableFATF(black, grey);
+
+  } else if (type === 'regions') {
+    titleEl.textContent = 'Regions Covered';
+    metaEl.textContent  = `${_drill.regions.length} regulatory jurisdiction(s) in this report`;
+    bodyEl.innerHTML    = _drillTableRegions(_drill.regions, _drill.allNews, _drill.enfCases);
+  }
+
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function wrCloseDrillModal(e) {
+  // If called from overlay onclick, only close when clicking the backdrop itself
+  // (inner modal panel uses event.stopPropagation so it won't reach here anyway)
+  if (e && e.target !== document.getElementById('wr-drill-overlay')) return;
+  const overlay = document.getElementById('wr-drill-overlay');
+  if (overlay) overlay.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Close on Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') wrCloseDrillModal();
+});
+
+// ── Drill Table Builders ──────────────────────────────────────────────────────
+function _drillTableNews(items) {
+  if (!items.length) return `<div class="wr-drill-empty">No items to display.</div>`;
+  const rows = items.map((n, i) => {
+    const sev = n.severity || 'GREEN';
+    const src = n.url || n.source_url || '';
+    const srcLink = src
+      ? `<a class="wr-drill-src-link" href="${_esc(src)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+      : '—';
+    return `<tr>
+      <td style="color:var(--text-3);font-size:0.68rem;width:28px">${i + 1}</td>
+      <td><span class="wr-sev-badge wr-sev-${sev}">${sev}</span></td>
+      <td style="font-weight:600">${_esc(n.headline || n.title || '—')}<br>
+        <span style="font-size:0.68rem;color:var(--text-3)">${_esc(n.detail || n.summary || '')}</span>
+      </td>
+      <td style="white-space:nowrap">${_esc(n._region || '—')}</td>
+      <td style="white-space:nowrap">${_esc(n.date || '—')}</td>
+      <td>${_esc(n.regulator || '—')}</td>
+      <td>${srcLink}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="wr-drill-table">
+    <thead><tr>
+      <th>#</th><th>Risk</th><th>Headline / Detail</th><th>Region</th><th>Date</th><th>Regulator</th><th>Source</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function _drillTableEnf(cases) {
+  if (!cases.length) return `<div class="wr-drill-empty">No enforcement actions in current report scope.</div>`;
+  const rows = cases.map((c, i) => {
+    const src = c.url || c.source_url || '';
+    const srcLink = src
+      ? `<a class="wr-drill-src-link" href="${_esc(src)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
+      : '—';
+    return `<tr>
+      <td style="color:var(--text-3);font-size:0.68rem;width:28px">${i + 1}</td>
+      <td style="font-weight:700;color:var(--red)">${_esc(c.fine || '—')}</td>
+      <td style="font-weight:600">${_esc(c.firm || '—')}<br>
+        <span style="font-size:0.68rem;color:var(--text-3)">${_esc(c.summary || '')}</span>
+      </td>
+      <td>${_esc(c.regulator || '—')}</td>
+      <td>${_esc(c._region || '—')}</td>
+      <td style="white-space:nowrap">${_esc(c.date || '—')}</td>
+      <td>${srcLink}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="wr-drill-table">
+    <thead><tr>
+      <th>#</th><th>Fine</th><th>Firm / Summary</th><th>Regulator</th><th>Region</th><th>Date</th><th>Source</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function _drillTableFATF(black, grey) {
+  const blackRows = black.map((c, i) => `<tr>
+    <td style="width:28px;color:var(--text-3);font-size:0.68rem">${i + 1}</td>
+    <td>${_esc(c.flag || '🏴')}</td>
+    <td style="font-weight:700">${_esc(c.country)}</td>
+    <td><span class="wr-sev-badge wr-sev-RED">BLACK LIST</span></td>
+    <td>${_esc(c.listed_since || c.since || '—')}</td>
+    <td style="font-size:0.72rem">${_esc(c.reason || c.detail || '—')}</td>
+  </tr>`).join('');
+  const greyRows = grey.map((c, i) => `<tr>
+    <td style="width:28px;color:var(--text-3);font-size:0.68rem">${black.length + i + 1}</td>
+    <td>${_esc(c.flag || '🏳')}</td>
+    <td style="font-weight:700">${_esc(c.country)}</td>
+    <td><span class="wr-sev-badge wr-sev-AMBER">GREY LIST</span></td>
+    <td>${_esc(c.listed_since || c.since || '—')}</td>
+    <td style="font-size:0.72rem">${_esc(c.reason || c.detail || '—')}</td>
+  </tr>`).join('');
+  return `<table class="wr-drill-table">
+    <thead><tr><th>#</th><th></th><th>Jurisdiction</th><th>FATF Status</th><th>Listed Since</th><th>Reason</th></tr></thead>
+    <tbody>${blackRows}${greyRows}</tbody>
+  </table>`;
+}
+
+function _drillTableRegions(regions, allNews, enfCases) {
+  const rows = regions.map((r, i) => {
+    const cfg   = WR_REGIONS[r];
+    const news  = allNews.filter(n => n._regionSlug === r);
+    const high  = news.filter(n => n.severity === 'RED').length;
+    const enf   = enfCases.filter(c => c._region === cfg?.name).length;
+    return `<tr>
+      <td style="width:28px;color:var(--text-3);font-size:0.68rem">${i + 1}</td>
+      <td style="font-size:1.2rem">${_esc(cfg?.flag || '🌐')}</td>
+      <td style="font-weight:700">${_esc(cfg?.name || r)}</td>
+      <td style="font-size:0.72rem;color:var(--text-3)">${_esc(cfg?.countries || '—')}</td>
+      <td style="text-align:center">${news.length}</td>
+      <td style="text-align:center;color:var(--red);font-weight:700">${high}</td>
+      <td style="text-align:center;color:var(--amber)">${enf}</td>
+      <td style="font-size:0.68rem;color:var(--text-3)">${_esc(cfg?.regulators || '—')}</td>
+    </tr>`;
+  }).join('');
+  return `<table class="wr-drill-table">
+    <thead><tr>
+      <th>#</th><th></th><th>Region</th><th>Countries</th>
+      <th style="text-align:center">Intel Items</th>
+      <th style="text-align:center">High Risk</th>
+      <th style="text-align:center">Enforcement</th>
+      <th>Regulators</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+// ── Drill Export — Word ───────────────────────────────────────────────────────
+function wrDrillExportWord() {
+  const overlay = document.getElementById('wr-drill-overlay');
+  const type    = overlay?._drillType;
+  const title   = document.getElementById('wr-drill-title')?.textContent || 'Intelligence List';
+  const meta    = document.getElementById('wr-drill-meta')?.textContent  || '';
+  const bodyHtml = document.getElementById('wr-drill-body')?.innerHTML   || '';
+  const dateStr  = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+
+  const wordHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"/>
+<style>
+  body  { font-family:Calibri,Arial,sans-serif; font-size:11pt; color:#1a1a2e; margin:2cm; }
+  h1    { font-size:18pt; color:#0d4a6e; border-bottom:2pt solid #14B8A6; padding-bottom:6pt; }
+  h2    { font-size:13pt; color:#0d4a6e; margin-top:14pt; }
+  p     { font-size:9pt; color:#64748b; margin:2pt 0 10pt; }
+  table { border-collapse:collapse; width:100%; margin:10pt 0; font-size:9.5pt; }
+  th    { background:#0d4a6e; color:white; padding:5pt 7pt; text-align:left; font-size:8pt; }
+  td    { border:1pt solid #cbd5e1; padding:4pt 7pt; vertical-align:top; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  a     { color:#2563eb; }
+  .wr-sev-badge  { font-size:7.5pt; font-weight:bold; padding:1pt 4pt; }
+  .wr-sev-RED    { background:#fee2e2; color:#991b1b; }
+  .wr-sev-AMBER  { background:#fef3c7; color:#92400e; }
+  .wr-sev-GREEN  { background:#dcfce7; color:#166534; }
+  .wr-drill-src-link { color:#2563eb; font-size:8.5pt; }
+  .confidential  { font-size:8pt; color:#94a3b8; border-top:1pt solid #e2e8f0; margin-top:16pt; padding-top:6pt; }
+</style>
+</head>
+<body>
+  <div style="font-size:8pt;font-weight:bold;color:#14B8A6;letter-spacing:1pt;text-transform:uppercase;margin-bottom:4pt">CONFIDENTIAL — GOVISK EXECCOM INTELLIGENCE REPORTS</div>
+  <h1>${_esc(title)}</h1>
+  <p>${_esc(meta)}<br>Generated: ${dateStr}</p>
+  <hr style="border:none;border-top:1pt solid #e2e8f0;margin:10pt 0"/>
+  ${bodyHtml.replace(/class="wr-drill-table"/g,'style="border-collapse:collapse;width:100%;margin:10pt 0;font-size:9.5pt"')}
+  <div class="confidential">CONFIDENTIAL · Govisk ExecCom Intelligence Reports · ${dateStr} · Not for external distribution</div>
+</body></html>`;
+
+  const blob = new Blob([wordHtml], { type: 'application/msword;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `govisk_${(type || 'list')}_${new Date().toISOString().slice(0,10)}.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  _toast('Word document downloaded.', 'teal');
+}
+
+// ── Drill Export — PDF (browser print) ───────────────────────────────────────
+function wrDrillExportPDF() {
+  window.print();
 }
 
 // ── Toast ─────────────────────────────────────────────────────────────────────

@@ -763,35 +763,40 @@
 
   <!-- KPI Cards -->
   <div class="wr-exec-grid" id="wr-exec-grid">
-    <div class="wr-exec-card c-cyan">
+    <div class="wr-exec-card c-cyan cwr-drill-card" onclick="cwrShowDrillModal('total')" title="Click to view full list">
       <span class="wr-exec-icon">🛡️</span>
       <div class="wr-exec-label">Threat Advisories</div>
       <div class="wr-exec-value" id="wr-stat-total">—</div>
       <div class="wr-exec-sub">Across all selected regions</div>
+      <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-red">
+    <div class="wr-exec-card c-red cwr-drill-card" onclick="cwrShowDrillModal('critical')" title="Click to view full list">
       <span class="wr-exec-icon">🔴</span>
       <div class="wr-exec-label">Critical Threats</div>
       <div class="wr-exec-value" id="wr-stat-critical">—</div>
       <div class="wr-exec-sub">Requiring immediate action</div>
+      <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-amber">
+    <div class="wr-exec-card c-amber cwr-drill-card" onclick="cwrShowDrillModal('ransomware')" title="Click to view full list">
       <span class="wr-exec-icon">🦠</span>
       <div class="wr-exec-label">Ransomware Alerts</div>
       <div class="wr-exec-value" id="wr-stat-ransomware">—</div>
       <div class="wr-exec-sub">Active ransomware campaigns</div>
+      <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-blue">
+    <div class="wr-exec-card c-blue cwr-drill-card" onclick="cwrShowDrillModal('cve')" title="Click to view full list">
       <span class="wr-exec-icon">⚡</span>
       <div class="wr-exec-label">Active CVEs</div>
       <div class="wr-exec-value" id="wr-stat-cve">—</div>
       <div class="wr-exec-sub">Vulnerability intelligence</div>
+      <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-green">
+    <div class="wr-exec-card c-green cwr-drill-card" onclick="cwrShowDrillModal('regions')" title="Click to view full list">
       <span class="wr-exec-icon">🏛️</span>
       <div class="wr-exec-label">Bodies Monitoring</div>
       <div class="wr-exec-value" id="wr-stat-bodies">—</div>
       <div class="wr-exec-sub">Cyber agencies monitored</div>
+      <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
   </div>
 
@@ -914,6 +919,91 @@
 </div><!-- /#wr-report -->
 
 <div class="toast-stack" id="toast-stack"></div>
+
+<!-- ── Cyber Drill-Down Modal ───────────────────────────────────────────────── -->
+<div id="cwr-drill-overlay" class="cwr-drill-overlay" onclick="cwrCloseDrillModal(event)" role="dialog" aria-modal="true" aria-labelledby="cwr-drill-title" style="display:none">
+  <div class="cwr-drill-modal" onclick="event.stopPropagation()">
+    <div class="cwr-drill-header">
+      <div>
+        <div class="cwr-drill-kicker">Cyber Intelligence Drill-Down</div>
+        <div class="cwr-drill-title" id="cwr-drill-title">—</div>
+        <div class="cwr-drill-meta" id="cwr-drill-meta"></div>
+      </div>
+      <div class="cwr-drill-actions">
+        <button class="cwr-drill-btn cwr-drill-btn-word" onclick="cwrDrillExportWord()" title="Export to Word">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Word
+        </button>
+        <button class="cwr-drill-btn cwr-drill-btn-pdf" onclick="cwrDrillExportPDF()" title="Print / Save as PDF">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          PDF
+        </button>
+        <button class="cwr-drill-close" onclick="cwrCloseDrillModal()" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="cwr-drill-body" id="cwr-drill-body"></div>
+  </div>
+</div>
+
+<style>
+/* ── Cyber drill card interaction ────────────────────────────────── */
+.cwr-drill-card { cursor:pointer; position:relative; transition:transform 0.15s,box-shadow 0.15s; }
+.cwr-drill-card:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,0,0,0.25); }
+.cwr-drill-hint { font-size:0.6rem; color:var(--text-3,#64748B); margin-top:4px; letter-spacing:0.04em; font-family:'IBM Plex Mono',monospace; }
+.cwr-drill-card:hover .cwr-drill-hint { color:var(--cyan,#06B6D4); }
+
+/* ── Cyber modal overlay ─────────────────────────────────────────── */
+.cwr-drill-overlay {
+  position:fixed; inset:0; z-index:9000;
+  background:rgba(0,0,0,0.65); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+}
+.cwr-drill-modal {
+  background:var(--surface,#0e1a2b); border:1px solid var(--border,#1e3a52);
+  border-radius:12px; width:min(900px,96vw); max-height:90vh;
+  display:flex; flex-direction:column; overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,0.6);
+}
+.cwr-drill-header {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding:20px 24px 16px; border-bottom:1px solid var(--border,#1e3a52); flex-shrink:0;
+}
+.cwr-drill-kicker { font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--cyan,#06B6D4); font-weight:700; margin-bottom:4px; }
+.cwr-drill-title  { font-size:1.1rem; font-weight:700; color:var(--text-1,#F1F5F9); }
+.cwr-drill-meta   { font-size:0.72rem; color:var(--text-3,#64748B); margin-top:4px; }
+.cwr-drill-actions { display:flex; gap:8px; align-items:center; flex-shrink:0; margin-left:16px; }
+.cwr-drill-btn { display:flex; align-items:center; gap:5px; padding:6px 12px; border-radius:6px; border:none; cursor:pointer; font-size:0.72rem; font-weight:600; }
+.cwr-drill-btn-word { background:rgba(59,130,246,0.15); color:#3B82F6; }
+.cwr-drill-btn-word:hover { background:rgba(59,130,246,0.25); }
+.cwr-drill-btn-pdf  { background:rgba(239,68,68,0.15); color:#EF4444; }
+.cwr-drill-btn-pdf:hover  { background:rgba(239,68,68,0.25); }
+.cwr-drill-close { background:transparent; border:none; cursor:pointer; color:var(--text-3,#64748B); font-size:1.1rem; padding:4px 8px; border-radius:4px; }
+.cwr-drill-close:hover { color:var(--text-1,#F1F5F9); background:rgba(255,255,255,0.08); }
+.cwr-drill-body { padding:20px 24px; max-height:65vh; overflow-y:auto; }
+.cwr-drill-table { width:100%; border-collapse:collapse; font-size:0.78rem; }
+.cwr-drill-table th { background:rgba(255,255,255,0.05); color:var(--text-3,#64748B); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.06em; padding:8px 10px; text-align:left; border-bottom:1px solid var(--border,#1e3a52); font-weight:600; }
+.cwr-drill-table td { padding:8px 10px; border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:top; color:var(--text-1,#F1F5F9); }
+.cwr-drill-table tr:hover td { background:rgba(255,255,255,0.03); }
+.cwr-sev-badge { display:inline-block; padding:2px 7px; border-radius:4px; font-size:0.62rem; font-weight:800; letter-spacing:0.04em; }
+.cwr-sev-RED   { background:rgba(239,68,68,0.15); color:#EF4444; }
+.cwr-sev-AMBER { background:rgba(245,158,11,0.15); color:#F59E0B; }
+.cwr-sev-GREEN { background:rgba(34,197,94,0.12);  color:#22C55E; }
+.cwr-drill-src-link { color:var(--cyan,#06B6D4); font-size:0.72rem; text-decoration:none; }
+.cwr-drill-src-link:hover { text-decoration:underline; }
+.cwr-drill-empty { text-align:center; padding:40px 20px; color:var(--text-3,#64748B); font-style:italic; }
+@media print {
+  body > *:not(#cwr-drill-overlay) { display:none !important; }
+  #cwr-drill-overlay { position:static !important; background:white !important; padding:0 !important; display:block !important; }
+  .cwr-drill-modal { box-shadow:none; border:none; max-height:none; }
+  .cwr-drill-header { border-bottom:1px solid #ddd; }
+  .cwr-drill-actions { display:none; }
+  .cwr-drill-body { max-height:none; overflow:visible; }
+  .cwr-drill-table th { background:#f1f5f9; color:#334155; }
+  .cwr-drill-table td { border-color:#e2e8f0; color:#1e293b; }
+}
+</style>
+
   <script src="/assets/cyber-world-report-app.js"></script>
   <script src="/assets/cyber-globe.js?v=20261211"></script>
 </body>

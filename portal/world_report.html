@@ -847,37 +847,42 @@
     </div>
   </div>
 
-  <!-- Executive Summary Cards -->
+  <!-- Executive Summary Cards — click any card to drill into the full list -->
   <div class="wr-exec-grid" id="wr-exec-grid">
-    <div class="wr-exec-card c-teal">
+    <div class="wr-exec-card c-teal wr-drill-card" onclick="wrShowDrillModal('total')" title="Click to view full intelligence list">
       <span class="wr-exec-icon">📊</span>
       <div class="wr-exec-label">Total Intel Items</div>
       <div class="wr-exec-value" id="wr-stat-total">—</div>
       <div class="wr-exec-sub">Across all selected regions</div>
+      <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-red">
+    <div class="wr-exec-card c-red wr-drill-card" onclick="wrShowDrillModal('high')" title="Click to view high risk signals">
       <span class="wr-exec-icon">🔴</span>
       <div class="wr-exec-label">High Risk Signals</div>
       <div class="wr-exec-value" id="wr-stat-high">—</div>
       <div class="wr-exec-sub">Requiring immediate attention</div>
+      <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-amber">
+    <div class="wr-exec-card c-amber wr-drill-card" onclick="wrShowDrillModal('enforcement')" title="Click to view enforcement actions">
       <span class="wr-exec-icon">⚡</span>
       <div class="wr-exec-label">Enforcement Actions</div>
       <div class="wr-exec-value" id="wr-stat-enf">—</div>
       <div class="wr-exec-sub">Across jurisdiction scope</div>
+      <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-purple" style="border-top:2px solid var(--purple)">
+    <div class="wr-exec-card c-purple wr-drill-card" style="border-top:2px solid var(--purple)" onclick="wrShowDrillModal('fatf')" title="Click to view FATF listed jurisdictions">
       <span class="wr-exec-icon">🚨</span>
       <div class="wr-exec-label" style="color:var(--text-3)">FATF Listed</div>
       <div class="wr-exec-value" style="color:var(--purple)" id="wr-stat-fatf">—</div>
       <div class="wr-exec-sub">Black + Grey list jurisdictions</div>
+      <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-blue">
+    <div class="wr-exec-card c-blue wr-drill-card" onclick="wrShowDrillModal('regions')" title="Click to view regions covered">
       <span class="wr-exec-icon">🌐</span>
       <div class="wr-exec-label">Regions Covered</div>
       <div class="wr-exec-value" id="wr-stat-regions">—</div>
       <div class="wr-exec-sub">Regulatory jurisdictions</div>
+      <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
   </div>
 
@@ -999,6 +1004,100 @@
 
 <div class="toast-stack" id="toast-stack"></div>
 
-  <script src="/assets/world-report-app.js?v=20261126c"></script>
+<!-- ── Drill-Down Modal ──────────────────────────────────────────────────── -->
+<div id="wr-drill-overlay" class="wr-drill-overlay" onclick="wrCloseDrillModal(event)" role="dialog" aria-modal="true" aria-labelledby="wr-drill-title" style="display:none">
+  <div class="wr-drill-modal" onclick="event.stopPropagation()">
+    <div class="wr-drill-header">
+      <div>
+        <div class="wr-drill-kicker">Intelligence Drill-Down</div>
+        <div class="wr-drill-title" id="wr-drill-title">—</div>
+        <div class="wr-drill-meta" id="wr-drill-meta"></div>
+      </div>
+      <div class="wr-drill-actions">
+        <button class="wr-drill-btn wr-drill-btn-word" onclick="wrDrillExportWord()" title="Export to Word">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Word
+        </button>
+        <button class="wr-drill-btn wr-drill-btn-pdf" onclick="wrDrillExportPDF()" title="Print / Save as PDF">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          PDF
+        </button>
+        <button class="wr-drill-close" onclick="wrCloseDrillModal()" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="wr-drill-body" id="wr-drill-body"></div>
+  </div>
+</div>
+
+<style>
+/* ── Drill card interaction ───────────────────────────────────────── */
+.wr-drill-card { cursor:pointer; position:relative; transition:transform 0.15s,box-shadow 0.15s; }
+.wr-drill-card:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,0,0,0.25); }
+.wr-drill-hint { font-size:0.6rem; color:var(--text-3); margin-top:4px; letter-spacing:0.04em; font-family:'IBM Plex Mono',monospace; }
+.wr-drill-card:hover .wr-drill-hint { color:var(--accent,#14B8A6); }
+
+/* ── Modal overlay ───────────────────────────────────────────────── */
+.wr-drill-overlay {
+  position:fixed; inset:0; z-index:9000;
+  background:rgba(0,0,0,0.65); backdrop-filter:blur(4px);
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:40px 16px; overflow-y:auto;
+  animation:wr-fade-in 0.18s ease;
+}
+@keyframes wr-fade-in { from{opacity:0} to{opacity:1} }
+.wr-drill-modal {
+  background:var(--surface,#1E293B); border:1px solid var(--border,rgba(255,255,255,0.08));
+  border-radius:12px; width:100%; max-width:860px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.5);
+  animation:wr-slide-up 0.2s ease;
+}
+@keyframes wr-slide-up { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+/* ── Modal header ────────────────────────────────────────────────── */
+.wr-drill-header {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  padding:20px 24px 16px; border-bottom:1px solid var(--border,rgba(255,255,255,0.08));
+  flex-wrap:wrap;
+}
+.wr-drill-kicker { font-size:0.6rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent,#14B8A6); font-family:'IBM Plex Mono',monospace; margin-bottom:4px; }
+.wr-drill-title  { font-size:1.1rem; font-weight:700; color:var(--text-1,#F1F5F9); }
+.wr-drill-meta   { font-size:0.72rem; color:var(--text-3,#64748B); margin-top:4px; }
+.wr-drill-actions{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.wr-drill-btn { display:flex; align-items:center; gap:5px; font-size:0.72rem; font-weight:700; padding:6px 14px; border-radius:6px; cursor:pointer; border:1px solid; font-family:'IBM Plex Mono',monospace; transition:opacity 0.15s; }
+.wr-drill-btn:hover { opacity:0.8; }
+.wr-drill-btn-word { background:rgba(59,130,246,0.15); color:#3B82F6; border-color:#3B82F6; }
+.wr-drill-btn-pdf  { background:rgba(239,68,68,0.15);  color:#EF4444; border-color:#EF4444; }
+.wr-drill-close { background:none; border:none; color:var(--text-3,#64748B); font-size:1.1rem; cursor:pointer; padding:4px 8px; border-radius:4px; transition:color 0.15s; }
+.wr-drill-close:hover { color:var(--text-1,#F1F5F9); }
+
+/* ── Modal body ──────────────────────────────────────────────────── */
+.wr-drill-body { padding:20px 24px; max-height:65vh; overflow-y:auto; }
+.wr-drill-table { width:100%; border-collapse:collapse; font-size:0.78rem; }
+.wr-drill-table th { background:rgba(255,255,255,0.05); color:var(--text-2,#94A3B8); font-weight:700; padding:8px 10px; text-align:left; border-bottom:1px solid var(--border,rgba(255,255,255,0.08)); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; }
+.wr-drill-table td { padding:9px 10px; border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:top; color:var(--text-1,#F1F5F9); }
+.wr-drill-table tr:hover td { background:rgba(255,255,255,0.03); }
+.wr-sev-badge { font-size:0.6rem; font-weight:700; padding:2px 7px; border-radius:3px; font-family:'IBM Plex Mono',monospace; white-space:nowrap; }
+.wr-sev-RED   { background:var(--red-dim,rgba(239,68,68,0.15));   color:var(--red,#EF4444); }
+.wr-sev-AMBER { background:var(--amber-dim,rgba(245,158,11,0.15));color:var(--amber,#F59E0B); }
+.wr-sev-GREEN { background:var(--green-dim,rgba(34,197,94,0.15)); color:var(--green,#22C55E); }
+.wr-drill-src-link { color:var(--accent,#14B8A6); text-decoration:none; font-size:0.68rem; white-space:nowrap; }
+.wr-drill-src-link:hover { text-decoration:underline; }
+.wr-drill-region-row { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:8px; border:1px solid var(--border,rgba(255,255,255,0.08)); margin-bottom:8px; }
+.wr-drill-region-name { font-weight:700; color:var(--text-1,#F1F5F9); flex:1; }
+.wr-drill-region-count { font-size:0.72rem; font-family:'IBM Plex Mono',monospace; color:var(--text-2,#94A3B8); }
+.wr-drill-empty { padding:32px; text-align:center; color:var(--text-3,#64748B); font-size:0.85rem; }
+
+/* ── Print styles for PDF export ─────────────────────────────────── */
+@media print {
+  body > *:not(#wr-drill-overlay) { display:none !important; }
+  #wr-drill-overlay { position:static !important; background:white !important; padding:0 !important; display:block !important; }
+  .wr-drill-modal { box-shadow:none !important; border:none !important; max-width:100% !important; background:white !important; color:#1a1a2e !important; }
+  .wr-drill-actions { display:none !important; }
+  .wr-drill-table th { background:#0d4a6e !important; color:white !important; -webkit-print-color-adjust:exact; }
+  .wr-drill-table td { border:1px solid #cbd5e1 !important; color:#1a1a2e !important; }
+}
+</style>
+
+  <script src="/assets/world-report-app.js?v=20261213"></script>
 </body>
 </html>
