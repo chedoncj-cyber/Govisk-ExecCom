@@ -15,16 +15,15 @@ httpx
 beautifulsoup4
 lxml
 qdrant-client
-sentence-transformers
+# sentence-transformers is optional — govisk_embedder falls back to OpenAI
+# when not installed. Excluded here to keep Render build under size limits.
+# Install locally for local embedding: pip install sentence-transformers
 networkx
 
-# Security & auth enhancements (improvements 2, 3, 4)
+# Security & auth enhancements
 redis[asyncio]
 pyotp
 bcrypt
-
-# Training (optional — only needed for fine-tuning)
-torch
 
 # ── Multi-provider routing layer ──────────────────────────────────────────────
 exa-py

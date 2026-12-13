@@ -1,0 +1,15 @@
+# ML / fine-tuning dependencies — NOT installed on Render
+# Install locally when running govisk_training.py or using local embeddings:
+#   pip install -r requirements-ml.txt
+#
+# torch is excluded from requirements.txt because the full PyPI package
+# (~2.1 GB with CUDA) exceeds Render's build memory limits.
+# govisk_embedder.py gracefully falls back to OpenAI embeddings when
+# sentence-transformers is not installed.
+
+# CPU-only torch (much smaller than full CUDA build)
+--index-url https://download.pytorch.org/whl/cpu
+torch
+
+# Local embedding fallback
+sentence-transformers
