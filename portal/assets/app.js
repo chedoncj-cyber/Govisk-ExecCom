@@ -1157,12 +1157,12 @@ const REPORTS = [
         { id: 'grc_platform_in_use', label: 'GRC Platform in Use?', type: 'select', options: ['true', 'false'] },
       ]},
       { row: 'cols-2', fields: [
-        { id: 'governance_board_oversight', label: 'Board Oversight of GRC?', type: 'select', options: ['true', 'false'] },
+        { id: 'governance_board_oversight', label: 'Board GRC Oversight Level', type: 'select', options: ['strong', 'adequate', 'weak'] },
         { id: 'governance_policy_doc_current', label: 'Policy Documents Current?', type: 'select', options: ['true', 'false'] },
       ]},
       { row: 'cols-2', fields: [
         { id: 'governance_policy_comprehension_rate', label: 'Policy Comprehension Rate (%)', type: 'number', placeholder: '85' },
-        { id: 'governance_decision_framework', label: 'Decision Framework Exists?', type: 'select', options: ['true', 'false'] },
+        { id: 'governance_decision_framework', label: 'Governance Decision Framework', type: 'select', options: ['formal', 'informal', 'none'] },
       ]},
       { row: 'cols-2', fields: [
         { id: 'risk_appetite_defined', label: 'Risk Appetite Defined?', type: 'select', options: ['true', 'false'] },
@@ -1174,11 +1174,11 @@ const REPORTS = [
       ]},
       { row: 'cols-2', fields: [
         { id: 'risk_critical_items', label: 'Critical / HIGH Risk Items', type: 'number', placeholder: '2' },
-        { id: 'risk_identification_process', label: 'Formal Risk ID Process?', type: 'select', options: ['true', 'false'] },
+        { id: 'risk_identification_process', label: 'Risk Identification Process', type: 'select', options: ['automated', 'manual', 'none'] },
       ]},
       { row: 'cols-2', fields: [
         { id: 'third_party_risk_assessed', label: 'Third-Party Risk Assessed?', type: 'select', options: ['true', 'false'] },
-        { id: 'compliance_regulatory_monitoring', label: 'Regulatory Monitoring?', type: 'select', options: ['true', 'false'] },
+        { id: 'compliance_regulatory_monitoring', label: 'Regulatory Change Monitoring', type: 'select', options: ['automated', 'manual', 'none'] },
       ]},
       { row: 'cols-2', fields: [
         { id: 'compliance_training_completion_rate', label: 'Training Completion Rate (%)', type: 'number', placeholder: '90' },
@@ -1283,6 +1283,85 @@ const REPORTS = [
     fields: [],
   },
 ];
+
+// -- GRC Stakeholder Lens Templates ------------------------------------------
+const GRC_LENS_TEMPLATES = {
+  'head-of-compliance': {
+    label: 'Head of Compliance',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    description: 'Policy adherence, training evidence, breach notification, control testing, regulatory horizon scanning',
+    questions: [
+      'Are all regulatory obligations assigned to a named owner with an escalation path?',
+      'Which controls are past their review date — and who is accountable?',
+      'Is compliance training completion documented for all regulated and certification staff?',
+      'Are breach / near-miss notifications being filed within the FCA-required 72-hour window?',
+      'Which policies have expired or not been reviewed within the last 12 months?',
+    ],
+    prefill: {
+      governance_board_oversight: 'adequate',
+      governance_policy_doc_current: 'true',
+      governance_policy_comprehension_rate: '85',
+      governance_decision_framework: 'informal',
+      compliance_regulatory_monitoring: 'manual',
+      compliance_training_completion_rate: '90',
+      compliance_control_effectiveness: '78',
+      compliance_audit_findings_open: '3',
+      fca_regulatory_changes_tracked: 'true',
+    },
+  },
+  'head-of-risk': {
+    label: 'Head of Risk',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    description: 'Risk appetite vs exposure, risk register currency, critical open items, third-party risk, BCP/DR gaps',
+    questions: [
+      "Is the firm's risk exposure within the board-approved risk appetite statement?",
+      'Which of the top-10 risks have no treatment plan or accountable owner?',
+      'What is the residual risk score for critical processes after all controls apply?',
+      'Which high-risk third-party vendors have no documented exit plan or contingency?',
+      "Where do BCP / DR controls fall short of stated RTO/RPO requirements?",
+    ],
+    prefill: {
+      risk_appetite_defined: 'true',
+      risk_register_maintained: 'true',
+      risk_identification_process: 'manual',
+      risk_open_items: '12',
+      risk_critical_items: '2',
+      third_party_risk_assessed: 'true',
+      governance_board_oversight: 'adequate',
+      governance_decision_framework: 'informal',
+    },
+  },
+  'auditor': {
+    label: 'Auditor',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>',
+    description: 'Audit trail completeness, findings remediation, SoD conflicts, management sign-off, control testing evidence',
+    questions: [
+      'Is there a full, timestamped audit trail of all control changes?',
+      'What is the remediation status for each finding from the most recent audit cycle?',
+      'Are all SoD conflicts documented and risk-accepted by the Board or SMF?',
+      'Is there formal evidence of management sign-off on each policy in force?',
+      'What are the most recent control testing results and where were deficiencies identified?',
+    ],
+    prefill: {
+      governance_board_oversight: 'strong',
+      governance_policy_doc_current: 'true',
+      governance_policy_comprehension_rate: '88',
+      governance_decision_framework: 'formal',
+      risk_appetite_defined: 'true',
+      risk_register_maintained: 'true',
+      risk_critical_items: '1',
+      risk_open_items: '8',
+      risk_identification_process: 'manual',
+      third_party_risk_assessed: 'true',
+      compliance_regulatory_monitoring: 'manual',
+      compliance_training_completion_rate: '94',
+      compliance_control_effectiveness: '82',
+      compliance_audit_findings_open: '2',
+      fca_regulatory_changes_tracked: 'true',
+      grc_platform_in_use: 'false',
+    },
+  },
+};
 
 // -- Region selector ---------------------------------------------------------
 const REGIONS = [
@@ -1638,6 +1717,7 @@ function openModal(reportId) {
   document.getElementById('scan-option').style.display = 'flex';
   resetProgress();
   document.getElementById('modal-backdrop').classList.add('open');
+  if (report.id === 'grc_report') _injectGrcLensSelector(form);
   _prefillFromProfile(form);
   setTimeout(() => form.querySelector('input, select, textarea')?.focus(), 180);
 }
@@ -1707,6 +1787,86 @@ function closeModal() {
   if (currentEventSource) { currentEventSource.close(); currentEventSource = null; }
   activeReport = null;
   hideFieldTip();
+}
+
+// -- GRC Stakeholder Lens ----------------------------------------------------
+function _injectGrcLensSelector(form) {
+  document.getElementById('grc-lens-selector')?.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'grc-lens-selector';
+  wrap.className = 'grc-lens-selector';
+  wrap.innerHTML = `
+    <div class="grc-lens-label">Ad-Hoc Assessment Lens</div>
+    <div class="grc-lens-pills">
+      <button class="grc-lens-pill active" data-lens="">Full Assessment</button>
+      ${Object.entries(GRC_LENS_TEMPLATES).map(([key, t]) =>
+        `<button class="grc-lens-pill" data-lens="${key}">${t.icon}${t.label}</button>`
+      ).join('')}
+    </div>
+    <div class="grc-lens-desc" id="grc-lens-desc"></div>
+    <div class="grc-lens-questions" id="grc-lens-questions">
+      <h4 id="grc-lens-q-title"></h4>
+      <ol id="grc-lens-q-list"></ol>
+    </div>`;
+  form.parentNode.insertBefore(wrap, form);
+  wrap.querySelectorAll('.grc-lens-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      wrap.querySelectorAll('.grc-lens-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      _applyGrcLens(btn.dataset.lens, form);
+    });
+  });
+}
+
+function _applyGrcLens(key, form) {
+  const tpl = key ? GRC_LENS_TEMPLATES[key] : null;
+  const descEl = document.getElementById('grc-lens-desc');
+  const qPanel = document.getElementById('grc-lens-questions');
+  const qTitle = document.getElementById('grc-lens-q-title');
+  const qList  = document.getElementById('grc-lens-q-list');
+
+  // Update hidden lens + questions fields
+  let lensInput = form.querySelector('#grc_adhoc_lens');
+  if (!lensInput) {
+    lensInput = document.createElement('input');
+    lensInput.type = 'hidden';
+    lensInput.id = 'grc_adhoc_lens';
+    form.appendChild(lensInput);
+  }
+  lensInput.value = key || '';
+
+  let qInput = form.querySelector('#grc_adhoc_questions');
+  if (!qInput) {
+    qInput = document.createElement('input');
+    qInput.type = 'hidden';
+    qInput.id = 'grc_adhoc_questions';
+    form.appendChild(qInput);
+  }
+  qInput.value = tpl ? JSON.stringify(tpl.questions) : '';
+
+  if (!tpl) {
+    if (descEl) descEl.textContent = '';
+    if (qPanel) qPanel.classList.remove('visible');
+    return;
+  }
+
+  if (descEl) descEl.textContent = tpl.description;
+  if (qPanel) {
+    qTitle.textContent = `${tpl.label} — Key Questions`;
+    qList.innerHTML = tpl.questions.map(q => `<li>${q}</li>`).join('');
+    qPanel.classList.add('visible');
+  }
+
+  // Pre-fill form fields with template defaults (only empty fields)
+  Object.entries(tpl.prefill).forEach(([id, val]) => {
+    const el = form.querySelector(`#${CSS.escape(id)}`);
+    if (!el) return;
+    if (el.tagName === 'SELECT') {
+      el.value = val;
+    } else if (!el.value) {
+      el.value = val;
+    }
+  });
 }
 
 // -- Field tooltip floating panel --------------------------------------------

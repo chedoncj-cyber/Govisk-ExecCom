@@ -2543,3 +2543,86 @@ body {
 /* ── Responsive wrapper for sticky nav ───────────────────── */
 body.has-nav .wrapper { padding-top: 8px; }
 
+/* ── GRC Stakeholder Lens Selector ───────────────────────── */
+.grc-lens-selector {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-dim);
+}
+.grc-lens-label {
+  font-size: .64rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 10px;
+}
+.grc-lens-pills {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.grc-lens-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--border-dim);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: .71rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .14s, color .14s, background .14s;
+  font-family: inherit;
+  line-height: 1;
+}
+.grc-lens-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.grc-lens-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.grc-lens-desc {
+  font-size: .68rem;
+  color: var(--text-3);
+  margin-top: 8px;
+  font-style: italic;
+  min-height: 1em;
+}
+.grc-lens-questions {
+  display: none;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: var(--surface-3, var(--surface-1));
+  border: 1px solid rgba(62,189,250,.18);
+}
+.grc-lens-questions.visible { display: block; }
+.grc-lens-questions h4 {
+  font-size: .63rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 7px;
+}
+.grc-lens-questions ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.grc-lens-questions li {
+  font-size: .71rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  margin-bottom: 1px;
+}
+

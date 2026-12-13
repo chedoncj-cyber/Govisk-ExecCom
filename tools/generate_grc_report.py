@@ -50,6 +50,13 @@ KPI_BENCHMARKS = {
 }
 
 
+def _bool(val) -> bool:
+    """Safe bool coerce — handles Python True/False and 'true'/'false' strings."""
+    if isinstance(val, bool):
+        return val
+    return str(val).lower() in ("true", "1", "yes")
+
+
 def _pct_status(value, target, lower_is_better=False):
     """Return RAG status given a value vs target."""
     if lower_is_better:
@@ -66,7 +73,7 @@ def score_governance(data: dict) -> list:
     findings = []
 
     # Board oversight
-    board = data.get("governance_board_oversight", "").lower()
+    board = str(data.get("governance_board_oversight", "")).lower()
     if board == "strong":
         findings.append({"area": "Governance", "rule": "OCEG / FCA SYSC 4.1", "description": "Board-level GRC oversight",
                          "status": "GREEN", "commentary": "Board provides strong oversight with dedicated GRC agenda items and risk appetite statement."})
@@ -78,7 +85,7 @@ def score_governance(data: dict) -> list:
                          "status": "RED", "commentary": "Insufficient board-level oversight. FCA SYSC 4.1.1 R requires adequate management and control. Immediate board engagement required."})
 
     # Policy documentation
-    policy_current = data.get("governance_policy_doc_current", False)
+    policy_current = _bool(data.get("governance_policy_doc_current", False))
     findings.append({"area": "Governance", "rule": "FCA SYSC 4.1 / ISO 37301", "description": "Policy framework currency and documentation",
                      "status": "GREEN" if policy_current else "AMBER",
                      "commentary": "Policy framework is current and version-controlled." if policy_current
@@ -92,7 +99,7 @@ def score_governance(data: dict) -> list:
                      "commentary": f"Comprehension rate {comp_rate}% vs 90% benchmark. {'On target.' if status == 'GREEN' else 'Launch targeted training for non-compliant staff cohorts.'}"})
 
     # Decision framework
-    decision_fw = data.get("governance_decision_framework", "").lower()
+    decision_fw = str(data.get("governance_decision_framework", "")).lower()
     if decision_fw == "formal":
         findings.append({"area": "Governance", "rule": "OCEG Capability Model", "description": "Formal governance decision-making framework",
                          "status": "GREEN", "commentary": "Formal RACI/escalation framework documented and applied across business lines."})
@@ -110,14 +117,14 @@ def score_risk(data: dict) -> list:
     findings = []
 
     # Risk appetite
-    risk_appetite = data.get("risk_appetite_defined", False)
+    risk_appetite = _bool(data.get("risk_appetite_defined", False))
     findings.append({"area": "Risk Management", "rule": "COSO ERM / FCA SYSC 7.1", "description": "Risk appetite statement defined and board-approved",
                      "status": "GREEN" if risk_appetite else "RED",
                      "commentary": "Risk appetite statement formally approved by board." if risk_appetite
                      else "No risk appetite statement. FCA expects firms to define risk appetite; absence is a material governance failure."})
 
     # Risk register
-    register = data.get("risk_register_maintained", False)
+    register = _bool(data.get("risk_register_maintained", False))
     last_reviewed_str = data.get("risk_register_last_reviewed", "")
     if register and last_reviewed_str:
         try:
@@ -147,7 +154,7 @@ def score_risk(data: dict) -> list:
                      "commentary": f"{critical} critical and {total_open} total open risk items. {'All within tolerance.' if status == 'GREEN' else 'Critical items require immediate escalation to board/senior management.'}"})
 
     # Risk identification process
-    risk_proc = data.get("risk_identification_process", "").lower()
+    risk_proc = str(data.get("risk_identification_process", "")).lower()
     if risk_proc == "automated":
         findings.append({"area": "Risk Management", "rule": "NIST CSF / FCA PS21/3", "description": "Risk identification process",
                          "status": "GREEN", "commentary": "Automated risk identification in place — supports continuous monitoring aligned with PS21/3 operational resilience."})
@@ -159,7 +166,7 @@ def score_risk(data: dict) -> list:
                          "status": "RED", "commentary": "No formal risk identification process. Threats may go undetected. Implement structured methodology immediately."})
 
     # Third-party risk
-    tpr = data.get("third_party_risk_assessed", False)
+    tpr = _bool(data.get("third_party_risk_assessed", False))
     findings.append({"area": "Risk Management", "rule": "FCA PS26/2 / SYSC 8", "description": "Third-party and supply chain risk assessed",
                      "status": "GREEN" if tpr else "AMBER",
                      "commentary": "Third-party risk assessments conducted and documented." if tpr
@@ -172,7 +179,7 @@ def score_compliance(data: dict) -> list:
     findings = []
 
     # Regulatory monitoring
-    reg_mon = data.get("compliance_regulatory_monitoring", "").lower()
+    reg_mon = str(data.get("compliance_regulatory_monitoring", "")).lower()
     if reg_mon == "automated":
         findings.append({"area": "Compliance", "rule": "FCA SUP / SM&CR", "description": "Regulatory change monitoring",
                          "status": "GREEN", "commentary": "Automated monitoring of FCA/regulatory updates in place — supports timely policy adaptation."})
@@ -205,14 +212,14 @@ def score_compliance(data: dict) -> list:
                      "commentary": f"{open_findings} open audit finding(s). {'All remediated.' if open_findings == 0 else 'Prioritise remediation — FCA expects timely closure of audit findings, particularly those affecting client protection.'}"})
 
     # FCA regulatory changes tracked
-    fca_tracked = data.get("fca_regulatory_changes_tracked", False)
+    fca_tracked = _bool(data.get("fca_regulatory_changes_tracked", False))
     findings.append({"area": "Compliance", "rule": "FCA SUP 15.3 / SM&CR", "description": "FCA regulatory change tracking",
                      "status": "GREEN" if fca_tracked else "AMBER",
                      "commentary": "FCA regulatory updates formally tracked and actioned." if fca_tracked
                      else "FCA regulatory change tracking not confirmed. New rules effective in 2026 include CASS 7.11.32R, CASS 15, PS26/2 (March 2027), COCON 1.1.7FR."})
 
     # GRC platform
-    grc_platform = data.get("grc_platform_in_use", False)
+    grc_platform = _bool(data.get("grc_platform_in_use", False))
     findings.append({"area": "Compliance", "rule": "OCEG Best Practice", "description": "GRC platform / integrated tooling",
                      "status": "GREEN" if grc_platform else "AMBER",
                      "commentary": "Integrated GRC platform in use — supports real-time monitoring, audit trails, and reporting." if grc_platform
@@ -236,6 +243,208 @@ def derive_maturity_level(gov_findings, risk_findings, comp_findings) -> int:
     if amber_pct >= 0.4 or green_pct < 0.6:          return 3
     if green_pct >= 0.8 and amber_pct <= 0.1:        return 4
     return 4  # Cap at 4 unless perfect — 5 requires deep validation
+
+
+_GRC_LENS_META = {
+    "head-of-compliance": {
+        "title": "Head of Compliance — Stakeholder Lens",
+        "intro": (
+            "This section is tailored for the Head of Compliance function. It addresses the five "
+            "questions most critical to Compliance leadership: regulatory obligation ownership, "
+            "control review currency, training evidence, breach notification readiness, and policy governance."
+        ),
+    },
+    "head-of-risk": {
+        "title": "Head of Risk — Stakeholder Lens",
+        "intro": (
+            "This section is tailored for the Head of Risk function. It addresses the five questions "
+            "most critical to Risk leadership: risk appetite alignment, open risk treatment plans, "
+            "residual risk scoring, third-party exposure, and BCP/DR gaps."
+        ),
+    },
+    "auditor": {
+        "title": "Auditor — Stakeholder Lens",
+        "intro": (
+            "This section is tailored for the internal and external audit function. It addresses audit "
+            "trail completeness, findings remediation status, SoD conflict documentation, management "
+            "policy sign-off evidence, and control testing deficiencies."
+        ),
+    },
+}
+
+
+def _derive_lens_qa(data: dict, lens: str) -> list:
+    """Return (question, answer, rag) triples for the requested lens."""
+    ctrl_eff   = data.get("compliance_control_effectiveness", 0)
+    training   = data.get("compliance_training_completion_rate", 0)
+    policy_ok  = _bool(data.get("governance_policy_doc_current", False))
+    fca_ok     = _bool(data.get("fca_regulatory_changes_tracked", False))
+    decision_fw = str(data.get("governance_decision_framework", "")).lower()
+    open_audit = data.get("compliance_audit_findings_open", 0)
+    board      = str(data.get("governance_board_oversight", "")).lower()
+    risk_app   = _bool(data.get("risk_appetite_defined", False))
+    critical   = data.get("risk_critical_items", 0)
+    open_risk  = data.get("risk_open_items", 0)
+    tpr        = _bool(data.get("third_party_risk_assessed", False))
+    grc_plat   = _bool(data.get("grc_platform_in_use", False))
+    risk_proc  = str(data.get("risk_identification_process", "")).lower()
+
+    if lens == "head-of-compliance":
+        fw_answer = (
+            "Yes — formal accountability framework assigns ownership with defined escalation."
+            if decision_fw == "formal" else
+            "Partial — informal ownership exists but escalation paths not fully documented. Formalise RACI and escalation procedures."
+            if decision_fw == "informal" else
+            "Not confirmed — no formal accountability framework in place. Priority action required before next FCA review."
+        )
+        fw_rag = "GREEN" if decision_fw == "formal" else ("AMBER" if decision_fw == "informal" else "RED")
+
+        ctrl_answer = (
+            f"Controls at target effectiveness ({ctrl_eff}%). No overdue reviews indicated."
+            if ctrl_eff >= 85 else
+            f"Control effectiveness at {ctrl_eff}% vs 85% target. Re-test underperforming controls and document owners for each overdue control."
+        )
+        ctrl_rag = "GREEN" if ctrl_eff >= 85 else ("AMBER" if ctrl_eff >= 70 else "RED")
+
+        train_answer = (
+            f"Yes — {training}% completion rate on file, meeting FCA TC Sourcebook requirements."
+            if training >= 95 else
+            f"{training}% of regulated staff have completed mandatory training vs 95% FCA target. Chase outstanding completions — non-completion creates individual conduct risk under COCON."
+        )
+        train_rag = "GREEN" if training >= 95 else ("AMBER" if training >= 80 else "RED")
+
+        breach_note = "regulatory tracking active" if fca_ok else "regulatory tracking not confirmed"
+        breach_answer = (
+            f"Regulatory change tracking active and open audit findings low ({open_audit}). Breach notification SOP appears operational."
+            if fca_ok and open_audit <= 2 else
+            f"Findings: {breach_note}; {open_audit} open audit finding(s). Review breach notification SOP against FCA SUP 15.3 and PS26/2."
+        )
+        breach_rag = "GREEN" if (fca_ok and open_audit == 0) else ("AMBER" if fca_ok else "RED")
+
+        policy_answer = (
+            "Policy framework is current and version-controlled per submission. No expired policies indicated."
+            if policy_ok else
+            "Policy review status unconfirmed — policies may be out of date. Conduct immediate review and update version control. FCA expects annual policy review under SYSC 4.1."
+        )
+        policy_rag = "GREEN" if policy_ok else "AMBER"
+
+        return [
+            ("Are all regulatory obligations assigned to a named owner with an escalation path?", fw_answer, fw_rag),
+            ("Which controls are past their review date — and who is accountable?", ctrl_answer, ctrl_rag),
+            ("Is compliance training completion documented for all regulated and certification staff?", train_answer, train_rag),
+            ("Are breach / near-miss notifications being filed within the FCA-required 72-hour window?", breach_answer, breach_rag),
+            ("Which policies are expired or not reviewed within the last 12 months?", policy_answer, policy_rag),
+        ]
+
+    elif lens == "head-of-risk":
+        app_detail = f"{critical} critical risk item(s) open" + (" — within tolerance." if critical == 0 else " — review required against appetite thresholds.")
+        app_answer = (
+            f"Risk appetite statement formally approved by board. {app_detail}"
+            if risk_app else
+            "No formal risk appetite statement in place. FCA expects firms to define and monitor risk appetite. This is a material governance gap."
+        )
+        app_rag = "GREEN" if (risk_app and critical == 0) else ("AMBER" if risk_app else "RED")
+
+        treat_detail = "All items have treatment plans per submission." if critical == 0 else f"{critical} critical item(s) require escalation to board / senior management and confirmed treatment plans."
+        treat_answer = f"{open_risk} open risk items on register, {critical} classified as critical/HIGH. {treat_detail}"
+        treat_rag = "GREEN" if critical == 0 else ("AMBER" if critical <= 2 else "RED")
+
+        resid_answer = (
+            f"Control effectiveness at {ctrl_eff}% — residual risk post-controls at acceptable levels."
+            if ctrl_eff >= 85 else
+            f"Control effectiveness at {ctrl_eff}% vs 85% target — residual risk above tolerance. Re-test and strengthen failing controls."
+        )
+        resid_rag = "GREEN" if ctrl_eff >= 85 else ("AMBER" if ctrl_eff >= 70 else "RED")
+
+        tpr_answer = (
+            "Third-party risk assessments conducted and documented per submission. Exit plans should be validated under PS26/2 (effective 18 Mar 2027)."
+            if tpr else
+            "Third-party risk not formally assessed. Under PS26/2 firms must maintain a register of material third-party arrangements with exit plans. Priority gap."
+        )
+        tpr_rag = "GREEN" if tpr else "AMBER"
+
+        bcp_proc_map = {
+            "automated": "Automated risk identification supports proactive BCP/DR gap detection aligned with FCA PS21/3 operational resilience.",
+            "manual":    "Manual identification creates latency risk — target <5 day identification response aligned with PS21/3 operational resilience requirements.",
+        }
+        bcp_answer = bcp_proc_map.get(risk_proc, "No formal risk identification process. BCP/DR gaps may go undetected. Implement structured methodology aligned with FCA PS21/3.")
+        bcp_rag = "GREEN" if risk_proc == "automated" else ("AMBER" if risk_proc == "manual" else "RED")
+
+        return [
+            ("Is the firm's risk exposure within the board-approved risk appetite statement?", app_answer, app_rag),
+            ("Which of the top-10 risks have no treatment plan or accountable owner?", treat_answer, treat_rag),
+            ("What is the residual risk score for critical processes after all controls apply?", resid_answer, resid_rag),
+            ("Which high-risk third-party vendors have no documented exit plan or contingency?", tpr_answer, tpr_rag),
+            ("Where do BCP / DR controls fall short of stated RTO/RPO requirements?", bcp_answer, bcp_rag),
+        ]
+
+    else:  # auditor
+        trail_answer = (
+            "Integrated GRC platform provides automated audit trails with timestamps and attribution."
+            if grc_plat else
+            "No integrated GRC platform in use. Manual audit trails may have gaps — verify completeness of change logs, approval records, and policy update histories."
+        )
+        trail_rag = "GREEN" if grc_plat else "AMBER"
+
+        rem_answer = (
+            "No open audit findings — all prior-cycle findings remediated."
+            if open_audit == 0 else
+            f"{open_audit} finding(s) remain open. Obtain remediation plans with named owners, target dates, and board-level sign-off for each outstanding item."
+        )
+        rem_rag = "GREEN" if open_audit == 0 else ("AMBER" if open_audit <= 5 else "RED")
+
+        sod_answer = (
+            "Formal governance decision framework in place — SoD conflicts should be documented and risk-accepted within this framework."
+            if decision_fw == "formal" else
+            "Informal or absent governance framework — SoD conflict documentation and risk-acceptance may be incomplete. Governance formalisation required before the next audit cycle."
+        )
+        sod_rag = "GREEN" if decision_fw == "formal" else ("AMBER" if decision_fw == "informal" else "RED")
+
+        board_desc = "strong" if board == "strong" else ("adequate" if board == "adequate" else "insufficient")
+        signoff_answer = (
+            f"Policy framework current and version-controlled. Board oversight {board_desc} — sign-off evidence should be part of the board GRC reporting cycle."
+            if policy_ok else
+            f"Policy framework not confirmed as current. Board oversight {board_desc}. Obtain management sign-off evidence per policy before audit sign-off."
+        )
+        signoff_rag = "GREEN" if (policy_ok and board in ("strong", "adequate")) else ("AMBER" if policy_ok else "RED")
+
+        defic_answer = (
+            f"Control effectiveness at {ctrl_eff}% vs 85% benchmark. No significant deficiencies indicated in submission."
+            if ctrl_eff >= 85 else
+            f"Control effectiveness at {ctrl_eff}% vs 85% benchmark. Obtain detailed control testing workpapers and verify remediation timelines for underperforming controls."
+        )
+        defic_rag = "GREEN" if ctrl_eff >= 85 else ("AMBER" if ctrl_eff >= 70 else "RED")
+
+        return [
+            ("Is there a full, timestamped audit trail of all control changes?", trail_answer, trail_rag),
+            ("What is the remediation status of findings from the most recent audit cycle?", rem_answer, rem_rag),
+            ("Are all SoD conflicts documented and risk-accepted by the Board or SMF?", sod_answer, sod_rag),
+            ("Is there formal evidence of management sign-off on each policy in force?", signoff_answer, signoff_rag),
+            ("What are the most recent control testing results and where were deficiencies identified?", defic_answer, defic_rag),
+        ]
+
+
+def _add_stakeholder_section(doc, data: dict, gov_f: list, risk_f: list, comp_f: list, sec_num: int):
+    lens = str(data.get("grc_adhoc_lens", "")).lower()
+    if lens not in _GRC_LENS_META:
+        return
+    meta = _GRC_LENS_META[lens]
+    qa   = _derive_lens_qa(data, lens)
+
+    doc.add_heading(f"{sec_num}. {meta['title']}", level=1)
+    doc.add_paragraph(meta["intro"])
+
+    tbl = doc.add_table(rows=1 + len(qa), cols=3)
+    tbl.style = "Table Grid"
+    for j, h in enumerate(["Key Question", "Data-Driven Assessment", "RAG"]):
+        header_cell(tbl.rows[0].cells[j], h)
+    for i, (question, answer, rag) in enumerate(qa):
+        row = tbl.rows[i + 1]
+        row.cells[0].text = question
+        row.cells[1].text = answer
+        rag_cell(row.cells[2], rag)
+        if row.cells[0].paragraphs[0].runs:
+            row.cells[0].paragraphs[0].runs[0].font.bold = True
 
 
 def build_report(data: dict, gov_f: list, risk_f: list, comp_f: list,
@@ -290,9 +499,18 @@ def build_report(data: dict, gov_f: list, risk_f: list, comp_f: list,
 
     if counts["RED"] > 0:
         p = doc.add_paragraph(
-            f"IMMEDIATE ACTION REQUIRED: {counts['RED']} critical finding(s). See Section 7 — Remediation Plan."
+            f"IMMEDIATE ACTION REQUIRED: {counts['RED']} critical finding(s). See Remediation Plan section."
         )
         p.runs[0].font.bold = True
+
+    lens = str(data.get("grc_adhoc_lens", "")).lower()
+    if lens in _GRC_LENS_META:
+        lens_label = _GRC_LENS_META[lens]["title"].split(" — ")[0]
+        p2 = doc.add_paragraph(
+            f"STAKEHOLDER LENS: This report includes a targeted analysis for the {lens_label} function. "
+            "See the Stakeholder Lens Analysis section for question-by-question assessment."
+        )
+        p2.runs[0].font.italic = True
 
     # ── Section 2: Firm Profile ──
     doc.add_heading("2. Firm Profile", level=1)
@@ -388,8 +606,13 @@ def build_report(data: dict, gov_f: list, risk_f: list, comp_f: list,
     # ── Section 11: Regulatory Updates ──
     add_regulatory_updates_section(doc, REPORT_TYPE, 11)
 
-    # ── Section 12: Live Intelligence ──
+    # ── Stakeholder Lens Analysis (conditional) ──
     sec = 12
+    _add_stakeholder_section(doc, data, gov_f, risk_f, comp_f, sec)
+    if str(data.get("grc_adhoc_lens", "")).lower() in _GRC_LENS_META:
+        sec += 1
+
+    # ── Live Intelligence ──
     if intel:
         add_intel_section(doc, intel, sec)
         sec += 1
