@@ -21,12 +21,21 @@ _SHARED = Path(__file__).parent.parent.parent / "shared"
 sys.path.insert(0, str(_API))
 sys.path.insert(0, str(_SHARED))
 
+# Pre-load the real observability module before setting up the mock.
+# Without this, setdefault would poison sys.modules["observability"] for
+# every other test file imported after bola_rls (since bola_rls is
+# alphabetically first and observability hasn't been loaded yet).
+try:
+    import observability  # noqa: F401 — pre-loads real module into sys.modules
+except ImportError:
+    pass
+
 # Gateway has many runtime deps — mock the ones we don't need for unit tests
 _OBS_MOCK = MagicMock()
 _OBS_MOCK.get_logger.return_value = MagicMock()
 _OBS_MOCK.metrics = MagicMock()
 _OBS_MOCK.set_request_id = MagicMock(return_value="test-rid")
-sys.modules.setdefault("observability", _OBS_MOCK)
+sys.modules.setdefault("observability", _OBS_MOCK)  # no-op if real already loaded
 
 # Import only the pure utility functions we need — avoid triggering FastAPI startup
 _GATEWAY_ERR = None

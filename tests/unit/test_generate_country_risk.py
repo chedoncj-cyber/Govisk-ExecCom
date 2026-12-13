@@ -187,7 +187,7 @@ class TestCPIScore:
         assert cpi_f["status"] == "AMBER"
 
     @pytest.mark.parametrize("score,expected", [
-        (100, "GREEN"), (50, "GREEN"), (30, "GREEN"),
+        (100, "GREEN"), (50, "GREEN"), (30, "AMBER"),
         (29,  "RED"),   (0,  "RED"),
         (49,  "AMBER"), (31, "AMBER"),
     ])

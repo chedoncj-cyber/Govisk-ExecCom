@@ -28,7 +28,7 @@ SEVERITY_RAG = {"HIGH": "RED", "MEDIUM": "AMBER", "LOW": "GREEN"}
 
 def score_threats(data: dict) -> list:
     findings = []
-    business_lines = data.get("business_lines", [])
+    business_lines = data.get("business_lines") or []
     geo = data.get("geographic_footprint", "UK")
 
     for category, severity, base_commentary in THREAT_CATEGORIES:
