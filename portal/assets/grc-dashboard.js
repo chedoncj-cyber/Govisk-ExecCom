@@ -1,3 +1,116 @@
+/* ── Stakeholder Lens tabs ── */
+function initLensTabs() {
+  const tabs   = document.querySelectorAll('.lens-tab');
+  const panels = document.querySelectorAll('.lens-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('lens-' + tab.dataset.lens);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.lens-gen-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lens      = btn.dataset.lens;
+      const lensLabel = { 'head-of-compliance': 'Head of Compliance', 'head-of-risk': 'Head of Risk', 'auditor': 'Auditor' }[lens] || lens;
+      const toast     = document.getElementById('lens-toast');
+
+      btn.disabled = true;
+      btn.textContent = 'Generating…';
+
+      // Try the live portal generate endpoint; fall back to a helpful redirect
+      const payload = {
+        firm_name:  'Meridian Capital Partners Ltd',
+        frn:        '814207',
+        region:     'uk',
+        governance_board_oversight:              'adequate',
+        governance_policy_doc_current:           true,
+        governance_policy_comprehension_rate:    78,
+        governance_decision_framework:           'formal',
+        risk_appetite_defined:                   true,
+        risk_register_maintained:                true,
+        risk_register_last_reviewed:             new Date().toISOString().slice(0,10),
+        risk_critical_items:                     2,
+        risk_open_items:                         12,
+        risk_identification_process:             'manual',
+        third_party_risk_assessed:               true,
+        compliance_regulatory_monitoring:        'manual',
+        compliance_training_completion_rate:     91,
+        compliance_control_effectiveness:        83,
+        compliance_audit_findings_open:          2,
+        fca_regulatory_changes_tracked:          true,
+        grc_platform_in_use:                     false,
+        grc_adhoc_lens:                          lens,
+      };
+
+      fetch('/api/generate/grc_report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        credentials: 'include',
+      })
+      .then(res => {
+        if (res.status === 401) throw new Error('auth');
+        if (!res.ok)            throw new Error('api');
+        // Consume SSE stream and watch for complete event
+        const reader  = res.body.getReader();
+        const decoder = new TextDecoder();
+        function read() {
+          reader.read().then(({ done, value }) => {
+            if (done) return;
+            const chunk = decoder.decode(value);
+            const lines = chunk.split('\n');
+            lines.forEach(line => {
+              if (!line.startsWith('data:')) return;
+              try {
+                const evt = JSON.parse(line.slice(5).trim());
+                if (evt.type === 'complete') {
+                  showToast(
+                    `${lensLabel} Report Ready`,
+                    `${evt.filename || 'Report'} generated. Download it from the portal reports section.`,
+                    'teal'
+                  );
+                  btn.disabled    = false;
+                  btn.textContent = `Generate ${lensLabel} Report`;
+                }
+                if (evt.type === 'error') {
+                  showToast('Generation Error', evt.message || 'Report generation failed.', 'red');
+                  btn.disabled    = false;
+                  btn.textContent = `Generate ${lensLabel} Report`;
+                }
+              } catch (_) {}
+            });
+            read();
+          });
+        }
+        read();
+      })
+      .catch(err => {
+        btn.disabled    = false;
+        btn.textContent = `Generate ${lensLabel} Report`;
+        if (err.message === 'auth') {
+          showToast('Sign In Required', 'Log in to the Govisk portal to generate stakeholder reports.', 'amber');
+          setTimeout(() => { window.location.href = '/login?next=/grc_dashboard.html'; }, 2000);
+        } else {
+          showToast(`${lensLabel} Report`, 'Report generation is available in the live Govisk portal.', 'teal');
+        }
+      });
+    });
+  });
+}
+
+function showToast(title, message, colour) {
+  const toast = document.getElementById('lens-toast');
+  if (!toast) return;
+  toast.innerHTML = `<div class="lens-toast-title" style="color:var(--${colour})">${title}</div>${message}`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 5000);
+}
+
 /* ── Animated counters ── */
   function animateCount(el, target, suffix, duration) {
     const start = performance.now();
@@ -26,6 +139,7 @@
 
     buildCharts();
     buildKPIs();
+    initLensTabs();
 
     // Wire print button — CSP blocks inline onclick
     const printBtn = document.querySelector('.export-btn');

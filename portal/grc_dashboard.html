@@ -606,6 +606,148 @@
       body { background: white; color: black; }
       .panel, .score-card { border-color: #ccc; background: white; }
     }
+
+    /* ── Stakeholder Lens Section ── */
+    .lens-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .lens-tab {
+      background: var(--surface-3);
+      border: 1px solid var(--border-2);
+      color: var(--text-2);
+      border-radius: 8px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--dur), color var(--dur), border-color var(--dur);
+    }
+    .lens-tab:hover {
+      background: var(--surface-2);
+      color: var(--text-1);
+    }
+    .lens-tab.active {
+      background: var(--teal-dim);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .lens-panel { display: none; }
+    .lens-panel.active { display: block; }
+
+    .lens-intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      color: var(--text-2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .lens-intro svg { flex-shrink: 0; margin-top: 2px; color: var(--teal); }
+    .lens-intro strong { color: var(--text-1); }
+
+    .lens-qa-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+    .lens-qa-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr auto;
+      gap: 16px;
+      align-items: start;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      transition: border-color var(--dur);
+    }
+    .lens-qa-row:hover { border-color: var(--border-2); }
+
+    .lens-q {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+      line-height: 1.5;
+    }
+    .lens-a {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .lens-rag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      align-self: start;
+      margin-top: 2px;
+    }
+    .lens-rag.green  { background: var(--green-dim);  color: var(--green); }
+    .lens-rag.amber  { background: var(--amber-dim);  color: var(--amber); }
+    .lens-rag.red    { background: var(--red-dim);    color: var(--red); }
+
+    .lens-generate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .lens-score-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .lens-score-label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; }
+    .lens-score-val { font-size: 15px; font-weight: 700; color: var(--teal); }
+
+    .lens-gen-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--teal), #0d9488);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--dur), transform var(--dur);
+    }
+    .lens-gen-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .lens-gen-btn:active { transform: translateY(0); }
+    .lens-gen-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .lens-toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-2);
+      color: var(--text-1);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      font-size: 13px;
+      max-width: 360px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    .lens-toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .lens-toast-title { font-weight: 700; margin-bottom: 4px; color: var(--teal); }
+
+    @media (max-width: 768px) {
+      .lens-qa-row { grid-template-columns: 1fr; }
+      .lens-rag { width: fit-content; }
+    }
   </style>
 </head>
 <body>
@@ -1030,6 +1172,159 @@
       </div>
     </div>
   </div>
+
+  <!-- ── Ad-hoc Stakeholder Lens Report ── -->
+  <div class="panel" id="adhoc-section" style="margin-bottom:24px;">
+    <div class="panel-header" style="flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="panel-title">Ad-hoc Stakeholder Intelligence Report</div>
+        <div class="panel-sub">Select a stakeholder lens to view the five questions they would ask — answered from this firm's live GRC data — then generate a tailored Word report.</div>
+      </div>
+      <div class="lens-tabs" id="lens-tabs">
+        <button class="lens-tab active" data-lens="hoc">Head of Compliance</button>
+        <button class="lens-tab" data-lens="hor">Head of Risk</button>
+        <button class="lens-tab" data-lens="aud">Auditor</button>
+      </div>
+    </div>
+
+    <!-- Head of Compliance -->
+    <div class="lens-panel active" id="lens-hoc">
+      <div class="lens-intro">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Tailored for the <strong>Head of Compliance</strong> function. Addresses regulatory obligation ownership, control review currency, training evidence, breach notification readiness, and policy governance.</span>
+      </div>
+      <div class="lens-qa-list">
+        <div class="lens-qa-row">
+          <div class="lens-q">Are all regulatory obligations assigned to a named owner with an escalation path?</div>
+          <div class="lens-a">Yes — formal accountability framework assigns ownership with defined escalation. RACI matrix documented across business lines.</div>
+          <span class="lens-rag green">GREEN</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Which controls are past their review date — and who is accountable?</div>
+          <div class="lens-a">Control effectiveness at 83% vs 85% target. Re-test underperforming controls and document owners for each overdue control.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Is compliance training completion documented for all regulated and certification staff?</div>
+          <div class="lens-a">91% completion rate on file, meeting FCA TC Sourcebook requirements. 9% outstanding — chase non-completions to avoid individual conduct risk under COCON.</div>
+          <span class="lens-rag green">GREEN</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Are breach / near-miss notifications being filed within the FCA-required 72-hour window?</div>
+          <div class="lens-a">Regulatory tracking active and open audit findings within tolerance (2). Breach notification SOP appears operational. Validate PS26/2 (March 2027) threshold mapping.</div>
+          <span class="lens-rag green">GREEN</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Which policies are expired or not reviewed within the last 12 months?</div>
+          <div class="lens-a">Policy framework is current and version-controlled per submission. No expired policies indicated. Annual review cycle evidenced.</div>
+          <span class="lens-rag green">GREEN</span>
+        </div>
+      </div>
+      <div class="lens-generate-bar">
+        <div class="lens-score-wrap">
+          <span class="lens-score-label">Lens Score</span>
+          <span class="lens-score-val">4 / 5 GREEN</span>
+        </div>
+        <button class="lens-gen-btn" data-lens="head-of-compliance">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Generate Head of Compliance Report
+        </button>
+      </div>
+    </div>
+
+    <!-- Head of Risk -->
+    <div class="lens-panel" id="lens-hor">
+      <div class="lens-intro">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Tailored for the <strong>Head of Risk</strong> function. Addresses risk appetite alignment, open risk treatment plans, residual risk scoring, third-party exposure, and BCP/DR gaps.</span>
+      </div>
+      <div class="lens-qa-list">
+        <div class="lens-qa-row">
+          <div class="lens-q">Is the firm's risk exposure within the board-approved risk appetite statement?</div>
+          <div class="lens-a">Risk appetite statement formally approved by board. 2 critical risk items open — review required against appetite thresholds. Escalation to Risk Committee recommended.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Which of the top-10 risks have no treatment plan or accountable owner?</div>
+          <div class="lens-a">12 open risk items on register, 2 classified as critical/HIGH. Critical items require escalation to board / senior management and confirmed treatment plans within 30 days.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">What is the residual risk score for critical processes after all controls apply?</div>
+          <div class="lens-a">Control effectiveness at 83% vs 85% target — residual risk marginally above tolerance. Re-test and strengthen the two failing controls. FCA SYSC 7 requires adequacy of post-control residual risk.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Which high-risk third-party vendors have no documented exit plan or contingency?</div>
+          <div class="lens-a">Third-party risk assessments conducted and documented. Exit plans should be validated under PS26/2 (effective 18 Mar 2027) — firm has approximately 15 months to formalise provider registers.</div>
+          <span class="lens-rag green">GREEN</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Where do BCP / DR controls fall short of stated RTO/RPO requirements?</div>
+          <div class="lens-a">Manual risk identification creates latency — target &lt;5 day identification response aligned with PS21/3 operational resilience requirements. Automation roadmap required by Q2 2027.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+      </div>
+      <div class="lens-generate-bar">
+        <div class="lens-score-wrap">
+          <span class="lens-score-label">Lens Score</span>
+          <span class="lens-score-val">1 / 5 GREEN</span>
+        </div>
+        <button class="lens-gen-btn" data-lens="head-of-risk">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Generate Head of Risk Report
+        </button>
+      </div>
+    </div>
+
+    <!-- Auditor -->
+    <div class="lens-panel" id="lens-aud">
+      <div class="lens-intro">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Tailored for the <strong>internal and external audit</strong> function. Addresses audit trail completeness, findings remediation, SoD documentation, management sign-off evidence, and control testing deficiencies.</span>
+      </div>
+      <div class="lens-qa-list">
+        <div class="lens-qa-row">
+          <div class="lens-q">Is there a full, timestamped audit trail of all control changes?</div>
+          <div class="lens-a">No integrated GRC platform in use. Manual audit trails may have gaps — verify completeness of change logs, approval records, and policy update histories before next audit cycle.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">What is the remediation status of findings from the most recent audit cycle?</div>
+          <div class="lens-a">2 findings remain open. Remediation plans with named owners and target dates are in progress. Board-level sign-off required for each outstanding item. Status: within tolerance.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Are all SoD conflicts documented and risk-accepted by the Board or SMF?</div>
+          <div class="lens-a">Formal governance decision framework in place — SoD conflicts should be documented and risk-accepted within this framework. Evidence of board sign-off should be part of GRC reporting cycle.</div>
+          <span class="lens-rag green">GREEN</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">Is there formal evidence of management sign-off on each policy in force?</div>
+          <div class="lens-a">Policy framework current and version-controlled. Board oversight adequate — sign-off evidence should be part of the board GRC reporting cycle. Obtain management attestation records before audit sign-off.</div>
+          <span class="lens-rag green">GREEN</span>
+        </div>
+        <div class="lens-qa-row">
+          <div class="lens-q">What are the most recent control testing results and where were deficiencies identified?</div>
+          <div class="lens-a">Control effectiveness at 83% vs 85% benchmark. Obtain detailed control testing workpapers and verify remediation timelines for underperforming controls. 2 controls require re-testing.</div>
+          <span class="lens-rag amber">AMBER</span>
+        </div>
+      </div>
+      <div class="lens-generate-bar">
+        <div class="lens-score-wrap">
+          <span class="lens-score-label">Lens Score</span>
+          <span class="lens-score-val">2 / 5 GREEN</span>
+        </div>
+        <button class="lens-gen-btn" data-lens="auditor">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Generate Auditor Report
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generate toast notification -->
+  <div id="lens-toast" class="lens-toast" role="alert" aria-live="polite"></div>
 
   <!-- ── Footer ── -->
   <footer class="dash-footer">

@@ -134,6 +134,8 @@ _SEC_HEADERS = {
     "X-XSS-Protection":       "1; mode=block",
     "Referrer-Policy":        "strict-origin-when-cross-origin",
     "Permissions-Policy":     "geolocation=(), microphone=(), camera=()",
+    # OWASP A03 / MEDIUM: 'unsafe-inline' in style-src allows CSS injection.
+    # Tracked debt: migrate portal inline styles to style.css, then remove 'unsafe-inline'.
     "Content-Security-Policy": (
         "default-src 'self'; "
         "script-src 'self' https://cdn.jsdelivr.net; "
@@ -146,6 +148,12 @@ _SEC_HEADERS = {
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     # Prevent shared/CDN caches from serving one user's authenticated page to another
     "Cache-Control": "private, no-store",
+    # Isolate browsing context — prevents cross-origin window.opener attacks
+    "Cross-Origin-Opener-Policy":   "same-origin",
+    # Prevent embedding in cross-origin iframes beyond frame-ancestors in CSP
+    "Cross-Origin-Embedder-Policy": "require-corp",
+    # Block Flash / Acrobat cross-domain policy files
+    "X-Permitted-Cross-Domain-Policies": "none",
 }
 
 # ── Session-based authentication ──────────────────────────────────────────────
@@ -187,14 +195,23 @@ def _load_user_registry() -> dict:
     return {}
 
 
+def _hash_session_token(tok: str) -> str:
+    """SHA-256 of the token — stored on disk so raw bearer tokens never touch the filesystem."""
+    import hashlib
+    return hashlib.sha256(tok.encode()).hexdigest()
+
+
 def _sessions_save():
     """Persist active sessions to disk so they survive restarts (CC-6).
+    Tokens are hashed before writing — raw bearer values never touch the filesystem.
     Also writes to Redis when REDIS_URL is configured (improvement 4)."""
     try:
         p = LOG_DIR / "sessions.json"
         p.parent.mkdir(parents=True, exist_ok=True)
+        # Store {hashed_token: session_data} — raw tokens stay in memory only
+        hashed = {_hash_session_token(tok): data for tok, data in _SESSIONS.items()}
         with open(p, "w", encoding="utf-8") as f:
-            json.dump(_SESSIONS, f)
+            json.dump(hashed, f)
     except OSError:
         pass
     # Async Redis write — fire-and-forget via background task if loop is running
@@ -396,13 +413,23 @@ def _get_session_user(request: Request, govisk_session: str = Cookie(default=Non
     return user
 
 
+_SAFE_NEXT_RE = re.compile(r"^/[A-Za-z0-9/_\-]*$")
+
+def _safe_next(path: str) -> str:
+    """Return path only if it's a safe internal relative path; otherwise fall back to /portal."""
+    if path and _SAFE_NEXT_RE.match(path) and not path.startswith("//"):
+        return path
+    return "/portal"
+
+
 def _portal_auth(request: Request) -> str:
     """For HTML routes — redirects to /login instead of JSON 401."""
     user = _resolve_session(request.cookies.get(_SESSION_COOKIE), _get_client_ip(request))
     if not user:
+        safe_path = _safe_next(request.url.path)
         raise HTTPException(
             status_code=307,
-            headers={"Location": f"/login?next={request.url.path}"},
+            headers={"Location": f"/login?next={safe_path}"},
             detail="Login required",
         )
     return user
@@ -505,10 +532,28 @@ def _sanitise_client_name(raw: str) -> str:
     return cleaned[:80] or "Client"
 
 
-_PROMPT_INJECT_RE = re.compile(r"[\r\n\t`<>{}\\]")
+_PROMPT_INJECT_RE = re.compile(r"[\r\n\t`<>{}\\|%]")
+# Unicode categories that enable prompt-injection tricks: format chars, surrogates, private-use, unassigned
+_UNICODE_INJECT_CATS = frozenset({"Cf", "Cs", "Co", "Cn"})
 
 def _sanitise_prompt_input(text: str, max_len: int = 80) -> str:
-    """Remove newlines and prompt-injection characters before interpolating into AI prompts."""
+    """Remove newlines, prompt-injection characters, and dangerous Unicode before AI interpolation.
+
+    Strips:
+      - Control / injection ASCII: \\r \\n \\t ` < > { } \\ | %
+      - URL-encoded newlines: %0a %0d %09
+      - Unicode format/surrogate/private-use chars (RTL override U+202E, zero-width, etc.)
+      - Non-printable code-points (category Cf/Cs/Co/Cn)
+    """
+    import unicodedata
+    # Decode URL-encoded injection sequences before filtering
+    text = text.replace("%0a", " ").replace("%0d", " ").replace("%09", " ")
+    text = text.replace("%0A", " ").replace("%0D", " ")
+    # Strip dangerous Unicode categories
+    text = "".join(
+        c for c in unicodedata.normalize("NFKC", text)
+        if unicodedata.category(c) not in _UNICODE_INJECT_CATS
+    )
     cleaned = _PROMPT_INJECT_RE.sub(" ", text).strip()
     return cleaned[:max_len] or "Client"
 
@@ -1436,7 +1481,6 @@ async def health_check():
         "timestamp":                datetime.now().isoformat(),
         "briefing_age_h":           briefing_age_h,
         "briefing_fresh":           briefing_ok,
-        "storage_path":             str(TMP_DIR),
         "storage_writable":         storage_ok,
         "scheduler_last_success_h": scheduler_last_h,
         "scheduler_alive":          scheduler_ok,
@@ -1667,7 +1711,8 @@ async def fca_updates(user: str = Depends(_get_session_user)):
             "consumer_duty_obligations": CONSUMER_DUTY_CASS,
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        _log.error(f"fca_updates_error: {e!r}", exc_info=True)
+        raise HTTPException(status_code=500, detail="FCA updates unavailable. Please try again.")
 
 
 @app.get("/region/{slug}", response_class=HTMLResponse)
@@ -1700,7 +1745,8 @@ async def regional_updates(region: str, user: str = Depends(_get_session_user)):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        _log.error(f"regional_updates_error region={region!r}: {e!r}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Regional updates unavailable. Please try again.")
 
 
 @app.get("/api/rule/{rule_ref:path}")
@@ -1714,7 +1760,8 @@ async def get_rule(rule_ref: str, user: str = Depends(_get_session_user)):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        _log.error(f"get_rule_error ref={rule_ref!r}: {e!r}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Rule lookup unavailable. Please try again.")
 
 
 @app.get("/api/enforcement")
@@ -1821,7 +1868,8 @@ async def cyber_updates(slug: str, user: str = Depends(_get_session_user)):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        _log.error(f"cyber_updates_error slug={slug!r}: {e!r}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Cyber updates unavailable. Please try again.")
 
 
 # ── Live cyber news via Perplexity ────────────────────────────────────────────
@@ -2806,7 +2854,8 @@ async def get_enforcement_for_report(report_type: str, user: str = Depends(_get_
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        _log.error(f"enforcement_for_report_error type={report_type!r}: {e!r}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Enforcement data unavailable. Please try again.")
 
 
 @app.post("/api/refresh-all")
@@ -2939,9 +2988,18 @@ async def rag_query(
     Body: {question, jurisdiction?, region?, report_type?, top_k?}
     """
     body = await request.json()
-    question = body.get("question", "")
-    if not question:
+    raw_question = body.get("question", "")
+    if not raw_question:
         raise HTTPException(status_code=400, detail="question is required")
+    # AS-6: sanitise before passing to AI — prevents prompt injection via question field
+    question = _sanitise_prompt_input(str(raw_question), max_len=500)
+    if not question or question == "Client":
+        raise HTTPException(status_code=400, detail="question is required")
+    # Clamp top_k to prevent memory exhaustion DoS
+    try:
+        top_k = max(1, min(int(body.get("top_k", 8)), 20))
+    except (TypeError, ValueError):
+        top_k = 8
     try:
         sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
         from govisk_rag import govisk_rag_query
@@ -2950,7 +3008,7 @@ async def rag_query(
             jurisdiction=body.get("jurisdiction"),
             region=body.get("region"),
             report_type=body.get("report_type"),
-            top_k=int(body.get("top_k", 8)),
+            top_k=top_k,
         )
         return {
             "fallback": rag.fallback,
@@ -2961,7 +3019,8 @@ async def rag_query(
             "context": rag.context[:2000] if rag.context else "",
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        _log.error(f"rag_query_error: {e!r}", exc_info=True)
+        raise HTTPException(status_code=500, detail="RAG query unavailable. Please try again.")
 
 
 # ── Client Profile Storage (QW-5) ─────────────────────────────────────────────
