@@ -20,6 +20,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(59,130,246,0.12)',
     countries: 'USA · Canada',
     apiUrl: '/api/cyber-updates/north-america',
+    regulators: 'CISA · FBI Cyber · NSA/CNMF · CCCS · CSE · SEC · FRB · OCC · CFTC · CFPB · FINRA · OFAC · FinCEN · OSFI · FINTRAC',
   },
   'latin-america': {
     flag: '🌎',
@@ -28,6 +29,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(245,158,11,0.12)',
     countries: 'Brazil · Mexico · Colombia · Chile · Peru',
     apiUrl: '/api/cyber-updates/latin-america',
+    regulators: 'CERT.br · ANPD · UNAM-CERT · BCB · CVM · CNBV · CMF Chile · SFC Colombia · BCRA · GAFILAT',
   },
   'europe': {
     flag: '🇪🇺',
@@ -36,6 +38,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(139,92,246,0.12)',
     countries: 'EU · Germany · France · Netherlands · Spain',
     apiUrl: '/api/cyber-updates/europe',
+    regulators: 'ENISA · CERT-EU · BSI · ANSSI · NCSC-NL · CCN-CERT · ECB/SSM · EBA · ESMA · BaFin · AMF · CONSOB · CNMV · Europol EC3',
     flagSvg: `<svg class="rg-flag-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="clip-path:circle(50%)"><rect width="60" height="60" fill="#003399"/><g fill="#FFCC00" text-anchor="middle" dominant-baseline="central" font-size="6" font-family="serif"><text x="30" y="15">★</text><text x="37.5" y="17">★</text><text x="43" y="22.5">★</text><text x="45" y="30">★</text><text x="43" y="37.5">★</text><text x="37.5" y="43">★</text><text x="30" y="45">★</text><text x="22.5" y="43">★</text><text x="17" y="37.5">★</text><text x="15" y="30">★</text><text x="17" y="22.5">★</text><text x="22.5" y="17">★</text></g><circle cx="22" cy="17" r="13" fill="rgba(255,255,255,0.08)"/></svg>`,
   },
   'asia-pacific': {
@@ -45,6 +48,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(20,184,166,0.12)',
     countries: 'Singapore · Japan · India · Australia · China',
     apiUrl: '/api/cyber-updates/asia-pacific',
+    regulators: 'CSA · JPCERT/CC · ASD/ACSC · CNCERT · JFSA · HKMA · SFC HK · FSC Korea · FSS Korea · CSRC · ASIC · APRA',
   },
   'africa': {
     flag: '🌍',
@@ -53,6 +57,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(239,68,68,0.12)',
     countries: 'South Africa · Nigeria · Kenya',
     apiUrl: '/api/cyber-updates/africa',
+    regulators: 'ngCERT · CSIRT-SA · KE-CIRT/CC · AFRIPOL · SARB · CBN · FSCA · CBK · BoG · GIABA · ESAAMLG',
   },
   'middle-east': {
     flag: '🌙',
@@ -61,7 +66,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(194,134,10,0.12)',
     countries: 'UAE · Saudi Arabia · Bahrain · Qatar · Israel · Kuwait',
     apiUrl: '/api/cyber-updates/middle-east',
-    regulators: 'UAECTRA · NESA · aeCERT · CITC · QCERT · NCSC-IL',
+    regulators: 'CBUAE · DFSA · ADGM/FSRA · SAMA · CMA Saudi · CBB · QFC · UAECTRA · NESA · aeCERT · NCA Saudi · MENAFATF',
   },
   'south-asia': {
     flag: '🌏',
@@ -70,7 +75,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(249,115,22,0.12)',
     countries: 'India · Pakistan · Bangladesh · Sri Lanka · Nepal',
     apiUrl: '/api/cyber-updates/south-asia',
-    regulators: 'CERT-In · C3i Hub · PakCERT · Bangladesh CIRT · NASSCOM',
+    regulators: 'RBI · SEBI · Bangladesh Bank · BSEC · SECP · CERT-In · C3i Hub · PakCERT · BGD e-GOV CIRT',
   },
   'southeast-asia': {
     flag: '🌏',
@@ -79,7 +84,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(16,185,129,0.12)',
     countries: 'Singapore · Malaysia · Indonesia · Thailand · Philippines · Vietnam',
     apiUrl: '/api/cyber-updates/southeast-asia',
-    regulators: 'CSA · MyCERT · ID-SIRTII/CC · ThaiCERT · DICT-CIRT',
+    regulators: 'MAS · Bank Indonesia · OJK · BNM · SC Malaysia · BSP · CSA · MyCERT · ID-SIRTII/CC · ThaiCERT',
   },
   'eastern-europe': {
     flag: '🌍',
@@ -88,7 +93,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(99,102,241,0.12)',
     countries: 'Russia · Ukraine · Kazakhstan · Georgia · Belarus',
     apiUrl: '/api/cyber-updates/eastern-europe',
-    regulators: 'BI.ZONE · CERT-UA · KZ-CERT · GRENA · Europol EC3',
+    regulators: 'KNF Poland · CNB Czech · NBR Romania · NBU Ukraine · Bank of Russia · CERT-UA · KZ-CERT · Europol EC3',
   },
   'nordic-baltic': {
     flag: '🇸🇪',
@@ -97,7 +102,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(14,165,233,0.12)',
     countries: 'Sweden · Norway · Denmark · Finland · Iceland · Estonia · Latvia · Lithuania',
     apiUrl: '/api/cyber-updates/nordic-baltic',
-    regulators: 'NCSC-NO · NCSC-SE · NCSC-FI · CERT-EE · CERT-LV · CERT-LT',
+    regulators: 'Finanstilsynet (NO) · Finanstilsynet (DK) · Finansinspektionen (SE) · Fin-FSA · CB Iceland · Finantsinspektsioon (EE) · NCSC-NO · NCSC-SE · NCSC-FI · CERT-EE',
   },
   'caribbean': {
     flag: '🌊',
@@ -106,7 +111,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(6,182,212,0.12)',
     countries: 'Cayman Islands · BVI · Bermuda · Bahamas · Trinidad & Tobago · Jamaica',
     apiUrl: '/api/cyber-updates/caribbean',
-    regulators: 'EC-CERT · CIRT-TT · JPCSA · OAS/CICTE · CARICOM IMPACS',
+    regulators: 'ECCB · CIMA · BMA · SCB Bahamas · FSC Jamaica · EC-CERT · CIRT-TT · OAS/CICTE · CFATF',
   },
   'oceania': {
     flag: '🦘',
@@ -115,7 +120,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(132,204,22,0.12)',
     countries: 'Australia · New Zealand · Fiji · Papua New Guinea · Pacific Islands',
     apiUrl: '/api/cyber-updates/oceania',
-    regulators: 'ASD/ACSC · CERT NZ · GCSB · AFP Cyber · PIFSC',
+    regulators: 'ASIC · APRA · AUSTRAC · RBNZ · FMA NZ · ASD/ACSC · CERT NZ · GCSB · AFP Cyber',
   },
   'central-america': {
     flag: '🌿',
@@ -124,7 +129,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(22,163,74,0.12)',
     countries: 'Costa Rica · Guatemala · Honduras · El Salvador · Nicaragua · Panama · Belize',
     apiUrl: '/api/cyber-updates/central-america',
-    regulators: 'MICITT CSIRT · SUGEF CIRT · CIRT-Panama · OAS/CICTE',
+    regulators: 'CNBV Mexico · SSF El Salvador · SBP Panama · SUGEF Costa Rica · MICITT CSIRT · CIRT-Panama · OAS/CICTE',
   },
   'north-africa': {
     flag: '🌍',
@@ -133,7 +138,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(217,119,6,0.12)',
     countries: 'Egypt · Morocco · Tunisia · Algeria · Libya',
     apiUrl: '/api/cyber-updates/north-africa',
-    regulators: 'CERT-EG (NTRA) · maCERT (DGSSI) · ANSI Tunisia · DZ-CERT',
+    regulators: 'CBE · FRA Egypt · BAM Morocco · AMMC · BCT Tunisia · CERT-EG · maCERT (DGSSI) · ANSI',
   },
   'west-africa': {
     flag: '🌍',
@@ -142,7 +147,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(5,150,105,0.12)',
     countries: "Nigeria · Ghana · Senegal · Côte d'Ivoire · Sierra Leone · Liberia · Mali",
     apiUrl: '/api/cyber-updates/west-africa',
-    regulators: 'NGCERT · NCF (CBN) · CERT-GH · CI-CERT · GIABA',
+    regulators: 'CBN · SEC Nigeria · Bank of Ghana · SEC Ghana · CB-UMOA · NGCERT · CERT-GH · GIABA',
   },
   'east-africa': {
     flag: '🌍',
@@ -151,7 +156,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(124,58,237,0.12)',
     countries: 'Kenya · Tanzania · Uganda · Rwanda · Ethiopia · Somalia · South Sudan',
     apiUrl: '/api/cyber-updates/east-africa',
-    regulators: 'KE-CIRT/CC · NITA-U Uganda · BNR-CIRT Rwanda · ETHCERT · TZNCERT',
+    regulators: 'CBK · CMA Kenya · BoT · NBE Ethiopia · BNR Rwanda · KE-CIRT/CC · ETHCERT · TZNCERT',
   },
   'southern-africa': {
     flag: '🌍',
@@ -160,7 +165,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(220,38,38,0.12)',
     countries: 'South Africa · Namibia · Botswana · Zimbabwe · Zambia · Mozambique · Malawi',
     apiUrl: '/api/cyber-updates/southern-africa',
-    regulators: 'CSIRT-SA · SARB Prudential · RBZ-CERT · BOZ Cyber · NAMCERT',
+    regulators: 'SARB · FSCA · Bank of Botswana · RBZ · CSIRT-SA · SARB Prudential · NAMCERT',
   },
   'central-africa': {
     flag: '🌿',
@@ -169,7 +174,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(120,53,15,0.12)',
     countries: 'DRC · Cameroon · Chad · CAR · Gabon · Republic of Congo · Equatorial Guinea',
     apiUrl: '/api/cyber-updates/central-africa',
-    regulators: 'COBAC Cyber · ANTIC Cameroon · BCC Fintech Unit',
+    regulators: 'COBAC · COSUMAF · BEAC · BCC DRC · COBAC Cyber · ANTIC Cameroon',
   },
   'central-asia': {
     flag: '🏔',
@@ -178,7 +183,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(3,105,161,0.12)',
     countries: 'Kazakhstan · Uzbekistan · Kyrgyzstan · Tajikistan · Turkmenistan',
     apiUrl: '/api/cyber-updates/central-asia',
-    regulators: 'KZ-CERT · AFSA CyberLab · UzCERT · SCO RATS',
+    regulators: 'NBK Kazakhstan · ARDFM · CBU Uzbekistan · NBKR · KZ-CERT · AFSA CyberLab · UzCERT',
   },
   'caucasus': {
     flag: '🏔',
@@ -187,7 +192,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(147,51,234,0.12)',
     countries: 'Georgia · Armenia · Azerbaijan',
     apiUrl: '/api/cyber-updates/caucasus',
-    regulators: 'CERT-GE · CERT-AM · AzCERT · CBAR CyberUnit',
+    regulators: 'NBG Georgia · CBA Armenia · CBAR Azerbaijan · CERT-GE · CERT-AM · AzCERT',
   },
   'indian-ocean': {
     flag: '🏝',
@@ -196,7 +201,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(8,145,178,0.12)',
     countries: 'Mauritius · Seychelles · Maldives · Comoros · Madagascar',
     apiUrl: '/api/cyber-updates/indian-ocean',
-    regulators: 'CERT-MU · FSC CyberUnit · FSA-SC Cyber · MNDF Cyber',
+    regulators: 'BOM Mauritius · FSC Mauritius · CBS Seychelles · FSA Seychelles · CERT-MU · FSC CyberUnit',
   },
   'pacific-islands': {
     flag: '🌊',
@@ -205,7 +210,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(14,116,144,0.12)',
     countries: 'Fiji · Papua New Guinea · Vanuatu · Solomon Islands · Samoa · Tonga',
     apiUrl: '/api/cyber-updates/pacific-islands',
-    regulators: 'PIRT · RBF CyberUnit · BPNG Cyber · PIFSC · RBV Cyber',
+    regulators: 'RBF Fiji · BPNG · VFSC Vanuatu · CBSI Solomon Islands · PIRT · RBF CyberUnit · BPNG Cyber',
   },
 };
 

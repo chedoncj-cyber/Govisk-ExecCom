@@ -46,6 +46,16 @@ CYBER_BODIES = {
         {"name": "SEC",       "full": "Securities and Exchange Commission",                 "url": "https://www.sec.gov/cybersecurity"},
         {"name": "CCCS",      "full": "Canadian Centre for Cyber Security",                 "url": "https://www.cyber.gc.ca/"},
         {"name": "CSE",       "full": "Communications Security Establishment",              "url": "https://www.cse-cst.gc.ca/"},
+        # ── Finance & Market ─────────────────────────────────────────────────────────
+        {"name": "SEC",    "full": "Securities and Exchange Commission — securities markets regulation",             "url": "https://www.sec.gov/"},
+        {"name": "CFTC",   "full": "Commodity Futures Trading Commission — derivatives markets regulation",          "url": "https://www.cftc.gov/"},
+        {"name": "FRB",    "full": "Federal Reserve Board — banking supervision, monetary policy",                   "url": "https://www.federalreserve.gov/"},
+        {"name": "OCC",    "full": "Office of the Comptroller of the Currency — national bank charters",             "url": "https://www.occ.gov/"},
+        {"name": "CFPB",   "full": "Consumer Financial Protection Bureau — consumer financial protection",           "url": "https://www.consumerfinance.gov/"},
+        {"name": "FINRA",  "full": "Financial Industry Regulatory Authority — broker-dealer SRO",                   "url": "https://www.finra.org/"},
+        {"name": "OSFI",   "full": "Office of the Superintendent of Financial Institutions (Canada) — prudential",  "url": "https://www.osfi-bsif.gc.ca/"},
+        {"name": "OSC",    "full": "Ontario Securities Commission — Ontario capital markets regulator",              "url": "https://www.osc.ca/"},
+        {"name": "FINTRAC","full": "Financial Transactions and Reports Analysis Centre of Canada — AML/CFT FIU",    "url": "https://www.fintrac-canafe.gc.ca/"},
     ],
     "latin-america": [
         {"name": "CERT.br",   "full": "Brazil National CERT (NIC.br)",                      "url": "https://www.cert.br/"},
@@ -53,6 +63,14 @@ CYBER_BODIES = {
         {"name": "UNAM-CERT", "full": "Mexico National CERT",                               "url": "https://www.cert.unam.mx/"},
         {"name": "CGCYBER",   "full": "Mexico Cyber Defence Command",                       "url": "https://www.gob.mx/sedena"},
         {"name": "GAFILAT",   "full": "Grupo de Acción Financiera de Latinoamérica",         "url": "https://www.gafilat.org/"},
+        # ── Finance & Market ─────────────────────────────────────────────────────────
+        {"name": "BCB",    "full": "Central Bank of Brazil (Banco Central do Brasil) — banking supervision",        "url": "https://www.bcb.gov.br/en"},
+        {"name": "CVM",    "full": "Securities and Exchange Commission of Brazil — capital markets",                "url": "https://www.gov.br/cvm/en"},
+        {"name": "CMF",    "full": "Financial Market Commission (Chile) — banking, insurance, securities",          "url": "https://www.cmfchile.cl/"},
+        {"name": "SFC",    "full": "Financial Superintendency of Colombia — banking & securities",                  "url": "https://www.superfinanciera.gov.co/"},
+        {"name": "SMV",    "full": "Superintendency of the Securities Market (Peru)",                               "url": "https://www.smv.gob.pe/"},
+        {"name": "BCRA",   "full": "Central Bank of Argentina — banking regulation",                               "url": "https://www.bcra.gob.ar/"},
+        {"name": "CNV",    "full": "National Securities Commission (Argentina) — capital markets",                  "url": "https://www.argentina.gob.ar/cnv"},
     ],
     "asia-pacific": [
         {"name": "CSA",        "full": "Cyber Security Agency of Singapore",                "url": "https://www.csa.gov.sg/"},
@@ -62,6 +80,17 @@ CYBER_BODIES = {
         {"name": "CERT-In",    "full": "India Computer Emergency Response Team",            "url": "https://www.cert-in.org.in/"},
         {"name": "ASD/ACSC",   "full": "Australian Signals Directorate / ACSC",             "url": "https://www.cyber.gov.au/"},
         {"name": "CNCERT",     "full": "China National Computer Network Emergency Response","url": "https://www.cert.org.cn/"},
+        # ── Finance & Market ─────────────────────────────────────────────────────────
+        {"name": "JFSA",   "full": "Financial Services Agency (Japan) — banking, securities, insurance supervision","url": "https://www.fsa.go.jp/en/"},
+        {"name": "HKMA",   "full": "Hong Kong Monetary Authority — banking supervision, monetary policy",           "url": "https://www.hkma.gov.hk/eng/"},
+        {"name": "SFC-HK", "full": "Securities and Futures Commission (Hong Kong) — securities markets",            "url": "https://www.sfc.hk/en/"},
+        {"name": "FSC",    "full": "Financial Services Commission (South Korea) — financial sector policy",         "url": "https://www.fsc.go.kr/eng/"},
+        {"name": "FSS",    "full": "Financial Supervisory Service (South Korea) — on-site supervision",             "url": "https://www.fss.or.kr/eng/"},
+        {"name": "CSRC",   "full": "China Securities Regulatory Commission — capital markets regulation",           "url": "http://www.csrc.gov.cn/csrc_en/"},
+        {"name": "APRA",   "full": "Australian Prudential Regulation Authority — banks, insurers, super funds",     "url": "https://www.apra.gov.au/"},
+        {"name": "ASIC",   "full": "Australian Securities and Investments Commission — market conduct",             "url": "https://asic.gov.au/"},
+        {"name": "RBNZ",   "full": "Reserve Bank of New Zealand — monetary policy, financial stability",            "url": "https://www.rbnz.govt.nz/"},
+        {"name": "FMA-NZ", "full": "Financial Markets Authority (New Zealand) — securities markets conduct",       "url": "https://www.fma.govt.nz/"},
     ],
     "africa": [
         {"name": "ngCERT",     "full": "Nigeria Computer Emergency Response Team",          "url": "https://www.ngcert.gov.ng/"},
@@ -69,6 +98,12 @@ CYBER_BODIES = {
         {"name": "KE-CIRT/CC", "full": "Kenya CERT (Communications Authority)",             "url": "https://www.ca.go.ke/consumers/kecirtcc"},
         {"name": "AFRIPOL",    "full": "African Union Cybercrime Coordination",             "url": "https://www.afripol.africaunion.org/"},
         {"name": "SSASC",      "full": "South Africa State Security Agency",                "url": "https://www.ssa.gov.za/"},
+        # ── Finance & Market ─────────────────────────────────────────────────────────
+        {"name": "SARB",   "full": "South African Reserve Bank — monetary policy, banking supervision",             "url": "https://www.resbank.co.za/"},
+        {"name": "FSCA",   "full": "Financial Sector Conduct Authority (SA) — market conduct, CASP regulation",    "url": "https://www.fsca.co.za/"},
+        {"name": "CBN",    "full": "Central Bank of Nigeria — banking regulation, payment systems",                 "url": "https://www.cbn.gov.ng/"},
+        {"name": "CBK",    "full": "Central Bank of Kenya — monetary policy, banking & payment oversight",         "url": "https://www.centralbank.go.ke/"},
+        {"name": "BoG",    "full": "Bank of Ghana — banking supervision, monetary policy",                         "url": "https://www.bog.gov.gh/"},
     ],
     "europe": [
         {"name": "ENISA",      "full": "EU Agency for Cybersecurity",                       "url": "https://www.enisa.europa.eu/"},
@@ -78,6 +113,16 @@ CYBER_BODIES = {
         {"name": "NCSC-NL",    "full": "Netherlands National Cyber Security Centre",        "url": "https://english.ncsc.nl/"},
         {"name": "CCN-CERT",   "full": "Spain National Cryptologic Centre CERT",            "url": "https://www.ccn-cert.cni.es/en/"},
         {"name": "Europol EC3","full": "European Cybercrime Centre",                        "url": "https://www.europol.europa.eu/about-europol/european-cybercrime-centre-ec3"},
+        # ── Finance & Market ─────────────────────────────────────────────────────────
+        {"name": "ECB/SSM","full": "European Central Bank / Single Supervisory Mechanism — prudential supervision of eurozone banks", "url": "https://www.bankingsupervision.europa.eu/"},
+        {"name": "EBA",    "full": "European Banking Authority — single rulebook, capital & liquidity standards",   "url": "https://www.eba.europa.eu/"},
+        {"name": "ESMA",   "full": "European Securities and Markets Authority — securities markets regulation",      "url": "https://www.esma.europa.eu/"},
+        {"name": "EIOPA",  "full": "European Insurance and Occupational Pensions Authority",                         "url": "https://www.eiopa.europa.eu/"},
+        {"name": "BaFin",  "full": "Federal Financial Supervisory Authority (Germany) — banking, insurance, securities", "url": "https://www.bafin.de/EN/"},
+        {"name": "AMF",    "full": "Autorité des marchés financiers (France) — securities markets",                  "url": "https://www.amf-france.org/en"},
+        {"name": "ACPR",   "full": "Autorité de contrôle prudentiel et de résolution (France) — banking & insurance prudential", "url": "https://acpr.banque-france.fr/en"},
+        {"name": "CONSOB", "full": "Commissione Nazionale per le Società e la Borsa (Italy) — securities markets",  "url": "https://www.consob.it/web/consob-and-its-activities/consob"},
+        {"name": "CNMV",   "full": "Comisión Nacional del Mercado de Valores (Spain) — securities markets",         "url": "https://www.cnmv.es/portal/home.aspx"},
     ],
 }
 
@@ -1113,23 +1158,23 @@ CYBER_REGION_META = {
     },
     "north-america": {
         "title": "North America — Cyber Intelligence",
-        "bodies": "CISA · NSA/CNMF · FBI Cyber · SEC · CCCS · CSE",
+        "bodies": "SEC · CFTC · FRB · OCC · CFPB · FINRA · OSFI · FINTRAC | CISA · FBI Cyber · NSA/CNMF · CCCS · CSE",
     },
     "latin-america": {
         "title": "Latin America — Cyber Intelligence",
-        "bodies": "CERT.br · ANPD · UNAM-CERT · CGCYBER · GAFILAT",
+        "bodies": "BCB · CVM · CMF Chile · SFC Colombia · BCRA · GAFILAT | CERT.br · ANPD · UNAM-CERT",
     },
     "asia-pacific": {
         "title": "Asia-Pacific — Cyber Intelligence",
-        "bodies": "CSA · MAS TRM · JPCERT/CC · NISC · CERT-In · ASD/ACSC · CNCERT",
+        "bodies": "JFSA · HKMA · SFC HK · FSC Korea · CSRC · ASIC · APRA · RBNZ · FMA NZ | CSA · JPCERT/CC · ASD/ACSC · CNCERT",
     },
     "africa": {
         "title": "Africa — Cyber Intelligence",
-        "bodies": "ngCERT · CSIRT-SA · KE-CIRT/CC · AFRIPOL · SSASC · ESAAMLG",
+        "bodies": "SARB · FSCA · CBN · CBK · BoG · GIABA · ESAAMLG | ngCERT · CSIRT-SA · KE-CIRT/CC · AFRIPOL",
     },
     "europe": {
         "title": "Europe — Cyber Intelligence",
-        "bodies": "ENISA · CERT-EU · BSI · ANSSI · NCSC-NL · CCN-CERT · Europol EC3",
+        "bodies": "ECB/SSM · EBA · ESMA · EIOPA · BaFin · AMF · ACPR · CONSOB · CNMV | ENISA · CERT-EU · BSI · ANSSI · Europol EC3",
     },
 }
 
@@ -1145,6 +1190,14 @@ CYBER_BODIES["middle-east"] = [
     {"name": "CITC",        "full": "Saudi Communications, Space & Technology Commission",      "url": "https://www.cst.gov.sa/en"},
     {"name": "QCERT",       "full": "Qatar Computer Emergency Response Team",                   "url": "https://www.mcit.gov.qa/en/departments/qcert"},
     {"name": "NCSC-IL",     "full": "Israel National Cyber Directorate",                        "url": "https://www.gov.il/en/departments/the-national-cyber-directorate"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "CBUAE",  "full": "Central Bank of the UAE — banking supervision, payment systems",               "url": "https://www.centralbank.ae/en/"},
+    {"name": "DFSA",   "full": "Dubai Financial Services Authority — DIFC financial services regulation",       "url": "https://www.dfsa.ae/"},
+    {"name": "FSRA",   "full": "Financial Services Regulatory Authority (ADGM) — Abu Dhabi Global Market",     "url": "https://www.adgm.com/fsra"},
+    {"name": "SAMA",   "full": "Saudi Central Bank — banking, insurance, payment systems regulation",          "url": "https://www.sama.gov.sa/en-US/"},
+    {"name": "CMA-SA", "full": "Capital Market Authority (Saudi Arabia) — capital markets regulation",         "url": "https://cma.org.sa/en/"},
+    {"name": "CBB",    "full": "Central Bank of Bahrain — banking, insurance, capital markets",                "url": "https://www.cbb.gov.bh/"},
+    {"name": "QFC",    "full": "Qatar Financial Centre Regulatory Authority — QFC financial services",          "url": "https://www.qfcra.com/"},
 ]
 
 CYBER_BODIES["south-asia"] = [
@@ -1153,6 +1206,13 @@ CYBER_BODIES["south-asia"] = [
     {"name": "PakCERT",     "full": "Pakistan CERT (NTC)",                                      "url": "https://www.ntc.net.pk/pakCERT.php"},
     {"name": "BGD e-GOV CIRT", "full": "Bangladesh Computer Incident Response Team",           "url": "https://www.bgdecert.gov.bd/"},
     {"name": "DSCI",        "full": "Data Security Council of India (NASSCOM)",                 "url": "https://www.dsci.in/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "RBI",    "full": "Reserve Bank of India — banking regulation, monetary policy, payment systems", "url": "https://www.rbi.org.in/"},
+    {"name": "SEBI",   "full": "Securities and Exchange Board of India — capital markets regulation",          "url": "https://www.sebi.gov.in/"},
+    {"name": "Bangladesh Bank", "full": "Bangladesh Bank — central bank, banking supervision",                 "url": "https://www.bb.org.bd/"},
+    {"name": "BSEC",   "full": "Bangladesh Securities and Exchange Commission — capital markets",              "url": "https://www.sec.gov.bd/"},
+    {"name": "SECP",   "full": "Securities and Exchange Commission of Pakistan — capital markets, NBFCs",      "url": "https://www.secp.gov.pk/"},
+    {"name": "CB-SL",  "full": "Central Bank of Sri Lanka — banking supervision, monetary policy",             "url": "https://www.cbsl.gov.lk/en"},
 ]
 
 CYBER_BODIES["southeast-asia"] = [
@@ -1161,6 +1221,14 @@ CYBER_BODIES["southeast-asia"] = [
     {"name": "ThaiCERT",    "full": "Thailand Computer Emergency Response Team (ETDA)",         "url": "https://www.thaicert.or.th/"},
     {"name": "MyCERT",      "full": "Malaysian Computer Emergency Response Team",               "url": "https://www.mycert.org.my/"},
     {"name": "DICT-CIRT",   "full": "Philippines Department of ICT Cyber Incident Response Team","url": "https://www.dict.gov.ph/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "MAS",    "full": "Monetary Authority of Singapore — integrated financial regulator",             "url": "https://www.mas.gov.sg/"},
+    {"name": "BI",     "full": "Bank Indonesia — central bank, payment systems oversight",                     "url": "https://www.bi.go.id/en/"},
+    {"name": "OJK",    "full": "Otoritas Jasa Keuangan (Indonesia) — banking, capital markets, insurance",    "url": "https://www.ojk.go.id/en/"},
+    {"name": "BNM",    "full": "Bank Negara Malaysia — central bank, banking regulation",                      "url": "https://www.bnm.gov.my/"},
+    {"name": "SC-MY",  "full": "Securities Commission Malaysia — capital markets regulation",                  "url": "https://www.sc.com.my/"},
+    {"name": "BOT",    "full": "Bank of Thailand — central bank, banking supervision",                        "url": "https://www.bot.or.th/en/"},
+    {"name": "BSP",    "full": "Bangko Sentral ng Pilipinas — central bank, banking regulation",               "url": "https://www.bsp.gov.ph/"},
 ]
 
 CYBER_BODIES["eastern-europe"] = [
@@ -1168,6 +1236,12 @@ CYBER_BODIES["eastern-europe"] = [
     {"name": "BI.ZONE",     "full": "Sberbank Cyber Security Centre (Russia)",                  "url": "https://bi.zone/"},
     {"name": "KZ-CERT",     "full": "Kazakhstan CERT (MTSZI)",                                  "url": "https://www.kz-cert.kz/"},
     {"name": "Europol EC3", "full": "European Cybercrime Centre (liaison)",                     "url": "https://www.europol.europa.eu/about-europol/european-cybercrime-centre-ec3"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "KNF",    "full": "Polish Financial Supervision Authority — banking, capital markets, insurance",  "url": "https://www.knf.gov.pl/en/"},
+    {"name": "CNB",    "full": "Czech National Bank — central bank, integrated financial supervisor",           "url": "https://www.cnb.cz/en/"},
+    {"name": "NBR",    "full": "National Bank of Romania — banking supervision, monetary policy",               "url": "https://www.bnr.ro/Home.aspx"},
+    {"name": "ASF",    "full": "Financial Supervisory Authority (Romania) — insurance, pensions, capital markets","url": "https://www.asfromania.ro/en/"},
+    {"name": "NBU",    "full": "National Bank of Ukraine — banking supervision, monetary policy",               "url": "https://bank.gov.ua/en/"},
 ]
 
 CYBER_BODIES["nordic-baltic"] = [
@@ -1177,6 +1251,15 @@ CYBER_BODIES["nordic-baltic"] = [
     {"name": "CERT-EE",     "full": "Estonian Information System Authority",                    "url": "https://www.ria.ee/en/cyber-security/cert-ee.html"},
     {"name": "CERT-LV",     "full": "CERT Latvia",                                              "url": "https://www.cert.lv/en"},
     {"name": "CERT-LT / NKSC", "full": "National Cyber Security Centre of Lithuania",          "url": "https://www.nksc.lt/en/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "Finanstilsynet-NO","full": "Financial Supervisory Authority of Norway — banking, insurance, securities","url": "https://www.finanstilsynet.no/en/"},
+    {"name": "Finanstilsynet-DK","full": "Danish Financial Supervisory Authority — banking, securities, insurance","url": "https://www.finanstilsynet.dk/en/"},
+    {"name": "FI",     "full": "Finansinspektionen (Sweden) — banking, insurance, securities regulation",       "url": "https://www.fi.se/en/"},
+    {"name": "Fin-FSA","full": "Finnish Financial Supervisory Authority (Finanssivalvonta) — banking, insurance","url": "https://www.finanssivalvonta.fi/en/"},
+    {"name": "CB-IS",  "full": "Central Bank of Iceland — banking supervision, monetary policy",                "url": "https://www.cb.is/"},
+    {"name": "Finantsinspektsioon","full": "Estonian Financial Supervision Authority — banking, insurance, securities","url": "https://www.fi.ee/en"},
+    {"name": "Bank of Latvia","full": "Bank of Latvia / Latvijas Banka — central bank, financial stability",   "url": "https://www.bank.lv/en/"},
+    {"name": "Bank of Lithuania","full": "Lietuvos bankas — central bank, integrated financial supervisor",    "url": "https://www.lb.lt/en/"},
 ]
 
 CYBER_BODIES["caribbean"] = [
@@ -1184,6 +1267,12 @@ CYBER_BODIES["caribbean"] = [
     {"name": "CIRT-TT",     "full": "Trinidad and Tobago CSIRT",                                "url": "https://www.ttcsirt.org/"},
     {"name": "JPCSA",       "full": "Jamaica Cyber Incident Response (MICAF)",                  "url": "https://micaf.gov.jm/cyber-security"},
     {"name": "OAS/CICTE",   "full": "OAS Cybersecurity Programme (Americas)",                   "url": "https://www.oas.org/en/sms/cicte/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "ECCB",   "full": "Eastern Caribbean Central Bank — monetary union central bank (8 member states)","url": "https://www.eccb-centralbank.org/"},
+    {"name": "CIMA",   "full": "Cayman Islands Monetary Authority — banking, insurance, securities, VASP",     "url": "https://www.cima.ky/"},
+    {"name": "BMA",    "full": "Bermuda Monetary Authority — banking, insurance, investment business, VASP",   "url": "https://www.bma.bm/"},
+    {"name": "SCB",    "full": "Securities Commission of The Bahamas — capital markets & VASP regulation",     "url": "https://www.scb.gov.bs/"},
+    {"name": "FSC-JA", "full": "Financial Services Commission (Jamaica) — securities, insurance, pensions",    "url": "https://www.fscjamaica.org/"},
 ]
 
 CYBER_BODIES["oceania"] = [
@@ -1192,6 +1281,12 @@ CYBER_BODIES["oceania"] = [
     {"name": "GCSB",        "full": "New Zealand Government Communications Security Bureau",    "url": "https://www.gcsb.govt.nz/"},
     {"name": "AFP Cyber",   "full": "Australian Federal Police Cybercrime Operations",          "url": "https://www.afp.gov.au/what-we-do/crime-types/cyber-crime"},
     {"name": "PIFSC",       "full": "Pacific Islands Financial Supervision Commission",         "url": "https://www.pifsc.org/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "ASIC",   "full": "Australian Securities and Investments Commission — market conduct & licensing", "url": "https://asic.gov.au/"},
+    {"name": "APRA",   "full": "Australian Prudential Regulation Authority — banks, insurers, super funds",    "url": "https://www.apra.gov.au/"},
+    {"name": "AUSTRAC","full": "Australian Transaction Reports and Analysis Centre — AML/CTF FIU",             "url": "https://www.austrac.gov.au/"},
+    {"name": "RBNZ",   "full": "Reserve Bank of New Zealand — central bank, banking supervision",             "url": "https://www.rbnz.govt.nz/"},
+    {"name": "FMA-NZ", "full": "Financial Markets Authority (New Zealand) — securities markets conduct",      "url": "https://www.fma.govt.nz/"},
 ]
 
 # ===========================================================================
@@ -1658,31 +1753,31 @@ CYBER_NEWS["oceania"]        = OCEANIA_CYBER_NEWS
 
 CYBER_REGION_META["middle-east"] = {
     "title": "Middle East & North Africa — Cyber Intelligence",
-    "bodies": "UAECTRA · NESA · aeCERT · NCA (Saudi) · CITC · QCERT · NCSC-IL",
+    "bodies": "CBUAE · DFSA · ADGM/FSRA · SAMA · CMA Saudi · CBB · QFC | UAECTRA · NESA · aeCERT · NCA Saudi · QCERT · NCSC-IL",
 }
 CYBER_REGION_META["south-asia"] = {
     "title": "South Asia — Cyber Intelligence",
-    "bodies": "CERT-In · C3i Hub · PakCERT · BGD e-GOV CIRT · DSCI",
+    "bodies": "RBI · SEBI · Bangladesh Bank · BSEC · SECP · CB Sri Lanka | CERT-In · C3i Hub · PakCERT · BGD e-GOV CIRT",
 }
 CYBER_REGION_META["southeast-asia"] = {
     "title": "Southeast Asia — Cyber Intelligence",
-    "bodies": "CSA Singapore · ID-SIRTII/CC · ThaiCERT · MyCERT · DICT-CIRT Philippines",
+    "bodies": "MAS · Bank Indonesia · OJK · BNM · SC Malaysia · BSP · BOT | CSA · MyCERT · ID-SIRTII/CC · ThaiCERT · DICT-CIRT",
 }
 CYBER_REGION_META["eastern-europe"] = {
     "title": "Eastern Europe & Central Asia — Cyber Intelligence",
-    "bodies": "CERT-UA · BI.ZONE · KZ-CERT · Europol EC3",
+    "bodies": "KNF Poland · CNB Czech · NBR Romania · NBU Ukraine | CERT-UA · BI.ZONE · KZ-CERT · Europol EC3",
 }
 CYBER_REGION_META["nordic-baltic"] = {
     "title": "Nordic & Baltic States — Cyber Intelligence",
-    "bodies": "NCSC-NO · NCSC-SE · NCSC-FI · CERT-EE · CERT-LV · CERT-LT/NKSC",
+    "bodies": "Finanstilsynet (NO/DK) · Finansinspektionen (SE) · Fin-FSA · CB Iceland · Finantsinspektsioon (EE) · Bank of Latvia · Bank of Lithuania | NCSC-NO · NCSC-SE · NCSC-FI · CERT-EE",
 }
 CYBER_REGION_META["caribbean"] = {
     "title": "Caribbean & Offshore Centres — Cyber Intelligence",
-    "bodies": "EC-CERT · CIRT-TT · JPCSA · OAS/CICTE",
+    "bodies": "ECCB · CIMA · BMA · SCB Bahamas · FSC Jamaica | EC-CERT · CIRT-TT · JPCSA · OAS/CICTE",
 }
 CYBER_REGION_META["oceania"] = {
     "title": "Oceania & Pacific — Cyber Intelligence",
-    "bodies": "ASD/ACSC · CERT NZ · GCSB · AFP Cyber · PIFSC",
+    "bodies": "ASIC · APRA · AUSTRAC · RBNZ · FMA NZ | ASD/ACSC · CERT NZ · GCSB · AFP Cyber",
 }
 
 # ===========================================================================
@@ -1694,6 +1789,12 @@ CYBER_BODIES["central-america"] = [
     {"name": "MICITT CSIRT",  "full": "Costa Rica Ministry of ICT CSIRT",                          "url": "https://www.micitt.go.cr/"},
     {"name": "OAS/CICTE",     "full": "OAS Cybersecurity Programme for Americas",                  "url": "https://www.oas.org/en/sms/cicte/"},
     {"name": "CIRT-Panama",   "full": "Panama CERT (AIG)",                                         "url": "https://www.aig.gob.pa/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "CNBV",   "full": "National Banking and Securities Commission (Mexico) — banking & securities",   "url": "https://www.gob.mx/cnbv"},
+    {"name": "SBG",    "full": "Superintendency of Banks of Guatemala — banking supervision",                  "url": "https://www.sib.gob.gt/"},
+    {"name": "SSF",    "full": "Superintendency of the Financial System (El Salvador) — banking, insurance, securities","url": "https://www.ssf.gob.sv/"},
+    {"name": "SBP",    "full": "Superintendency of Banks of Panama — banking & trust company supervision",     "url": "https://www.superbancos.gob.pa/"},
+    {"name": "CONASSIF","full": "National Financial System Supervisory Council (Costa Rica) — meta-regulator", "url": "https://www.conassif.fi.cr/"},
 ]
 
 CYBER_BODIES["north-africa"] = [
@@ -1701,6 +1802,12 @@ CYBER_BODIES["north-africa"] = [
     {"name": "maCERT",        "full": "Morocco Computer Emergency Response Team (DGSSI)",          "url": "https://www.dgssi.gov.ma/"},
     {"name": "ANSI",          "full": "Tunisia National Information Security Authority",            "url": "https://www.ansi.tn/"},
     {"name": "DZ-CERT",       "full": "Algeria Computer Emergency Response Team",                  "url": "https://www.ics-cert.dz/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "CBE",    "full": "Central Bank of Egypt — banking supervision, monetary policy",                 "url": "https://www.cbe.org.eg/en/"},
+    {"name": "FRA",    "full": "Financial Regulatory Authority (Egypt) — non-banking financial services",     "url": "https://www.fra.gov.eg/"},
+    {"name": "BAM",    "full": "Bank Al-Maghrib (Morocco) — central bank, banking supervision",                "url": "https://www.bkam.ma/en/"},
+    {"name": "AMMC",   "full": "Autorité Marocaine du Marché des Capitaux — Moroccan capital markets",         "url": "https://www.ammc.ma/en"},
+    {"name": "BCT",    "full": "Banque Centrale de Tunisie — central bank, banking supervision",               "url": "https://www.bct.gov.tn/bct/siteprod/english/index.jsp"},
 ]
 
 CYBER_BODIES["west-africa"] = [
@@ -1709,6 +1816,12 @@ CYBER_BODIES["west-africa"] = [
     {"name": "CERT-GH",       "full": "Ghana CERT (Ghana Cyber Security Authority)",               "url": "https://www.csa.gov.gh/"},
     {"name": "CI-CERT",       "full": "Cote d'Ivoire CERT (ANSCI)",                                "url": "https://www.ansci.ci/"},
     {"name": "GIABA",         "full": "ECOWAS AML/CFT FATF-style body (cyber-financial crime)",    "url": "https://www.giaba.org/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "CBN",    "full": "Central Bank of Nigeria — banking regulation, payment systems oversight",      "url": "https://www.cbn.gov.ng/"},
+    {"name": "SEC-NG", "full": "Securities and Exchange Commission Nigeria — capital markets regulation",      "url": "https://sec.gov.ng/"},
+    {"name": "BoG",    "full": "Bank of Ghana — central bank, banking supervision",                           "url": "https://www.bog.gov.gh/"},
+    {"name": "CB-UMOA","full": "Banking Commission of West African Monetary Union (BCEAO) — banking supervision","url": "https://www.bceao.int/"},
+    {"name": "AMF-UMOA","full": "Financial Market Authority of West African Monetary Union — securities",      "url": "https://www.amf-umoa.org/"},
 ]
 
 CYBER_BODIES["east-africa"] = [
@@ -1717,6 +1830,14 @@ CYBER_BODIES["east-africa"] = [
     {"name": "BNR-CIRT",      "full": "Rwanda National Bank Cyber Incident Response",              "url": "https://www.bnr.rw/"},
     {"name": "ETHCERT",       "full": "Ethiopian Information Network Security Agency",              "url": "https://www.insa.gov.et/"},
     {"name": "TZNCERT",       "full": "Tanzania National Computer Emergency Response Team",        "url": "https://www.tzncert.go.tz/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "CBK",    "full": "Central Bank of Kenya — banking supervision, payment systems",                "url": "https://www.centralbank.go.ke/"},
+    {"name": "CMA-KE", "full": "Capital Markets Authority (Kenya) — securities markets regulation",           "url": "https://www.cma.or.ke/"},
+    {"name": "BoU",    "full": "Bank of Uganda — central bank, banking supervision",                          "url": "https://www.bou.or.ug/"},
+    {"name": "BoT-TZ", "full": "Bank of Tanzania — central bank, banking supervision",                       "url": "https://www.bot.go.tz/"},
+    {"name": "CMSA",   "full": "Capital Markets and Securities Authority (Tanzania) — securities markets",    "url": "https://www.cmsa.go.tz/"},
+    {"name": "NBE",    "full": "National Bank of Ethiopia — central bank, banking regulation",                "url": "https://nbe.gov.et/"},
+    {"name": "BNR",    "full": "National Bank of Rwanda — central bank, integrated financial supervisor",     "url": "https://www.bnr.rw/"},
 ]
 
 CYBER_BODIES["southern-africa"] = [
@@ -1725,12 +1846,24 @@ CYBER_BODIES["southern-africa"] = [
     {"name": "RBZ-CERT",       "full": "Zimbabwe Reserve Bank CERT",                               "url": "https://www.rbz.co.zw/"},
     {"name": "BOZ Cyber",      "full": "Bank of Zambia Cyber Risk Unit",                           "url": "https://www.boz.zm/"},
     {"name": "NAMCERT",        "full": "Namibia CERT (MICT)",                                      "url": "https://www.mict.gov.na/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "SARB",   "full": "South African Reserve Bank — monetary policy, prudential banking supervision","url": "https://www.resbank.co.za/"},
+    {"name": "FSCA",   "full": "Financial Sector Conduct Authority (SA) — market conduct, crypto asset regulation","url": "https://www.fsca.co.za/"},
+    {"name": "BoB",    "full": "Bank of Botswana — central bank, banking supervision",                        "url": "https://www.bankofbotswana.bw/"},
+    {"name": "RBZ",    "full": "Reserve Bank of Zimbabwe — central bank, banking regulation, ZiG CBDC",       "url": "https://www.rbz.co.zw/"},
+    {"name": "BoZ",    "full": "Bank of Zambia — central bank, banking supervision",                          "url": "https://www.boz.zm/"},
+    {"name": "FSRA",   "full": "Financial Services Regulatory Authority (Eswatini) — integrated financial supervisor","url": "https://www.fsra.co.sz/"},
 ]
 
 CYBER_BODIES["central-africa"] = [
     {"name": "COBAC Cyber",   "full": "COBAC Banking Supervision Cyber Risk Unit",                 "url": "https://www.beac.int/"},
     {"name": "ANTIC",         "full": "Cameroon National Agency for ICT",                          "url": "https://www.antic.cm/"},
     {"name": "BCC Fintech",   "full": "DRC Central Bank Financial Technology Supervisory Unit",    "url": "https://www.bcc.cd/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "COBAC",  "full": "Central African Banking Commission — banking supervision for CEMAC member states","url": "https://www.beac.int/"},
+    {"name": "COSUMAF","full": "Central African Financial Market Supervisory Commission — CEMAC capital markets","url": "https://www.cosumaf.org/"},
+    {"name": "BEAC",   "full": "Bank of Central African States — CEMAC regional central bank",                 "url": "https://www.beac.int/"},
+    {"name": "BCC",    "full": "Banque Centrale du Congo — DRC central bank, banking supervision",             "url": "https://www.bcc.cd/"},
 ]
 
 CYBER_BODIES["central-asia"] = [
@@ -1738,6 +1871,12 @@ CYBER_BODIES["central-asia"] = [
     {"name": "AFSA CyberLab", "full": "Astana International Financial Centre Cyber Lab",           "url": "https://afsa.kz/en/"},
     {"name": "UzCERT",        "full": "Uzbekistan Computer Emergency Response Team",               "url": "https://www.uzcert.uz/"},
     {"name": "SCO RATS",      "full": "Shanghai Cooperation Organisation Regional Anti-Terrorist Structure (cyber)", "url": "https://ecrats.org/en/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "NBK",    "full": "National Bank of Kazakhstan — central bank, banking supervision",              "url": "https://nationalbank.kz/?switch=english"},
+    {"name": "ARDFM",  "full": "Agency for Regulation and Development of Financial Market (Kazakhstan) — securities, insurance","url": "https://www.afr.gov.kz/en"},
+    {"name": "CBU",    "full": "Central Bank of Uzbekistan — banking regulation, monetary policy",             "url": "https://www.cbu.uz/en/"},
+    {"name": "NBKR",   "full": "National Bank of the Kyrgyz Republic — central bank, banking supervision",    "url": "https://www.nbkr.kg/index.jsp?lang=ENG"},
+    {"name": "SFMRS",  "full": "State Service for Financial Market Regulation and Supervision (Kyrgyzstan)",  "url": "https://www.fsa.kg/"},
 ]
 
 CYBER_BODIES["caucasus"] = [
@@ -1745,6 +1884,10 @@ CYBER_BODIES["caucasus"] = [
     {"name": "CERT-AM",        "full": "Armenia CERT (UITE)",                                      "url": "https://www.cert.am/"},
     {"name": "AzCERT",         "full": "Azerbaijan E-Government Development Center CERT",          "url": "https://www.e-cirt.az/"},
     {"name": "CBAR CyberUnit", "full": "Central Bank of Azerbaijan Cyber Risk Supervision Unit",   "url": "https://www.cbar.az/en/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "NBG",    "full": "National Bank of Georgia — central bank, integrated financial supervisor",     "url": "https://www.nbg.gov.ge/en/"},
+    {"name": "CBA",    "full": "Central Bank of Armenia — banking supervision, monetary policy",               "url": "https://www.cba.am/en/"},
+    {"name": "CBAR",   "full": "Central Bank of Azerbaijan — banking regulation, payment systems",             "url": "https://www.cbar.az/en/"},
 ]
 
 CYBER_BODIES["indian-ocean"] = [
@@ -1752,6 +1895,12 @@ CYBER_BODIES["indian-ocean"] = [
     {"name": "FSC CyberUnit", "full": "Mauritius Financial Services Commission Cyber Risk Unit",   "url": "https://www.fscmauritius.org/"},
     {"name": "FSA-SC Cyber",  "full": "Seychelles FSA Cyber Oversight",                            "url": "https://www.fsaseychelles.sc/"},
     {"name": "MNDF Cyber",    "full": "Maldives National Defence Force Cyber Wing",                "url": "https://www.mndf.gov.mv/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "BOM",    "full": "Bank of Mauritius — central bank, banking supervision",                        "url": "https://www.bom.mu/"},
+    {"name": "FSC-MU", "full": "Financial Services Commission (Mauritius) — global business, securities, insurance","url": "https://www.fscmauritius.org/"},
+    {"name": "CBS",    "full": "Central Bank of Seychelles — central bank, banking supervision",               "url": "https://www.cbs.sc/"},
+    {"name": "FSA-SC", "full": "Financial Services Authority (Seychelles) — non-bank financial services, VASP","url": "https://www.fsaseychelles.sc/"},
+    {"name": "MMA",    "full": "Maldives Monetary Authority — central bank, banking supervision",              "url": "https://www.mma.gov.mv/"},
 ]
 
 CYBER_BODIES["pacific-islands"] = [
@@ -1760,6 +1909,12 @@ CYBER_BODIES["pacific-islands"] = [
     {"name": "BPNG Cyber",    "full": "Bank of Papua New Guinea ICT Risk Unit",                    "url": "https://www.bankpng.gov.pg/"},
     {"name": "PIFSC",         "full": "Pacific Islands Financial Supervision Commission",          "url": "https://www.pifsc.org/"},
     {"name": "RBV Cyber",     "full": "Reserve Bank of Vanuatu Cyber Risk Oversight",             "url": "https://www.rbv.gov.vu/"},
+    # ── Finance & Market ─────────────────────────────────────────────────────────
+    {"name": "RBF",    "full": "Reserve Bank of Fiji — central bank, banking supervision",                     "url": "https://www.rbf.gov.fj/"},
+    {"name": "BPNG",   "full": "Bank of Papua New Guinea — central bank, banking regulation",                  "url": "https://www.bankpng.gov.pg/"},
+    {"name": "VFSC",   "full": "Vanuatu Financial Services Commission — company registration, financial services","url": "https://www.vfsc.vu/"},
+    {"name": "CBSI",   "full": "Central Bank of Solomon Islands — central bank, banking supervision",          "url": "https://www.cbsi.com.sb/"},
+    {"name": "CBS-SA", "full": "Central Bank of Samoa — banking supervision, monetary policy",                 "url": "https://www.cbs.gov.ws/"},
 ]
 
 # ---------------------------------------------------------------------------
@@ -2117,41 +2272,41 @@ CYBER_NEWS["pacific-islands"]  = PACIFIC_ISLANDS_CYBER_NEWS
 
 CYBER_REGION_META["central-america"] = {
     "title": "Central America — Cyber Intelligence",
-    "bodies": "MICITT CSIRT · SUGEF CIRT · CIRT-Panama · OAS/CICTE",
+    "bodies": "CNBV Mexico · SSF El Salvador · SBP Panama · SUGEF Costa Rica | MICITT CSIRT · CIRT-Panama · OAS/CICTE",
 }
 CYBER_REGION_META["north-africa"] = {
     "title": "North Africa — Cyber Intelligence",
-    "bodies": "CERT-EG (NTRA) · maCERT (DGSSI) · ANSI Tunisia · DZ-CERT",
+    "bodies": "CBE · FRA Egypt · BAM Morocco · AMMC · BCT Tunisia | CERT-EG · maCERT · ANSI Tunisia",
 }
 CYBER_REGION_META["west-africa"] = {
     "title": "West Africa — Cyber Intelligence",
-    "bodies": "NGCERT Nigeria · NCF (CBN) · CERT-GH · CI-CERT · GIABA",
+    "bodies": "CBN · SEC Nigeria · Bank of Ghana · CB-UMOA · AMF-UMOA | NGCERT · CERT-GH · CI-CERT · GIABA",
 }
 CYBER_REGION_META["east-africa"] = {
     "title": "East Africa — Cyber Intelligence",
-    "bodies": "KE-CIRT/CC · NITA-U Uganda · BNR-CIRT Rwanda · ETHCERT · TZNCERT",
+    "bodies": "CBK · CMA Kenya · BoT · NBE Ethiopia · BNR Rwanda | KE-CIRT/CC · ETHCERT · TZNCERT · NITA-U",
 }
 CYBER_REGION_META["southern-africa"] = {
     "title": "Southern Africa — Cyber Intelligence",
-    "bodies": "CSIRT-SA · SARB Prudential · RBZ-CERT · BOZ Cyber · NAMCERT",
+    "bodies": "SARB · FSCA · Bank of Botswana · RBZ · FSRA Eswatini | CSIRT-SA · SARB Prudential · RBZ-CERT · NAMCERT",
 }
 CYBER_REGION_META["central-africa"] = {
     "title": "Central Africa — Cyber Intelligence",
-    "bodies": "COBAC Cyber · ANTIC Cameroon · BCC Fintech Unit",
+    "bodies": "COBAC · COSUMAF · BEAC · BCC DRC | COBAC Cyber · ANTIC Cameroon · BCC Fintech Unit",
 }
 CYBER_REGION_META["central-asia"] = {
     "title": "Central Asia — Cyber Intelligence",
-    "bodies": "KZ-CERT · AFSA CyberLab · UzCERT · SCO RATS",
+    "bodies": "NBK Kazakhstan · ARDFM · CBU Uzbekistan · NBKR · SFMRS Kyrgyzstan | KZ-CERT · AFSA CyberLab · UzCERT",
 }
 CYBER_REGION_META["caucasus"] = {
     "title": "Caucasus — Cyber Intelligence",
-    "bodies": "CERT-GE · CERT-AM · AzCERT · CBAR CyberUnit",
+    "bodies": "NBG Georgia · CBA Armenia · CBAR Azerbaijan | CERT-GE · CERT-AM · AzCERT · CBAR CyberUnit",
 }
 CYBER_REGION_META["indian-ocean"] = {
     "title": "Indian Ocean Islands — Cyber Intelligence",
-    "bodies": "CERT-MU · FSC CyberUnit · FSA-SC Cyber · MNDF Cyber",
+    "bodies": "BOM Mauritius · FSC Mauritius · CBS Seychelles · FSA Seychelles · MMA Maldives | CERT-MU · FSC CyberUnit · FSA-SC Cyber",
 }
 CYBER_REGION_META["pacific-islands"] = {
     "title": "Pacific Islands — Cyber Intelligence",
-    "bodies": "PIRT · RBF CyberUnit · BPNG Cyber · PIFSC · RBV Cyber",
+    "bodies": "RBF Fiji · BPNG · VFSC Vanuatu · CBSI Solomon Islands | PIRT · RBF CyberUnit · BPNG Cyber",
 }
