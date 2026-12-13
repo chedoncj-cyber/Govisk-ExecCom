@@ -176,6 +176,55 @@ class BraveSearchProvider(BaseSearchProvider):
             return []
 
 
+class ExaSearchProvider(BaseSearchProvider):
+    """
+    POST https://api.exa.ai/search
+    Neural (semantic) web search — retrieves full page text with relevance scores.
+    Excellent for regulatory source retrieval from official government/regulator sites.
+    """
+    name = "exa"
+
+    def __init__(self, api_key: str) -> None:
+        self._api_key = api_key
+
+    async def search(self, query: str, region: str) -> list[dict]:
+        try:
+            async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
+                resp = await client.post(
+                    "https://api.exa.ai/search",
+                    headers={
+                        "x-api-key": self._api_key,
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "query": query,
+                        "type": "neural",
+                        "numResults": 8,
+                        "contents": {
+                            "text": {"maxCharacters": 400},
+                        },
+                    },
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                raw_results = data.get("results", [])
+                result = []
+                for item in raw_results:
+                    text = item.get("text", "")
+                    result.append({
+                        "headline": str(item.get("title", "")),
+                        "summary":  str(text)[:300],
+                        "url":      str(item.get("url", "")),
+                        "date":     str(item.get("publishedDate", ""))[:10],
+                        "source":   "Exa",
+                    })
+                log.info(f"exa_search region={region} results={len(result)}")
+                return result
+        except Exception as exc:
+            log.warning(f"exa_search_failed region={region}: {exc}")
+            return []
+
+
 class TavilySearchProvider(BaseSearchProvider):
     """
     POST https://api.tavily.com/search
@@ -378,6 +427,10 @@ class ProviderRouter:
         perplexity_key = os.getenv("PERPLEXITY_API_KEY", "")
         if perplexity_key:
             self._search_providers.append(PerplexitySearchProvider(perplexity_key))
+
+        exa_key = os.getenv("EXA_API_KEY", "")
+        if exa_key:
+            self._search_providers.append(ExaSearchProvider(exa_key))
 
         tavily_key = os.getenv("TAVILY_API_KEY", "")
         if tavily_key:

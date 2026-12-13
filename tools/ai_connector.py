@@ -154,6 +154,16 @@ PROVIDERS: list[Provider] = [
         notes="Claude Haiku 4.5 via Anthropic OpenAI-compatible endpoint",
     ),
     Provider(
+        name="Exa",
+        env_var="EXA_API_KEY",
+        base_url="https://api.exa.ai",
+        model="exa-neural",
+        region="US",
+        supports_web_search=True,
+        rpm=100,
+        notes="Neural web search — retrieves full page text with semantic relevance scoring",
+    ),
+    Provider(
         name="DeepSeek",
         env_var="DEEPSEEK_API_KEY",
         base_url="https://api.deepseek.com/v1",
@@ -169,13 +179,13 @@ PROVIDERS: list[Provider] = [
 # DeepSeek (CN) is excluded from all default order presets — UK GDPR Art.44
 # international transfer restriction applies: no adequacy decision for China.
 # It remains in PROVIDERS for reference but must never appear in a default chain.
-UK_PREFERRED_ORDER = ["Perplexity", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
+UK_PREFERRED_ORDER = ["Perplexity", "Exa", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
                       "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub"]
 
-SPEED_ORDER = ["Groq", "Cerebras", "Cohere", "Anthropic", "Tavily", "Gemini",
+SPEED_ORDER = ["Exa", "Groq", "Cerebras", "Cohere", "Anthropic", "Tavily", "Gemini",
                "Perplexity", "LLM7", "Mistral", "OpenRouter", "GitHub"]
 
-QUALITY_ORDER = ["Perplexity", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
+QUALITY_ORDER = ["Perplexity", "Exa", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
                  "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub"]
 
 
@@ -305,6 +315,56 @@ def _call_tavily(query: str, max_results: int = 5) -> dict:
     }
 
 
+def _call_exa(query: str, num_results: int = 6) -> dict:
+    """
+    Exa neural search — semantically retrieves the most relevant live web pages
+    and returns their full text. No LLM summarisation step: the raw page excerpts
+    are returned as-is so the caller (or a downstream LLM provider) can use them.
+    API docs: https://docs.exa.ai/reference/search
+    """
+    import httpx
+
+    api_key = os.environ.get("EXA_API_KEY", "")
+    with httpx.Client(timeout=30) as client:
+        resp = client.post(
+            "https://api.exa.ai/search",
+            headers={
+                "x-api-key": api_key,
+                "Content-Type": "application/json",
+            },
+            json={
+                "query": query,
+                "type": "neural",
+                "numResults": num_results,
+                "contents": {
+                    "text": {"maxCharacters": 500},
+                },
+            },
+        )
+        resp.raise_for_status()
+        data = resp.json()
+
+    results = data.get("results", [])
+    summary_parts = []
+    citations = []
+    for r in results:
+        title = r.get("title", "")
+        text  = r.get("text", "")[:400]
+        url   = r.get("url", "")
+        if url:
+            citations.append(url)
+        if text:
+            summary_parts.append(f"[{title}] {text}")
+
+    return {
+        "content": "\n\n".join(summary_parts),
+        "provider": "Exa",
+        "model": "exa-neural",
+        "citations": [c for c in citations if c],
+        "error": None,
+    }
+
+
 def chat_regulatory(
     messages: list[dict],
     system_prompt: str = "",
@@ -359,6 +419,9 @@ def chat_regulatory(
             # Web-search providers use dedicated handlers
             if provider.name == "Perplexity":
                 return _call_perplexity(messages, system_prompt, max_tokens)
+            if provider.name == "Exa":
+                query = messages[-1].get("content", "") if messages else ""
+                return _call_exa(query)
             if provider.name == "Tavily":
                 query = messages[-1].get("content", "") if messages else ""
                 return _call_tavily(query)
@@ -481,7 +544,7 @@ def get_status_for_api() -> dict:
     return {
         "providers": status,
         "any_ai_configured": any(status.values()),
-        "web_search_available": bool(os.getenv("PERPLEXITY_API_KEY")),
+        "web_search_available": bool(os.getenv("PERPLEXITY_API_KEY") or os.getenv("EXA_API_KEY") or os.getenv("TAVILY_API_KEY")),
         "uk_hosted_available": bool(os.getenv("LLM7_API_KEY")),
         "fallback_chain": [p.name for p in configured],
     }

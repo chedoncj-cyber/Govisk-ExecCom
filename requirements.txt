@@ -27,6 +27,7 @@ bcrypt
 torch
 
 # ── Multi-provider routing layer ──────────────────────────────────────────────
+exa-py
 tavily-python
 google-generativeai
 mistralai
