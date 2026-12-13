@@ -34,3 +34,10 @@ bcrypt
 # google-generativeai
 # mistralai
 # cohere
+
+# ── Optional AI security layer ───────────────────────────────────────────────
+# LLM Guard ML-based prompt injection classifier (Protect AI).
+# Augments the regex+semantic classifier in _sanitise_prompt_input when present.
+# Excluded from Render build (heavy: transformers + torch ~2 GB download).
+# Install locally: pip install llm-guard
+# llm-guard

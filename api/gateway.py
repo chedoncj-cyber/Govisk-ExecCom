@@ -56,6 +56,13 @@ try:
 except ImportError:
     _REDIS_AVAILABLE = False
 
+try:
+    from llm_guard.input_scanners import PromptInjection as _LLMGuardScanner
+    _LLMGUARD_AVAILABLE = True
+except ImportError:
+    _LLMGUARD_AVAILABLE = False
+    _LLMGuardScanner = None
+
 _SAFE_NAME_RE = re.compile(r"[^A-Za-z0-9 _\-]")
 _MAX_PAYLOAD_BYTES = 64 * 1024  # 64 KB hard limit
 
@@ -153,6 +160,35 @@ def _ua_family(ua: str) -> str:
         if name in ua_lower:
             return name
     return "other"
+
+# ── Report ownership registry — scope /api/reports and /api/download by creator (RLS-1) ──
+_REPORT_REGISTRY: dict[str, dict] = {}  # {filename: {"creator": str, "created_at": str}}
+
+def _report_registry_load() -> None:
+    global _REPORT_REGISTRY
+    try:
+        p = LOG_DIR / "report_registry.json"
+        if p.exists():
+            _REPORT_REGISTRY = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        _REPORT_REGISTRY = {}
+
+def _report_registry_save() -> None:
+    try:
+        (LOG_DIR / "report_registry.json").write_text(
+            json.dumps(_REPORT_REGISTRY, indent=2), encoding="utf-8"
+        )
+    except Exception:
+        pass
+
+def _report_registry_record(filename: str, creator: str) -> None:
+    _REPORT_REGISTRY[filename] = {"creator": creator, "created_at": datetime.utcnow().isoformat() + "Z"}
+    _report_registry_save()
+
+def _get_user_role(username: str) -> str:
+    """Return the role for a given username from the user registry."""
+    return _load_user_registry().get(username, {}).get("role", "analyst")
+
 
 def _send_login_alert(username: str, old_ip: str, new_ip: str, old_ua: str, new_ua: str) -> None:
     """Fire-and-forget email alert for new device/IP login. Requires SMTP_HOST env var."""
@@ -680,6 +716,17 @@ def _sanitise_prompt_input(text: str, max_len: int = 80) -> str:
     # Second check on cleaned text — catches patterns that survive character stripping
     if _LLM_INJECT_PATTERNS.search(cleaned):
         raise ValueError("prompt_injection_detected")
+    # Optional: LLM Guard ML classifier (more sophisticated than regex; install via pip install llm-guard)
+    if _LLMGUARD_AVAILABLE:
+        try:
+            scanner = _LLMGuardScanner()
+            sanitized, is_valid, _ = scanner.scan("", cleaned)
+            if not is_valid:
+                raise ValueError("prompt_injection_detected")
+        except ValueError:
+            raise
+        except Exception:
+            pass  # LLM Guard failure must not block legitimate requests
     return cleaned[:max_len] or "Client"
 
 # Inject tools dir so fca_reference is importable
@@ -1287,6 +1334,7 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _sessions_load()         # CC-6: restore persisted sessions so users aren't logged out on restart
     _login_failures_load()   # BA-1: restore lockouts so a redeploy doesn't bypass brute-force protection
     _login_history_load()    # SEC: restore per-user IP/UA history for anomaly detection
+    _report_registry_load()  # RLS-1: restore report ownership so access scoping survives restarts
     _fatf_bootstrap()               # Always have FATF data — writes baseline if missing, warms cache
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
@@ -1677,12 +1725,19 @@ async def get_status(user: str = Depends(_get_session_user)):
 
 @app.get("/api/reports")
 async def list_reports(user: str = Depends(_get_session_user)):
+    role = _get_user_role(user)
     reports = []
     for f in sorted(TMP_DIR.glob("*_draft.docx"), key=lambda x: x.stat().st_mtime, reverse=True):
+        entry = _REPORT_REGISTRY.get(f.name, {})
+        creator = entry.get("creator", "")
+        # RLS-1: admin sees all reports; analysts see only their own (legacy reports with no creator entry are visible to all)
+        if role != "admin" and creator and creator != user:
+            continue
         reports.append({
             "filename": f.name,
             "size_kb": round(f.stat().st_size / 1024, 1),
             "generated": datetime.fromtimestamp(f.stat().st_mtime).strftime("%d %b %Y %H:%M"),
+            "creator": creator or user,
         })
     return reports
 
@@ -1693,6 +1748,12 @@ async def download_report(filename: str, user: str = Depends(_get_session_user))
     # Use \Z (not $) to reject strings with trailing newlines
     if not re.match(r"^[\w\- ]+\.docx\Z", filename):
         raise HTTPException(status_code=400, detail="Invalid filename")
+    # RLS-1: enforce report ownership — analysts can only download their own reports
+    entry = _REPORT_REGISTRY.get(filename, {})
+    creator = entry.get("creator", "")
+    if creator and creator != user and _get_user_role(user) != "admin":
+        _audit.log("report.download.denied", user=user, filename=filename, owner=creator)
+        raise HTTPException(status_code=403, detail="Access denied — report belongs to another user")
     path = TMP_DIR / filename
     if not path.exists():
         raise HTTPException(status_code=404, detail="Report not found")
@@ -1800,6 +1861,10 @@ async def generate_stream(report_type: str, client_name: str, data: dict, no_sca
                 output_path = candidates[0]
 
         if output_path.exists():
+            # RLS-1: record creator so /api/reports and /api/download can enforce ownership
+            creator = data.get("_requested_by", "")
+            if creator:
+                _report_registry_record(output_path.name, creator)
             yield f"data: {json.dumps({'type': 'complete', 'message': f'{label} generated successfully!', 'filename': output_path.name})}\n\n"
         else:
             yield f"data: {json.dumps({'type': 'error', 'message': 'Report file not found after generation. Check logs.'})}\n\n"

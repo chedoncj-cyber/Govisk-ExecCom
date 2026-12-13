@@ -318,3 +318,51 @@ class TestSanitiseEdgeCases:
     def test_whitespace_only_becomes_client(self):
         result = self._sanitise("   ", max_len=80)
         assert result == "Client"
+
+
+# ── Report ownership / RLS (Risk 9 — Business Logic) ─────────────────────────
+
+class TestReportOwnershipRLS:
+    """Verify report registry enforces RLS: analysts only access their own reports.
+
+    Design note: this is a single-tenant portal, but users (e.g. two analysts) must
+    not be able to download each other's reports. Admins may access all reports.
+    """
+
+    def _get_report_registry_record(self):
+        return _get("_report_registry_record")
+
+    def _get_report_registry(self):
+        return _get("_REPORT_REGISTRY")
+
+    def _get_user_role(self):
+        return _get("_get_user_role")
+
+    def test_report_registry_record_stores_creator(self):
+        reg = self._get_report_registry()
+        record_fn = self._get_report_registry_record()
+        record_fn("test_report_123.docx", "analyst_alice")
+        assert reg.get("test_report_123.docx", {}).get("creator") == "analyst_alice"
+
+    def test_report_registry_record_stores_timestamp(self):
+        reg = self._get_report_registry()
+        record_fn = self._get_report_registry_record()
+        record_fn("ts_test_report.docx", "alice")
+        entry = reg.get("ts_test_report.docx", {})
+        assert "created_at" in entry
+        assert "Z" in entry["created_at"]
+
+    def test_get_user_role_admin(self):
+        with patch("gateway._load_user_registry", return_value={"admin": {"role": "admin"}}):
+            role = self._get_user_role()("admin")
+        assert role == "admin"
+
+    def test_get_user_role_analyst(self):
+        with patch("gateway._load_user_registry", return_value={"alice": {"role": "analyst"}}):
+            role = self._get_user_role()("alice")
+        assert role == "analyst"
+
+    def test_get_user_role_unknown_defaults_to_analyst(self):
+        with patch("gateway._load_user_registry", return_value={}):
+            role = self._get_user_role()("unknown_user")
+        assert role == "analyst"
