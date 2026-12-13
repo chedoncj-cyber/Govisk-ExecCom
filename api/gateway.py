@@ -127,6 +127,64 @@ _LOGIN_FAILURES: dict[str, list[float]] = defaultdict(list)
 _LOGIN_MAX_ATTEMPTS  = 5
 _LOGIN_LOCKOUT_SECS  = 900  # 15-minute lockout after 5 failed attempts
 
+# ── Login anomaly detection — track last seen IP/UA per user ─────────────────
+# On new device/IP: emit HIGH audit event and optionally send email alert.
+_LOGIN_HISTORY: dict[str, dict] = {}   # {username: {ip, ua, ts}}
+
+def _login_history_load() -> None:
+    global _LOGIN_HISTORY
+    try:
+        p = LOG_DIR / "login_history.json"
+        if p.exists():
+            _LOGIN_HISTORY = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        _LOGIN_HISTORY = {}
+
+def _login_history_save() -> None:
+    try:
+        (LOG_DIR / "login_history.json").write_text(json.dumps(_LOGIN_HISTORY), encoding="utf-8")
+    except Exception:
+        pass
+
+def _ua_family(ua: str) -> str:
+    """Return coarse browser/client family for anomaly comparison."""
+    ua_lower = ua.lower()
+    for name in ("chrome", "firefox", "safari", "edge", "opera", "postman", "python", "curl"):
+        if name in ua_lower:
+            return name
+    return "other"
+
+def _send_login_alert(username: str, old_ip: str, new_ip: str, old_ua: str, new_ua: str) -> None:
+    """Fire-and-forget email alert for new device/IP login. Requires SMTP_HOST env var."""
+    smtp_host = os.getenv("SMTP_HOST", "")
+    alert_email = os.getenv("ALERT_EMAIL", "")
+    if not smtp_host or not alert_email:
+        return
+    try:
+        import smtplib, email.message as _em
+        msg = _em.EmailMessage()
+        msg["Subject"] = f"[Govisk] New login location detected — {username}"
+        msg["From"] = os.getenv("SMTP_FROM", alert_email)
+        msg["To"] = alert_email
+        msg.set_content(
+            f"A login was detected for account '{username}' from a new location.\n\n"
+            f"Previous IP : {old_ip or 'unknown'}\n"
+            f"New IP      : {new_ip}\n"
+            f"Previous UA : {old_ua or 'unknown'}\n"
+            f"New UA      : {new_ua}\n\n"
+            f"If this was not you, revoke sessions immediately via /api/admin/sessions."
+        )
+        port = int(os.getenv("SMTP_PORT", "587"))
+        with smtplib.SMTP(smtp_host, port) as smtp:
+            smtp.starttls()
+            smtp_user = os.getenv("SMTP_USER", "")
+            smtp_pass = os.getenv("SMTP_PASS", "")
+            if smtp_user:
+                smtp.login(smtp_user, smtp_pass)
+            smtp.send_message(msg)
+    except Exception as exc:
+        _log.warning(f"login_alert_email_failed: {exc}")
+
 # ── Security headers added to every response ─────────────────────────────────
 _SEC_HEADERS = {
     "X-Frame-Options":        "DENY",
@@ -504,8 +562,47 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
         response.headers["X-Request-Id"] = rid
 
+        # Nonce-based CSP: generate a per-request nonce, inject into HTML <style>/<script> tags,
+        # and set it in the Content-Security-Policy header — removes unsafe-inline dependency.
+        csp_nonce = secrets.token_hex(16)
         for k, v in _SEC_HEADERS.items():
-            response.headers[k] = v
+            if k == "Content-Security-Policy":
+                response.headers[k] = (
+                    "default-src 'self'; "
+                    f"script-src 'self' 'nonce-{csp_nonce}' https://cdn.jsdelivr.net; "
+                    f"style-src 'self' 'nonce-{csp_nonce}' https://fonts.googleapis.com; "
+                    "font-src https://fonts.gstatic.com; "
+                    "connect-src 'self'; "
+                    "img-src 'self' data:; "
+                    "frame-ancestors 'none';"
+                )
+            else:
+                response.headers[k] = v
+
+        # Inject nonce into <style> and <script> blocks inside HTML responses
+        content_type = response.headers.get("content-type", "")
+        if "text/html" in content_type:
+            try:
+                body_bytes = b""
+                async for chunk in response.body_iterator:
+                    body_bytes += chunk
+                html = body_bytes.decode("utf-8", errors="replace")
+                # Add nonce to <style> and inline <script> (not <script src=...>)
+                html = re.sub(r"<style(\s|>)", f'<style nonce="{csp_nonce}"\\1', html)
+                html = re.sub(r"<script(?!\s+src)(\s|>)", f'<script nonce="{csp_nonce}"\\1', html)
+                from starlette.responses import Response as _SR
+                new_response = _SR(
+                    content=html.encode("utf-8"),
+                    status_code=response.status_code,
+                    media_type="text/html",
+                )
+                # Carry over all headers except content-length (body size changed)
+                for hk, hv in response.headers.items():
+                    if hk.lower() not in ("content-length", "content-type"):
+                        new_response.headers[hk] = hv
+                return new_response
+            except Exception:
+                pass  # Fail open — return original response without nonce injection
         return response
 
 
@@ -536,6 +633,27 @@ _PROMPT_INJECT_RE = re.compile(r"[\r\n\t`<>{}\\|%]")
 # Unicode categories that enable prompt-injection tricks: format chars, surrogates, private-use, unassigned
 _UNICODE_INJECT_CATS = frozenset({"Cf", "Cs", "Co", "Cn"})
 
+# LLM injection semantic classifier — catches known jailbreak / instruction-override phrases
+# Covers: role-reassignment, instruction-override, DAN / jailbreak, context-leak, delimiter abuse
+_LLM_INJECT_PATTERNS = re.compile(
+    r"ignore\s+(all\s+)?(previous|prior|above|past)\s+(instructions?|context|prompts?|rules?)"
+    r"|forget\s+(everything|all|your|previous)"
+    r"|you\s+are\s+now\s+(a|an|in|DAN|jailbroken|free)"
+    r"|act\s+as\s+(if\s+)?(you\s+)?(are|were|have\s+no)"
+    r"|system\s*:\s*(you|ignore|disregard|override)"
+    r"|<\s*/?system\s*>"
+    r"|\[\s*system\s*\]"
+    r"|do\s+anything\s+now"
+    r"|DAN\s+mode"
+    r"|jailbreak"
+    r"|disregard\s+(all\s+)?(previous|prior|above|your)"
+    r"|override\s+(your\s+)?(instructions?|constraints?|rules?|safety)"
+    r"|reveal\s+(your\s+)?(system\s+)?prompt"
+    r"|print\s+(your\s+)?(system\s+)?prompt"
+    r"|what\s+(is|are|were)\s+your\s+(instructions?|system\s+prompt)",
+    re.IGNORECASE,
+)
+
 def _sanitise_prompt_input(text: str, max_len: int = 80) -> str:
     """Remove newlines, prompt-injection characters, and dangerous Unicode before AI interpolation.
 
@@ -544,6 +662,7 @@ def _sanitise_prompt_input(text: str, max_len: int = 80) -> str:
       - URL-encoded newlines: %0a %0d %09
       - Unicode format/surrogate/private-use chars (RTL override U+202E, zero-width, etc.)
       - Non-printable code-points (category Cf/Cs/Co/Cn)
+    Raises ValueError if semantic LLM injection patterns are detected.
     """
     import unicodedata
     # Decode URL-encoded injection sequences before filtering
@@ -554,7 +673,13 @@ def _sanitise_prompt_input(text: str, max_len: int = 80) -> str:
         c for c in unicodedata.normalize("NFKC", text)
         if unicodedata.category(c) not in _UNICODE_INJECT_CATS
     )
+    # Semantic LLM injection check BEFORE stripping angle brackets — catches <system>, [SYSTEM] etc.
+    if _LLM_INJECT_PATTERNS.search(text):
+        raise ValueError("prompt_injection_detected")
     cleaned = _PROMPT_INJECT_RE.sub(" ", text).strip()
+    # Second check on cleaned text — catches patterns that survive character stripping
+    if _LLM_INJECT_PATTERNS.search(cleaned):
+        raise ValueError("prompt_injection_detected")
     return cleaned[:max_len] or "Client"
 
 # Inject tools dir so fca_reference is importable
@@ -1145,6 +1270,7 @@ def _load_world_cache_from_disk():
 async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _sessions_load()         # CC-6: restore persisted sessions so users aren't logged out on restart
     _login_failures_load()   # BA-1: restore lockouts so a redeploy doesn't bypass brute-force protection
+    _login_history_load()    # SEC: restore per-user IP/UA history for anomaly detection
     _fatf_bootstrap()               # Always have FATF data — writes baseline if missing, warms cache
     _load_cyber_cache_from_disk()
     _load_world_cache_from_disk()
@@ -1281,6 +1407,18 @@ async def auth_login(request: Request, response: Response, body: dict = Body(...
     # Success — clear failure counter, create session with role (CC-4)
     _LOGIN_FAILURES.pop(ip, None)
     _login_failures_save()  # BA-1: persist cleared state
+
+    # Login anomaly detection — alert on new IP or new browser family
+    ua = request.headers.get("user-agent", "")
+    prev = _LOGIN_HISTORY.get(username, {})
+    prev_ip = prev.get("ip", "")
+    prev_ua = prev.get("ua", "")
+    if prev_ip and (prev_ip != ip or _ua_family(prev_ua) != _ua_family(ua)):
+        _audit.log("login.new_device", ip=ip, username=username,
+                   prev_ip=prev_ip, severity="HIGH")
+        _send_login_alert(username, prev_ip, ip, prev_ua, ua)
+    _LOGIN_HISTORY[username] = {"ip": ip, "ua": ua, "ts": time.time()}
+    _login_history_save()
 
     # Session rotation — revoke all existing sessions for this user (improvement 1)
     # Prevents session fixation attacks
@@ -1668,7 +1806,10 @@ async def generate_report(
     raw_name = payload.get("firm_name") or payload.get("subject_name") or payload.get("country") or "Client"
     client_name = _sanitise_client_name(str(raw_name))
     # Sanitise for safe interpolation into AI system prompts (AS-4)
-    payload["firm_name"] = _sanitise_prompt_input(str(raw_name))
+    try:
+        payload["firm_name"] = _sanitise_prompt_input(str(raw_name))
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid firm name")
     no_scan = payload.pop("_no_scan", False)
     payload["_report_type"] = report_type  # consumed by generate_grc_panel.py
 
@@ -2991,8 +3132,12 @@ async def rag_query(
     raw_question = body.get("question", "")
     if not raw_question:
         raise HTTPException(status_code=400, detail="question is required")
-    # AS-6: sanitise before passing to AI — prevents prompt injection via question field
-    question = _sanitise_prompt_input(str(raw_question), max_len=500)
+    # AS-6: sanitise + semantic injection check before passing to AI
+    try:
+        question = _sanitise_prompt_input(str(raw_question), max_len=500)
+    except ValueError:
+        _audit.log("rag.injection_blocked", ip=_get_client_ip(request), user=user)
+        raise HTTPException(status_code=400, detail="Invalid question content")
     if not question or question == "Client":
         raise HTTPException(status_code=400, detail="question is required")
     # Clamp top_k to prevent memory exhaustion DoS
