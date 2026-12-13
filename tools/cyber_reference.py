@@ -13,11 +13,31 @@ SOURCED_DATE = "2026-12-11"
 # =============================================================================
 CYBER_BODIES = {
     "uk": [
-        {"name": "NCSC",      "full": "National Cyber Security Centre",                    "url": "https://www.ncsc.gov.uk/"},
-        {"name": "FCA/CBEST", "full": "FCA Cyber Threat-Led Penetration Testing",          "url": "https://www.fca.org.uk/firms/cyber-resilience"},
-        {"name": "CPNI",      "full": "Centre for the Protection of National Infrastructure","url": "https://www.cpni.gov.uk/"},
-        {"name": "ICO",       "full": "Information Commissioner's Office",                  "url": "https://ico.org.uk/"},
-        {"name": "OFCOM",     "full": "Office of Communications",                           "url": "https://www.ofcom.org.uk/research-and-data/telecoms-research/security"},
+        # ── Finance & Market Regulators ───────────────────────────────────────
+        {"name": "Bank of England",  "full": "Bank of England — monetary/financial stability, payment systems, FMI oversight",       "url": "https://www.bankofengland.co.uk/"},
+        {"name": "PRA",              "full": "Prudential Regulation Authority (BoE) — safety & soundness of banks, insurers, major investment firms", "url": "https://www.bankofengland.co.uk/prudential-regulation"},
+        {"name": "FCA",              "full": "Financial Conduct Authority — conduct, consumer protection, market integrity, cryptoasset supervision", "url": "https://www.fca.org.uk/"},
+        {"name": "PSR",              "full": "Payment Systems Regulator — competition & innovation in UK payment systems",           "url": "https://www.psr.org.uk/"},
+        {"name": "TPR",              "full": "The Pensions Regulator — workplace pension scheme regulation",                         "url": "https://www.thepensionsregulator.gov.uk/"},
+        {"name": "FSCS",             "full": "Financial Services Compensation Scheme — statutory compensation when authorised firms fail", "url": "https://www.fscs.org.uk/"},
+        {"name": "FOS",              "full": "Financial Ombudsman Service — dispute resolution between financial businesses and customers", "url": "https://www.financial-ombudsman.org.uk/"},
+        # ── Compliance, Financial Crime & AML ────────────────────────────────
+        {"name": "FRC",              "full": "Financial Reporting Council — statutory auditors, accountants, actuaries; UK Corporate Governance & Stewardship Code", "url": "https://www.frc.org.uk/"},
+        {"name": "OPBAS",            "full": "Office for Professional Body AML Supervision (within FCA) — oversees legal & accountancy PBS AML compliance", "url": "https://www.fca.org.uk/opbas"},
+        {"name": "HMRC",             "full": "HM Revenue & Customs — AML supervisor for MSBs, estate agents, art market participants, non-PBS accountants", "url": "https://www.gov.uk/government/organisations/hm-revenue-customs"},
+        {"name": "OFSI",             "full": "Office of Financial Sanctions Implementation (HM Treasury) — UK financial sanctions & asset freeze enforcement", "url": "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation"},
+        {"name": "OTSI",             "full": "Office of Trade Sanctions Implementation — UK trade sanctions compliance enforcement",  "url": "https://www.gov.uk/government/organisations/office-of-trade-sanctions-implementation"},
+        {"name": "Gambling Commission","full": "Gambling Commission — gambling regulation & AML supervisor for casinos",             "url": "https://www.gamblingcommission.gov.uk/"},
+        {"name": "CMA",              "full": "Competition and Markets Authority — competition & consumer protection including financial & digital markets", "url": "https://www.gov.uk/government/organisations/competition-and-markets-authority"},
+        # ── Law Enforcement / Economic Crime ─────────────────────────────────
+        {"name": "NCA",              "full": "National Crime Agency — serious organised crime, economic crime, money laundering investigations", "url": "https://www.nationalcrimeagency.gov.uk/"},
+        {"name": "SFO",              "full": "Serious Fraud Office — serious fraud, bribery, and corruption prosecutions",           "url": "https://www.sfo.gov.uk/"},
+        # ── Cyber Security & Data ─────────────────────────────────────────────
+        {"name": "NCSC",             "full": "National Cyber Security Centre (GCHQ) — UK national technical authority; Cyber Assessment Framework, CBEST, incident response", "url": "https://www.ncsc.gov.uk/"},
+        {"name": "FCA/CBEST",        "full": "FCA Cyber Threat-Led Penetration Testing (CBEST) — TLPT framework for systemically important firms", "url": "https://www.fca.org.uk/firms/cyber-resilience"},
+        {"name": "ICO",              "full": "Information Commissioner's Office — UK GDPR, Data Protection Act 2018, NIS Regulations competent authority, MSP oversight", "url": "https://ico.org.uk/"},
+        {"name": "Ofcom",            "full": "Office of Communications — telecoms & broadcasting regulation, digital infrastructure/network security, data centre cyber resilience", "url": "https://www.ofcom.org.uk/"},
+        {"name": "NPSA",             "full": "National Protective Security Authority (formerly CPNI) — protective security advice for critical national infrastructure", "url": "https://www.npsa.gov.uk/"},
     ],
     "north-america": [
         {"name": "CISA",      "full": "Cybersecurity and Infrastructure Security Agency",   "url": "https://www.cisa.gov/"},
@@ -1089,7 +1109,7 @@ CYBER_NEWS = {
 CYBER_REGION_META = {
     "uk": {
         "title": "United Kingdom — Cyber Intelligence",
-        "bodies": "NCSC · FCA/CBEST · CPNI · ICO · OFCOM",
+        "bodies": "BoE · PRA · FCA · PSR · TPR · FSCS · FOS · FRC · OPBAS · HMRC · OFSI · OTSI · Gambling Commission · CMA · NCA · SFO · NCSC · FCA/CBEST · ICO · Ofcom · NPSA",
     },
     "north-america": {
         "title": "North America — Cyber Intelligence",

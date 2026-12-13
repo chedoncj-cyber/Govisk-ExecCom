@@ -8,7 +8,7 @@ const WR_REGIONS = {
     name: 'United Kingdom',
     accent: '#1d6bb5',
     accentDim: 'rgba(29,107,181,0.12)',
-    regulators: 'FCA · CASS · SM&CR · Bank of England · PRA · CBEST · OFSI · FRC',
+    regulators: 'BoE · PRA · FCA · PSR · TPR · FRC · OPBAS · HMRC · OFSI · OTSI · CMA · NCA · SFO · NCSC · ICO · Ofcom',
     countries: 'United Kingdom',
     apiUrl: '/api/fca-updates',
     briefingRegion: 'UK',

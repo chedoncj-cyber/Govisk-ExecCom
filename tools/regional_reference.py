@@ -698,8 +698,8 @@ REGION_META = {
 
 REGIONAL_ENFORCEMENT = {
     "uk": {
-        "title": "FCA Enforcement Actions 2025–2026",
-        "regulator_label": "FCA · PRA",
+        "title": "UK Regulatory Enforcement Actions 2025–2026",
+        "regulator_label": "FCA · PRA · BoE · PSR · ICO · CMA · OFSI · OTSI · NCA · SFO · HMRC · Gambling Commission",
         "cases": [
             {
                 "firm": "Starling Bank Ltd",

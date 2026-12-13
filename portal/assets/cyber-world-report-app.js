@@ -10,6 +10,7 @@ const CYBER_REGIONS = {
     accentDim: 'rgba(6,182,212,0.12)',
     countries: 'United Kingdom',
     apiUrl: '/api/cyber-updates/uk',
+    regulators: 'NCSC · FCA/CBEST · ICO · Ofcom · NPSA · BoE · PRA · FCA · PSR · OFSI · OTSI · NCA · SFO · CMA · FRC · OPBAS · HMRC · Gambling Commission',
     flagSvg: `<svg class="rg-flag-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="clip-path:circle(50%)"><rect width="60" height="60" fill="#012169"/><polygon points="0,0 7,0 60,54 60,60 53,60 0,6" fill="white"/><polygon points="53,0 60,0 60,6 7,60 0,60 0,54" fill="white"/><polygon points="0,0 3,0 30,28 30,32 0,7" fill="#C8102E"/><polygon points="57,0 60,0 60,7 30,32 30,28" fill="#C8102E"/><polygon points="0,53 0,60 3,60 30,32 30,28" fill="#C8102E"/><polygon points="57,60 60,60 60,53 30,28 30,32" fill="#C8102E"/><rect x="22" y="0" width="16" height="60" fill="white"/><rect x="0" y="21" width="60" height="18" fill="white"/><rect x="25" y="0" width="10" height="60" fill="#C8102E"/><rect x="0" y="25" width="60" height="10" fill="#C8102E"/><circle cx="22" cy="17" r="13" fill="rgba(255,255,255,0.10)"/></svg>`,
   },
   'north-america': {
