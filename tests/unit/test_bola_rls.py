@@ -46,6 +46,7 @@ try:
     for _mod in ("redis", "redis.asyncio", "sentence_transformers", "qdrant_client"):
         sys.modules.setdefault(_mod, MagicMock())
     _gw_spec.loader.exec_module(_gw_mod)
+    sys.modules["gateway"] = _gw_mod  # register so patch("gateway.X") resolves correctly
     _GATEWAY_AVAILABLE = True
 except Exception as _e:
     _GATEWAY_AVAILABLE = False
