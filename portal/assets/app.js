@@ -1372,9 +1372,26 @@ const REGIONS = [
   { slug: 'latin-america', flag: '🌎',  short: '🌎 L. America',    label: 'Latin America',   regs: 'BCB · CVM · BANXICO · CNBV · SFC · CMF · GAFILAT' },
   { slug: 'asia-pacific',  flag: '🌏',  short: '🌏 Asia Pacific',  label: 'Asia-Pacific',    regs: 'MAS · HKMA · FSA · RBI · SEBI · ASIC · APRA' },
   { slug: 'africa',        flag: '🌍',  short: '🌍 Africa',        label: 'Africa',          regs: 'FSCA · CBN · CBK · CMA · GIABA · ESAAMLG' },
-  { slug: 'europe',        flag: '🇪🇺', short: '🇪🇺 Europe',       label: 'Europe',          regs: 'ESMA · ECB · EBA · AMLA · BaFin · AMF · DORA',
+  { slug: 'europe',          flag: '🇪🇺', short: '🇪🇺 Europe',         label: 'Europe',               regs: 'ESMA · ECB · EBA · AMLA · BaFin · AMF · DORA · CSSF · CBI · FINMA',
     flagHtml: '<svg class="rg-globe-xs" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="#003399"/><g fill="#FFCC00" text-anchor="middle" dominant-baseline="central" font-size="6" font-family="serif"><text x="30" y="15">★</text><text x="37.5" y="17">★</text><text x="43" y="22.5">★</text><text x="45" y="30">★</text><text x="43" y="37.5">★</text><text x="37.5" y="43">★</text><text x="30" y="45">★</text><text x="22.5" y="43">★</text><text x="17" y="37.5">★</text><text x="15" y="30">★</text><text x="17" y="22.5">★</text><text x="22.5" y="17">★</text></g></svg>',
   },
+  { slug: 'middle-east',    flag: '🕌',  short: '🕌 Middle East',      label: 'Middle East',          regs: 'CBUAE · SCA · DFSA · SAMA · CMA Saudi · QCB · QFCRA · CBB · CBK Kuwait · Bank of Israel · CBRT · BDDK' },
+  { slug: 'south-asia',     flag: '🌏',  short: '🌏 South Asia',       label: 'South Asia',           regs: 'RBI · SEBI · IFSCA · SBP · SECP · Bangladesh Bank · CBSL · NRB Nepal · MMA Maldives' },
+  { slug: 'southeast-asia', flag: '🌏',  short: '🌏 SE Asia',          label: 'Southeast Asia',       regs: 'MAS · BNM · SC Malaysia · Labuan FSA · BI · OJK · BOT · BSP · SBV · NBC Cambodia' },
+  { slug: 'eastern-europe', flag: '🌍',  short: '🌍 E. Europe',        label: 'Eastern Europe',       regs: 'KNF Poland · CNB Czech · BNR Romania · NBU Ukraine · Bank of Russia · NBS Serbia · CBBH · CBK Kosovo' },
+  { slug: 'nordic-baltic',  flag: '🌨️', short: '🌨️ Nordic-Baltic',   label: 'Nordic & Baltic',      regs: 'Finanstilsynet (NO/DK) · Finansinspektionen (SE) · Fin-FSA (FI) · CB Iceland · Finantsinspektsioon (EE)' },
+  { slug: 'caribbean',      flag: '🌊',  short: '🌊 Caribbean',        label: 'Caribbean & Offshore', regs: 'ECCB · ECSRC · CIMA · BMA · SCB Bahamas · BVIFSC · FSC Jamaica · CBTT · TTSEC · CFATF' },
+  { slug: 'oceania',        flag: '🦘',  short: '🦘 Oceania',          label: 'Oceania & Pacific',    regs: 'ASIC · APRA · RBA · AUSTRAC · RBNZ · FMA NZ' },
+  { slug: 'central-america',flag: '🌎',  short: '🌎 C. America',       label: 'Central America',      regs: 'CNBV · Banxico · SSF El Salvador · SBP Panama · SMV Panama · SUGEF · CNBS Honduras · SIB Guatemala' },
+  { slug: 'north-africa',   flag: '🌍',  short: '🌍 N. Africa',        label: 'North Africa',         regs: 'CBE · FRA Egypt · BAM Morocco · AMMC · BCT Tunisia · Bank of Algeria · CBL Libya · BCM Mauritania' },
+  { slug: 'west-africa',    flag: '🌍',  short: '🌍 W. Africa',        label: 'West Africa',          regs: 'CBN · SEC Nigeria · BoG · SEC Ghana · BCEAO · CB-UMOA · AMF-UMOA · GIABA' },
+  { slug: 'east-africa',    flag: '🌍',  short: '🌍 E. Africa',        label: 'East Africa',          regs: 'CBK · CMA Kenya · BNR Rwanda · NBE Ethiopia · ECMA Ethiopia · BoU · BoT · CMSA Tanzania' },
+  { slug: 'southern-africa',flag: '🌍',  short: '🌍 S. Africa',        label: 'Southern Africa',      regs: 'SARB · PA · FSCA · BNA Angola · BoB Botswana · NBFIRA · BoN · NAMFISA · BoZ · RBZ · SECZ' },
+  { slug: 'central-africa', flag: '🌍',  short: '🌍 C. Africa',        label: 'Central Africa',       regs: 'BEAC · COBAC · COSUMAF · BCC (DRC) · BCSTP' },
+  { slug: 'central-asia',   flag: '🏔️', short: '🏔️ Central Asia',    label: 'Central Asia',         regs: 'NBK · ARDFM · AFSA (AIFC) · CBU Uzbekistan · NBKR · NBT Tajikistan · CBT Turkmenistan' },
+  { slug: 'caucasus',       flag: '🏔️', short: '🏔️ Caucasus',        label: 'Caucasus',             regs: 'NBG Georgia · CBA Armenia · CBAR Azerbaijan' },
+  { slug: 'indian-ocean',   flag: '🌊',  short: '🌊 Indian Ocean',     label: 'Indian Ocean Islands', regs: 'BOM Mauritius · FSC Mauritius · CBS Seychelles · FSA Seychelles · MMA Maldives · BCC Comoros' },
+  { slug: 'pacific-islands',flag: '🏝️', short: '🏝️ Pacific Islands', label: 'Pacific Islands',      regs: 'RBF Fiji · BPNG · SCPNG · RBV · VFSC · CBSI · CBS Samoa · NRBT Tonga · FSC Cook Islands' },
 ];
 
 let selectedRegion = 'uk';
@@ -2685,6 +2702,24 @@ document.addEventListener('DOMContentLoaded', () => {
   loadRegionalFeed('latin-america',  'reg-feed-latin-america');
   loadRegionalFeed('asia-pacific',   'reg-feed-asia-pacific');
   loadRegionalFeed('africa',         'reg-feed-africa');
+  loadRegionalFeed('europe',         'reg-feed-europe');
+  loadRegionalFeed('middle-east',    'reg-feed-middle-east');
+  loadRegionalFeed('south-asia',     'reg-feed-south-asia');
+  loadRegionalFeed('southeast-asia', 'reg-feed-southeast-asia');
+  loadRegionalFeed('eastern-europe', 'reg-feed-eastern-europe');
+  loadRegionalFeed('nordic-baltic',  'reg-feed-nordic-baltic');
+  loadRegionalFeed('caribbean',      'reg-feed-caribbean');
+  loadRegionalFeed('oceania',        'reg-feed-oceania');
+  loadRegionalFeed('central-america','reg-feed-central-america');
+  loadRegionalFeed('north-africa',   'reg-feed-north-africa');
+  loadRegionalFeed('west-africa',    'reg-feed-west-africa');
+  loadRegionalFeed('east-africa',    'reg-feed-east-africa');
+  loadRegionalFeed('southern-africa','reg-feed-southern-africa');
+  loadRegionalFeed('central-africa', 'reg-feed-central-africa');
+  loadRegionalFeed('central-asia',   'reg-feed-central-asia');
+  loadRegionalFeed('caucasus',       'reg-feed-caucasus');
+  loadRegionalFeed('indian-ocean',   'reg-feed-indian-ocean');
+  loadRegionalFeed('pacific-islands','reg-feed-pacific-islands');
   loadEnforcement();
   loadDailyBriefing();
 
