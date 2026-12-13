@@ -1,36 +1,36 @@
-python-dotenv>=1.0.0
-requests>=2.31.0           # CVE-2023-32681 fix (Proxy-Authorization header leak)
-openai>=1.0.0              # v1 SDK — v0.x API removed
-reportlab>=4.0.0
-python-docx>=1.0.0
-pandas>=2.0.0
-openpyxl>=3.1.0
-fastapi>=0.100.0
-uvicorn[standard]>=0.23.0
-python-multipart>=0.0.9    # CVE-2024-24762 fix
-aiofiles>=23.0.0
+python-dotenv
+requests
+openai
+reportlab
+python-docx
+pandas
+openpyxl
+fastapi
+uvicorn[standard]
+python-multipart
+aiofiles
 
 # RAG / corpus infrastructure
-httpx>=0.25.0
-beautifulsoup4>=4.12.0
-lxml>=4.9.0
-qdrant-client>=1.7.0
+httpx
+beautifulsoup4
+lxml
+qdrant-client
 # sentence-transformers is optional — govisk_embedder falls back to OpenAI
 # when not installed. Excluded here to keep Render build under size limits.
 # Install locally for local embedding: pip install sentence-transformers
-networkx>=3.0
+networkx
 
 # Security & auth enhancements
-redis[asyncio]>=5.0.0
-pyotp>=2.9.0
-bcrypt>=4.0.0              # Python 3.11+ compatibility
+redis[asyncio]
+pyotp
+bcrypt
 
 # ── Multi-provider routing layer ──────────────────────────────────────────────
-exa-py>=1.0.0
-tavily-python>=0.3.0
+exa-py
+tavily-python
 # grpcio pulled by google-generativeai — pin to a version with prebuilt wheels
 # to avoid 20+ minute source compilation on Render
 grpcio>=1.60.0
-google-generativeai>=0.8.0
-mistralai>=1.0.0           # v1 SDK — v0.x API removed
-cohere>=5.0.0              # v5 SDK — v4.x API removed
+google-generativeai
+mistralai
+cohere
