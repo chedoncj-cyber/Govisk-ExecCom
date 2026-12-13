@@ -14,10 +14,8 @@ aiofiles
 httpx
 beautifulsoup4
 lxml
-qdrant-client
-# sentence-transformers is optional — govisk_embedder falls back to OpenAI
-# when not installed. Excluded here to keep Render build under size limits.
-# Install locally for local embedding: pip install sentence-transformers
+# qdrant-client — optional, imported inside tools/corpus_builder.py only
+# sentence-transformers — optional (local embedding)
 networkx
 
 # Security & auth enhancements
@@ -25,12 +23,14 @@ redis[asyncio]
 pyotp
 bcrypt
 
-# ── Multi-provider routing layer ──────────────────────────────────────────────
-exa-py
-tavily-python
-# grpcio pulled by google-generativeai — pin to a version with prebuilt wheels
-# to avoid 20+ minute source compilation on Render
-grpcio>=1.60.0
-google-generativeai
-mistralai
-cohere
+# ── Multi-provider routing layer ─────────────────────────────────────────────
+# These packages are all optional (gateway.py wraps their imports in try/except).
+# They are excluded from the Render build to avoid grpcio source compilation
+# which exceeds Render's build time limits.
+# Install locally: pip install qdrant-client exa-py tavily-python grpcio google-generativeai mistralai cohere
+# exa-py
+# tavily-python
+# grpcio>=1.60.0
+# google-generativeai
+# mistralai
+# cohere
