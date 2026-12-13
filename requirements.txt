@@ -28,6 +28,9 @@ bcrypt
 # ── Multi-provider routing layer ──────────────────────────────────────────────
 exa-py
 tavily-python
+# grpcio pulled by google-generativeai — pin to a version with prebuilt wheels
+# to avoid 20+ minute source compilation on Render
+grpcio>=1.60.0
 google-generativeai
 mistralai
 cohere
