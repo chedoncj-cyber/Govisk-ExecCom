@@ -1950,6 +1950,36 @@ async def serve_region_page(slug: str, request: Request):
     return HTMLResponse("<h1>Region page not found</h1>", status_code=404)
 
 
+def _wayback_archive_url(url: str) -> str:
+    """
+    Return a Wayback Machine archive link for a news item URL.
+    Uses the web.archive.org/save/* submit URL — clicking this in the browser
+    saves a fresh snapshot. No API key required.
+    """
+    if not url:
+        return ""
+    return f"https://web.archive.org/save/{url}"
+
+
+def _wayback_view_url(url: str) -> str:
+    """Return a Wayback Machine viewer URL (most recent snapshot)."""
+    if not url:
+        return ""
+    return f"https://web.archive.org/web/*/{url}"
+
+
+def _enrich_news_with_archive(news_items: list) -> list:
+    """Add archive_url and archive_view_url fields to each news item dict."""
+    enriched = []
+    for item in news_items:
+        item_copy = dict(item)
+        raw_url = item_copy.get("url", "")
+        item_copy["archive_url"] = _wayback_archive_url(raw_url)
+        item_copy["archive_view_url"] = _wayback_view_url(raw_url)
+        enriched.append(item_copy)
+    return enriched
+
+
 @app.get("/api/regional-updates/{region}")
 async def regional_updates(region: str, user: str = Depends(_get_session_user)):
     """Return static regulatory reference updates for a given region slug."""
@@ -1957,11 +1987,12 @@ async def regional_updates(region: str, user: str = Depends(_get_session_user)):
         from regional_reference import REGIONAL_NEWS, REGION_META, SOURCED_DATE
         if region not in REGIONAL_NEWS:
             raise HTTPException(status_code=404, detail=f"Unknown region '{region}'. Valid: {', '.join(REGIONAL_NEWS.keys())}")
+        news = _enrich_news_with_archive(REGIONAL_NEWS[region])
         return {
             "sourced_date": SOURCED_DATE,
             "region": region,
             "meta": REGION_META[region],
-            "news": REGIONAL_NEWS[region],
+            "news": news,
         }
     except HTTPException:
         raise
@@ -2848,7 +2879,12 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
             else:
                 from regional_reference import REGIONAL_NEWS as _rn
                 _static = _rn.get(slug, [])
-                items = [{**i, "source": "static"} for i in _static] if _static else []
+                items = [
+                    {**i, "source": "static",
+                     "archive_url": _wayback_archive_url(i.get("url", "")),
+                     "archive_view_url": _wayback_view_url(i.get("url", ""))}
+                    for i in _static
+                ] if _static else []
             if items:
                 _is_static = True
                 _log.info(f"world_static_fallback_used slug={slug} count={len(items)}")

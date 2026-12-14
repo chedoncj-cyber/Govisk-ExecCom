@@ -303,13 +303,13 @@ class RegionalHandbookSeeder(CorpusScraper):
 
     async def scrape(self) -> AsyncIterator[CorpusChunk]:
         sys.path.insert(0, str(Path(__file__).parent.parent))
-        from ai_connector import chat_regulatory
+        from ai_connector import chat_regulatory_parallel
 
         for rule_ref, query, category, tags, regulator, country in self._queries:
             await asyncio.sleep(2.5)
             try:
                 chunk = await asyncio.to_thread(
-                    self._query_rule, chat_regulatory,
+                    self._query_rule, chat_regulatory_parallel,
                     rule_ref, query, category, tags, regulator, country,
                 )
                 if chunk:

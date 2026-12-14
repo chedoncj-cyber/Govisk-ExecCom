@@ -707,49 +707,69 @@ function injectSuiteStyles() {
 function renderReportSuite() {
   const section = document.getElementById('rp-report-suite');
   if (!section) return;
-  injectSuiteStyles();
 
-  // Group reports by their `group` property (preserves insertion order)
-  const groups = [];
-  const groupIndex = {};
-  REPORT_SUITE.forEach(r => {
-    if (!groupIndex[r.group]) {
-      groupIndex[r.group] = groups.length;
-      groups.push({ name: r.group, items: [] });
-    }
-    groups[groupIndex[r.group]].items.push(r);
+  // Sync app.js selectedRegion to the current region page slug so report
+  // cards show the correct regional title/tag overrides and modal context.
+  if (typeof selectedRegion !== 'undefined') selectedRegion = _slug;
+
+  const total = typeof REPORTS !== 'undefined' ? REPORTS.length : REPORT_SUITE.length;
+
+  section.innerHTML = `
+    <div class="section-header" style="margin-top:0;border-top:1px solid var(--border-dim);padding-top:28px">
+      <div class="section-title">Report Suite — ${_cfg.name}</div>
+      <div class="filter-bar" id="rp-inline-filter-bar" role="group" aria-label="Filter reports by category">
+        <button class="filter-btn active" data-cat="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-cat="cass">CASS</button>
+        <button class="filter-btn" data-cat="cyber">Cyber</button>
+        <button class="filter-btn" data-cat="fca">FCA</button>
+        <button class="filter-btn" data-cat="intel">Intel</button>
+        <button class="filter-btn" data-cat="risk">Risk</button>
+        <button class="filter-btn" data-cat="exec">Exec</button>
+        <button class="filter-btn" data-cat="phys">Physical</button>
+        <button class="filter-btn" data-cat="grc">GRC</button>
+      </div>
+    </div>
+    <div class="reg-feed-subtitle" style="margin-bottom:16px">${_cfg.regulators}</div>
+    <div class="reports-grid" id="reports-grid"></div>`;
+
+  // Wire inline filter bar to app.js renderCards so filtering works on region page
+  section.querySelectorAll('#rp-inline-filter-bar .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      section.querySelectorAll('#rp-inline-filter-bar .filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('#reports-grid .report-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+      });
+    });
   });
 
-  const total = REPORT_SUITE.length;
-
-  const cardsHtml = groups.map((g) => {
-    const cards = g.items.map(r => {
-      const ov    = _REGIONAL_REPORTS[r.id] && _REGIONAL_REPORTS[r.id][_slug];
+  // Delegate to app.js renderCards — produces identical cards with modal & regional context
+  if (typeof renderCards === 'function') {
+    renderCards();
+    if (typeof updateFilterBadges === 'function') updateFilterBadges();
+  } else {
+    // Fallback: simple link cards if app.js renderCards unavailable
+    injectSuiteStyles();
+    const grid = document.getElementById('reports-grid');
+    if (!grid) return;
+    grid.innerHTML = REPORT_SUITE.map(r => {
+      const ov    = _REGIONAL_REPORTS[r.id]?.[_slug];
       const title = ov ? ov.title : r.title;
       const tag   = ov ? ov.tag   : r.tag;
       const desc  = ov ? ov.desc  : r.desc;
-      const cardHref = r.href || `/portal?region=${_slug}&report=${r.id}`;
-      return `<a class="rp-suite-card" href="${cardHref}">
-          <div class="rp-suite-card-top">
-            <span class="rp-suite-icon">${r.icon}</span>
-            <span class="rp-suite-tag">${tag}</span>
-          </div>
-          <div class="rp-suite-name">${title}</div>
-          <div class="rp-suite-desc">${desc}</div>
-          <div class="rp-suite-card-foot">
-            <span class="rp-suite-arrow">Open →</span>
-          </div>
-        </a>`;
+      return `<a class="rp-suite-card" href="/portal?region=${_slug}&report=${r.id}">
+        <div class="rp-suite-card-top"><span class="rp-suite-icon">${r.icon}</span><span class="rp-suite-tag">${tag}</span></div>
+        <div class="rp-suite-name">${title}</div>
+        <div class="rp-suite-desc">${desc}</div>
+        <div class="rp-suite-card-foot"><span class="rp-suite-arrow">Open →</span></div>
+      </a>`;
     }).join('');
-    return cards;
-  }).join('');
-
-  section.innerHTML = `
-    <div class="rp-suite-header">
-      <div class="rp-suite-title">Report Suite — ${_cfg.name}</div>
-      <div class="rp-suite-sub">Generate all ${total} intelligence reports scoped to ${_cfg.name} regulatory frameworks · click any card to open the portal</div>
-    </div>
-    <div class="rp-suite-grid">${cardsHtml}</div>`;
+  }
 }
 
 // ── Main boot ─────────────────────────────────────────────────────────────────

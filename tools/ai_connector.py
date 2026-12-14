@@ -5,14 +5,26 @@ intelligence scanning works even without paid API keys.
 
 Priority order (fastest / best quality first):
   1. Perplexity  — live web search, best for regulatory intelligence
-  2. OpenRouter  — free model router (29+ models, 20 RPM / 50 RPD)
-  3. Cerebras    — fastest inference, 14,400 RPD free
-  4. Groq        — 1,000 RPD free, great quality
-  5. Mistral     — EU-hosted (France), 1B tok/month free
-  6. LLM7.io     — UK-hosted, ideal for FCA/UK compliance work
-  7. GitHub      — 50-150 RPD via GitHub PAT
-  8. Cohere      — Command-A, 1K req/month free
-  9. Gemini      — 1,500 RPD flash (not available in UK/EU free tier)
+  2. Exa         — neural web search, retrieves full page text
+  3. Tavily      — live web search (1,000/month free)
+  4. Anthropic   — Claude Haiku 4.5 (best quality, UK-safe)
+  5. xAI         — Grok-2 (strong reasoning, 25 RPM free)
+  6. SambaNova   — Llama 3 405B + DeepSeek R1 (highest-param open model)
+  7. Together    — Llama 3 70B (high RPD free tier)
+  8. Fireworks   — fast inference, Llama/Mixtral
+  9. Cerebras    — fastest inference, 14,400 RPD free
+ 10. Groq        — 1,000 RPD free, great quality
+ 11. Mistral     — EU-hosted (France), 1B tok/month free
+ 12. LLM7.io     — UK-hosted, ideal for FCA/UK compliance work
+ 13. GitHub      — GPT-4o, 50-150 RPD via GitHub PAT
+ 14. OpenRouter  — free model router (29+ models, 20 RPM / 50 RPD)
+ 15. Cohere      — Command-A, 1K req/month free
+ 16. DeepInfra   — cheapest open-source inference, OpenAI-compatible
+ 17. Gemini      — 1,500 RPD flash (not available in UK/EU free tier)
+
+Non-Chinese only: DeepSeek (CN), Qwen (CN), Yi (CN), MiniMax (CN), Kimi (CN)
+excluded from all default order presets — UK GDPR Art.44 international transfer
+restriction applies (no adequacy decision for China).
 """
 
 import os
@@ -164,6 +176,53 @@ PROVIDERS: list[Provider] = [
         notes="Neural web search — retrieves full page text with semantic relevance scoring",
     ),
     Provider(
+        name="xAI",
+        env_var="XAI_API_KEY",
+        base_url="https://api.x.ai/v1",
+        model="grok-2-latest",
+        region="US",
+        rpm=25,
+        notes="Grok-2 — strong reasoning, 25 RPM free; sign up at console.x.ai",
+    ),
+    Provider(
+        name="SambaNova",
+        env_var="SAMBANOVA_API_KEY",
+        base_url="https://api.sambanova.ai/v1",
+        model="Meta-Llama-3.1-405B-Instruct",
+        region="US",
+        rpm=10,
+        rpd=1000,
+        notes="Llama 3.1 405B — highest-param open-source model; free at cloud.sambanova.ai",
+    ),
+    Provider(
+        name="Together",
+        env_var="TOGETHER_API_KEY",
+        base_url="https://api.together.xyz/v1",
+        model="meta-llama/Llama-3-70b-chat-hf",
+        region="US",
+        rpm=60,
+        rpd=5000,
+        notes="Llama 3 70B — generous free credit tier; sign up at api.together.ai",
+    ),
+    Provider(
+        name="Fireworks",
+        env_var="FIREWORKS_API_KEY",
+        base_url="https://api.fireworks.ai/inference/v1",
+        model="accounts/fireworks/models/llama-v3p1-70b-instruct",
+        region="US",
+        rpm=600,
+        notes="Fast Llama 3.1 70B inference — free credits at fireworks.ai",
+    ),
+    Provider(
+        name="DeepInfra",
+        env_var="DEEPINFRA_API_KEY",
+        base_url="https://api.deepinfra.com/v1/openai",
+        model="meta-llama/Meta-Llama-3.1-70B-Instruct",
+        region="US",
+        rpm=200,
+        notes="Cheapest open-source inference, fully OpenAI-compatible; deepinfra.com",
+    ),
+    Provider(
         name="DeepSeek",
         env_var="DEEPSEEK_API_KEY",
         base_url="https://api.deepseek.com/v1",
@@ -176,17 +235,31 @@ PROVIDERS: list[Provider] = [
 
 
 # ── Provider order presets ────────────────────────────────────────────────────
-# DeepSeek (CN) is excluded from all default order presets — UK GDPR Art.44
-# international transfer restriction applies: no adequacy decision for China.
-# It remains in PROVIDERS for reference but must never appear in a default chain.
-UK_PREFERRED_ORDER = ["Perplexity", "Exa", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
-                      "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub"]
+# DeepSeek (CN) is excluded from ALL default order presets — UK GDPR Art.44
+# international transfer restriction: no adequacy decision for China.
+# xAI (US), SambaNova (US), Together (US), Fireworks (US), DeepInfra (US) — all permitted.
+# LLM7 uses DeepSeek V4 Pro model but is UK-hosted — data stays in UK, permitted.
 
-SPEED_ORDER = ["Exa", "Groq", "Cerebras", "Cohere", "Anthropic", "Tavily", "Gemini",
-               "Perplexity", "LLM7", "Mistral", "OpenRouter", "GitHub"]
+UK_PREFERRED_ORDER = [
+    "Perplexity", "Exa", "Tavily", "Anthropic", "xAI",
+    "Cohere", "SambaNova", "Groq", "Together", "Cerebras",
+    "Fireworks", "Gemini", "LLM7", "Mistral", "OpenRouter",
+    "GitHub", "DeepInfra",
+]
 
-QUALITY_ORDER = ["Perplexity", "Exa", "Tavily", "Anthropic", "Cohere", "Groq", "Cerebras",
-                 "Gemini", "LLM7", "Mistral", "OpenRouter", "GitHub"]
+SPEED_ORDER = [
+    "Exa", "Fireworks", "Groq", "Cerebras", "SambaNova",
+    "Together", "Cohere", "Anthropic", "Tavily", "xAI",
+    "Gemini", "Perplexity", "LLM7", "Mistral", "OpenRouter",
+    "GitHub", "DeepInfra",
+]
+
+QUALITY_ORDER = [
+    "Perplexity", "Exa", "Tavily", "Anthropic", "xAI",
+    "SambaNova", "Together", "Cohere", "Groq", "Fireworks",
+    "Cerebras", "Gemini", "LLM7", "Mistral", "OpenRouter",
+    "GitHub", "DeepInfra",
+]
 
 
 def get_configured_providers(preferred_order: list[str] | None = None) -> list[Provider]:
@@ -401,8 +474,10 @@ def chat_regulatory(
         return {
             "content": (
                 "No AI provider configured. Add at least one API key to .env:\n"
-                "PERPLEXITY_API_KEY, GROQ_API_KEY, CEREBRAS_API_KEY, MISTRAL_API_KEY, "
-                "LLM7_API_KEY, OPENROUTER_API_KEY, GITHUB_TOKEN, COHERE_API_KEY, GEMINI_API_KEY"
+                "PERPLEXITY_API_KEY, TAVILY_API_KEY, ANTHROPIC_API_KEY, XAI_API_KEY, "
+                "SAMBANOVA_API_KEY, TOGETHER_API_KEY, FIREWORKS_API_KEY, GROQ_API_KEY, "
+                "CEREBRAS_API_KEY, COHERE_API_KEY, GEMINI_API_KEY, LLM7_API_KEY, "
+                "MISTRAL_API_KEY, OPENROUTER_API_KEY, GITHUB_TOKEN, DEEPINFRA_API_KEY, EXA_API_KEY"
             ),
             "provider": None,
             "model": None,
@@ -455,6 +530,47 @@ def chat_regulatory(
         "citations": [],
         "error": "all_failed",
     }
+
+
+def chat_regulatory_parallel(
+    messages: list[dict],
+    system_prompt: str = "",
+    max_tokens: int = 700,
+    max_concurrent: int = 3,
+) -> dict:
+    """
+    Fire up to max_concurrent providers simultaneously and return the first successful
+    response. Significantly faster than sequential fallback when multiple providers are
+    configured — if one provider is slow or rate-limited the others race ahead.
+
+    Falls back to sequential chat_regulatory() if only 0-1 providers are configured
+    or if thread execution fails.
+    """
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    configured = get_configured_providers(QUALITY_ORDER)[:max_concurrent]
+    if len(configured) <= 1:
+        return chat_regulatory(messages, system_prompt, max_tokens)
+
+    def _call_one(provider: Provider) -> dict:
+        return chat_regulatory(messages, system_prompt, max_tokens, provider_hint=provider.name)
+
+    try:
+        with ThreadPoolExecutor(max_workers=max_concurrent) as executor:
+            futures = {executor.submit(_call_one, p): p for p in configured}
+            for future in as_completed(futures):
+                try:
+                    result = future.result()
+                    if result.get("content") and not result.get("error"):
+                        for f in futures:
+                            f.cancel()
+                        return result
+                except Exception:
+                    continue
+    except Exception as e:
+        print(f"[ai_connector] parallel execution error: {e} — falling back to sequential")
+
+    return chat_regulatory(messages, system_prompt, max_tokens)
 
 
 def scan_topic_with_fallback(
@@ -544,7 +660,12 @@ def get_status_for_api() -> dict:
     return {
         "providers": status,
         "any_ai_configured": any(status.values()),
-        "web_search_available": bool(os.getenv("PERPLEXITY_API_KEY") or os.getenv("EXA_API_KEY") or os.getenv("TAVILY_API_KEY")),
+        "total_configured": sum(1 for v in status.values() if v),
+        "web_search_available": bool(
+            os.getenv("PERPLEXITY_API_KEY") or os.getenv("EXA_API_KEY") or os.getenv("TAVILY_API_KEY")
+        ),
         "uk_hosted_available": bool(os.getenv("LLM7_API_KEY")),
+        "parallel_seeding_available": sum(1 for v in status.values() if v) >= 2,
         "fallback_chain": [p.name for p in configured],
+        "new_providers": ["xAI", "SambaNova", "Together", "Fireworks", "DeepInfra"],
     }
