@@ -234,6 +234,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('wr-generate-btn').addEventListener('click', generateReport);
   document.getElementById('wr-export-pdf-btn').addEventListener('click', () => window.print());
   document.getElementById('wr-export-word-btn').addEventListener('click', downloadWord);
+  const _cFpdf = document.getElementById('wr-export-pdf-btn-footer');
+  const _cFword = document.getElementById('wr-export-word-btn-footer');
+  if (_cFpdf)  _cFpdf.addEventListener('click',  () => window.print());
+  if (_cFword) _cFword.addEventListener('click', downloadWord);
 
   const dateEl = document.getElementById('wr-date-input');
   const today  = new Date();
@@ -415,6 +419,10 @@ async function generateReport() {
   document.getElementById('wr-loading').classList.add('active');
   document.getElementById('wr-export-pdf-btn').style.display  = 'none';
   document.getElementById('wr-export-word-btn').style.display = 'none';
+  const _chpdf = document.getElementById('wr-export-pdf-btn-footer');
+  const _chword = document.getElementById('wr-export-word-btn-footer');
+  if (_chpdf)  _chpdf.style.display  = 'none';
+  if (_chword) _chword.style.display = 'none';
   _startLoadingSteps();
 
   const regions = regionVal === 'all' ? REGION_ORDER : [regionVal];
@@ -537,6 +545,10 @@ function _renderReport(dateVal, regionVal, regions, regionData) {
   document.getElementById('wr-report').classList.add('active');
   document.getElementById('wr-export-pdf-btn').style.display  = 'flex';
   document.getElementById('wr-export-word-btn').style.display = 'flex';
+  const _cfpdf = document.getElementById('wr-export-pdf-btn-footer');
+  const _cfword = document.getElementById('wr-export-word-btn-footer');
+  if (_cfpdf)  _cfpdf.style.display  = 'flex';
+  if (_cfword) _cfword.style.display = 'flex';
 
   // Build charts
   _buildCharts(regions, regionData);

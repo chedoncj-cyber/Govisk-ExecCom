@@ -429,6 +429,10 @@ async function generateReport() {
   document.getElementById('wr-loading').classList.add('active');
   document.getElementById('wr-export-pdf-btn').style.display  = 'none';
   document.getElementById('wr-export-word-btn').style.display = 'none';
+  const _hpdf = document.getElementById('wr-export-pdf-btn-footer');
+  const _hword = document.getElementById('wr-export-word-btn-footer');
+  if (_hpdf)  _hpdf.style.display  = 'none';
+  if (_hword) _hword.style.display = 'none';
   _startLoadingSteps();
 
   const regions = regionVal === 'all' ? REGION_ORDER : [regionVal];
@@ -587,6 +591,11 @@ function _renderReport(dateVal, regionVal, regions, fatf, briefing, regionData, 
   document.getElementById('wr-report').classList.add('active');
   document.getElementById('wr-export-pdf-btn').style.display  = 'flex';
   document.getElementById('wr-export-word-btn').style.display = 'flex';
+  // Footer download buttons
+  const _fpdf = document.getElementById('wr-export-pdf-btn-footer');
+  const _fword = document.getElementById('wr-export-word-btn-footer');
+  if (_fpdf)  _fpdf.style.display  = 'flex';
+  if (_fword) _fword.style.display = 'flex';
 
   // Charts — isolated so a Chart.js failure never hides the report
   try { _buildCharts(regions, regionData, enfData, fatf); } catch (_e) {}

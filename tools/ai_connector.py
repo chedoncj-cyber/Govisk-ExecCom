@@ -83,31 +83,31 @@ PROVIDERS: list[Provider] = [
         name="OpenRouter",
         env_var="OPENROUTER_API_KEY",
         base_url="https://openrouter.ai/api/v1",
-        model="openrouter/auto",
+        model="meta-llama/llama-3.3-70b-instruct:free",
         region="US",
         rpm=20,
         rpd=50,
-        notes="Free model auto-router — 29+ models",
+        notes="Free Llama 3.3 70B — zero-cost tier at openrouter.ai",
     ),
     Provider(
         name="Cerebras",
         env_var="CEREBRAS_API_KEY",
         base_url="https://api.cerebras.ai/v1",
-        model="llama3.1-70b",
+        model="qwen-3.8-27b",
         region="US",
         rpm=30,
         rpd=14400,
-        notes="Highest free RPD — purpose-built inference chips",
+        notes="Highest free RPD — Qwen 3.8 27B on purpose-built inference chips",
     ),
     Provider(
         name="Groq",
         env_var="GROQ_API_KEY",
         base_url="https://api.groq.com/openai/v1",
-        model="llama3-70b-8192",
+        model="qwen/qwen3.8-27b",
         region="US",
         rpm=30,
         rpd=1000,
-        notes="Fast inference, good quality",
+        notes="Fast inference — Qwen 3.8 27B",
     ),
     Provider(
         name="Mistral",
@@ -122,10 +122,10 @@ PROVIDERS: list[Provider] = [
         name="LLM7",
         env_var="LLM7_API_KEY",
         base_url="https://api.llm7.io/v1",
-        model="deepseek-v4-pro",
+        model="Qwen3.8-Flash",
         region="UK",
         rpm=30,
-        notes="UK-hosted — DeepSeek V4 Pro",
+        notes="UK-hosted — Qwen 3.8 Flash (93-model proxy)",
     ),
     Provider(
         name="GitHub",
@@ -297,48 +297,27 @@ def _make_client(provider: Provider) -> OpenAI:
 
 def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) -> dict:
     """
-    Call Perplexity Agent API at /v1/responses (sonar model — live web search).
-    Requires paid credits at console.perplexity.ai (Pro/sign-up credits excluded).
+    Call Perplexity via OpenAI-compatible /chat/completions endpoint.
+    Uses sonar model (live web search). Free tier: 5 req/min.
+    Sign up at perplexity.ai — API key at perplexity.ai/settings/api.
     """
-    import httpx
-
     api_key = os.environ.get("PERPLEXITY_API_KEY", "")
+    client = OpenAI(api_key=api_key, base_url="https://api.perplexity.ai", timeout=90.0)
 
-    parts = []
+    full_messages = messages
     if system_prompt:
-        parts.append(system_prompt)
-    for m in messages:
-        content = m.get("content", "")
-        if content:
-            parts.append(content)
-    input_text = "\n\n".join(parts)
+        full_messages = [{"role": "system", "content": system_prompt}] + messages
 
-    with httpx.Client(timeout=90) as client:
-        resp = client.post(
-            "https://api.perplexity.ai/v1/responses",
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            },
-            json={"model": "sonar", "input": input_text},
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-    text = ""
-    citations: list[str] = []
-    for item in data.get("output", []):
-        if item.get("type") == "message":
-            for part in item.get("content", []):
-                if part.get("type") == "output_text":
-                    text += part.get("text", "")
-                    for ann in part.get("annotations", []):
-                        url = ann.get("url") or ann.get("link", "")
-                        if url and url not in citations:
-                            citations.append(url)
+    response = client.chat.completions.create(
+        model="sonar",
+        messages=full_messages,
+        max_tokens=max_tokens,
+    )
+    content = response.choices[0].message.content or ""
+    citations: list[str] = list(getattr(response, "citations", []) or [])
 
     return {
-        "content": text or data.get("text") or data.get("answer") or "",
+        "content": content,
         "provider": "Perplexity",
         "model": "sonar",
         "citations": citations,
