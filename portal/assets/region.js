@@ -633,31 +633,50 @@ function injectSuiteStyles() {
   s.id = 'rp-suite-styles';
   s.textContent = `
     .rp-suite-section { margin-top: 32px; }
-    .rp-suite-header { margin-bottom: 16px; }
+    .rp-suite-header { margin-bottom: 18px; }
     .rp-suite-title { font-size: 1.05rem; font-weight: 700; color: var(--text-1); letter-spacing: -0.02em; margin-bottom: 4px; }
     .rp-suite-sub { font-size: 0.72rem; color: var(--text-3); font-family: 'IBM Plex Mono', monospace; }
-    .rp-suite-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .rp-suite-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .rp-suite-card {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 14px 16px; border-radius: 10px;
-      background: var(--surface-1); border: 1px solid var(--border-dim);
+      display: flex; flex-direction: column;
+      padding: 16px 18px 14px 18px;
+      border-radius: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-dim);
+      border-left: 4px solid var(--rp-accent);
       text-decoration: none; color: inherit;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: box-shadow 0.18s, border-color 0.18s;
     }
-    .rp-suite-card:hover { border-color: var(--rp-accent); box-shadow: 0 0 0 2px var(--rp-accent-dim); }
-    .rp-suite-icon { font-size: 1.3rem; line-height: 1; flex-shrink: 0; margin-top: 1px; }
-    .rp-suite-body { flex: 1; min-width: 0; }
+    .rp-suite-card:hover {
+      box-shadow: 0 4px 18px rgba(29,107,181,0.13);
+      border-color: var(--rp-accent);
+    }
+    .rp-suite-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 9px;
+    }
+    .rp-suite-icon { font-size: 1.1rem; line-height: 1; }
     .rp-suite-tag {
-      display: inline-block; font-size: 0.58rem; font-weight: 700;
+      display: inline-block; font-size: 0.57rem; font-weight: 700;
       letter-spacing: 0.09em; text-transform: uppercase; padding: 2px 7px;
       border-radius: 10px; border: 1px solid var(--rp-accent);
       color: var(--rp-accent); background: var(--rp-accent-dim);
-      font-family: 'IBM Plex Mono', monospace; margin-bottom: 4px;
+      font-family: 'IBM Plex Mono', monospace;
     }
-    .rp-suite-name { font-size: 0.82rem; font-weight: 700; color: var(--text-1); margin-bottom: 2px; }
-    .rp-suite-desc { font-size: 0.70rem; color: var(--text-3); line-height: 1.45; }
-    .rp-suite-arrow { font-size: 0.85rem; color: var(--text-3); flex-shrink: 0; margin-top: 3px; transition: color 0.15s; }
-    .rp-suite-card:hover .rp-suite-arrow { color: var(--rp-accent); }
+    .rp-suite-name { font-size: 0.84rem; font-weight: 700; color: var(--text-1); margin-bottom: 5px; line-height: 1.3; }
+    .rp-suite-desc { font-size: 0.70rem; color: var(--text-3); line-height: 1.5; flex: 1; margin-bottom: 12px; }
+    .rp-suite-card-foot {
+      display: flex; align-items: center; justify-content: flex-end;
+      margin-top: auto; padding-top: 9px;
+      border-top: 1px solid var(--border-dim);
+    }
+    .rp-suite-arrow {
+      font-size: 0.70rem; font-weight: 700; color: var(--rp-accent);
+      font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.04em;
+      transition: letter-spacing 0.15s;
+    }
+    .rp-suite-card:hover .rp-suite-arrow { letter-spacing: 0.08em; }
     .rp-cat-header {
       grid-column: 1 / -1;
       font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em;
@@ -711,13 +730,15 @@ function renderReportSuite() {
       const desc  = ov ? ov.desc  : r.desc;
       const cardHref = r.href || `/portal?region=${_slug}&report=${r.id}`;
       return `<a class="rp-suite-card" href="${cardHref}">
-          <span class="rp-suite-icon">${r.icon}</span>
-          <div class="rp-suite-body">
+          <div class="rp-suite-card-top">
+            <span class="rp-suite-icon">${r.icon}</span>
             <span class="rp-suite-tag">${tag}</span>
-            <div class="rp-suite-name">${title}</div>
-            <div class="rp-suite-desc">${desc}</div>
           </div>
-          <span class="rp-suite-arrow">→</span>
+          <div class="rp-suite-name">${title}</div>
+          <div class="rp-suite-desc">${desc}</div>
+          <div class="rp-suite-card-foot">
+            <span class="rp-suite-arrow">Open →</span>
+          </div>
         </a>`;
     }).join('');
     return cards;

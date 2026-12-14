@@ -653,14 +653,758 @@ EUROPE_NEWS = [
 ]
 
 # =============================================================================
+# SOUTH ASIA — RBI · SEBI · IFSCA · SBP · SECP · Bangladesh Bank · CBSL · NRB
+# =============================================================================
+SOUTH_ASIA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "RBI",
+        "country": "India",
+        "type": "Digital Payments",
+        "headline": "RBI UPI transaction limits raised — interoperability mandate extended to all payment providers",
+        "detail": (
+            "The Reserve Bank of India issued updated guidelines raising UPI per-transaction limits for "
+            "verified merchants and expanding interoperability requirements to all third-party payment "
+            "providers. Banks must upgrade API integrations to meet new UPI 3.0 standards. RBI also "
+            "issued supplementary AML guidance for digital payment firms under the Prevention of Money "
+            "Laundering Act. FIU-IND reporting thresholds for suspicious transaction reports (STRs) "
+            "have been revised for high-volume digital payment processors."
+        ),
+        "tags": ["RBI", "UPI", "Digital Payments", "AML", "FIU-IND"],
+        "severity": "AMBER",
+        "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "SEBI",
+        "country": "India",
+        "type": "Capital Markets",
+        "headline": "SEBI T+0 settlement pilot — real-time equity settlement for large-cap stocks",
+        "detail": (
+            "SEBI expanded its T+0 (same-day) settlement pilot to the top 100 BSE-listed securities. "
+            "Custodians and clearing members must upgrade settlement infrastructure within 90 days. "
+            "Foreign portfolio investors (FPIs) must elect settlement preference; default remains T+1. "
+            "SEBI also introduced new framework for algorithmic trading controls and mandatory audit "
+            "trails for HFT participants. Non-compliance attracts enhanced scrutiny and potential "
+            "trading suspension."
+        ),
+        "tags": ["SEBI", "T+0 Settlement", "Capital Markets", "FPI", "HFT"],
+        "severity": "AMBER",
+        "url": "https://www.sebi.gov.in/legal/circulars",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "SBP",
+        "country": "Pakistan",
+        "type": "AML/CFT",
+        "headline": "SBP FATF compliance — enhanced due diligence for cross-border payments from high-risk jurisdictions",
+        "detail": (
+            "State Bank of Pakistan issued revised AML/CFT circular requiring enhanced due diligence "
+            "for all correspondent banking relationships with FATF-monitored jurisdictions. Banks must "
+            "implement automated transaction monitoring with real-time sanctions screening against UN "
+            "and OFAC lists. SBP on-site inspections targeting SME lending AML controls following "
+            "FATF's latest mutual evaluation findings. Deadline for updated EDD policies: 60 days."
+        ),
+        "tags": ["SBP", "FATF", "AML/CFT", "EDD", "Pakistan"],
+        "severity": "RED",
+        "url": "https://www.sbp.org.pk/bsrvd/index.asp",
+    },
+]
+
+# =============================================================================
+# SOUTHEAST ASIA — MAS · BNM · OJK · BOT · BSP · SBV · NBC
+# =============================================================================
+SOUTHEAST_ASIA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "MAS",
+        "country": "Singapore",
+        "type": "Digital Assets",
+        "headline": "MAS Payment Services Act amendments — expanded licensing for stablecoin issuers",
+        "detail": (
+            "MAS published final guidelines under the amended Payment Services Act requiring all "
+            "stablecoin issuers with Singapore operations to hold a Major Payment Institution licence. "
+            "Capital requirements, redemption rights, and reserve composition rules are now mandated. "
+            "Banks offering digital asset custody must implement segregated client asset frameworks "
+            "consistent with MAS Notice 637. VASP registration enforcement commenced for unlicensed "
+            "entities offering digital payment token services."
+        ),
+        "tags": ["MAS", "PSA", "Stablecoin", "Digital Assets", "VASP"],
+        "severity": "RED",
+        "url": "https://www.mas.gov.sg/regulation/payments",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "OJK",
+        "country": "Indonesia",
+        "type": "Banking Supervision",
+        "headline": "OJK POJK 11 — consolidated prudential standards for Indonesian commercial banks",
+        "detail": (
+            "Indonesia's OJK issued POJK 11/2026 consolidating capital adequacy, liquidity coverage, "
+            "and net stable funding ratio requirements in line with Basel III final standards. "
+            "Systemically important banks (D-SIBs) face additional capital surcharge requirements. "
+            "OJK introduced mandatory climate risk stress testing for banks with over IDR 10 trillion "
+            "in assets. Joint bank and insurance conglomerates must implement integrated risk reporting "
+            "frameworks within 12 months."
+        ),
+        "tags": ["OJK", "POJK 11", "Basel III", "Capital Adequacy", "Climate Risk"],
+        "severity": "AMBER",
+        "url": "https://www.ojk.go.id/en/regulasi/Pages/regulation.aspx",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "BOT",
+        "country": "Thailand",
+        "type": "CBDC",
+        "headline": "BOT retail CBDC pilot — 10,000 participants in second-phase digital baht trial",
+        "detail": (
+            "Bank of Thailand launched Phase 2 of its retail CBDC (digital baht) pilot with 10,000 "
+            "volunteer participants across 5 provinces. Commercial banks selected as distribution "
+            "intermediaries must maintain technical integration with BOT's CBDC infrastructure. "
+            "AML/KYC obligations for CBDC wallets mirror existing e-money requirements under "
+            "Payment Systems Act. BOT expects full policy decision on retail CBDC issuance by Q2 2027. "
+            "Cross-border CBDC interoperability tests with Malaysia and Singapore underway."
+        ),
+        "tags": ["BOT", "CBDC", "Digital Baht", "Thailand", "Payment Systems"],
+        "severity": "AMBER",
+        "url": "https://www.bot.or.th/en/financial-innovation/digital-finance/digital-currency.html",
+    },
+]
+
+# =============================================================================
+# EASTERN EUROPE — KNF · CNB · NBS · BNR · NBU · Bank of Russia
+# =============================================================================
+EASTERN_EUROPE_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "KNF",
+        "country": "Poland",
+        "type": "DORA Implementation",
+        "headline": "KNF DORA readiness review — Polish banks must file ICT risk register by Q1 2027",
+        "detail": (
+            "Poland's KNF issued supervisory guidance on Digital Operational Resilience Act (DORA) "
+            "implementation, requiring all supervised entities to submit ICT risk registers, critical "
+            "third-party provider registers, and business continuity plans by 31 March 2027. "
+            "DORA threat-led penetration testing (TLPT) mandatory for systemically important institutions. "
+            "KNF conducting pre-assessment reviews and issuing deficiency notices to entities behind "
+            "schedule. Joint supervisory exercises planned with NBP and ECB/SSM."
+        ),
+        "tags": ["KNF", "DORA", "ICT Risk", "Poland", "Operational Resilience"],
+        "severity": "RED",
+        "url": "https://www.knf.gov.pl/en/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "CNB",
+        "country": "Czech Republic",
+        "type": "AML/CFT",
+        "headline": "CNB anti-money laundering circular — enhanced EDD for crypto-asset business",
+        "detail": (
+            "Czech National Bank issued updated AML/CFT circular applying enhanced due diligence "
+            "requirements to all crypto-asset service providers operating under MiCA registration. "
+            "Travel rule requirements for crypto transfers over EUR 1,000 are now actively enforced. "
+            "CNB on-site inspections commenced for crypto exchanges and custody providers. "
+            "Beneficial ownership verification must use authenticated national ID systems. "
+            "Financial Intelligence Unit (FAU) reporting timelines tightened to 24 hours for "
+            "suspected high-value cryptocurrency transactions."
+        ),
+        "tags": ["CNB", "MiCA", "Crypto", "AML", "Travel Rule", "Czech Republic"],
+        "severity": "AMBER",
+        "url": "https://www.cnb.cz/en/",
+    },
+]
+
+# =============================================================================
+# NORDIC & BALTIC — Finanstilsynet (NO) · Finanstilsynet (DK) · FIN-FSA · Finansinspektionen
+# =============================================================================
+NORDIC_BALTIC_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "Finansinspektionen",
+        "country": "Sweden",
+        "type": "DORA / Operational Resilience",
+        "headline": "Finansinspektionen DORA review — Nordea, SEB, Handelsbanken named for TLPT testing",
+        "detail": (
+            "Sweden's Finansinspektionen identified Nordea, SEB, and Handelsbanken as systemically "
+            "important institutions subject to mandatory DORA threat-led penetration testing (TLPT). "
+            "FI issued a supervisory letter requiring these banks to designate DORA lead functions, "
+            "establish ICT incident classification frameworks, and complete critical third-party "
+            "provider registers. Cross-border coordination with Finanstilsynet (Denmark) and "
+            "Fin-FSA (Finland) underway given these banks' pan-Nordic operations."
+        ),
+        "tags": ["Finansinspektionen", "DORA", "TLPT", "Nordic", "Operational Resilience"],
+        "severity": "RED",
+        "url": "https://www.fi.se/en/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "Finanstilsynet",
+        "country": "Norway",
+        "type": "AML/CFT",
+        "headline": "Finanstilsynet AML supervisory review — Norwegian savings banks flagged for transaction monitoring gaps",
+        "detail": (
+            "Norway's Finanstilsynet published findings from an AML supervisory review of 12 savings "
+            "banks, citing widespread deficiencies in automated transaction monitoring systems. "
+            "Common findings included outdated rule sets that failed to detect structuring, insufficient "
+            "PEP screening, and inadequate documentation of risk assessments for high-risk customers. "
+            "Three banks received formal orders to remediate within 90 days. Norway's FATF mutual "
+            "evaluation follow-up continues with a progress report due in early 2027."
+        ),
+        "tags": ["Finanstilsynet", "AML", "Norway", "Transaction Monitoring", "FATF"],
+        "severity": "AMBER",
+        "url": "https://www.finanstilsynet.no/en/",
+    },
+]
+
+# =============================================================================
+# CARIBBEAN — ECCB · CIMA · BMA · FSC Jamaica · TTSEC · BVIFSC
+# =============================================================================
+CARIBBEAN_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "CIMA",
+        "country": "Cayman Islands",
+        "type": "AML/CFT",
+        "headline": "CIMA VASP registration — Cayman Islands crypto firms face enhanced AML obligations",
+        "detail": (
+            "The Cayman Islands Monetary Authority expanded VASP registration requirements to cover "
+            "decentralised finance (DeFi) platforms with Cayman-based governance structures. "
+            "Registered VASPs must implement FATF travel rule compliance, enhanced KYC for wallets "
+            "over USD 1,000, and appoint a CIMA-approved Compliance Officer. CIMA is conducting "
+            "thematic reviews of private equity fund administrators' AML controls following FATF's "
+            "2025 mutual evaluation. CFATF follow-up assessment scheduled for mid-2027."
+        ),
+        "tags": ["CIMA", "VASP", "Cayman Islands", "AML", "DeFi", "CFATF"],
+        "severity": "RED",
+        "url": "https://www.cima.ky/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "BMA",
+        "country": "Bermuda",
+        "type": "Insurance Capital",
+        "headline": "BMA group supervision amendments — Bermuda equivalence maintained under Solvency II review",
+        "detail": (
+            "The Bermuda Monetary Authority published amendments to group supervision framework "
+            "maintaining EIOPA-equivalent capital standards for Bermuda insurance groups. "
+            "BMA's Enhanced Capital Requirement (ECR) for Class E insurers updated to reflect "
+            "IAIS Insurance Capital Standard 2.0 developments. BMA also issued guidance on "
+            "catastrophe risk modelling for property-casualty insurers with North Atlantic hurricane "
+            "exposure. Equivalence maintenance ensures Bermuda-domiciled groups continue to access "
+            "EU markets without duplicative capital requirements."
+        ),
+        "tags": ["BMA", "Bermuda", "Insurance", "Solvency II", "Capital", "IAIS"],
+        "severity": "AMBER",
+        "url": "https://www.bma.bm/",
+    },
+]
+
+# =============================================================================
+# OCEANIA — ASIC · APRA · RBA · AUSTRAC · RBNZ · FMA NZ
+# =============================================================================
+OCEANIA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "APRA",
+        "country": "Australia",
+        "type": "Operational Resilience",
+        "headline": "APRA CPS 230 Operational Risk — mandatory third-party risk management standards from July 2025",
+        "detail": (
+            "APRA's CPS 230 Operational Risk Management standard came into full force for all APRA-regulated "
+            "entities. Banks, insurers, and superannuation funds must maintain registers of material service "
+            "providers, conduct annual business impact assessments, and test critical service continuity plans. "
+            "Contracted third parties providing material services must meet minimum security and resilience "
+            "standards. APRA commencing supervisory reviews and will escalate to formal enforcement where "
+            "entities lack adequate third-party risk governance."
+        ),
+        "tags": ["APRA", "CPS 230", "Operational Risk", "Third-Party Risk", "Australia"],
+        "severity": "RED",
+        "url": "https://www.apra.gov.au/cps-230",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "AUSTRAC",
+        "country": "Australia",
+        "type": "AML/CFT",
+        "headline": "AUSTRAC AML/CTF Act reforms — digital currency exchanges under new reporting regime",
+        "detail": (
+            "AUSTRAC's expanded AML/CTF Act framework now covers digital currency exchange providers, "
+            "remittance dealers, and bullion dealers under strengthened obligations. The 'tranche 2' "
+            "reforms brought legal, accounting, and real estate sectors under AML/CTF obligations for "
+            "the first time. Travel rule requirements apply to virtual asset transfers over AUD 1,000. "
+            "AUSTRAC issued compliance guidance and initiated the first enforcement actions against "
+            "non-compliant crypto exchanges with fines reaching AUD 10M for systemic breaches."
+        ),
+        "tags": ["AUSTRAC", "AML/CTF", "Crypto", "Travel Rule", "Australia", "Tranche 2"],
+        "severity": "RED",
+        "url": "https://www.austrac.gov.au/",
+    },
+]
+
+# =============================================================================
+# CENTRAL AMERICA — CNBV · SUGEF · SBP Panama · SSF El Salvador · SIB Guatemala
+# =============================================================================
+CENTRAL_AMERICA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "CNBV",
+        "country": "Mexico",
+        "type": "Fintech",
+        "headline": "CNBV Fintech Law secondary regulations — open banking API standards mandatory for major banks",
+        "detail": (
+            "Mexico's CNBV issued secondary regulations under the Fintech Law mandating open banking "
+            "API standards for all banks with assets over MXN 50 billion. Financial aggregators and "
+            "electronic payment institutions must comply with PSD2-equivalent data portability rights. "
+            "CNBV also published AML guidance for crowdfunding platforms and cryptocurrency exchanges "
+            "operating under Fintech Law licences. Banxico SPEI real-time payment integration now "
+            "mandatory for licensed ITF and IFPE entities. FATF grey-list risk elevated for Mexico "
+            "given ongoing concerns about beneficial ownership transparency."
+        ),
+        "tags": ["CNBV", "Fintech Law", "Open Banking", "Mexico", "FATF"],
+        "severity": "AMBER",
+        "url": "https://www.cnbv.gob.mx/",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "SUGEF",
+        "country": "Costa Rica",
+        "type": "AML/CFT",
+        "headline": "SUGEF AML framework update — CONASSIF regulations aligned with FATF 2025 recommendations",
+        "detail": (
+            "Costa Rica's SUGEF updated its AML/CFT supervisory framework in line with FATF 2025 "
+            "recommendations, following GAFILAT's mutual evaluation. Banks must implement risk-based "
+            "AML supervision with enhanced monitoring for politically exposed persons (PEPs) and "
+            "high-value real estate transactions. SUGEF issued supervisory expectations for "
+            "correspondent banking relationships, requiring banks to exit relationships with shell "
+            "bank counterparties. CONASSIF approved new penalties framework with fines up to USD 2M "
+            "for systemic AML control failures."
+        ),
+        "tags": ["SUGEF", "CONASSIF", "AML", "FATF", "Costa Rica", "GAFILAT"],
+        "severity": "AMBER",
+        "url": "https://www.sugef.fi.cr/",
+    },
+]
+
+# =============================================================================
+# NORTH AFRICA — CBE · BAM · BCT · Bank of Algeria · CBL Libya
+# =============================================================================
+NORTH_AFRICA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "CBE",
+        "country": "Egypt",
+        "type": "Banking Reform",
+        "headline": "CBE banking sector reform — capital requirements doubled for private Egyptian banks",
+        "detail": (
+            "Egypt's Central Bank doubled minimum capital requirements for private commercial banks "
+            "to EGP 5 billion under its banking sector reform programme, in response to currency "
+            "depreciation pressures and NPL ratios rising above 8%. Banks have 18 months to comply "
+            "or face merger requirements. CBE also strengthened foreign currency position limits and "
+            "issued AML guidance aligned with ESAAMLG's latest mutual evaluation findings. "
+            "FATF monitoring of Egypt's AML/CFT progress continues through 2027 follow-up assessment."
+        ),
+        "tags": ["CBE", "Egypt", "Capital Requirements", "NPL", "FATF", "AML"],
+        "severity": "RED",
+        "url": "https://www.cbe.org.eg/en/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "BAM",
+        "country": "Morocco",
+        "type": "Islamic Finance",
+        "headline": "BAM Participative Banks — Shariah-compliant finance framework expanded with new product classes",
+        "detail": (
+            "Bank Al-Maghrib expanded Morocco's participative banking framework authorising new "
+            "Shariah-compliant product classes including Sukuk issuance by participative banks and "
+            "takaful window operations. BAM also issued AML guidance specific to Islamic finance "
+            "structures, addressing risks in Murabaha and Ijara transactions. AMMC (securities "
+            "regulator) updated listing rules for Sukuk on the Casablanca Stock Exchange. "
+            "Morocco's position as a gateway for Islamic finance between Gulf investors and "
+            "African markets continues to develop."
+        ),
+        "tags": ["BAM", "Morocco", "Islamic Finance", "Sukuk", "Participative Banks", "AMMC"],
+        "severity": "AMBER",
+        "url": "https://www.bkam.ma/en",
+    },
+]
+
+# =============================================================================
+# WEST AFRICA — CBN · BoG · BCEAO · GIABA · SEC Nigeria · SEC Ghana
+# =============================================================================
+WEST_AFRICA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "CBN",
+        "country": "Nigeria",
+        "type": "FX Policy",
+        "headline": "CBN FX liberalisation — unified exchange rate regime and new FX management guidelines",
+        "detail": (
+            "Nigeria's CBN consolidated its foreign exchange markets into a unified floating rate "
+            "regime, retiring the multiple window structure. Banks must comply with new FX position "
+            "limits and report all transactions above USD 50,000 to CBN's trade monitoring system. "
+            "CBN also issued circular requiring banks to clear outstanding FX forward contracts "
+            "within 60 days. The naira's volatility has prompted enhanced AML monitoring for FX "
+            "transactions. GIABA is conducting a targeted review of Nigerian banks' controls "
+            "around politically connected FX flows."
+        ),
+        "tags": ["CBN", "Nigeria", "FX Policy", "AML", "GIABA"],
+        "severity": "RED",
+        "url": "https://www.cbn.gov.ng/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "BoG",
+        "country": "Ghana",
+        "type": "Banking Sector",
+        "headline": "BoG domestic debt exchange recovery — post-restructuring capital restoration milestones",
+        "detail": (
+            "Bank of Ghana published supervisory update on the banking sector's recovery progress "
+            "following the domestic debt exchange programme. Five banks remain below minimum capital "
+            "adequacy ratios and are under enhanced supervisory oversight. BoG introduced a new "
+            "bank resolution framework aligned with FSB Key Attributes. SEC Ghana also updated "
+            "collective investment scheme regulations with enhanced disclosure requirements for "
+            "fund managers. GIABA's AML review of Ghanaian mobile money operators is ongoing "
+            "following rapid growth in mobile financial services."
+        ),
+        "tags": ["BoG", "Ghana", "Capital Adequacy", "FSB", "GIABA", "Mobile Money"],
+        "severity": "AMBER",
+        "url": "https://www.bog.gov.gh/",
+    },
+]
+
+# =============================================================================
+# EAST AFRICA — CBK · BNR · NBE · BoU · BoT · CMSA
+# =============================================================================
+EAST_AFRICA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "CBK",
+        "country": "Kenya",
+        "type": "Digital Finance",
+        "headline": "CBK Digital Credit Provider regulations — 50+ lenders deregistered for predatory practices",
+        "detail": (
+            "Kenya's Central Bank published enforcement results of its Digital Credit Provider "
+            "regulatory framework, deregistering over 50 providers for predatory lending, inadequate "
+            "disclosure, and non-compliance with interest rate caps. Remaining licensed DCPs must "
+            "implement enhanced consumer protection measures including clear total cost disclosure "
+            "and 30-day minimum loan terms. CBK also issued guidance on mobile money interoperability "
+            "and strengthened AML requirements for M-Pesa and competing mobile money platforms under "
+            "the National Payment System Act amendments."
+        ),
+        "tags": ["CBK", "Kenya", "Digital Credit", "Mobile Money", "AML", "Consumer Protection"],
+        "severity": "RED",
+        "url": "https://www.centralbank.go.ke/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "NBE",
+        "country": "Ethiopia",
+        "type": "Financial Inclusion",
+        "headline": "NBE banking sector liberalisation — foreign bank entry and digital banking licence framework",
+        "detail": (
+            "National Bank of Ethiopia issued regulations allowing foreign banks to operate in Ethiopia "
+            "for the first time, with minimum capital of USD 50M. Digital-only banking licences also "
+            "introduced with KYC requirements permitting e-KYC via national Fayda biometric ID system. "
+            "NBE updated AML/CFT framework in line with ESAAMLG requirements, introducing risk-based "
+            "supervision and mandatory STR reporting for all financial institutions. "
+            "Commercial Bank of Ethiopia's partial privatisation progresses with regulatory roadmap "
+            "for shareholder transparency."
+        ),
+        "tags": ["NBE", "Ethiopia", "Banking Liberalisation", "AML", "ESAAMLG", "Digital Banking"],
+        "severity": "AMBER",
+        "url": "https://nbe.gov.et/",
+    },
+]
+
+# =============================================================================
+# SOUTHERN AFRICA — SARB · FSCA · BNA · BoB · NBFIRA · BM · BoN · BoZ
+# =============================================================================
+SOUTHERN_AFRICA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "SARB",
+        "country": "South Africa",
+        "type": "FATF Greylisting",
+        "headline": "SARB post-greylisting action plan — FATF progress report confirms significant improvements",
+        "detail": (
+            "South Africa's SARB and PA published a progress report confirming significant action "
+            "plan implementation following FATF's 2023 greylisting. Key improvements include "
+            "enactment of the General Laws Amendment Act, strengthened supervisory capacity at FSCA, "
+            "and enhanced law enforcement asset recovery. FATF's June 2026 plenary noted adequate "
+            "progress; full delisting assessment scheduled for 2027 Plenary. Banks must maintain "
+            "enhanced risk-based monitoring for the duration of greylisting. Correspondent banks are "
+            "maintaining heightened due diligence on South African institutions."
+        ),
+        "tags": ["SARB", "FSCA", "South Africa", "FATF", "Greylisting", "AML"],
+        "severity": "RED",
+        "url": "https://www.resbank.co.za/en/home",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "FSCA",
+        "country": "South Africa",
+        "type": "COFI Act",
+        "headline": "FSCA COFI Act phased implementation — market conduct framework rollout for insurers and collective investments",
+        "detail": (
+            "FSCA commenced Phase 2 of the Conduct of Financial Institutions (COFI) Act "
+            "implementation, extending market conduct obligations to insurers and collective "
+            "investment scheme managers. Fit and proper requirements for key individuals strengthened. "
+            "Financial Sector Conduct Authority issued supervisory guidance on treating customers fairly "
+            "(TCF) outcomes, product governance, and complaints resolution timelines. "
+            "Twin peaks supervision continues with SARB PA handling prudential oversight and FSCA "
+            "handling conduct regulation. All affected entities must have COFI compliance frameworks "
+            "in place by mid-2027."
+        ),
+        "tags": ["FSCA", "COFI Act", "Market Conduct", "TCF", "South Africa"],
+        "severity": "AMBER",
+        "url": "https://www.fsca.co.za/",
+    },
+]
+
+# =============================================================================
+# CENTRAL AFRICA — BEAC · COBAC · COSUMAF · BCC (DRC)
+# =============================================================================
+CENTRAL_AFRICA_NEWS = [
+    {
+        "date": "2026-09",
+        "regulator": "COBAC",
+        "country": "CEMAC Region",
+        "type": "Banking Supervision",
+        "headline": "COBAC CEMAC banking stability report — capital shortfalls identified in three member-state banks",
+        "detail": (
+            "The Central African Banking Commission (COBAC) annual stability report identified capital "
+            "adequacy shortfalls in three CEMAC-member banks operating across Cameroon, Chad, and the "
+            "Central African Republic. COBAC issued supervisory directives requiring recapitalisation "
+            "within 24 months. The report also highlighted elevated NPL ratios linked to oil-sector "
+            "exposure and currency depreciation. BEAC's regional liquidity facility activated for "
+            "one Cameroonian bank. GABAC is conducting a review of AML controls in the DRC banking "
+            "sector following concerns about informal cross-border flows."
+        ),
+        "tags": ["COBAC", "CEMAC", "Capital Adequacy", "NPL", "GABAC", "AML"],
+        "severity": "RED",
+        "url": "https://www.beac.int/",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "BCC",
+        "country": "DRC",
+        "type": "Mobile Money",
+        "headline": "BCC digital payment regulation — M-Pesa and Airtel Money under enhanced oversight in DRC",
+        "detail": (
+            "Banque Centrale du Congo issued enhanced supervision framework for mobile money operators, "
+            "requiring monthly reporting on transaction volumes, e-money float balances, and suspicious "
+            "transaction ratios. M-Pesa (Vodacom DRC) and Airtel Money must implement real-time "
+            "AML transaction monitoring with cross-border flagging. BCC also mandated that mobile "
+            "money operators maintain reserves in BCC-supervised accounts. GABAC assessment identified "
+            "mobile money as a high-risk channel for informal cross-border value transfers."
+        ),
+        "tags": ["BCC", "DRC", "Mobile Money", "AML", "GABAC", "M-Pesa"],
+        "severity": "AMBER",
+        "url": "https://www.bcc.cd/",
+    },
+]
+
+# =============================================================================
+# CENTRAL ASIA — NBK · ARDFM · CBU · NBKR · NBT · AFSA
+# =============================================================================
+CENTRAL_ASIA_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "AFSA",
+        "country": "Kazakhstan",
+        "type": "AIFC / Digital Assets",
+        "headline": "AIFC AFSA crypto framework — Kazakhstan emerges as Central Asia digital asset hub",
+        "detail": (
+            "The Astana International Financial Centre's AFSA published comprehensive regulations "
+            "for digital asset trading, custody, and exchange services, positioning Kazakhstan as "
+            "the region's leading digital assets jurisdiction. Firms licensed by AFSA benefit from "
+            "English common law and AFSA court jurisdiction. KYC/AML requirements align with FATF "
+            "standards including travel rule for transfers over USD 1,000. NBK separately issued "
+            "restrictions on retail crypto trading outside the AIFC to channel activity through "
+            "regulated entities. EurAsian Economic Commission cryptocurrency policy alignment ongoing."
+        ),
+        "tags": ["AFSA", "AIFC", "Kazakhstan", "Crypto", "Digital Assets", "FATF"],
+        "severity": "AMBER",
+        "url": "https://afsa.kz/",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "CBU",
+        "country": "Uzbekistan",
+        "type": "Banking Reform",
+        "headline": "CBU banking privatisation — state bank reform programme and new capital standards",
+        "detail": (
+            "Central Bank of Uzbekistan published roadmap for privatisation of state-owned banks, "
+            "including Asaka Bank and NBU (National Bank for Foreign Economic Activity), aligned with "
+            "IMF structural reform programme. Capital adequacy standards updated to Basel III Tier 1 "
+            "requirements. CBU issued AML guidance targeting trade finance and correspondent banking "
+            "relationships with FATF high-risk jurisdictions. EDB (Eurasian Development Bank) "
+            "co-financing requirements now include FATF compliance certification for recipient banks."
+        ),
+        "tags": ["CBU", "Uzbekistan", "Banking Reform", "Basel III", "AML", "IMF"],
+        "severity": "AMBER",
+        "url": "https://cbu.uz/en/",
+    },
+]
+
+# =============================================================================
+# CAUCASUS — NBG Georgia · CBA Armenia · CBAR Azerbaijan
+# =============================================================================
+CAUCASUS_NEWS = [
+    {
+        "date": "2026-10",
+        "regulator": "NBG",
+        "country": "Georgia",
+        "type": "EU Association",
+        "headline": "NBG EU alignment — Georgia's EU candidate status triggers financial services regulatory convergence",
+        "detail": (
+            "Following Georgia's EU candidate status, the National Bank of Georgia published a "
+            "regulatory convergence roadmap aligning with EU financial services law including DORA, "
+            "MiCA, and CRD/CRR. NBG commenced phased adoption of EBA technical standards. "
+            "Georgian banks seeking EU market access must demonstrate CRD6/CRR3 compliance readiness "
+            "by 2028. NBG also strengthened AML/CFT framework following MONEYVAL's 5th-round "
+            "evaluation findings, with enhanced EDD requirements for PEPs and cross-border payments "
+            "to Russia and Belarus."
+        ),
+        "tags": ["NBG", "Georgia", "EU Alignment", "DORA", "MiCA", "MONEYVAL", "AML"],
+        "severity": "AMBER",
+        "url": "https://nbg.gov.ge/en",
+    },
+    {
+        "date": "2026-09",
+        "regulator": "CBAR",
+        "country": "Azerbaijan",
+        "type": "AML/CFT",
+        "headline": "CBAR MONEYVAL remediation — Azerbaijani banks implement enhanced AML controls",
+        "detail": (
+            "Central Bank of Azerbaijan's MONEYVAL remediation action plan entered implementation "
+            "phase. All banks must upgrade transaction monitoring systems to flag high-risk "
+            "correspondent relationships and cross-border flows involving shell companies. "
+            "CBAR introduced mandatory beneficial ownership verification using State Register "
+            "integration. The Financial Monitoring Service (FMS) expanded its secure reporting "
+            "portal for STRs. Azerbaijani banks' exposure to sanctions risks elevated given "
+            "geographic proximity to sanctioned jurisdictions; enhanced sanctions screening required."
+        ),
+        "tags": ["CBAR", "Azerbaijan", "MONEYVAL", "AML", "Sanctions", "Beneficial Ownership"],
+        "severity": "RED",
+        "url": "https://www.cbar.az/en",
+    },
+]
+
+# =============================================================================
+# INDIAN OCEAN ISLANDS — MMA · CBSL · BOM Mauritius · BMA Seychelles
+# =============================================================================
+INDIAN_OCEAN_NEWS = [
+    {
+        "date": "2026-09",
+        "regulator": "BOM",
+        "country": "Mauritius",
+        "type": "FATF Delisting",
+        "headline": "BOM FATF follow-up — Mauritius maintains clean record after 2021 delisting, ESAAMLG review",
+        "detail": (
+            "Bank of Mauritius published its annual AML/CFT compliance status report, confirming "
+            "maintained compliance following FATF delisting in October 2021. BOM's risk-based "
+            "supervision framework covers all banks, global business companies, and non-bank "
+            "financial services. ESAAMLG 5th-round evaluation for Mauritius scheduled for 2026, "
+            "focusing on effectiveness of AML measures rather than technical compliance. "
+            "Mauritius continues to serve as a key investment gateway into Africa and India, "
+            "with BOM and FSC jointly overseeing cross-border financial structures."
+        ),
+        "tags": ["BOM", "Mauritius", "FATF", "ESAAMLG", "AML", "Global Business"],
+        "severity": "GREEN",
+        "url": "https://www.bom.mu/",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "MMA",
+        "country": "Maldives",
+        "type": "Digital Finance",
+        "headline": "MMA digital banking framework — first digital-only bank licence issued in Maldives",
+        "detail": (
+            "Maldives Monetary Authority issued the country's first digital-only banking licence "
+            "as part of its National Payments Strategy aligned with Vision 2030. The framework "
+            "requires digital banks to maintain core technology operations onshore, comply with "
+            "MMA KYC regulations using biometric verification, and report to MMA's Financial "
+            "Intelligence Unit. AML/CFT obligations mirror APG recommendations. MMA also "
+            "partnered with RBI (India) for cross-border UPI payment corridor expansion "
+            "between India and Maldives."
+        ),
+        "tags": ["MMA", "Maldives", "Digital Banking", "APG", "AML", "UPI"],
+        "severity": "AMBER",
+        "url": "https://www.mma.gov.mv/",
+    },
+]
+
+# =============================================================================
+# PACIFIC ISLANDS — RBF · BPNG · CBSI · RBNZ-Pacific · NRBT
+# =============================================================================
+PACIFIC_ISLANDS_NEWS = [
+    {
+        "date": "2026-09",
+        "regulator": "RBF",
+        "country": "Fiji",
+        "type": "Financial Stability",
+        "headline": "RBF Pacific de-risking response — correspondent banking access preserved through Pacific AML hub",
+        "detail": (
+            "Reserve Bank of Fiji led a Pacific regional initiative to address correspondent banking "
+            "de-risking, working with the Pacific Islands Forum on a shared AML compliance utility. "
+            "RBF issued updated AML/CFT guidance to Fijian commercial banks facing withdrawal of "
+            "USD correspondent banking relationships. The Pacific AML compliance hub provides "
+            "centralised KYC documentation management. APG (Asia-Pacific Group) mutual evaluation "
+            "of Fiji found technical compliance adequate but noted effectiveness gaps in supervision "
+            "of designated non-financial businesses."
+        ),
+        "tags": ["RBF", "Fiji", "De-risking", "Correspondent Banking", "APG", "AML"],
+        "severity": "AMBER",
+        "url": "https://www.rbf.gov.fj/",
+    },
+    {
+        "date": "2026-08",
+        "regulator": "BPNG",
+        "country": "Papua New Guinea",
+        "type": "Mobile Banking",
+        "headline": "BPNG digital financial inclusion — mobile banking penetration reaches 42% of adult population",
+        "detail": (
+            "Bank of Papua New Guinea annual financial inclusion report confirmed mobile banking "
+            "penetration at 42% of adults, up from 28% in 2023. BPNG issued mobile money operator "
+            "licence renewal requirements including enhanced AML/CFT obligations. BSP Financial "
+            "Group and Digicel Pacific dominate the market. Cross-border remittance regulations "
+            "updated to facilitate diaspora flows from Australia and New Zealand. BPNG is working "
+            "with AUSTRAC and RBNZ on Pacific corridor remittance compliance standards to prevent "
+            "de-risking by Australian banks from Pacific MSBs."
+        ),
+        "tags": ["BPNG", "PNG", "Mobile Banking", "Financial Inclusion", "AML", "AUSTRAC"],
+        "severity": "AMBER",
+        "url": "https://www.bankpng.gov.pg/",
+    },
+]
+
+
+# =============================================================================
 # Combined lookup by region slug
 # =============================================================================
 REGIONAL_NEWS = {
-    "north-america":  NORTH_AMERICA_NEWS,
-    "latin-america":  LATIN_AMERICA_NEWS,
-    "asia-pacific":   ASIA_NEWS,
-    "africa":         AFRICA_NEWS,
-    "europe":         EUROPE_NEWS,
+    "north-america":   NORTH_AMERICA_NEWS,
+    "latin-america":   LATIN_AMERICA_NEWS,
+    "asia-pacific":    ASIA_NEWS,
+    "africa":          AFRICA_NEWS,
+    "europe":          EUROPE_NEWS,
+    "south-asia":      SOUTH_ASIA_NEWS,
+    "southeast-asia":  SOUTHEAST_ASIA_NEWS,
+    "eastern-europe":  EASTERN_EUROPE_NEWS,
+    "nordic-baltic":   NORDIC_BALTIC_NEWS,
+    "caribbean":       CARIBBEAN_NEWS,
+    "oceania":         OCEANIA_NEWS,
+    "central-america": CENTRAL_AMERICA_NEWS,
+    "north-africa":    NORTH_AFRICA_NEWS,
+    "west-africa":     WEST_AFRICA_NEWS,
+    "east-africa":     EAST_AFRICA_NEWS,
+    "southern-africa": SOUTHERN_AFRICA_NEWS,
+    "central-africa":  CENTRAL_AFRICA_NEWS,
+    "central-asia":    CENTRAL_ASIA_NEWS,
+    "caucasus":        CAUCASUS_NEWS,
+    "indian-ocean":    INDIAN_OCEAN_NEWS,
+    "pacific-islands": PACIFIC_ISLANDS_NEWS,
 }
 
 REGION_META = {
@@ -688,6 +1432,86 @@ REGION_META = {
         "title": "Europe — Regulatory Intelligence",
         "regulators": "ESMA · ECB/SSM · EBA · AMLA · BaFin · AMF · DNB · CONSOB · CNMV · AFM",
         "countries": "EU · Germany · France · Netherlands · Italy · Spain",
+    },
+    "south-asia": {
+        "title": "South Asia — Regulatory Intelligence",
+        "regulators": "RBI · SEBI · IFSCA · FIU-IND · SBP · SECP · Bangladesh Bank · BSEC · CBSL · NRB Nepal · MMA",
+        "countries": "India · Pakistan · Bangladesh · Sri Lanka · Nepal",
+    },
+    "southeast-asia": {
+        "title": "Southeast Asia — Regulatory Intelligence",
+        "regulators": "MAS · BNM · SC Malaysia · Labuan FSA · OJK · BOT · SEC Thailand · BSP · SEC Philippines · SBV · SSC Vietnam · NBC Cambodia",
+        "countries": "Singapore · Malaysia · Indonesia · Thailand · Philippines · Vietnam",
+    },
+    "eastern-europe": {
+        "title": "Eastern Europe — Regulatory Intelligence",
+        "regulators": "KNF Poland · CNB Czech · NBS Slovakia · BNR Romania · ASF Romania · NBU Ukraine · Bank of Russia · NBS Serbia · AFSA Albania",
+        "countries": "Russia · Ukraine · Kazakhstan · Georgia · Belarus · Poland · Czech Republic",
+    },
+    "nordic-baltic": {
+        "title": "Nordic & Baltic — Regulatory Intelligence",
+        "regulators": "Finanstilsynet (NO) · Finanstilsynet (DK) · Finansinspektionen (SE) · Fin-FSA (FI) · Finantsinspektsioon (EE) · Bank of Latvia · Bank of Lithuania",
+        "countries": "Sweden · Norway · Denmark · Finland · Iceland · Estonia · Latvia · Lithuania",
+    },
+    "caribbean": {
+        "title": "Caribbean — Regulatory Intelligence",
+        "regulators": "ECCB · ECSRC · CIMA · BMA · SCB Bahamas · BVIFSC · FSC Jamaica · CBTT · TTSEC · CFATF",
+        "countries": "Cayman Islands · BVI · Bermuda · Bahamas · Trinidad & Tobago · Jamaica",
+    },
+    "oceania": {
+        "title": "Oceania — Regulatory Intelligence",
+        "regulators": "ASIC · APRA · RBA · AUSTRAC · RBNZ · FMA NZ · RBF · BPNG",
+        "countries": "Australia · New Zealand · Fiji · Papua New Guinea · Pacific Islands",
+    },
+    "central-america": {
+        "title": "Central America — Regulatory Intelligence",
+        "regulators": "CNBV · Banxico · SIB Guatemala · SSF El Salvador · CNBS Honduras · SUGEF · CONASSIF · SBP Panama · SIBOIF",
+        "countries": "Costa Rica · Guatemala · Honduras · El Salvador · Nicaragua · Panama · Belize",
+    },
+    "north-africa": {
+        "title": "North Africa — Regulatory Intelligence",
+        "regulators": "CBE · FRA Egypt · BAM Morocco · AMMC · BCT Tunisia · CMF Tunisia · Bank of Algeria · COSOB · CBL Libya",
+        "countries": "Egypt · Morocco · Tunisia · Algeria · Libya",
+    },
+    "west-africa": {
+        "title": "West Africa — Regulatory Intelligence",
+        "regulators": "CBN · SEC Nigeria · BoG · SEC Ghana · BCEAO · CB-UMOA · AMF-UMOA · GIABA",
+        "countries": "Nigeria · Ghana · Senegal · Côte d'Ivoire · Sierra Leone · Liberia · Mali",
+    },
+    "east-africa": {
+        "title": "East Africa — Regulatory Intelligence",
+        "regulators": "CBK · CMA Kenya · BNR Rwanda · NBE · ECMA Ethiopia · BoU · CMA Uganda · BoT · CMSA Tanzania",
+        "countries": "Kenya · Tanzania · Uganda · Rwanda · Ethiopia · Somalia · South Sudan",
+    },
+    "southern-africa": {
+        "title": "Southern Africa — Regulatory Intelligence",
+        "regulators": "SARB · PA · FSCA · BNA Angola · BoB Botswana · NBFIRA · BoN · NAMFISA · RBZ · SECZ · BoZ",
+        "countries": "South Africa · Namibia · Botswana · Zimbabwe · Zambia · Mozambique · Malawi",
+    },
+    "central-africa": {
+        "title": "Central Africa — Regulatory Intelligence",
+        "regulators": "BEAC · COBAC · COSUMAF · BCC (DRC) · GABAC",
+        "countries": "DRC · Cameroon · Chad · CAR · Gabon · Republic of Congo · Equatorial Guinea",
+    },
+    "central-asia": {
+        "title": "Central Asia — Regulatory Intelligence",
+        "regulators": "NBK · ARDFM · AFSA (AIFC) · CBU · NAPP · NBKR · FMRSS · NBT",
+        "countries": "Kazakhstan · Uzbekistan · Kyrgyzstan · Tajikistan · Turkmenistan",
+    },
+    "caucasus": {
+        "title": "Caucasus — Regulatory Intelligence",
+        "regulators": "NBG Georgia · CBA Armenia · CBAR Azerbaijan",
+        "countries": "Georgia · Armenia · Azerbaijan",
+    },
+    "indian-ocean": {
+        "title": "Indian Ocean Islands — Regulatory Intelligence",
+        "regulators": "BOM Mauritius · FSC Mauritius · MMA Maldives · BMA Seychelles · CBSL · RBI",
+        "countries": "Mauritius · Maldives · Seychelles · Sri Lanka · Réunion · Madagascar",
+    },
+    "pacific-islands": {
+        "title": "Pacific Islands — Regulatory Intelligence",
+        "regulators": "RBF · BPNG · CBSI · NRBT · RBV · RBNZ-Pacific · APG",
+        "countries": "Fiji · Papua New Guinea · Samoa · Tonga · Vanuatu · Solomon Islands",
     },
 }
 
