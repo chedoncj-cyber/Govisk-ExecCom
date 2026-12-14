@@ -703,9 +703,7 @@ function renderReportSuite() {
 
   const total = REPORT_SUITE.length;
 
-  const cardsHtml = groups.map((g, gi) => {
-    const headerCls = gi === 0 ? 'rp-cat-header' : 'rp-cat-header';
-    const header = `<div class="${headerCls}">${g.name}</div>`;
+  const cardsHtml = groups.map((g) => {
     const cards = g.items.map(r => {
       const ov    = _REGIONAL_REPORTS[r.id] && _REGIONAL_REPORTS[r.id][_slug];
       const title = ov ? ov.title : r.title;
@@ -722,7 +720,7 @@ function renderReportSuite() {
           <span class="rp-suite-arrow">→</span>
         </a>`;
     }).join('');
-    return header + cards;
+    return cards;
   }).join('');
 
   section.innerHTML = `

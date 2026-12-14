@@ -644,6 +644,557 @@ TOPICS = [
             "techcabal.com, disruptafrica.com, darkreading.com, securityweek.com, therecord.media."
         ),
     },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # MIDDLE EAST — CBUAE · DFSA · SAMA · QCB · MENAFATF
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "me_regulatory_updates",
+        "title": "Middle East — Regulatory Enforcement & AML",
+        "icon": "🕌",
+        "category": "enforcement",
+        "region": "Middle East",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from CBUAE, DFSA, FSRA (ADGM), SAMA, CMA Saudi Arabia, QCB, QFCRA, and CBB Bahrain "
+            "in 2026? Include fines, licence revocations, AML failures, crypto-asset regulation, "
+            "and MENAFATF mutual evaluation follow-up actions. "
+            "Cite: arabnews.com, gulfnews.com, zawya.com, thenationalnews.com, reuters.com, "
+            "ft.com, bloomberg.com, dfsa.ae, sama.gov.sa, cbuae.gov.ae."
+        ),
+    },
+    {
+        "id": "me_cyber_threats",
+        "title": "Middle East — Cyber Threats & Operational Resilience",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Middle East",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity threats and incidents targeting financial "
+            "services in UAE, Saudi Arabia, Qatar, Bahrain, Kuwait, and Oman in 2026? "
+            "Include: threat actors, attack types, CBUAE CSCA framework updates, SAMA CSCC circular "
+            "changes, UAE NESA compliance deadlines, and national CERT advisories. "
+            "Cite: arabnews.com, zawya.com, thenationalnews.com, gulfnews.com, darkreading.com, "
+            "securityweek.com, therecord.media, bleepingcomputer.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # EASTERN EUROPE — KNF · CNB · BNR · NBU · MONEYVAL
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "ee_regulatory_updates",
+        "title": "Eastern Europe — Regulatory & AML Enforcement",
+        "icon": "🌍",
+        "category": "enforcement",
+        "region": "Eastern Europe",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT developments "
+            "from KNF (Poland), CNB (Czech Republic), BNR (Romania), NBU (Ukraine), NBS (Serbia), "
+            "and MONEYVAL in 2026? Include DORA compliance status, MiCA implementation, "
+            "crypto-asset regulation, and sanctions enforcement related to Russia/Belarus. "
+            "Cite: reuters.com, ft.com, bloomberg.com, euractiv.com, polishmarket.pl, "
+            "knf.gov.pl, cnb.cz, bnr.ro."
+        ),
+    },
+    {
+        "id": "ee_cyber_threats",
+        "title": "Eastern Europe — Cyber Threats & Financial Crime",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Eastern Europe",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial crime threats "
+            "targeting banks and financial services in Poland, Czech Republic, Romania, Hungary, "
+            "Bulgaria, Ukraine, and Serbia in 2026? Include state-sponsored threats, ransomware "
+            "targeting financial institutions, CERT-PL and CERT-UA advisories, and NBU/BNR "
+            "cyber circulars. "
+            "Cite: reuters.com, euractiv.com, darkreading.com, therecord.media, securityweek.com, "
+            "cert.pl, cert.gov.ua, bleepingcomputer.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # NORDIC & BALTIC — Finanstilsynet · FI · Fin-FSA · Finantsinspektsioon
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "nb_regulatory_updates",
+        "title": "Nordic & Baltic — Regulatory Enforcement & DORA",
+        "icon": "🌨️",
+        "category": "enforcement",
+        "region": "Nordic & Baltic",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and compliance updates "
+            "from Finanstilsynet (Norway/Denmark), Finansinspektionen (Sweden), Fin-FSA (Finland), "
+            "Finantsinspektsioon (Estonia), FKTK (Latvia), and LB (Lithuania) in 2026? "
+            "Include DORA operational resilience compliance, AML/CFT enforcement, MiCA rollout, "
+            "and cross-border Baltic financial crime investigations. "
+            "Cite: reuters.com, ft.com, bloomberg.com, dn.se, hs.fi, postimees.ee, delfi.lv, "
+            "finanstilsynet.no, fi.se."
+        ),
+    },
+    {
+        "id": "nb_cyber_threats",
+        "title": "Nordic & Baltic — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Nordic & Baltic",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and threats targeting banks and "
+            "financial institutions in Norway, Sweden, Denmark, Finland, Estonia, Latvia, and "
+            "Lithuania in 2026? Include state-sponsored threats (Russia-linked), DDoS attacks on "
+            "financial infrastructure, NCSC-FI, NSM Norway, and CERT-SE advisories. "
+            "Cite: reuters.com, therecord.media, darkreading.com, securityweek.com, "
+            "hs.fi, dn.se, aftenposten.no, postimees.ee."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # SOUTH ASIA — RBI · SEBI · SBP · IFSCA
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "sa_regulatory_updates",
+        "title": "South Asia — Regulatory Enforcement & FinTech",
+        "icon": "🌏",
+        "category": "enforcement",
+        "region": "South Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and compliance updates "
+            "from RBI, SEBI, IFSCA (GIFT City), SBP (Pakistan), SECP, Bangladesh Bank, and CBSL "
+            "(Sri Lanka) in 2026? Include fintech regulation, crypto-asset restrictions, FATF "
+            "grey list compliance for Pakistan/Bangladesh, and UPI expansion. "
+            "Cite: reuters.com, ft.com, bloomberg.com, economictimes.indiatimes.com, "
+            "livemint.com, dawn.com, dailystar.net, rbi.org.in, sebi.gov.in."
+        ),
+    },
+    {
+        "id": "sa_cyber_threats",
+        "title": "South Asia — Cyber Threats & Financial Crime",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "South Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial fraud threats "
+            "targeting banks in India, Pakistan, Bangladesh, and Sri Lanka in 2026? "
+            "Include UPI fraud, digital banking cyberattacks, CERT-In advisories, RBI cyber "
+            "circulars, mobile banking scams, and state-sponsored intrusions. "
+            "Cite: economictimes.indiatimes.com, livemint.com, reuters.com, darkreading.com, "
+            "therecord.media, cert-in.org.in, dawn.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # SOUTHEAST ASIA — MAS · BNM · OJK · BOT · BSP
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "sea_regulatory_updates",
+        "title": "Southeast Asia — Regulatory Enforcement & Digital Assets",
+        "icon": "🌏",
+        "category": "enforcement",
+        "region": "Southeast Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions from MAS (Singapore), "
+            "BNM (Malaysia), OJK (Indonesia), BOT (Thailand), BSP (Philippines), and SBV (Vietnam) "
+            "in 2026? Include digital payment regulation, crypto-asset licensing, AML enforcement, "
+            "JAFIC cooperation, and cross-border financial crime investigations. "
+            "Cite: reuters.com, ft.com, bloomberg.com, straitstimes.com, thestar.com.my, "
+            "kompas.com, bangkokpost.com, businessworld.com.ph, mas.gov.sg."
+        ),
+    },
+    {
+        "id": "sea_cyber_threats",
+        "title": "Southeast Asia — Cyber Threats & Scam Networks",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Southeast Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity threats and scam operations targeting "
+            "financial services in Singapore, Malaysia, Indonesia, Thailand, Philippines, and "
+            "Vietnam in 2026? Include pig butchering scams, banking trojans, telco-finance fraud, "
+            "MAS TRM compliance updates, and national CERT advisories. "
+            "Cite: straitstimes.com, channelnewsasia.com, thestar.com.my, reuters.com, "
+            "darkreading.com, therecord.media, securityweek.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CARIBBEAN & OFFSHORE — CIMA · BMA · ECCB · CFATF
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cb_regulatory_updates",
+        "title": "Caribbean & Offshore — Regulatory Enforcement & CFATF",
+        "icon": "🌊",
+        "category": "enforcement",
+        "region": "Caribbean",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from CIMA (Cayman Islands), BMA (Bermuda), ECCB, BVIFSC, FSC Jamaica, CBTT, "
+            "and CFATF in 2026? Include offshore financial centre regulation, crypto-asset "
+            "licensing, FATF compliance, correspondent banking de-risking, and sanctions screening. "
+            "Cite: reuters.com, ft.com, bloomberg.com, jamaicaobserver.com, loopnews.com, "
+            "cima.ky, bma.bm, bvifsc.vg, cfatf-gafic.org."
+        ),
+    },
+    {
+        "id": "cb_cyber_threats",
+        "title": "Caribbean & Offshore — Cyber Threats & Financial Crime",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Caribbean",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity threats and financial crime incidents "
+            "targeting banks and financial services in the Caribbean and offshore financial centres "
+            "(Cayman Islands, Bermuda, BVI, Bahamas, Jamaica, Trinidad) in 2026? "
+            "Include ransomware, fraud schemes targeting offshore banks, and CARICOM CIRT advisories. "
+            "Cite: reuters.com, ft.com, therecord.media, darkreading.com, jamaicaobserver.com, "
+            "loopnews.com, securityweek.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # WEST AFRICA — CBN · BoG · BCEAO · GIABA
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "wa_regulatory_updates",
+        "title": "West Africa — Regulatory Enforcement & GIABA",
+        "icon": "🌍",
+        "category": "enforcement",
+        "region": "West Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from CBN (Nigeria), SEC Nigeria, BoG (Ghana), BCEAO, CB-UMOA, and GIABA in 2026? "
+            "Include mobile money regulation, crypto-asset restrictions, FATF grey list compliance, "
+            "fintech licensing, and cross-border financial crime enforcement in West Africa. "
+            "Cite: reuters.com, ft.com, bloomberg.com, businessday.ng, myjoyonline.com, "
+            "vanguardngr.com, businessghana.com, africanews.com, cbn.gov.ng."
+        ),
+    },
+    {
+        "id": "wa_cyber_threats",
+        "title": "West Africa — Cyber Threats & Financial Fraud",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "West Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial fraud schemes "
+            "targeting banks in Nigeria, Ghana, Senegal, Côte d'Ivoire, and other West African "
+            "countries in 2026? Include BEC fraud, mobile banking attacks, ngCERT advisories, "
+            "GH-CERT updates, and CBN cyber circulars. "
+            "Cite: businessday.ng, techcabal.com, myjoyonline.com, reuters.com, darkreading.com, "
+            "therecord.media, disruptafrica.com, vanguardngr.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # EAST AFRICA — CBK · BNR · NBE · ESAAMLG
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "ea_regulatory_updates",
+        "title": "East Africa — Regulatory Enforcement & ESAAMLG",
+        "icon": "🌍",
+        "category": "enforcement",
+        "region": "East Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from CBK (Kenya), CMA Kenya, BNR (Rwanda), NBE (Ethiopia), BoU (Uganda), BoT "
+            "(Tanzania), and ESAAMLG in 2026? Include mobile money regulation, fintech licensing, "
+            "M-Pesa compliance, FATF mutual evaluation follow-up, and cross-border EAC financial "
+            "integration updates. "
+            "Cite: reuters.com, ft.com, businessdailyafrica.com, standardmedia.co.ke, "
+            "newtimes.co.rw, thereporteethiopia.com, monitor.co.ug, esaamlg.org."
+        ),
+    },
+    {
+        "id": "ea_cyber_threats",
+        "title": "East Africa — Cyber Threats & Mobile Banking Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "East Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and threats targeting banks "
+            "and mobile money platforms in Kenya, Rwanda, Ethiopia, Uganda, Tanzania, and "
+            "other East African countries in 2026? Include M-Pesa fraud, KE-CIRT advisories, "
+            "BNR/RW-CSIRT updates, mobile banking SIM-swap attacks, and ransomware incidents. "
+            "Cite: businessdailyafrica.com, techcabal.com, therecord.media, darkreading.com, "
+            "reuters.com, standardmedia.co.ke, newtimes.co.rw."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # NORTH AFRICA — CBE · BAM · BCT · AMMC
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "naf_regulatory_updates",
+        "title": "North Africa — Regulatory Enforcement & MENAFATF",
+        "icon": "🌍",
+        "category": "enforcement",
+        "region": "North Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from CBE (Egypt), FRA Egypt, BAM (Morocco), AMMC Morocco, BCT (Tunisia), "
+            "Bank of Algeria, and MENAFATF in 2026? Include Egypt's crypto-asset regulation, "
+            "Morocco's fintech expansion, Algeria's payment reform, and FATF compliance status. "
+            "Cite: reuters.com, ft.com, bloomberg.com, ahram.org.eg, moroccoworldnews.com, "
+            "tap.info.tn, zawya.com, arabnews.com, cbe.org.eg."
+        ),
+    },
+    {
+        "id": "naf_cyber_threats",
+        "title": "North Africa — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "North Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial fraud threats "
+            "targeting banks in Egypt, Morocco, Tunisia, Algeria, and Libya in 2026? "
+            "Include CBE cyber circulars, MA-CERT Morocco advisories, state-sponsored threats, "
+            "phishing campaigns targeting digital banking, and MCIT Egypt cybersecurity updates. "
+            "Cite: ahram.org.eg, moroccoworldnews.com, reuters.com, darkreading.com, "
+            "therecord.media, zawya.com, tap.info.tn."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # SOUTHERN AFRICA — SARB · FSCA · BNA · BoB
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "saf_regulatory_updates",
+        "title": "Southern Africa — Regulatory Enforcement & ESAAMLG",
+        "icon": "🌍",
+        "category": "enforcement",
+        "region": "Southern Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from SARB, PA, FSCA (South Africa), BNA (Angola), BoB (Botswana), NBFIRA, BoN "
+            "(Namibia), NAMFISA, BoZ (Zambia), and RBZ (Zimbabwe) in 2026? Include South Africa's "
+            "FATF grey list exit progress, Zambia's fintech regulation, and ESAAMLG updates. "
+            "Cite: reuters.com, ft.com, bloomberg.com, dailymaverick.co.za, businesslive.co.za, "
+            "namibian.com.na, herald.co.zw, lusakatimes.com, sarb.co.za, fsca.co.za."
+        ),
+    },
+    {
+        "id": "saf_cyber_threats",
+        "title": "Southern Africa — Cyber Threats & Financial Crime",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Southern Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial crime threats "
+            "targeting banks in South Africa, Botswana, Namibia, Zambia, Zimbabwe, and Angola "
+            "in 2026? Include SARB cyber guidance, CSIRT-SA advisories, FSCA cyber circulars, "
+            "banking fraud statistics, and state-sponsored intrusions. "
+            "Cite: dailymaverick.co.za, businesslive.co.za, therecord.media, darkreading.com, "
+            "reuters.com, securityweek.com, itweb.co.za."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CENTRAL AFRICA — BEAC · COBAC · GABAC
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "caf_regulatory_updates",
+        "title": "Central Africa — Regulatory Enforcement & GABAC",
+        "icon": "🌍",
+        "category": "enforcement",
+        "region": "Central Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from BEAC (Central African states), COBAC, COSUMAF, BCC (DRC), BCSTP, and GABAC "
+            "in 2026? Include Cameroon, DRC, Congo-Brazzaville, Gabon, and CAR regulatory "
+            "developments, mobile money expansion, and FATF compliance status. "
+            "Cite: reuters.com, ft.com, africanews.com, rfi.fr, theafricareport.com, "
+            "jeuneafrique.com, businessincameroon.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CENTRAL AMERICA — SUGEF · CNBS · SBP Panama
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "ca_regulatory_updates",
+        "title": "Central America — Regulatory Enforcement & GAFILAT",
+        "icon": "🌎",
+        "category": "enforcement",
+        "region": "Central America",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from SUGEF (Costa Rica), CNBS (Honduras), SBP Panama, SSF El Salvador, SMV Panama, "
+            "SIB (Guatemala), and GAFILAT in 2026? Include Bitcoin adoption in El Salvador, "
+            "Panama's offshore regulation reforms, crypto-asset licensing, and FATF compliance. "
+            "Cite: reuters.com, ft.com, bloomberg.com, prensa.com, laprensa.hn, "
+            "nacion.com, estrategiaynegocios.net, gafilat.org."
+        ),
+    },
+    {
+        "id": "ca_cyber_threats",
+        "title": "Central America — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Central America",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial fraud threats "
+            "targeting banks in Costa Rica, Panama, El Salvador, Honduras, Guatemala, and "
+            "Nicaragua in 2026? Include ransomware against government financial systems, "
+            "CSIRT-CR advisories, BEC fraud, and banking malware campaigns. "
+            "Cite: reuters.com, prensa.com, nacion.com, laprensa.hn, therecord.media, "
+            "darkreading.com, securityweek.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # OCEANIA — ASIC · APRA · RBNZ · AUSTRAC
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "oc_regulatory_updates",
+        "title": "Oceania — Regulatory Enforcement & AML",
+        "icon": "🦘",
+        "category": "enforcement",
+        "region": "Oceania",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from ASIC, APRA, AUSTRAC, RBA, RBNZ, and FMA New Zealand in 2026? "
+            "Include crypto-asset regulation, AUSTRAC AML enforcement, APRA CPS 234 cyber "
+            "compliance, ASIC enforcement actions against fintechs, and cross-Tasman regulation. "
+            "Cite: reuters.com, ft.com, bloomberg.com, afr.com, smh.com.au, nzherald.co.nz, "
+            "asic.gov.au, apra.gov.au, austrac.gov.au, rbnz.govt.nz."
+        ),
+    },
+    {
+        "id": "oc_cyber_threats",
+        "title": "Oceania — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Oceania",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents targeting financial services "
+            "in Australia and New Zealand in 2026? Include ASD/ACSC advisories, CERT NZ updates, "
+            "APRA CPS 234 breach notifications, state-sponsored intrusions (China/Russia), "
+            "ransomware against Australian banks, and banking fraud statistics. "
+            "Cite: afr.com, smh.com.au, nzherald.co.nz, darkreading.com, therecord.media, "
+            "cyber.gov.au, securityweek.com, reuters.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CENTRAL ASIA — NBK · AFSA · CBU
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cas_regulatory_updates",
+        "title": "Central Asia — Regulatory Enforcement & EAG",
+        "icon": "🏔️",
+        "category": "enforcement",
+        "region": "Central Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from NBK (Kazakhstan), ARDFM, AFSA (AIFC), CBU (Uzbekistan), NBKR (Kyrgyzstan), "
+            "NBT (Tajikistan), and EAG in 2026? Include Kazakhstan's fintech hub development, "
+            "Uzbekistan's digital banking reform, crypto mining regulation, and FATF compliance. "
+            "Cite: reuters.com, ft.com, bloomberg.com, astana.kz, kun.uz, "
+            "inform.kz, kabar.kg, therecord.media."
+        ),
+    },
+    {
+        "id": "cas_cyber_threats",
+        "title": "Central Asia — Cyber Threats & Financial Crime",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Central Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial fraud threats "
+            "targeting banks in Kazakhstan, Uzbekistan, Kyrgyzstan, Tajikistan, and Turkmenistan "
+            "in 2026? Include KZ-CERT advisories, NBK cyber circulars, state-sponsored threats, "
+            "and digital payment fraud. "
+            "Cite: reuters.com, therecord.media, darkreading.com, inform.kz, kun.uz, "
+            "securityweek.com, kabar.kg."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CAUCASUS — NBG · CBA · CBAR · MONEYVAL
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cau_regulatory_updates",
+        "title": "Caucasus — Regulatory Enforcement & MONEYVAL",
+        "icon": "🏔️",
+        "category": "enforcement",
+        "region": "Caucasus",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from NBG (Georgia), ISS (Georgia), CBA (Armenia), CBAR (Azerbaijan), and MONEYVAL "
+            "in 2026? Include Georgia's EU accession financial alignment, Armenia's fintech growth, "
+            "Azerbaijan's crypto regulation, and sanctions circumvention risks. "
+            "Cite: reuters.com, ft.com, bloombergquint.com, civil.ge, armradio.am, "
+            "azernews.az, moneyval.coe.int."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # INDIAN OCEAN — BOM · FSC Mauritius · CBS Seychelles
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "io_regulatory_updates",
+        "title": "Indian Ocean Islands — Regulatory Enforcement & ESAAMLG",
+        "icon": "🌊",
+        "category": "enforcement",
+        "region": "Indian Ocean",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from BOM (Mauritius), FSC Mauritius, CBS Seychelles, FSA Seychelles, MMA Maldives, "
+            "and BCC Comoros in 2026? Include Mauritius's FATF grey list exit, Seychelles offshore "
+            "centre regulation, Maldives fintech growth, and ESAAMLG compliance updates. "
+            "Cite: reuters.com, ft.com, bloomberg.com, lexpress.mu, seychellesnewsagency.com, "
+            "avas.mv, esaamlg.org, bom.intnet.mu."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # PACIFIC ISLANDS — RBF · BPNG · APG
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "pi_regulatory_updates",
+        "title": "Pacific Islands — Regulatory Enforcement & APG",
+        "icon": "🏝️",
+        "category": "enforcement",
+        "region": "Pacific Islands",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory enforcement actions and AML/CFT updates "
+            "from RBF (Fiji), BPNG (Papua New Guinea), SCPNG, RBV (Vanuatu), VFSC, CBSI "
+            "(Solomon Islands), and APG in 2026? Include Pacific de-risking, correspondent "
+            "banking challenges, digital remittance regulation, and FATF compliance. "
+            "Cite: reuters.com, ft.com, bloomberg.com, fijitimes.com, postcourier.com.pg, "
+            "vanuatudaily.com, apgml.org, rbf.gov.fj."
+        ),
+    },
 ]
 
 PLACEHOLDER = (
