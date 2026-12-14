@@ -22,9 +22,9 @@ Priority order (fastest / best quality first):
  16. DeepInfra   — cheapest open-source inference, OpenAI-compatible
  17. Gemini      — 1,500 RPD flash (not available in UK/EU free tier)
 
-Non-Chinese only: DeepSeek (CN), Qwen (CN), Yi (CN), MiniMax (CN), Kimi (CN)
-excluded from all default order presets — UK GDPR Art.44 international transfer
-restriction applies (no adequacy decision for China).
+Non-Chinese only: Qwen (CN), Yi (CN), MiniMax (CN), Kimi (CN) excluded from all
+default order presets — UK GDPR Art.44 international transfer restriction applies
+(no adequacy decision for China). DeepSeek removed entirely.
 """
 
 import os
@@ -222,21 +222,10 @@ PROVIDERS: list[Provider] = [
         rpm=200,
         notes="Cheapest open-source inference, fully OpenAI-compatible; deepinfra.com",
     ),
-    Provider(
-        name="DeepSeek",
-        env_var="DEEPSEEK_API_KEY",
-        base_url="https://api.deepseek.com/v1",
-        model="deepseek-chat",
-        region="CN",
-        rpm=60,
-        notes="DeepSeek V3 — strong reasoning, OpenAI-compatible",
-    ),
 ]
 
 
 # ── Provider order presets ────────────────────────────────────────────────────
-# DeepSeek (CN) is excluded from ALL default order presets — UK GDPR Art.44
-# international transfer restriction: no adequacy decision for China.
 # xAI (US), SambaNova (US), Together (US), Fireworks (US), DeepInfra (US) — all permitted.
 # LLM7 uses DeepSeek V4 Pro model but is UK-hosted — data stays in UK, permitted.
 
