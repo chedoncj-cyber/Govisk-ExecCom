@@ -3,21 +3,37 @@ Govisk Corpus Builder
 CLI orchestrator that runs all regulatory scrapers and indexes chunks into Qdrant.
 
 Usage:
-    python tools/corpus_builder.py --all                      # run all scrapers
-    python tools/corpus_builder.py --source fca               # UK FCA only
-    python tools/corpus_builder.py --source eu                # EU regulators only
-    python tools/corpus_builder.py --source global            # FATF, BIS, IOSCO, FSB
-    python tools/corpus_builder.py --source apac              # MAS, HKMA, ASIC, RBI
-    python tools/corpus_builder.py --source americas          # SEC, CFTC, FINRA
-    python tools/corpus_builder.py --source africa            # CBN, SARB, GAFILAT
-    python tools/corpus_builder.py --source seed-eu           # EU handbook AI seed (MiFID/DORA/AMLD6)
-    python tools/corpus_builder.py --source seed-apac         # APAC handbook AI seed (MAS/HKMA/ASIC/RBI)
-    python tools/corpus_builder.py --source seed-americas     # Americas handbook AI seed (SEC/CFTC/FinCEN)
-    python tools/corpus_builder.py --source seed-africa       # Africa handbook AI seed (CBN/SARB/FSCA)
-    python tools/corpus_builder.py --source seed-middle-east  # MENA handbook AI seed (DFSA/ADGM/SAMA)
-    python tools/corpus_builder.py --source seed-regional-all # All regional handbook AI seeds
-    python tools/corpus_builder.py --status                   # show corpus stats
-    python tools/corpus_builder.py --reindex                  # re-embed and re-index existing chunks
+    python tools/corpus_builder.py --all                           # run all scrapers
+    python tools/corpus_builder.py --source fca                    # UK FCA only
+    python tools/corpus_builder.py --source eu                     # EU regulators only
+    python tools/corpus_builder.py --source global                 # FATF, BIS, IOSCO, FSB
+    python tools/corpus_builder.py --source apac                   # MAS, HKMA, ASIC, RBI
+    python tools/corpus_builder.py --source americas               # SEC, CFTC, FINRA
+    python tools/corpus_builder.py --source africa                 # CBN, SARB, GAFILAT
+    python tools/corpus_builder.py --source seed-eu                # EU handbook AI seed (MiFID/DORA/AMLD6)
+    python tools/corpus_builder.py --source seed-apac              # APAC handbook AI seed (MAS/HKMA/ASIC/RBI)
+    python tools/corpus_builder.py --source seed-americas          # Americas handbook AI seed (SEC/CFTC/FinCEN)
+    python tools/corpus_builder.py --source seed-africa            # Africa handbook AI seed (CBN/SARB/FSCA)
+    python tools/corpus_builder.py --source seed-middle-east       # MENA handbook AI seed (DFSA/ADGM/SAMA)
+    python tools/corpus_builder.py --source seed-south-asia        # South Asia (RBI/SEBI/SBP/SECP)
+    python tools/corpus_builder.py --source seed-southeast-asia    # SE Asia (MAS/BNM/OJK/BOT/BSP)
+    python tools/corpus_builder.py --source seed-eastern-europe    # Eastern Europe (KNF/CNB/BNR/NBU)
+    python tools/corpus_builder.py --source seed-nordic-baltic     # Nordic & Baltic (FI/Fin-FSA/FKTK/LB)
+    python tools/corpus_builder.py --source seed-caribbean         # Caribbean (CIMA/BMA/BVIFSC)
+    python tools/corpus_builder.py --source seed-oceania           # Oceania (ASIC/APRA/AUSTRAC/RBNZ)
+    python tools/corpus_builder.py --source seed-central-america   # Central America (SUGEF/SBP/SSF)
+    python tools/corpus_builder.py --source seed-north-africa      # North Africa (CBE/BAM/BCT)
+    python tools/corpus_builder.py --source seed-west-africa       # West Africa (CBN/BoG/BCEAO)
+    python tools/corpus_builder.py --source seed-east-africa       # East Africa (CBK/BNR/NBE/BoU)
+    python tools/corpus_builder.py --source seed-southern-africa   # Southern Africa (SARB/FSCA/NAMFISA)
+    python tools/corpus_builder.py --source seed-central-africa    # Central Africa (BEAC/COBAC/BCC)
+    python tools/corpus_builder.py --source seed-central-asia      # Central Asia (NBK/AFSA/CBU)
+    python tools/corpus_builder.py --source seed-caucasus          # Caucasus (NBG/CBA/CBAR)
+    python tools/corpus_builder.py --source seed-indian-ocean      # Indian Ocean (BOM/FSC/CBS)
+    python tools/corpus_builder.py --source seed-pacific-islands   # Pacific Islands (RBF/BPNG/VFSC)
+    python tools/corpus_builder.py --source seed-regional-all      # All 21 regional handbook AI seeds
+    python tools/corpus_builder.py --status                        # show corpus stats
+    python tools/corpus_builder.py --reindex                       # re-embed and re-index existing chunks
 """
 
 import argparse
@@ -42,6 +58,22 @@ from corpus.regional_handbook_seeder import (
     AmericasHandbookSeeder,
     AfricaHandbookSeeder,
     MiddleEastHandbookSeeder,
+    SouthAsiaHandbookSeeder,
+    SoutheastAsiaHandbookSeeder,
+    EasternEuropeHandbookSeeder,
+    NordicBalticHandbookSeeder,
+    CaribbeanHandbookSeeder,
+    OceaniaHandbookSeeder,
+    CentralAmericaHandbookSeeder,
+    NorthAfricaHandbookSeeder,
+    WestAfricaHandbookSeeder,
+    EastAfricaHandbookSeeder,
+    SouthernAfricaHandbookSeeder,
+    CentralAfricaHandbookSeeder,
+    CentralAsiaHandbookSeeder,
+    CaucasusHandbookSeeder,
+    IndianOceanHandbookSeeder,
+    PacificIslandsHandbookSeeder,
 )
 
 
@@ -52,13 +84,37 @@ SCRAPERS = {
     # 'seed2' adds GRC, country risk, Africa/APAC/Americas specifics, global standards
     "seed2":              [Round2Seeder],
     # Regional handbook seeders — AI-sourced authoritative handbook text per region
-    "seed-eu":            [EUHandbookSeeder],
-    "seed-apac":          [APACHandbookSeeder],
-    "seed-americas":      [AmericasHandbookSeeder],
-    "seed-africa":        [AfricaHandbookSeeder],
-    "seed-middle-east":   [MiddleEastHandbookSeeder],
-    "seed-regional-all":  [EUHandbookSeeder, APACHandbookSeeder, AmericasHandbookSeeder,
-                           AfricaHandbookSeeder, MiddleEastHandbookSeeder],
+    "seed-eu":              [EUHandbookSeeder],
+    "seed-apac":            [APACHandbookSeeder],
+    "seed-americas":        [AmericasHandbookSeeder],
+    "seed-africa":          [AfricaHandbookSeeder],
+    "seed-middle-east":     [MiddleEastHandbookSeeder],
+    "seed-south-asia":      [SouthAsiaHandbookSeeder],
+    "seed-southeast-asia":  [SoutheastAsiaHandbookSeeder],
+    "seed-eastern-europe":  [EasternEuropeHandbookSeeder],
+    "seed-nordic-baltic":   [NordicBalticHandbookSeeder],
+    "seed-caribbean":       [CaribbeanHandbookSeeder],
+    "seed-oceania":         [OceaniaHandbookSeeder],
+    "seed-central-america": [CentralAmericaHandbookSeeder],
+    "seed-north-africa":    [NorthAfricaHandbookSeeder],
+    "seed-west-africa":     [WestAfricaHandbookSeeder],
+    "seed-east-africa":     [EastAfricaHandbookSeeder],
+    "seed-southern-africa": [SouthernAfricaHandbookSeeder],
+    "seed-central-africa":  [CentralAfricaHandbookSeeder],
+    "seed-central-asia":    [CentralAsiaHandbookSeeder],
+    "seed-caucasus":        [CaucasusHandbookSeeder],
+    "seed-indian-ocean":    [IndianOceanHandbookSeeder],
+    "seed-pacific-islands": [PacificIslandsHandbookSeeder],
+    "seed-regional-all":    [
+        EUHandbookSeeder, APACHandbookSeeder, AmericasHandbookSeeder,
+        AfricaHandbookSeeder, MiddleEastHandbookSeeder,
+        SouthAsiaHandbookSeeder, SoutheastAsiaHandbookSeeder, EasternEuropeHandbookSeeder,
+        NordicBalticHandbookSeeder, CaribbeanHandbookSeeder, OceaniaHandbookSeeder,
+        CentralAmericaHandbookSeeder, NorthAfricaHandbookSeeder, WestAfricaHandbookSeeder,
+        EastAfricaHandbookSeeder, SouthernAfricaHandbookSeeder, CentralAfricaHandbookSeeder,
+        CentralAsiaHandbookSeeder, CaucasusHandbookSeeder, IndianOceanHandbookSeeder,
+        PacificIslandsHandbookSeeder,
+    ],
     # Web scrapers — live regulatory data from public sources
     "fca":                [FCAHandbookScraper, FCAFinalNoticesScraper],
     "eu":                 [EUScraper],
