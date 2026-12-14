@@ -2703,10 +2703,12 @@ function handleSSEEvent(event) {
       const bar = document.getElementById('result-bar');
       bar.classList.add('show');
       document.getElementById('result-msg').textContent = event.message;
+      _lastGeneratedFile = event.filename;
+      // Keep href for accessibility fallback, but real download is via triggerDocxDownload
       const link = document.getElementById('download-link');
-      link.href = `/api/download/${event.filename}`;
-      link.download = event.filename;
-      showToast(`${activeReport.title} ready`, 'success');
+      link.dataset.dl = event.filename;
+      link.href = `/api/download/${encodeURIComponent(event.filename)}`;
+      showToast(`${activeReport.title} ready — click Download .docx to save`, 'success');
       loadRecentReports();
       break;
     }
@@ -2797,6 +2799,29 @@ async function loadRegionalFeed(slug, feedId) {
   }
 }
 
+// -- Reliable DOCX download (fetch → Blob → programmatic click) ---------------
+let _lastGeneratedFile = null;
+
+async function triggerDocxDownload(filename) {
+  if (!filename) { showToast('No report file — generate a report first', 'error'); return; }
+  try {
+    const res = await fetch(`/api/download/${encodeURIComponent(filename)}`, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error(`Server responded ${res.status}`);
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.style.display = 'none';
+    a.href     = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 3000);
+  } catch (err) {
+    console.error('Download failed', err);
+    showToast('Download failed — please try again', 'error');
+  }
+}
+
 // -- Recent Reports ----------------------------------------------------------
 async function loadRecentReports() {
   const tbody = document.getElementById('recent-tbody');
@@ -2813,10 +2838,15 @@ async function loadRecentReports() {
         <td>${r.filename.replace('_draft.docx', '').replace(/_/g, ' ')}</td>
         <td>${r.generated}</td>
         <td>${r.size_kb} KB</td>
-        <td><a class="btn-dl-sm" href="/api/download/${r.filename}" download="${r.filename}">Download</a></td>
+        <td><button class="btn-dl-sm" data-dl="${r.filename}">&#8595; Download</button></td>
       </tr>`).join('');
     const stat = document.getElementById('stat-reports');
     if (stat) stat.textContent = reports.length;
+    // Event delegation — one listener covers all Download buttons
+    tbody.addEventListener('click', e => {
+      const btn = e.target.closest('[data-dl]');
+      if (btn) triggerDocxDownload(btn.dataset.dl);
+    }, { once: false });
   } catch (e) {
     tbody.innerHTML = '<tr><td colspan="4" class="no-reports">Error loading reports</td></tr>';
   }
@@ -3427,6 +3457,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('btn-close-modal')?.addEventListener('click', closeModal);
   document.getElementById('btn-generate')?.addEventListener('click', generate);
+
+  // Download .docx — Blob approach so Chrome/Edge always save to Downloads folder
+  document.getElementById('download-link')?.addEventListener('click', e => {
+    e.preventDefault();
+    triggerDocxDownload(_lastGeneratedFile || e.currentTarget.dataset.dl);
+  });
 
   // Quick search trigger button
   document.getElementById('qs-trigger')?.addEventListener('click', openQuickSearch);

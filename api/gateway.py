@@ -1763,8 +1763,9 @@ async def download_report(filename: str, user: str = Depends(_get_session_user))
         raise HTTPException(status_code=404, detail="Report not found")
     return FileResponse(
         path=str(path),
-        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        media_type="application/octet-stream",
         filename=filename,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
 
 

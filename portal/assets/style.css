@@ -1101,6 +1101,7 @@ body {
   border: 1px solid rgba(62, 189, 250, 0.18);
   border-radius: 5px;
   color: var(--data);
+  appearance: none;
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
