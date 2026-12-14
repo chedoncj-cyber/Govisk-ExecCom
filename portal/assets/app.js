@@ -1400,16 +1400,64 @@ function _regionCfg() { return REGIONS.find(r => r.slug === selectedRegion) || R
 
 // Regional card-title overrides for the 4 CASS report suite reports
 const _CASS_TITLES = {
-  cass_health_check:    { uk:'CASS Health Check', 'north-america':'SEC / BSA-AML Client Assets Health Check', 'latin-america':'BCB / CVM Client Funds Health Check', 'asia-pacific':'MAS / ASIC / HKMA Client Protection Check', europe:'MiCA / DORA Client Assets Health Check', africa:'FSCA / CBN / CBK Client Funds Health Check' },
-  cass_resolution_pack: { uk:'CASS Resolution Pack Readiness', 'north-america':'SEC / SIPC Asset Return Readiness', 'latin-america':'BCB / CVM Resolution Readiness', 'asia-pacific':'MAS / ASIC Asset Resolution Readiness', europe:'DORA / MiFID II Recovery Plan Readiness', africa:'FSCA / CBN Recovery Plan Readiness' },
-  cass_breach_log:      { uk:'CASS Breach Log & Remediation', 'north-america':'SEC / FINRA Violation Log', 'latin-america':'BCB / CVM Breach Log', 'asia-pacific':'MAS / ASIC / SEBI Breach Register', europe:'DORA / MiCA Incident Register', africa:'FSCA / CBN / CBK Violation Register' },
-  cass_oversight:       { uk:'CASS Oversight (COOF)', 'north-america':'CCO / BSA Compliance Oversight Report', 'latin-america':'BCB / CVM Governance & Oversight', 'asia-pacific':'MAS / ASIC Board Compliance Oversight', europe:'ESMA / AMLA Governance Oversight', africa:'FSCA / CBN Board Compliance Report' },
+  cass_health_check:    {
+    uk:'CASS Health Check', 'north-america':'SEC / BSA-AML Client Assets Health Check', 'latin-america':'BCB / CVM Client Funds Health Check', 'asia-pacific':'MAS / ASIC / HKMA Client Protection Check', europe:'MiCA / DORA Client Assets Health Check', africa:'FSCA / CBN / CBK Client Funds Health Check',
+    'middle-east':'CBUAE / SAMA Client Assets Health Check', 'south-asia':'RBI / SEBI Client Funds Health Check', 'southeast-asia':'MAS / BNM Client Assets Health Check', 'eastern-europe':'KNF / CNB Client Assets Health Check',
+    'nordic-baltic':'Finanstilsynet / FI Client Funds Health Check', 'caribbean':'ECCB / CIMA Client Funds Health Check', 'oceania':'ASIC / RBNZ Client Funds Health Check', 'central-america':'SUGEF / SBP Client Funds Health Check',
+    'north-africa':'CBE / BAM Client Funds Health Check', 'west-africa':'CBN / BoG Client Funds Health Check', 'east-africa':'CBK / BNR Client Funds Health Check', 'southern-africa':'SARB / FSCA Client Funds Health Check',
+    'central-africa':'BEAC / COBAC Client Funds Health Check', 'central-asia':'NBK / AFSA Client Funds Health Check', 'caucasus':'NBG / CBA Client Funds Health Check', 'indian-ocean':'BOM / FSC Client Funds Health Check', 'pacific-islands':'RBF / BPNG Client Funds Health Check',
+  },
+  cass_resolution_pack: {
+    uk:'CASS Resolution Pack Readiness', 'north-america':'SEC / SIPC Asset Return Readiness', 'latin-america':'BCB / CVM Resolution Readiness', 'asia-pacific':'MAS / ASIC Asset Resolution Readiness', europe:'DORA / MiFID II Recovery Plan Readiness', africa:'FSCA / CBN Recovery Plan Readiness',
+    'middle-east':'CBUAE / SAMA Asset Return Readiness', 'south-asia':'RBI / SEBI Asset Resolution Readiness', 'southeast-asia':'MAS / BNM Asset Resolution Readiness', 'eastern-europe':'KNF / CNB Asset Resolution Readiness',
+    'nordic-baltic':'Finanstilsynet / FI Asset Resolution Readiness', 'caribbean':'ECCB / CIMA Asset Resolution Readiness', 'oceania':'ASIC / APRA Asset Resolution Readiness', 'central-america':'SUGEF / SBP Asset Resolution Readiness',
+    'north-africa':'CBE / BAM Asset Resolution Readiness', 'west-africa':'CBN / BoG Asset Resolution Readiness', 'east-africa':'CBK / BNR Asset Resolution Readiness', 'southern-africa':'SARB / FSCA Asset Resolution Readiness',
+    'central-africa':'BEAC / COBAC Asset Resolution Readiness', 'central-asia':'NBK / AFSA Asset Resolution Readiness', 'caucasus':'NBG / CBA Asset Resolution Readiness', 'indian-ocean':'BOM / FSC Asset Resolution Readiness', 'pacific-islands':'RBF / BPNG Asset Resolution Readiness',
+  },
+  cass_breach_log: {
+    uk:'CASS Breach Log & Remediation', 'north-america':'SEC / FINRA Violation Log', 'latin-america':'BCB / CVM Breach Log', 'asia-pacific':'MAS / ASIC / SEBI Breach Register', europe:'DORA / MiCA Incident Register', africa:'FSCA / CBN / CBK Violation Register',
+    'middle-east':'CBUAE / DFSA Breach & Violation Register', 'south-asia':'RBI / SEBI Breach & Violation Register', 'southeast-asia':'MAS / OJK Breach & Violation Register', 'eastern-europe':'KNF / BNR Breach & Violation Register',
+    'nordic-baltic':'Finanstilsynet / FI Incident Register', 'caribbean':'CIMA / BVIFSC Breach & Violation Register', 'oceania':'ASIC / RBNZ Breach & Violation Register', 'central-america':'CNBS / SUGEF Breach & Violation Register',
+    'north-africa':'CBE / AMMC Breach & Violation Register', 'west-africa':'CBN / SEC Nigeria Breach Register', 'east-africa':'CBK / CMA Kenya Breach Register', 'southern-africa':'FSCA / NAMFISA Breach Register',
+    'central-africa':'COBAC / BCC Breach & Violation Register', 'central-asia':'NBK / ARDFM Breach & Violation Register', 'caucasus':'NBG / CBAR Breach & Violation Register', 'indian-ocean':'BOM / CBS Breach & Violation Register', 'pacific-islands':'RBF / SCPNG Breach & Violation Register',
+  },
+  cass_oversight: {
+    uk:'CASS Oversight (COOF)', 'north-america':'CCO / BSA Compliance Oversight Report', 'latin-america':'BCB / CVM Governance & Oversight', 'asia-pacific':'MAS / ASIC Board Compliance Oversight', europe:'ESMA / AMLA Governance Oversight', africa:'FSCA / CBN Board Compliance Report',
+    'middle-east':'CBUAE / SAMA Compliance Oversight', 'south-asia':'RBI / SEBI Compliance Oversight', 'southeast-asia':'MAS / BNM Compliance Oversight', 'eastern-europe':'KNF / CNB Compliance Oversight',
+    'nordic-baltic':'Finanstilsynet / FI Compliance Oversight', 'caribbean':'ECCB / CIMA Compliance Oversight', 'oceania':'ASIC / APRA Compliance Oversight', 'central-america':'SUGEF / SMV Compliance Oversight',
+    'north-africa':'CBE / BAM Compliance Oversight', 'west-africa':'CBN / BoG Compliance Oversight', 'east-africa':'CBK / BNR Compliance Oversight', 'southern-africa':'SARB / FSCA Compliance Oversight',
+    'central-africa':'BEAC / COSUMAF Compliance Oversight', 'central-asia':'NBK / CBU Compliance Oversight', 'caucasus':'NBG / CBA Compliance Oversight', 'indian-ocean':'BOM / FSC Compliance Oversight', 'pacific-islands':'RBF / BPNG Compliance Oversight',
+  },
 };
 const _CASS_TAGS = {
-  cass_health_check:    { uk:'CASS 6 & 7', 'north-america':'SEC / CFTC', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'MiCA / DORA', africa:'FSCA / CBN' },
-  cass_resolution_pack: { uk:'CASS 10', 'north-america':'SEC / SIPC', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'DORA', africa:'FSCA / CBN' },
-  cass_breach_log:      { uk:'CASS BREACH', 'north-america':'SEC / FINRA', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'DORA / MiCA', africa:'FSCA / CBN' },
-  cass_oversight:       { uk:'COOF', 'north-america':'CCO / BSA', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'ESMA / AMLA', africa:'FSCA / CBN' },
+  cass_health_check: {
+    uk:'CASS 6 & 7', 'north-america':'SEC / CFTC', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'MiCA / DORA', africa:'FSCA / CBN',
+    'middle-east':'CBUAE / SAMA', 'south-asia':'RBI / SEBI', 'southeast-asia':'MAS / BNM', 'eastern-europe':'KNF / CNB',
+    'nordic-baltic':'FINANSTIL / FI', 'caribbean':'ECCB / CIMA', 'oceania':'ASIC / RBNZ', 'central-america':'SUGEF / SBP',
+    'north-africa':'CBE / BAM', 'west-africa':'CBN / BOG', 'east-africa':'CBK / BNR', 'southern-africa':'SARB / FSCA',
+    'central-africa':'BEAC / COBAC', 'central-asia':'NBK / AFSA', 'caucasus':'NBG / CBA', 'indian-ocean':'BOM / FSC', 'pacific-islands':'RBF / BPNG',
+  },
+  cass_resolution_pack: {
+    uk:'CASS 10', 'north-america':'SEC / SIPC', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'DORA', africa:'FSCA / CBN',
+    'middle-east':'CBUAE / SAMA', 'south-asia':'RBI / SEBI', 'southeast-asia':'MAS / BNM', 'eastern-europe':'KNF / CNB',
+    'nordic-baltic':'FINANSTIL / FI', 'caribbean':'ECCB / CIMA', 'oceania':'ASIC / APRA', 'central-america':'SUGEF / SBP',
+    'north-africa':'CBE / BAM', 'west-africa':'CBN / BOG', 'east-africa':'CBK / BNR', 'southern-africa':'SARB / FSCA',
+    'central-africa':'BEAC / COBAC', 'central-asia':'NBK / AFSA', 'caucasus':'NBG / CBA', 'indian-ocean':'BOM / FSC', 'pacific-islands':'RBF / BPNG',
+  },
+  cass_breach_log: {
+    uk:'CASS BREACH', 'north-america':'SEC / FINRA', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'DORA / MiCA', africa:'FSCA / CBN',
+    'middle-east':'CBUAE / DFSA', 'south-asia':'RBI / SEBI', 'southeast-asia':'MAS / OJK', 'eastern-europe':'KNF / BNR',
+    'nordic-baltic':'FINANSTIL / FI', 'caribbean':'CIMA / BVIFSC', 'oceania':'ASIC / RBNZ', 'central-america':'CNBS / SUGEF',
+    'north-africa':'CBE / AMMC', 'west-africa':'CBN / SEC', 'east-africa':'CBK / CMA', 'southern-africa':'FSCA / NAMFISA',
+    'central-africa':'COBAC / BCC', 'central-asia':'NBK / ARDFM', 'caucasus':'NBG / CBAR', 'indian-ocean':'BOM / CBS', 'pacific-islands':'RBF / SCPNG',
+  },
+  cass_oversight: {
+    uk:'COOF', 'north-america':'CCO / BSA', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'ESMA / AMLA', africa:'FSCA / CBN',
+    'middle-east':'CBUAE / SAMA', 'south-asia':'RBI / SEBI', 'southeast-asia':'MAS / BNM', 'eastern-europe':'KNF / CNB',
+    'nordic-baltic':'FINANSTIL / FI', 'caribbean':'ECCB / CIMA', 'oceania':'ASIC / APRA', 'central-america':'SUGEF / SMV',
+    'north-africa':'CBE / BAM', 'west-africa':'CBN / BOG', 'east-africa':'CBK / BNR', 'southern-africa':'SARB / FSCA',
+    'central-africa':'BEAC / COSUMAF', 'central-asia':'NBK / CBU', 'caucasus':'NBG / CBA', 'indian-ocean':'BOM / FSC', 'pacific-islands':'RBF / BPNG',
+  },
 };
 const _FIELD_LABELS_NONUK = {
   cass_category:                       'Regulatory Category',
