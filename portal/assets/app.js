@@ -1282,6 +1282,122 @@ const REPORTS = [
     href: '/grc-templates',
     fields: [],
   },
+  // ── Quantum Computing Reports ────────────────────────────────────────────────
+  {
+    id: 'pqc_readiness',
+    title: 'PQC Readiness Assessment',
+    tag: 'QUANTUM',
+    tagClass: 'tag-cyber',
+    iconClass: 'cat-cyber',
+    icon: 'shield',
+    desc: 'Post-Quantum Cryptography gap analysis. RSA/ECC vulnerability, NIST FIPS 203/204/205 migration, HNDL data exposure, HSM readiness.',
+    regs: 'NCSC PQC 2024 - NIST FIPS 203/204/205 - FCA PS21/3 - UK GDPR Art.32',
+    group: 'Cyber & Operational Security',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN / Reg Ref', type: 'text' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'rsa_in_use', label: 'RSA Key Exchange / Signing in Use?', type: 'select', options: ['true', 'false'] },
+        { id: 'ecc_in_use', label: 'ECC (ECDH / ECDSA) in Use?', type: 'select', options: ['true', 'false'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'cryptographic_inventory_exists', label: 'Cryptographic Inventory Exists?', type: 'select', options: ['false', 'true'] },
+        { id: 'nist_pqc_standards_adopted', label: 'NIST PQC Standards Adopted (FIPS 203/204/205)?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'pqc_migration_plan_exists', label: 'PQC Migration Plan Approved?', type: 'select', options: ['false', 'true'] },
+        { id: 'crypto_agility_framework', label: 'Crypto Agility Framework in Place?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'harvest_now_decrypt_later_assessed', label: 'HNDL Data Exposure Assessed?', type: 'select', options: ['false', 'true'] },
+        { id: 'long_lived_sensitive_data_exists', label: 'Long-Lived Sensitive Data (10+ yr)?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'vendor_pqc_roadmap_confirmed', label: 'Vendor PQC Roadmaps Confirmed?', type: 'select', options: ['false', 'true'] },
+        { id: 'hsm_supports_pqc', label: 'HSMs Support NIST PQC Algorithms?', type: 'select', options: ['false', 'true'] },
+      ]},
+    ],
+  },
+  {
+    id: 'quantum_threat_briefing',
+    title: 'Quantum Threat Briefing',
+    tag: 'EXEC INTEL',
+    tagClass: 'tag-intel',
+    iconClass: 'cat-intel',
+    icon: 'target',
+    desc: 'Board-level quantum computing threat intelligence. Q-Day timeline, cryptographic exposure, HNDL risk, payment system risk, sovereign CRQC threat.',
+    regs: 'NCSC · Bank of England (2023) · FCA PS21/3 · SM&CR · DORA Art.5',
+    group: 'Threat & Security Intelligence',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN / Reg Ref', type: 'text' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'executive_audience', label: 'Target Audience', type: 'select', options: ['Board', 'CEO', 'CRO', 'CTO', 'CISO', 'CFO', 'General Counsel'] },
+        { id: 'quantum_timeline_horizon', label: 'Q-Day Planning Horizon', type: 'select', options: ['2030', '2035', '2040'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'quantum_risk_on_risk_register', label: 'Quantum Risk on Risk Register?', type: 'select', options: ['false', 'true'] },
+        { id: 'board_briefed_on_quantum', label: 'Board Briefed on Quantum Threat?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'quantum_workstream_owner_assigned', label: 'Named CISO/CTO Owner Assigned?', type: 'select', options: ['false', 'true'] },
+        { id: 'payment_system_quantum_exposure_assessed', label: 'Payment System Exposure Assessed?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'regulatory_data_retention_quantum_risk_assessed', label: 'AML / Retained Data Risk Assessed?', type: 'select', options: ['false', 'true'] },
+        { id: 'q_day_timeline_planned', label: 'Q-Day Timeline Planned?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'ncsc_pqc_guidance_adopted', label: 'NCSC PQC Guidance Adopted?', type: 'select', options: ['false', 'true'] },
+        { id: 'quantum_safe_communications_tested', label: 'Quantum-Safe TLS Tested?', type: 'select', options: ['false', 'true'] },
+      ]},
+    ],
+  },
+  {
+    id: 'quantum_risk_stress_test',
+    title: 'Quantum Risk Stress Test',
+    tag: 'STRESS TEST',
+    tagClass: 'tag-risk',
+    iconClass: 'cat-risk',
+    icon: 'activity',
+    desc: 'Quantum-enhanced portfolio stress testing. Q-Day scenarios, cryptographic cascade risk, sovereign CRQC exposure, AI-augmented tail risk analysis.',
+    regs: 'FCA Stress Testing · PRA SS1/19 · BCBS 239 · Bank of England QC 2023 · PS21/3',
+    group: 'Risk & Governance',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN / Reg Ref', type: 'text' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'asset_classes', label: 'Asset Classes', type: 'text', placeholder: 'Fixed Income, Equities, Derivatives, FX...' },
+        { id: 'portfolio_regions', label: 'Portfolio Regions', type: 'text', placeholder: 'UK, EU, US, APAC...' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'risk_model', label: 'Current Risk Model', type: 'select', options: ['VaR (99%, 10-day)', 'Expected Shortfall (CVaR)', 'Scenario Analysis', 'Historical Simulation', 'Monte Carlo'] },
+        { id: 'last_stress_test_date', label: 'Last Stress Test Date', type: 'date' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'quantum_scenarios_included', label: 'Q-Day Scenarios in Stress Framework?', type: 'select', options: ['false', 'true'] },
+        { id: 'crypto_failure_scenario_modelled', label: 'Cryptographic Failure Scenario Modelled?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'tail_risk_scenarios_included', label: 'Tail Risk / EVT Scenarios Included?', type: 'select', options: ['false', 'true'] },
+        { id: 'counterparty_quantum_exposure_assessed', label: 'Counterparty Quantum Exposure Assessed?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'sovereign_q_day_risk_assessed', label: 'Sovereign Q-Day Risk Assessed?', type: 'select', options: ['false', 'true'] },
+        { id: 'rto_set_for_cryptographic_failure', label: 'RTO Set for Cryptographic Failure?', type: 'select', options: ['false', 'true'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'ai_augmented_scenarios_used', label: 'AI-Augmented Scenario Generation Used?', type: 'select', options: ['false', 'true'] },
+        { id: 'largest_counterparty', label: 'Largest Counterparty / CCP', type: 'text', placeholder: 'e.g. LCH, Euroclear, DTCC' },
+      ]},
+    ],
+  },
 ];
 
 // -- GRC Stakeholder Lens Templates ------------------------------------------

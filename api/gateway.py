@@ -1589,6 +1589,10 @@ REPORT_CONFIG = {
     "physical_security_audit":   {"prefix": "phys_audit",   "script": "generate_physical_security_audit.py",   "label": "Physical Security Audit"},
     "grc_report":                {"prefix": "grc",          "script": "generate_grc_report.py",                "label": "GRC Intelligence Report"},
     "blacklist_report":          {"prefix": "blacklist",    "script": "generate_blacklist_report.py",           "label": "FATF Blacklist Intelligence Report"},
+    # ── Quantum Computing Reports ─────────────────────────────────────────────
+    "pqc_readiness":             {"prefix": "pqc",          "script": "generate_pqc_readiness.py",             "label": "Post-Quantum Cryptography Readiness"},
+    "quantum_threat_briefing":   {"prefix": "qtb",          "script": "generate_quantum_threat_briefing.py",   "label": "Quantum Threat Briefing"},
+    "quantum_risk_stress_test":  {"prefix": "qrst",         "script": "generate_quantum_risk_stress_test.py",  "label": "Quantum Risk Stress Test"},
     # ── GRC Panel reports (all 18 point to universal generate_grc_panel.py)
     "gc_policy_governance":    {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Policy Governance"},
     "gc_risk_operations":      {"prefix": "grc_panel", "script": "generate_grc_panel.py", "label": "Risk Operations"},
