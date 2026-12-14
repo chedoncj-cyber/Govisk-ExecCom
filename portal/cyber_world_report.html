@@ -566,20 +566,32 @@
     .wr-footer-brand { font-size: 0.72rem; font-weight: 700; color: var(--text-3); font-family: 'IBM Plex Mono', monospace; }
     .wr-footer-brand span { color: var(--cyan); }
 
-    /* ── Print ── */
+    /* ── Print — main report (Export PDF) ── */
+    @page { size: A4; margin: 2.54cm; }
     @media print {
       .wr-controls-bar, .global-nav, .intel-ticker,
       .orb, #particle-canvas, #globe-canvas,
       .wr-generate-btn, .wr-export-btn,
       .wr-feed-filter, .wr-filter-btn,
-      .wr-search-row { display: none !important; }
-      body { background: white; color: black; }
+      .wr-search-row, .cyber-globe-wrap { display: none !important; }
+      body { background: white !important; color: #1a1a2e !important; }
+      #wr-report { display: block !important; }
+      .wr-page {
+        padding: 0 !important;
+        max-width: 100% !important;
+        background: white !important;
+        box-shadow: none !important;
+      }
+      .wr-charts-2, .wr-charts-3 { display: none !important; }
       .wr-panel, .wr-exec-card, .wr-mi-card, .wr-feed-item,
       .wr-threat-matrix, .wr-region-hero, .wr-risk-panel,
-      .wr-body-grid { background: white; border-color: #ddd; }
+      .wr-body-grid { background: white !important; border-color: #ddd !important; }
       .wr-report-title span, .wr-exec-value, .wr-region-name,
-      .wr-feed-headline { -webkit-text-fill-color: initial; color: black; }
-      .wr-page { padding: 16px; }
+      .wr-feed-headline { -webkit-text-fill-color: initial !important; color: #1a1a2e !important; }
+      table { border-collapse: collapse !important; width: 100% !important; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      tr { page-break-inside: avoid; }
+      h2 { page-break-before: auto; }
       .wr-region-block { page-break-inside: avoid; }
     }
 
@@ -1022,8 +1034,8 @@
 .cwr-drill-src-link:hover { text-decoration:underline; }
 .cwr-drill-empty { text-align:center; padding:40px 20px; color:var(--text-3,#64748B); font-style:italic; }
 @media print {
-  body > *:not(#cwr-drill-overlay) { display:none !important; }
-  #cwr-drill-overlay { position:static !important; background:white !important; padding:0 !important; display:block !important; }
+  body.print-drill > *:not(#cwr-drill-overlay) { display:none !important; }
+  body.print-drill #cwr-drill-overlay { position:static !important; background:white !important; padding:0 !important; display:block !important; }
   .cwr-drill-modal { box-shadow:none; border:none; max-height:none; }
   .cwr-drill-header { border-bottom:1px solid #ddd; }
   .cwr-drill-actions { display:none; }

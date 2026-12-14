@@ -1242,15 +1242,19 @@ function downloadWord() {
       <xml><w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml>
       <![endif]-->
       <style>
-        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1a1a2e; margin: 2cm; }
-        h1   { font-size: 20pt; color: #0d4a6e; border-bottom: 2pt solid #14B8A6; padding-bottom: 6pt; }
-        h2   { font-size: 15pt; color: #0d4a6e; margin-top: 16pt; border-bottom: 1pt solid #cbd5e1; padding-bottom: 4pt; }
+        @page { size: A4; margin: 2.54cm; }
+        body  { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1a1a2e;
+                word-spacing: normal; letter-spacing: normal; line-height: 1.4; margin: 0; padding: 0; }
+        .page-wrap { max-width: 17cm; margin: 0 auto; }
+        h1   { font-size: 20pt; color: #0d4a6e; border-bottom: 2pt solid #14B8A6; padding-bottom: 6pt; margin-top: 0; }
+        h2   { font-size: 15pt; color: #0d4a6e; margin-top: 16pt; border-bottom: 1pt solid #cbd5e1; padding-bottom: 4pt; page-break-before: auto; }
         h3   { font-size: 13pt; color: #1a4fa8; margin-top: 12pt; }
         table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 10pt; }
-        th   { background: #0d4a6e; color: white; padding: 6pt 8pt; text-align: left; }
-        td   { border: 1pt solid #cbd5e1; padding: 5pt 8pt; vertical-align: top; }
+        th   { background: #0d4a6e; color: white; padding: 6pt 8pt; text-align: left; -webkit-print-color-adjust: exact; }
+        td   { border: 1pt solid #cbd5e1; padding: 5pt 8pt; vertical-align: top; word-break: break-word; }
         tr:nth-child(even) td { background: #f1f5f9; }
-        .kicker { font-size: 8pt; font-weight: bold; color: #14B8A6; letter-spacing: 1pt; text-transform: uppercase; }
+        tr   { page-break-inside: avoid; }
+        .kicker { font-size: 8pt; font-weight: bold; color: #14B8A6; text-transform: uppercase; margin-bottom: 6pt; }
         .meta   { font-size: 9pt; color: #64748b; margin-bottom: 4pt; }
         .badge-red    { background: #fee2e2; color: #991b1b; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
         .badge-amber  { background: #fef3c7; color: #92400e; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
@@ -1259,20 +1263,23 @@ function downloadWord() {
         .badge-teal   { background: #ccfbf1; color: #0f766e; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
         .badge-purple { background: #ede9fe; color: #5b21b6; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
         .section-rule { border: none; border-top: 1pt solid #e2e8f0; margin: 12pt 0; }
-        .confidential { font-size: 8pt; color: #94a3b8; border-top: 1pt solid #e2e8f0; margin-top: 20pt; padding-top: 8pt; }
+        .confidential { font-size: 8pt; color: #64748b; border-top: 1pt solid #e2e8f0; margin-top: 20pt; padding-top: 8pt; }
         .fatf-black { background: #fee2e2; border-left: 4pt solid #ef4444; padding: 6pt 10pt; margin-bottom: 6pt; }
         .fatf-grey  { display: inline-block; background: #fef3c7; padding: 2pt 6pt; margin: 2pt; font-size: 9pt; }
         .enf-card   { border-left: 3pt solid #ef4444; padding: 6pt 10pt; margin-bottom: 6pt; background: #fafafa; }
         .enf-fine   { font-size: 14pt; font-weight: bold; color: #ef4444; }
         .intel-item { border-left: 3pt solid #cbd5e1; padding: 5pt 10pt; margin-bottom: 5pt; }
-        .intel-item.RED    { border-left-color: #ef4444; background: #fff5f5; }
-        .intel-item.AMBER  { border-left-color: #f59e0b; background: #fffbeb; }
-        .intel-item.GREEN  { border-left-color: #22c55e; background: #f0fdf4; }
+        .intel-item.RED   { border-left-color: #ef4444; background: #fff5f5; }
+        .intel-item.AMBER { border-left-color: #f59e0b; background: #fffbeb; }
+        .intel-item.GREEN { border-left-color: #22c55e; background: #f0fdf4; }
         .ref-tag { font-size: 8pt; color: #2563eb; font-weight: bold; }
+        p  { margin: 4pt 0 8pt; }
+        strong { font-weight: bold; }
       </style>
     </head>
     <body>
-      <div class="kicker">CONFIDENTIAL — Govisk ExecCom Intelligence Reports</div>
+    <div class="page-wrap">
+      <div class="kicker">CONFIDENTIAL &mdash; Govisk ExecCom Intelligence Reports</div>
       <h1>ExecCom Region World Report</h1>
       <div class="meta">
         <strong>Report Date:</strong> ${_fmtDate(dateVal)} &nbsp;|&nbsp;
@@ -1283,11 +1290,12 @@ function downloadWord() {
       ${_buildWordFATF()}
       ${_buildWordRegions()}
       <div class="confidential">
-        CONFIDENTIAL — For authorised use only. Prepared by Govisk ExecCom Intelligence Reports.
+        CONFIDENTIAL &mdash; For authorised use only. Prepared by Govisk ExecCom Intelligence Reports.
         This report does not constitute legal or regulatory advice.
         Verify material findings at source regulators before action.
         &copy; ${new Date().getFullYear()} Govisk ExecCom Intelligence.
       </div>
+    </div>
     </body>
     </html>`;
 
@@ -1311,6 +1319,11 @@ function _escWord(s) {
   return String(s ?? '')
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function _wordText(el) {
+  if (!el) return '';
+  return (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
 }
 
 function _buildWordFATF() {
@@ -1359,11 +1372,11 @@ function _buildWordRegions() {
         <tr><th>Severity</th><th>Date</th><th>Regulator</th><th>Headline</th><th>Reference</th></tr>
         ${feedItems.map(el => {
           const sev = el.classList.contains('sev-RED') ? 'HIGH' : el.classList.contains('sev-AMBER') ? 'MEDIUM' : 'LOW';
-          const date = el.querySelector('.wr-feed-date')?.textContent || '';
-          const reg  = el.querySelector('.wr-feed-regulator')?.textContent || '';
-          const hl   = el.querySelector('.wr-feed-headline')?.textContent || '';
+          const date = _wordText(el.querySelector('.wr-feed-date'));
+          const reg  = _wordText(el.querySelector('.wr-feed-regulator'));
+          const hl   = _wordText(el.querySelector('.wr-feed-headline'));
           const refEl = el.querySelector('.wr-feed-ref');
-          const ref  = (refEl?.textContent || '').replace(/\s*↗\s*$/, '');
+          const ref  = _wordText(refEl).replace(/\s*↗\s*$/, '');
           const refHref = refEl?.getAttribute('href') || '';
           const cls  = sev === 'HIGH' ? 'badge-red' : sev === 'MEDIUM' ? 'badge-amber' : 'badge-green';
           const refCell = refHref
@@ -1386,11 +1399,11 @@ function _buildWordRegions() {
     if (enfCards.length) {
       html += `<h3>Enforcement Actions</h3>`;
       enfCards.forEach(card => {
-        const firm    = card.querySelector('.wr-enf-firm')?.textContent    || '';
-        const fine    = card.querySelector('.wr-enf-fine')?.textContent    || '';
-        const summary = card.querySelector('.wr-enf-summary')?.textContent || '';
-        const date    = card.querySelector('.wr-enf-footer span:first-child')?.textContent || '';
-        const reg     = card.querySelector('.wr-enf-regulator')?.textContent || '';
+        const firm    = _wordText(card.querySelector('.wr-enf-firm'));
+        const fine    = _wordText(card.querySelector('.wr-enf-fine'));
+        const summary = _wordText(card.querySelector('.wr-enf-summary'));
+        const date    = _wordText(card.querySelector('.wr-enf-footer span:first-child'));
+        const reg     = _wordText(card.querySelector('.wr-enf-regulator'));
         html += `<div class="enf-card">
           <strong>${_escWord(firm)}</strong>
           <div class="enf-fine">${_escWord(fine)}</div>
@@ -1694,7 +1707,9 @@ function wrDrillExportWord() {
 
 // ── Drill Export — PDF (browser print) ───────────────────────────────────────
 function wrDrillExportPDF() {
+  document.body.classList.add('print-drill');
   window.print();
+  setTimeout(() => document.body.classList.remove('print-drill'), 500);
 }
 
 // ── Toast ─────────────────────────────────────────────────────────────────────

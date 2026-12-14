@@ -1048,34 +1048,41 @@ function downloadWord() {
       <xml><w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml>
       <![endif]-->
       <style>
-        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1a1a2e; margin: 2cm; }
-        h1   { font-size: 20pt; color: #0891b2; border-bottom: 2pt solid #06B6D4; padding-bottom: 6pt; }
-        h2   { font-size: 15pt; color: #0891b2; margin-top: 16pt; border-bottom: 1pt solid #cbd5e1; padding-bottom: 4pt; }
+        @page { size: A4; margin: 2.54cm; }
+        body  { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1a1a2e;
+                word-spacing: normal; letter-spacing: normal; line-height: 1.4; margin: 0; padding: 0; }
+        .page-wrap { max-width: 17cm; margin: 0 auto; }
+        h1   { font-size: 20pt; color: #0891b2; border-bottom: 2pt solid #06B6D4; padding-bottom: 6pt; margin-top: 0; }
+        h2   { font-size: 15pt; color: #0891b2; margin-top: 16pt; border-bottom: 1pt solid #cbd5e1; padding-bottom: 4pt; page-break-before: auto; }
         h3   { font-size: 13pt; color: #0e7490; margin-top: 12pt; }
         table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 10pt; }
-        th   { background: #0891b2; color: white; padding: 6pt 8pt; text-align: left; }
-        td   { border: 1pt solid #cbd5e1; padding: 5pt 8pt; vertical-align: top; }
+        th   { background: #0891b2; color: white; padding: 6pt 8pt; text-align: left; -webkit-print-color-adjust: exact; }
+        td   { border: 1pt solid #cbd5e1; padding: 5pt 8pt; vertical-align: top; word-break: break-word; }
         tr:nth-child(even) td { background: #f0fdfe; }
-        .kicker { font-size: 8pt; font-weight: bold; color: #06B6D4; letter-spacing: 1pt; text-transform: uppercase; }
+        tr   { page-break-inside: avoid; }
+        .kicker { font-size: 8pt; font-weight: bold; color: #0891b2; text-transform: uppercase; margin-bottom: 6pt; }
         .meta   { font-size: 9pt; color: #64748b; margin-bottom: 4pt; }
         .badge-red    { background: #fee2e2; color: #991b1b; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
         .badge-amber  { background: #fef3c7; color: #92400e; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
         .badge-green  { background: #dcfce7; color: #166534; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
         .badge-cyan   { background: #cffafe; color: #0e7490; padding: 1pt 5pt; font-size: 8pt; font-weight: bold; }
         .section-rule { border: none; border-top: 1pt solid #e2e8f0; margin: 12pt 0; }
-        .confidential { font-size: 8pt; color: #94a3b8; border-top: 1pt solid #e2e8f0; margin-top: 20pt; padding-top: 8pt; }
+        .confidential { font-size: 8pt; color: #64748b; border-top: 1pt solid #e2e8f0; margin-top: 20pt; padding-top: 8pt; }
         .threat-row   { border-left: 4pt solid #ef4444; padding: 6pt 10pt; margin-bottom: 6pt; background: #fff5f5; }
         .intel-item   { border-left: 3pt solid #cbd5e1; padding: 5pt 10pt; margin-bottom: 5pt; }
-        .intel-item.RED    { border-left-color: #ef4444; background: #fff5f5; }
-        .intel-item.AMBER  { border-left-color: #f59e0b; background: #fffbeb; }
-        .intel-item.GREEN  { border-left-color: #22c55e; background: #f0fdf4; }
-        .ref-tag { font-size: 8pt; color: #2563eb; font-weight: bold; }
+        .intel-item.RED   { border-left-color: #ef4444; background: #fff5f5; }
+        .intel-item.AMBER { border-left-color: #f59e0b; background: #fffbeb; }
+        .intel-item.GREEN { border-left-color: #22c55e; background: #f0fdf4; }
+        .ref-tag   { font-size: 8pt; color: #2563eb; font-weight: bold; }
         .body-badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2pt 6pt; margin: 2pt; font-size: 9pt; font-weight: bold; }
+        p  { margin: 4pt 0 8pt; }
+        strong { font-weight: bold; }
       </style>
     </head>
     <body>
-      <div class="kicker">CONFIDENTIAL — Govisk Cyber Intelligence Reports</div>
-      <h1>🔐 Cyber Intelligence World Region Report</h1>
+    <div class="page-wrap">
+      <div class="kicker">CONFIDENTIAL &mdash; Govisk Cyber Intelligence Reports</div>
+      <h1>Cyber Intelligence World Region Report</h1>
       <div class="meta">
         <strong>Report Date:</strong> ${_fmtDate(dateVal)} &nbsp;|&nbsp;
         <strong>Scope:</strong> ${_escWord(scopeLabel)} &nbsp;|&nbsp;
@@ -1085,12 +1092,13 @@ function downloadWord() {
       ${_buildWordThreatMatrix()}
       ${_buildWordRegions()}
       <div class="confidential">
-        CONFIDENTIAL — For authorised use only. Prepared by Govisk ExecCom Intelligence Reports.
+        CONFIDENTIAL &mdash; For authorised use only. Prepared by Govisk ExecCom Intelligence Reports.
         Cyber intelligence sourced from NCSC, CISA, ENISA, JPCERT/CC, ASD/ACSC, ngCERT and regional partners.
         This report does not constitute legal or regulatory advice.
         Verify material findings at source agencies before action.
         &copy; ${new Date().getFullYear()} Govisk ExecCom Intelligence.
       </div>
+    </div>
     </body>
     </html>`;
 
@@ -1114,6 +1122,11 @@ function _escWord(s) {
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
+function _wordText(el) {
+  if (!el) return '';
+  return (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
 function _buildWordThreatMatrix() {
   const matrixBody = document.getElementById('wr-threat-matrix-body');
   if (!matrixBody) return '';
@@ -1128,11 +1141,11 @@ function _buildWordThreatMatrix() {
   rows.forEach(row => {
     const cells = Array.from(row.querySelectorAll('td'));
     if (cells.length < 5) return;
-    const region    = (cells[0]?.textContent || '').trim().replace(/\s+/g, ' ');
-    const date      = (cells[1]?.textContent || '').trim();
-    const source    = (cells[2]?.textContent || '').trim();
-    const type      = (cells[3]?.textContent || '').trim();
-    const headline  = (cells[4]?.textContent || '').trim();
+    const region    = _wordText(cells[0]);
+    const date      = _wordText(cells[1]);
+    const source    = _wordText(cells[2]);
+    const type      = _wordText(cells[3]);
+    const headline  = _wordText(cells[4]);
     const sevCls    = 'badge-red';
     html += `<tr><td>${_escWord(region)}</td><td>${_escWord(date)}</td><td>${_escWord(source)}</td><td>${_escWord(type)}</td><td>${_escWord(headline)}</td><td><span class="${sevCls}">CRITICAL</span></td></tr>`;
   });
@@ -1161,14 +1174,13 @@ function _buildWordRegions() {
       feedItems.forEach(el => {
         const sev     = el.className.includes('sev-RED') ? 'RED' : el.className.includes('sev-AMBER') ? 'AMBER' : 'GREEN';
         const sevCls  = sev === 'RED' ? 'badge-red' : sev === 'AMBER' ? 'badge-amber' : 'badge-green';
-        const date    = el.querySelector('.wr-feed-date')?.textContent?.trim() || '';
-        const reg     = el.querySelector('.wr-feed-regulator')?.textContent?.trim() || '';
-        const type    = Array.from(el.querySelectorAll('.wr-feed-type')).map(e => e.textContent.trim()).join(', ');
-        const headline = el.querySelector('.wr-feed-headline')?.textContent?.trim() || '';
-        const detail   = el.querySelector('.wr-feed-detail')?.textContent?.trim() || '';
+        const date    = _wordText(el.querySelector('.wr-feed-date'));
+        const reg     = _wordText(el.querySelector('.wr-feed-regulator'));
+        const type    = Array.from(el.querySelectorAll('.wr-feed-type')).map(e => _wordText(e)).join(', ');
+        const headline = _wordText(el.querySelector('.wr-feed-headline'));
+        const detail   = _wordText(el.querySelector('.wr-feed-detail'));
         const refEl    = el.querySelector('.wr-feed-ref');
-        const ref      = (refEl?.textContent || '').replace(/\s*↗\s*$/, '');
-        const refHref  = refEl?.getAttribute('href') || '';
+        const ref      = _wordText(refEl).replace(/\s*↗\s*$/, '');
         const refCell  = refHref
           ? `<a href="${_escWord(refHref)}" style="color:#2563eb;text-decoration:underline">${_escWord(ref)}</a>`
           : _escWord(ref);
@@ -1366,5 +1378,7 @@ function cwrDrillExportWord() {
 }
 
 function cwrDrillExportPDF() {
+  document.body.classList.add('print-drill');
   window.print();
+  setTimeout(() => document.body.classList.remove('print-drill'), 500);
 }

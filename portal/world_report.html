@@ -697,21 +697,32 @@
       font-size: 0.65rem; color: var(--text-3); font-family: 'IBM Plex Mono', monospace;
     }
 
-    /* ── Print styles ── */
+    /* ── Print styles — main report (Export PDF) ── */
+    @page { size: A4; margin: 2.54cm; }
     @media print {
       .wr-controls-bar, .global-nav, .intel-ticker,
       .orb, #particle-canvas, #globe-canvas,
       .wr-generate-btn, .wr-export-btn,
       .wr-feed-filter, .wr-filter-btn,
       .wr-search-row, .wr-search-input { display: none !important; }
-      body { background: white; color: black; }
+      body { background: white !important; color: #1a1a2e !important; }
+      #wr-report { display: block !important; }
+      .wr-page {
+        padding: 0 !important;
+        max-width: 100% !important;
+        background: white !important;
+        box-shadow: none !important;
+      }
+      .wr-charts-2, .wr-charts-3 { display: none !important; }
       .wr-panel, .wr-exec-card, .wr-mi-card,
       .wr-feed-item, .wr-enf-card, .wr-briefing-card,
       .wr-fatf-panel, .wr-fatf-country,
-      .wr-region-hero, .wr-risk-panel { background: white; border-color: #ddd; }
+      .wr-region-hero, .wr-risk-panel { background: white !important; border-color: #ddd !important; }
       .wr-report-title span, .wr-exec-value, .wr-region-name,
-      .wr-feed-headline { -webkit-text-fill-color: initial; color: black; }
-      .wr-page { padding: 16px; }
+      .wr-feed-headline { -webkit-text-fill-color: initial !important; color: #1a1a2e !important; }
+      table { border-collapse: collapse !important; width: 100% !important; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      tr { page-break-inside: avoid; }
       .wr-region-block { page-break-inside: avoid; }
     }
 
@@ -1116,13 +1127,13 @@
 .wr-drill-region-count { font-size:0.72rem; font-family:'IBM Plex Mono',monospace; color:var(--text-2,#94A3B8); }
 .wr-drill-empty { padding:32px; text-align:center; color:var(--text-3,#64748B); font-size:0.85rem; }
 
-/* ── Print styles for PDF export ─────────────────────────────────── */
+/* ── Print styles for drill-down PDF export ──────────────────────── */
 @media print {
-  body > *:not(#wr-drill-overlay) { display:none !important; }
-  #wr-drill-overlay { position:static !important; background:white !important; padding:0 !important; display:block !important; }
+  body.print-drill > *:not(#wr-drill-overlay) { display:none !important; }
+  body.print-drill #wr-drill-overlay { position:static !important; background:white !important; padding:0 !important; display:block !important; }
   .wr-drill-modal { box-shadow:none !important; border:none !important; max-width:100% !important; background:white !important; color:#1a1a2e !important; }
   .wr-drill-actions { display:none !important; }
-  .wr-drill-table th { background:#0d4a6e !important; color:white !important; -webkit-print-color-adjust:exact; }
+  .wr-drill-table th { background:#0d4a6e !important; color:white !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .wr-drill-table td { border:1px solid #cbd5e1 !important; color:#1a1a2e !important; }
 }
 </style>
