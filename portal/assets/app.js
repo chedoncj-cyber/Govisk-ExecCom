@@ -1837,6 +1837,7 @@ function renderCards() {
     const cat = r.iconClass.replace('cat-', '');
     const card = document.createElement('div');
     card.className = 'report-card';
+    card.id = 'card-' + r.id;
     card.dataset.cat = cat;
     const cardTitle = (_CASS_TITLES[r.id] && _CASS_TITLES[r.id][selectedRegion]) || r.title;
     const cardTag   = (_CASS_TAGS[r.id]   && _CASS_TAGS[r.id][selectedRegion])   || r.tag;
@@ -2410,6 +2411,29 @@ function closeQuickSearch() {
   document.getElementById('qs-overlay').classList.remove('open');
 }
 
+function _qsSelect(reportId) {
+  closeQuickSearch();
+  const card = document.getElementById('card-' + reportId);
+  if (card) {
+    // If card is hidden by an active filter, reset to 'all' so it becomes visible
+    if (card.classList.contains('hidden')) {
+      activeFilter = 'all';
+      applyFilter();
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === 'all');
+      });
+    }
+    // Scroll card into view, then briefly highlight it
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('qs-highlight');
+    setTimeout(() => card.classList.remove('qs-highlight'), 1200);
+    // Open the modal after scroll animation starts
+    setTimeout(() => openModal(reportId), 350);
+  } else {
+    openModal(reportId);
+  }
+}
+
 function renderQsResults(q) {
   const container = document.getElementById('qs-results');
   const term = q.trim().toLowerCase();
@@ -2447,8 +2471,7 @@ function renderQsResults(q) {
   container.querySelectorAll('.qs-item').forEach(el => {
     el.addEventListener('mousedown', e => {
       e.preventDefault();
-      closeQuickSearch();
-      openModal(el.dataset.id);
+      _qsSelect(el.dataset.id);
     });
   });
   _qsIdx = -1;
@@ -2924,7 +2947,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (e.key === 'Enter') {
         e.preventDefault();
         const focused = document.querySelector('.qs-item.qs-focus') || document.querySelector('.qs-item');
-        if (focused) { closeQuickSearch(); openModal(focused.dataset.id); }
+        if (focused) { _qsSelect(focused.dataset.id); }
       } else if (e.key === 'Escape') { closeQuickSearch(); }
     });
   }

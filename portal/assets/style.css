@@ -1132,6 +1132,17 @@ body {
 /* Hide cards (filter) */
 .report-card.hidden { display: none; }
 
+/* Quick-search scroll-to highlight */
+@keyframes qs-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(99,102,241,0.55), inset 0 0 0 2px rgba(99,102,241,0.6); }
+  50%  { box-shadow: 0 0 0 10px rgba(99,102,241,0), inset 0 0 0 2px rgba(99,102,241,0.3); }
+  100% { box-shadow: 0 0 0 0 rgba(99,102,241,0), inset 0 0 0 2px rgba(99,102,241,0); }
+}
+.report-card.qs-highlight {
+  animation: qs-pulse 1.1s ease-out forwards;
+  background: var(--surface-2);
+}
+
 /* ── Daily Intelligence Briefing ── */
 .briefing-controls {
   display: flex;
