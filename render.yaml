@@ -21,29 +21,28 @@ services:
       - key: PORTAL_PASSWORD
         sync: false   # Set this in the Render dashboard — never commit passwords
       - key: NTFY_WEBHOOK_URL
-        value: "https://ntfy.sh/govisk-execcom-cj"   # ntfy.sh push alerts — subscribe at ntfy.sh/govisk-execcom-cj
+        value: "https://ntfy.sh/govisk-execcom-cj"
       - key: DISCORD_WEBHOOK_URL
-        sync: false   # Render dashboard: Server → Edit Channel → Integrations → Webhooks → New Webhook → Copy URL
+        sync: false
       - key: SLACK_WEBHOOK_URL
-        sync: false   # Render dashboard: api.slack.com → Create App → Incoming Webhooks → Activate → Copy URL
-      # ── Security & auth enhancements (improvements 2, 3, 4) ──────────────
+        sync: false
+      # ── Security & auth enhancements ─────────────────────────────────────────
       - key: REDIS_URL
-        sync: false   # Render dashboard: Redis service → Connect → Internal URL
+        sync: false
       - key: PORTAL_TOTP_SECRET
-        sync: false   # base32 secret from GET /api/admin/totp-setup
-      # ── Email delivery (improvement 7) ───────────────────────────────────
+        sync: false
+      # ── Email delivery ───────────────────────────────────────────────────────
       - key: RESEND_API_KEY
-        sync: false   # resend.com API key
+        sync: false
       - key: REPORT_EMAIL_TO
-        sync: false   # comma-separated recipient list e.g. "cj@govisk.com,team@govisk.com"
+        sync: false
       - key: REPORT_EMAIL_FROM
         value: "no-reply@govisk.com"
       - key: PORTAL_URL
         value: "https://govisk-execcom-portal.onrender.com"
-      # ── Cron refresh secret (cron job below) ─────────────────────────────
       - key: CRON_SECRET
-        sync: false   # random secret shared between cron job and web service
-      # ── Multi-provider routing layer ─────────────────────────────────────
+        sync: false
+      # ── Multi-provider routing layer ─────────────────────────────────────────
       - key: TAVILY_API_KEY
         sync: false
       - key: BRAVE_API_KEY
@@ -53,51 +52,4 @@ services:
       - key: MISTRAL_API_KEY
         sync: false
       - key: COHERE_API_KEY
-        sync: false
-
-  - type: cron
-    name: govisk-daily-refresh
-    runtime: python
-    schedule: "0 6,12,18 * * *"
-    buildCommand: pip install httpx python-dotenv
-    startCommand: >
-      python -c "
-      import httpx, os;
-      from dotenv import load_dotenv;
-      load_dotenv();
-      r = httpx.post(
-        os.environ['PORTAL_URL'] + '/api/admin/cron-refresh',
-        headers={'Authorization': 'Bearer ' + os.environ.get('CRON_SECRET', '')},
-        timeout=30
-      );
-      print(r.status_code, r.text[:200])
-      "
-    envVars:
-      - key: PORTAL_URL
-        value: "https://govisk-execcom-portal.onrender.com"
-      - key: CRON_SECRET
-        sync: false   # must match CRON_SECRET in the web service
-
-  - type: cron
-    name: govisk-corpus-weekly-seed
-    runtime: python
-    # Every Sunday at 02:00 UTC — seed all regional handbooks into the data layer
-    schedule: "0 2 * * 0"
-    buildCommand: pip install httpx python-dotenv
-    startCommand: >
-      python -c "
-      import httpx, os;
-      from dotenv import load_dotenv;
-      load_dotenv();
-      r = httpx.post(
-        os.environ['PORTAL_URL'] + '/api/admin/cron-corpus-seed?source=seed-regional-all',
-        headers={'Authorization': 'Bearer ' + os.environ.get('CRON_SECRET', '')},
-        timeout=30
-      );
-      print('corpus-seed', r.status_code, r.text[:200])
-      "
-    envVars:
-      - key: PORTAL_URL
-        value: "https://govisk-execcom-portal.onrender.com"
-      - key: CRON_SECRET
         sync: false
