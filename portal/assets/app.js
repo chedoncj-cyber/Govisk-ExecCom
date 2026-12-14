@@ -1772,13 +1772,186 @@ function initParticles() {
   draw();
 }
 
+function initHeroCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const wrap = canvas.parentElement;
+
+  function resize() {
+    canvas.width  = wrap.offsetWidth  || window.innerWidth;
+    canvas.height = wrap.offsetHeight || 500;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const W = () => canvas.width, H = () => canvas.height;
+  let t = 0;
+
+  /* ── Hex grid ── */
+  const HEX_SIZE = 38;
+  function drawHexGrid() {
+    const cw = W(), ch = H();
+    const cols = Math.ceil(cw / (HEX_SIZE * 1.5)) + 2;
+    const rows = Math.ceil(ch / (HEX_SIZE * Math.sqrt(3))) + 2;
+    ctx.save();
+    for (let col = -1; col < cols; col++) {
+      for (let row = -1; row < rows; row++) {
+        const x = col * HEX_SIZE * 1.5;
+        const y = row * HEX_SIZE * Math.sqrt(3) + (col % 2 ? HEX_SIZE * Math.sqrt(3) / 2 : 0);
+        const dist = Math.hypot(x - cw * 0.5, y - ch * 0.4) / Math.max(cw, ch);
+        const pulse = 0.5 + 0.5 * Math.sin(t * 0.4 - dist * 7);
+        const alpha = 0.025 + 0.018 * pulse * (1 - dist * 1.1);
+        if (alpha < 0.004) continue;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i - Math.PI / 6;
+          const px = x + (HEX_SIZE - 1) * Math.cos(a);
+          const py = y + (HEX_SIZE - 1) * Math.sin(a);
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = `rgba(34,211,238,${alpha})`;
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  /* ── Orbs ── */
+  const orbs = [
+    { x: 0.18, y: 0.35, r: 0.28, c1: [15,100,220], c2: [0,180,255], spd: 0.00018, off: 0 },
+    { x: 0.78, y: 0.25, r: 0.22, c1: [0,180,180], c2: [20,220,160], spd: 0.00022, off: 2.1 },
+    { x: 0.55, y: 0.72, r: 0.18, c1: [80,40,200], c2: [120,80,255], spd: 0.00014, off: 4.3 },
+  ];
+
+  function drawOrbs() {
+    const cw = W(), ch = H();
+    orbs.forEach(o => {
+      const cx = cw * (o.x + 0.04 * Math.sin(t * o.spd * 1000 + o.off));
+      const cy = ch * (o.y + 0.03 * Math.cos(t * o.spd * 1000 + o.off + 1));
+      const r  = Math.min(cw, ch) * (o.r + 0.02 * Math.sin(t * 0.3 + o.off));
+      const g  = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0,   `rgba(${o.c1},0.14)`);
+      g.addColorStop(0.4, `rgba(${o.c2},0.07)`);
+      g.addColorStop(1,   `rgba(${o.c1},0)`);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+    });
+  }
+
+  /* ── Light beams ── */
+  const beams = Array.from({ length: 5 }, (_, i) => ({
+    angle: (Math.PI / 6) * i + Math.PI * 0.1,
+    spd: 0.00006 + i * 0.000015,
+    a: 0.025 + i * 0.004,
+  }));
+
+  function drawBeams() {
+    const cw = W(), ch = H();
+    const ox = cw * 0.5, oy = -ch * 0.3;
+    beams.forEach(b => {
+      const a = b.angle + t * b.spd * 1000;
+      const len = Math.max(cw, ch) * 2.2;
+      const spread = 0.014;
+      const x1 = ox + len * Math.cos(a - spread), y1 = oy + len * Math.sin(a - spread);
+      const x2 = ox + len * Math.cos(a + spread), y2 = oy + len * Math.sin(a + spread);
+      ctx.beginPath();
+      ctx.moveTo(ox, oy); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(ox, oy, ox + len * Math.cos(a), oy + len * Math.sin(a));
+      g.addColorStop(0,   `rgba(56,189,248,${b.a})`);
+      g.addColorStop(0.6, `rgba(56,189,248,${b.a * 0.4})`);
+      g.addColorStop(1,   'rgba(56,189,248,0)');
+      ctx.fillStyle = g;
+      ctx.fill();
+    });
+  }
+
+  /* ── Floating intel nodes ── */
+  const intelNodes = Array.from({ length: 18 }, (_, i) => ({
+    x: Math.random(), y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00004,
+    vy: (Math.random() - 0.5) * 0.00003,
+    r: Math.random() * 2.5 + 1,
+    pulse: Math.random() * Math.PI * 2,
+    pspd: 0.012 + Math.random() * 0.016,
+    bright: i < 4,
+  }));
+
+  function drawIntelNodes() {
+    const cw = W(), ch = H();
+    intelNodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0) n.x = 1; if (n.x > 1) n.x = 0;
+      if (n.y < 0) n.y = 1; if (n.y > 1) n.y = 0;
+      n.pulse += n.pspd;
+      const px = n.x * cw, py = n.y * ch;
+      const alpha = (n.bright ? 0.7 : 0.35) + 0.2 * Math.sin(n.pulse);
+      if (n.bright) {
+        const glow = ctx.createRadialGradient(px, py, 0, px, py, n.r * 8);
+        glow.addColorStop(0, `rgba(34,211,238,${0.3 + 0.1 * Math.sin(n.pulse)})`);
+        glow.addColorStop(1, 'rgba(34,211,238,0)');
+        ctx.beginPath(); ctx.arc(px, py, n.r * 8, 0, Math.PI * 2);
+        ctx.fillStyle = glow; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(px, py, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${n.bright ? '34,211,238' : '56,189,248'},${alpha})`;
+      ctx.fill();
+    });
+    /* connections between close nodes */
+    for (let i = 0; i < intelNodes.length; i++) {
+      for (let j = i + 1; j < intelNodes.length; j++) {
+        const ax = intelNodes[i].x * cw, ay = intelNodes[i].y * ch;
+        const bx = intelNodes[j].x * cw, by = intelNodes[j].y * ch;
+        const d = Math.hypot(ax - bx, ay - by);
+        if (d < 160) {
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+          ctx.strokeStyle = `rgba(56,189,248,${0.12 * (1 - d / 160)})`;
+          ctx.lineWidth = 0.5; ctx.stroke();
+        }
+      }
+    }
+  }
+
+  /* ── Render loop ── */
+  let last = 0;
+  function frame(ts) {
+    t = ts;
+    const cw = W(), ch = H();
+    ctx.clearRect(0, 0, cw, ch);
+
+    /* deep background gradient */
+    const bg = ctx.createLinearGradient(0, 0, cw * 0.3, ch);
+    bg.addColorStop(0, 'rgba(4,10,24,0.98)');
+    bg.addColorStop(0.5, 'rgba(6,14,30,0.98)');
+    bg.addColorStop(1, 'rgba(8,12,22,0.98)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, cw, ch);
+
+    drawOrbs();
+    drawBeams();
+    drawHexGrid();
+    drawIntelNodes();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 function initHeroVideo() {
   const vid = document.getElementById('hero-video');
   if (!vid) return;
-  const onReady = () => vid.classList.add('ready');
+  const heroCanvas = document.getElementById('hero-canvas');
+  const onReady = () => {
+    vid.classList.add('ready');
+    if (heroCanvas) heroCanvas.classList.add('hidden');
+  };
   vid.addEventListener('canplay', onReady, { once: true });
   vid.addEventListener('error', () => vid.style.display = 'none', { once: true });
-  // If already loaded from cache
   if (vid.readyState >= 3) onReady();
 }
 
@@ -3000,6 +3173,7 @@ async function runDailyUpdate() {
 document.addEventListener('DOMContentLoaded', () => {
   initFromURL();
   initParticles();
+  initHeroCanvas();
   initHeroVideo();
   initClock();
   renderCards();
