@@ -1779,6 +1779,12 @@ function openModal(reportId) {
   }
   banner.innerHTML = `<span style="font-size:1rem">${rc.flag}</span><span style="font-weight:700;color:var(--text-1)">${rc.label}</span><span style="color:var(--text-3)">·</span><span>${rc.regs}</span>`;
 
+  const scanDesc = document.getElementById('scan-desc-text');
+  if (scanDesc) {
+    const regionName = rc.slug === 'uk' ? 'FCA / PRA' : rc.regs.split('·')[0].trim();
+    scanDesc.textContent = `Searches the web for latest ${regionName} regulatory updates and handbooks before generating`;
+  }
+
   document.getElementById('scan-option').style.display = 'flex';
   resetProgress();
   document.getElementById('modal-backdrop').classList.add('open');

@@ -73,6 +73,143 @@ OFFICIAL_SOURCES = {
         "site:cma.or.ke",
         "site:fscmauritius.org",
     ],
+    "Middle East": [
+        "site:centralbank.ae",
+        "site:dfsa.ae",
+        "site:fsra.ae",
+        "site:sama.gov.sa",
+        "site:cma.org.sa",
+        "site:qfcra.com",
+        "site:cbb.gov.bh",
+        "site:menafatf.org",
+    ],
+    "South Asia": [
+        "site:rbi.org.in",
+        "site:sebi.gov.in",
+        "site:ifsca.gov.in",
+        "site:sbp.org.pk",
+        "site:secp.gov.pk",
+        "site:bb.org.bd",
+        "site:cbsl.gov.lk",
+    ],
+    "Southeast Asia": [
+        "site:mas.gov.sg",
+        "site:bnm.gov.my",
+        "site:ojk.go.id",
+        "site:bot.or.th",
+        "site:bsp.gov.ph",
+        "site:sbv.gov.vn",
+    ],
+    "Eastern Europe": [
+        "site:knf.gov.pl",
+        "site:cnb.cz",
+        "site:bnr.ro",
+        "site:bank.gov.ua",
+        "site:eba.europa.eu",
+        "site:esma.europa.eu",
+        "site:coe.int",
+    ],
+    "Nordic Baltic": [
+        "site:finanstilsynet.no",
+        "site:finanstilsynet.dk",
+        "site:fi.se",
+        "site:finanssivalvonta.fi",
+        "site:fi.ee",
+        "site:fktk.lv",
+        "site:lb.lt",
+    ],
+    "Caribbean": [
+        "site:cima.ky",
+        "site:bma.bm",
+        "site:bvifsc.vg",
+        "site:fscjamaica.org",
+        "site:eccb-centralbank.org",
+        "site:cfatf-gafic.org",
+    ],
+    "Oceania": [
+        "site:asic.gov.au",
+        "site:apra.gov.au",
+        "site:austrac.gov.au",
+        "site:rbnz.govt.nz",
+        "site:fma.govt.nz",
+    ],
+    "Central America": [
+        "site:sugef.fi.cr",
+        "site:superbancos.gob.pa",
+        "site:ssf.gob.sv",
+        "site:cnbs.gob.hn",
+        "site:sib.gob.gt",
+        "site:gafilat.org",
+    ],
+    "North Africa": [
+        "site:cbe.org.eg",
+        "site:fra.gov.eg",
+        "site:bkam.ma",
+        "site:ammc.ma",
+        "site:bct.gov.tn",
+        "site:menafatf.org",
+    ],
+    "West Africa": [
+        "site:cbn.gov.ng",
+        "site:sec.gov.ng",
+        "site:bog.gov.gh",
+        "site:bceao.int",
+        "site:giaba.org",
+    ],
+    "East Africa": [
+        "site:centralbank.go.ke",
+        "site:cma.or.ke",
+        "site:bnr.rw",
+        "site:nbe.gov.et",
+        "site:bou.or.ug",
+        "site:bot.go.tz",
+        "site:esaamlg.org",
+    ],
+    "Southern Africa": [
+        "site:resbank.co.za",
+        "site:fsca.co.za",
+        "site:bna.ao",
+        "site:bankofbotswana.bw",
+        "site:namfisa.com.na",
+        "site:boz.zm",
+        "site:esaamlg.org",
+    ],
+    "Central Africa": [
+        "site:beac.int",
+        "site:bcc.cd",
+        "site:cosumaf.org",
+        "site:gabac.org",
+    ],
+    "Central Asia": [
+        "site:nationalbank.kz",
+        "site:afsa.kz",
+        "site:cbu.uz",
+        "site:nbkr.kg",
+        "site:eurasiangroup.org",
+    ],
+    "Caucasus": [
+        "site:nbg.gov.ge",
+        "site:cba.am",
+        "site:cbar.az",
+        "site:fimsa.gov.az",
+        "site:coe.int",
+    ],
+    "Indian Ocean": [
+        "site:bom.mu",
+        "site:fscmauritius.org",
+        "site:cbs.sc",
+        "site:fsaseychelles.sc",
+        "site:mma.gov.mv",
+        "site:esaamlg.org",
+    ],
+    "Pacific Islands": [
+        "site:rbf.gov.fj",
+        "site:bankpng.gov.pg",
+        "site:sc.gov.pg",
+        "site:vfsc.vu",
+        "site:cbsi.com.sb",
+        "site:apgml.org",
+    ],
 }
 
 # ── Region-specific scan topic templates ──────────────────────────────────────
@@ -240,6 +377,125 @@ REGIONAL_SCAN_TOPICS = {
     "Ghana": [
         "SEC Ghana securities regulation {year} site:sec.gov.gh",
         "Bank of Ghana financial supervision {year} site:bog.gov.gh",
+    ],
+    "Middle East": [
+        "CBUAE Central Bank UAE financial regulation AML cyber {year} site:centralbank.ae",
+        "DFSA Dubai Financial Services Authority regulatory updates {year} site:dfsa.ae",
+        "SAMA Saudi Arabia banking cyber AML regulation {year} site:sama.gov.sa",
+        "QFCRA Qatar financial centre regulatory updates {year} site:qfcra.com",
+        "UAE AML Law enforcement financial crime FATF {year}",
+        "MENAFATF Middle East North Africa AML compliance {year} site:menafatf.org",
+    ],
+    "South Asia": [
+        "RBI Reserve Bank India cybersecurity banking regulation {year} site:rbi.org.in",
+        "SEBI India securities regulation enforcement {year} site:sebi.gov.in",
+        "IFSCA GIFT City financial services regulation {year} site:ifsca.gov.in",
+        "SBP Pakistan banking regulation AML cyber {year} site:sbp.org.pk",
+        "Bangladesh Bank AML CFT regulations {year} site:bb.org.bd",
+        "India FATF mutual evaluation AML compliance {year}",
+    ],
+    "Southeast Asia": [
+        "MAS Singapore financial services regulation technology risk {year} site:mas.gov.sg",
+        "BNM Malaysia banking regulation RMiT AML {year} site:bnm.gov.my",
+        "OJK Indonesia financial services regulation AML {year} site:ojk.go.id",
+        "BOT Thailand banking regulation cyber AML {year} site:bot.or.th",
+        "BSP Philippines banking regulation AML compliance {year} site:bsp.gov.ph",
+        "ASEAN financial regulation cross-border compliance {year}",
+    ],
+    "Eastern Europe": [
+        "DORA Digital Operational Resilience Act implementation Eastern Europe {year} site:eba.europa.eu",
+        "MiCA crypto-asset regulation Poland Czech Romania {year} site:esma.europa.eu",
+        "KNF Poland financial supervision AML enforcement {year} site:knf.gov.pl",
+        "CNB Czech National Bank banking regulation {year} site:cnb.cz",
+        "BNR Romania banking regulation AML compliance {year} site:bnr.ro",
+        "MONEYVAL Eastern Europe AML CFT mutual evaluation {year} site:coe.int",
+    ],
+    "Nordic Baltic": [
+        "Finanstilsynet Norway Denmark financial supervision DORA AML {year} site:finanstilsynet.no",
+        "Finansinspektionen Sweden financial regulation AML enforcement {year} site:fi.se",
+        "Fin-FSA Finland financial supervision custody AML {year} site:finanssivalvonta.fi",
+        "Finantsinspektsioon Estonia AML financial supervision {year} site:fi.ee",
+        "FKTK Latvia financial supervision AML enforcement {year} site:fktk.lv",
+        "LB Bank Lithuania payment institutions AML {year} site:lb.lt",
+    ],
+    "Caribbean": [
+        "CIMA Cayman Islands regulatory updates AML digital assets {year} site:cima.ky",
+        "BMA Bermuda financial regulation digital assets insurance {year} site:bma.bm",
+        "BVIFSC British Virgin Islands regulatory AML updates {year} site:bvifsc.vg",
+        "CFATF Caribbean AML CFT mutual evaluation {year} site:cfatf-gafic.org",
+        "Caribbean offshore financial centres regulation compliance {year}",
+    ],
+    "Oceania": [
+        "ASIC Australia financial services regulation enforcement {year} site:asic.gov.au",
+        "APRA CPS 230 234 operational information security requirements {year} site:apra.gov.au",
+        "AUSTRAC AML CTF Act 2024 amendments enforcement {year} site:austrac.gov.au",
+        "RBNZ New Zealand banking prudential requirements {year} site:rbnz.govt.nz",
+        "FMA New Zealand AML financial markets regulation {year} site:fma.govt.nz",
+    ],
+    "Central America": [
+        "SUGEF Costa Rica financial regulation AML supervision {year} site:sugef.fi.cr",
+        "SBP Panama banking supervision AML regulation {year} site:superbancos.gob.pa",
+        "El Salvador Bitcoin Law financial regulation compliance {year}",
+        "GAFILAT Central America AML CFT mutual evaluation {year} site:gafilat.org",
+        "Central America financial regulation FATF compliance {year}",
+    ],
+    "North Africa": [
+        "CBE Egypt central bank regulation AML cyber {year} site:cbe.org.eg",
+        "BAM Morocco bank financial regulation AML {year} site:bkam.ma",
+        "AMMC Morocco capital markets regulation {year} site:ammc.ma",
+        "BCT Tunisia central bank regulation AML compliance {year} site:bct.gov.tn",
+        "MENAFATF North Africa AML CFT evaluation {year} site:menafatf.org",
+    ],
+    "West Africa": [
+        "CBN Nigeria central bank AML regulation cyber {year} site:cbn.gov.ng",
+        "SEC Nigeria digital assets regulation enforcement {year} site:sec.gov.ng",
+        "Bank of Ghana financial supervision AML {year} site:bog.gov.gh",
+        "BCEAO WAEMU West Africa monetary regulation {year} site:bceao.int",
+        "GIABA West Africa AML CFT mutual evaluation {year} site:giaba.org",
+    ],
+    "East Africa": [
+        "CBK Kenya central bank regulation AML cyber {year} site:centralbank.go.ke",
+        "BNR Rwanda national bank regulation AML fintech {year} site:bnr.rw",
+        "ESAAMLG East Africa AML CFT mutual evaluation {year} site:esaamlg.org",
+        "East Africa financial regulation compliance updates {year}",
+    ],
+    "Southern Africa": [
+        "SARB South Africa Prudential Authority banking {year} site:resbank.co.za",
+        "FSCA South Africa conduct regulation COFI {year} site:fsca.co.za",
+        "South Africa FATF grey list status remediation {year} site:fatf-gafi.org",
+        "ESAAMLG Southern Africa AML CFT evaluation {year} site:esaamlg.org",
+        "NAMFISA Namibia financial supervision AML {year} site:namfisa.com.na",
+    ],
+    "Central Africa": [
+        "BEAC CEMAC Central Africa banking regulation {year} site:beac.int",
+        "COBAC Central African Banking Commission supervision {year}",
+        "BCC DRC Congo financial regulation AML {year} site:bcc.cd",
+        "GABAC Central Africa AML CFT evaluation {year} site:gabac.org",
+    ],
+    "Central Asia": [
+        "NBK Kazakhstan National Bank regulation AML {year} site:nationalbank.kz",
+        "AFSA AIFC Astana financial centre regulation {year} site:afsa.kz",
+        "CBU Uzbekistan central bank regulation fintech {year} site:cbu.uz",
+        "EAG Eurasian Group AML CFT evaluation Central Asia {year} site:eurasiangroup.org",
+    ],
+    "Caucasus": [
+        "NBG Georgia national bank regulation AML virtual assets {year} site:nbg.gov.ge",
+        "CBA Armenia central bank regulation AML {year} site:cba.am",
+        "CBAR Azerbaijan central bank regulation AML {year} site:cbar.az",
+        "MONEYVAL Caucasus AML CFT mutual evaluation {year} site:coe.int",
+    ],
+    "Indian Ocean": [
+        "BOM Mauritius Bank regulation AML {year} site:bom.mu",
+        "FSC Mauritius VAITOS virtual assets financial services {year} site:fscmauritius.org",
+        "Mauritius FATF AML compliance post-greylist {year} site:fatf-gafi.org",
+        "Seychelles FSA digital assets regulation AML {year} site:fsaseychelles.sc",
+        "ESAAMLG Indian Ocean AML CFT evaluation {year} site:esaamlg.org",
+    ],
+    "Pacific Islands": [
+        "RBF Fiji financial regulation AML compliance {year} site:rbf.gov.fj",
+        "BPNG Papua New Guinea banking regulation AML {year} site:bankpng.gov.pg",
+        "VFSC Vanuatu financial services regulation AML {year} site:vfsc.vu",
+        "APG Asia Pacific Group AML CFT mutual evaluation Pacific Islands {year} site:apgml.org",
     ],
 }
 
@@ -476,17 +732,53 @@ def scan_regulatory_topic(topic: str, context: str = "", region: str = None, cou
         }
 
 
+# Slug → REGIONAL_SCAN_TOPICS key mapping (portal sends slugs; dict uses human labels)
+_REGION_SLUG_MAP: dict[str, str] = {
+    "uk":              "UK",
+    "north-america":   "N. America",
+    "latin-america":   "Latin America",
+    "asia-pacific":    "Asia Pacific",
+    "europe":          "Europe",
+    "africa":          "Africa",
+    "middle-east":     "Middle East",
+    "south-asia":      "South Asia",
+    "southeast-asia":  "Southeast Asia",
+    "eastern-europe":  "Eastern Europe",
+    "nordic-baltic":   "Nordic Baltic",
+    "caribbean":       "Caribbean",
+    "oceania":         "Oceania",
+    "central-america": "Central America",
+    "north-africa":    "North Africa",
+    "west-africa":     "West Africa",
+    "east-africa":     "East Africa",
+    "southern-africa": "Southern Africa",
+    "central-africa":  "Central Africa",
+    "central-asia":    "Central Asia",
+    "caucasus":        "Caucasus",
+    "indian-ocean":    "Indian Ocean",
+    "pacific-islands": "Pacific Islands",
+}
+
+
+def _normalise_region(region: str) -> str:
+    """Convert region slug to REGIONAL_SCAN_TOPICS key; pass through if already a valid key."""
+    if not region:
+        return region
+    return _REGION_SLUG_MAP.get(region.lower().strip(), region)
+
+
 def get_regional_topics(region: str = None, country: str = None) -> list[str]:
     """
     Return regional scan topics for the given region/country.
     Tries country-specific first, then region-level, then empty list.
+    Accepts both slug form (e.g. 'middle-east') and label form (e.g. 'Middle East').
     """
     topics = []
     if country and country in REGIONAL_SCAN_TOPICS:
         topics.extend(REGIONAL_SCAN_TOPICS[country])
-    if region and region in REGIONAL_SCAN_TOPICS:
-        # Avoid duplicates if country already matched region key exactly
-        for t in REGIONAL_SCAN_TOPICS[region]:
+    region_key = _normalise_region(region)
+    if region_key and region_key in REGIONAL_SCAN_TOPICS:
+        for t in REGIONAL_SCAN_TOPICS[region_key]:
             if t not in topics:
                 topics.append(t)
     return topics
