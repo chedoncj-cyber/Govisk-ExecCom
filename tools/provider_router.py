@@ -31,13 +31,34 @@ log = logging.getLogger("provider_router")
 _TIMEOUT = httpx.Timeout(25.0)
 
 # ── Region → synthesis provider priority ─────────────────────────────────────
+# LLM7 (UK-hosted, DeepSeek V4 Pro) is preferred for regions with MENA/EU-adjacent
+# regulatory framing where UK-hosted inference is advantageous.
 REGION_SYNTHESIS_MAP: dict[str, list[str]] = {
-    "uk":            ["mistral", "cohere", "gemini"],
-    "europe":        ["cohere", "mistral", "gemini"],
-    "north-america": ["gemini", "mistral", "cohere"],
-    "latin-america": ["gemini", "mistral", "cohere"],
-    "asia-pacific":  ["gemini", "cohere", "mistral"],
-    "africa":        ["gemini", "cohere", "mistral"],
+    # ── Original 6 regions ───────────────────────────────────────────────────
+    "uk":             ["mistral", "llm7",    "cohere",  "gemini"],
+    "europe":         ["cohere",  "mistral", "llm7",    "gemini"],
+    "north-america":  ["gemini",  "mistral", "cohere",  "llm7"],
+    "latin-america":  ["gemini",  "mistral", "cohere",  "llm7"],
+    "asia-pacific":   ["gemini",  "cohere",  "llm7",    "mistral"],
+    "africa":         ["gemini",  "cohere",  "llm7",    "mistral"],
+    # ── 17 new regions ───────────────────────────────────────────────────────
+    "middle-east":    ["llm7",    "cohere",  "mistral", "gemini"],
+    "south-asia":     ["gemini",  "llm7",    "cohere",  "mistral"],
+    "southeast-asia": ["gemini",  "llm7",    "cohere",  "mistral"],
+    "eastern-europe": ["llm7",    "mistral", "cohere",  "gemini"],
+    "nordic-baltic":  ["mistral", "llm7",    "cohere",  "gemini"],
+    "caribbean":      ["gemini",  "llm7",    "cohere",  "mistral"],
+    "oceania":        ["gemini",  "llm7",    "cohere",  "mistral"],
+    "central-america":["gemini",  "llm7",    "mistral", "cohere"],
+    "north-africa":   ["llm7",    "cohere",  "mistral", "gemini"],
+    "west-africa":    ["gemini",  "llm7",    "cohere",  "mistral"],
+    "east-africa":    ["gemini",  "llm7",    "cohere",  "mistral"],
+    "southern-africa":["gemini",  "llm7",    "cohere",  "mistral"],
+    "central-africa": ["gemini",  "llm7",    "cohere",  "mistral"],
+    "central-asia":   ["llm7",    "mistral", "gemini",  "cohere"],
+    "caucasus":       ["llm7",    "mistral", "cohere",  "gemini"],
+    "indian-ocean":   ["gemini",  "llm7",    "cohere",  "mistral"],
+    "pacific-islands":["gemini",  "llm7",    "cohere",  "mistral"],
 }
 
 
@@ -405,6 +426,54 @@ class CohereSynthesisProvider(BaseSynthesisProvider):
             return ""
 
 
+class LLM7SynthesisProvider(BaseSynthesisProvider):
+    """
+    POST https://api.llm7.io/v1/chat/completions  (OpenAI-compatible)
+    model: deepseek-v4-pro
+    UK-hosted — preferred for MENA, Central/Eastern Europe, and regions where
+    EU/UK regulatory framing is advantageous. Requires LLM7_API_KEY.
+    """
+    name = "llm7"
+
+    def __init__(self, api_key: str) -> None:
+        self._api_key = api_key
+
+    async def synthesise(self, content: str, region: str, topic: str) -> str:
+        prompt = (
+            f"You are a global financial regulatory intelligence analyst. "
+            f"Summarise the following regulatory intelligence items for {region} in 2-3 concise "
+            f"sentences, focusing on enforcement actions, compliance risks, and regulatory changes. "
+            f"Be precise about regulator names and rule references: {content}"
+        )
+        try:
+            async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
+                resp = await client.post(
+                    "https://api.llm7.io/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {self._api_key}",
+                        "Content-Type":  "application/json",
+                    },
+                    json={
+                        "model": "deepseek-v4-pro",
+                        "messages": [{"role": "user", "content": prompt}],
+                        "max_tokens": 200,
+                    },
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                text = (
+                    data.get("choices", [{}])[0]
+                    .get("message", {})
+                    .get("content", "")
+                    .strip()
+                )
+                log.info(f"llm7_synthesis region={region} chars={len(text)}")
+                return text
+        except Exception as exc:
+            log.warning(f"llm7_synthesis_failed region={region}: {exc}")
+            return ""
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # THE ROUTER
 # ─────────────────────────────────────────────────────────────────────────────
@@ -452,6 +521,10 @@ class ProviderRouter:
         cohere_key = os.getenv("COHERE_API_KEY", "")
         if cohere_key:
             self._synthesis_providers["cohere"] = CohereSynthesisProvider(cohere_key)
+
+        llm7_key = os.getenv("LLM7_API_KEY", "")
+        if llm7_key:
+            self._synthesis_providers["llm7"] = LLM7SynthesisProvider(llm7_key)
 
         log.info(
             f"provider_router_init "
