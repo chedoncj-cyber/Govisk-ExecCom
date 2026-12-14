@@ -441,7 +441,90 @@
 
 </div>
 
+<!-- ── Report Generation Modal (mirrors main portal) ── -->
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <div class="modal-icon" id="modal-icon-wrap"></div>
+        <div>
+          <div class="modal-title" id="modal-title">Report</div>
+          <div class="modal-sub" id="modal-sub">Regional Intelligence</div>
+        </div>
+      </div>
+      <button class="btn-close" id="btn-close-modal" aria-label="Close report generator">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="report-form"></div>
+      <div class="scan-option" id="scan-option">
+        <span class="scan-icon">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <div style="flex:1">
+          <div class="scan-label">Live Regulatory Intelligence Scan</div>
+          <div class="scan-desc" id="scan-desc-text">Searches the web for latest regulatory updates before generating</div>
+        </div>
+        <label class="toggle" aria-label="Skip live regulatory intelligence scan">
+          <input type="checkbox" id="toggle-no-scan" aria-describedby="scan-desc-text" />
+          <span class="toggle-track"></span>
+        </label>
+        <span style="font-size:0.68rem;color:var(--text-3);white-space:nowrap;font-family:'IBM Plex Mono',monospace">Skip</span>
+      </div>
+      <button class="btn-generate" id="btn-generate">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Generate Intelligence Report
+      </button>
+      <div class="progress-panel" id="progress-panel">
+        <div class="progress-header">
+          <div class="spinner"></div>
+          <span>Generating report…</span>
+        </div>
+        <div class="progress-steps">
+          <div class="step-dot" data-label="Validating"></div>
+          <div class="step-dot" data-label="Scanning"></div>
+          <div class="step-dot" data-label="Synthesising"></div>
+          <div class="step-dot" data-label="Generating"></div>
+          <div class="step-dot" data-label="Complete"></div>
+        </div>
+        <span id="stage-label" class="stage-label" aria-live="polite">Validating</span>
+        <div class="progress-log" id="progress-log" role="log" aria-live="polite" aria-label="Report generation progress"></div>
+        <div class="result-bar" id="result-bar">
+          <span class="result-msg" id="result-msg">Report ready</span>
+          <a class="btn-download" id="download-link" href="#" download>
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download .docx
+          </a>
+          <button class="btn-download btn-pdf" id="download-pdf-btn" type="button">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Export PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Quick Search Overlay ── -->
+<div class="qs-overlay" id="qs-overlay" role="dialog" aria-modal="true" aria-label="Search reports">
+  <div class="qs-panel">
+    <div class="qs-header">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="qs-input" id="qs-input" placeholder="Search reports, regulations, report types…" autocomplete="off" spellcheck="false" aria-label="Search reports" aria-controls="qs-results" aria-autocomplete="list" />
+      <kbd class="qs-esc">Esc</kbd>
+    </div>
+    <div class="qs-results" id="qs-results" role="listbox" aria-live="polite" aria-label="Search results"></div>
+    <div class="qs-footer">
+      <span><kbd>↑↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>Esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
 <div class="toast-stack" id="toast-stack"></div>
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
 <script src="/assets/app.js?v=20261214"></script><script src="/assets/globe.js?v=20261214"></script>
 <script src="/assets/region.js?v=20261214"></script>
 <script src="/assets/megamenu.js?v=20261214"></script></body>
