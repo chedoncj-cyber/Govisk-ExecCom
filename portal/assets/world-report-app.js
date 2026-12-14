@@ -1299,20 +1299,18 @@ function downloadWord() {
     </body>
     </html>`;
 
-  const blob = new Blob(['﻿' + wordHtml], {
-    type: 'application/msword; charset=utf-8'
-  });
+  const blob = new Blob([wordHtml], { type: 'application/octet-stream' });
   const url  = URL.createObjectURL(blob);
   const link = document.createElement('a');
   const datePart = dateVal.replace(/-/g, '');
   const regionPart = regionVal === 'all' ? 'World' : (WR_REGIONS[regionVal]?.name || regionVal).replace(/\s+/g, '_');
   link.href     = url;
   link.download = `Govisk_ExecCom_World_Report_${regionPart}_${datePart}.doc`;
+  link.style.display = 'none';
   document.body.appendChild(link);
   link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-  _toast('Word document downloaded.', 'green');
+  setTimeout(() => { document.body.removeChild(link); URL.revokeObjectURL(url); }, 1000);
+  _toast('Word document downloading…', 'green');
 }
 
 function _escWord(s) {
@@ -1693,7 +1691,7 @@ function wrDrillExportWord() {
   <div class="confidential">CONFIDENTIAL · Govisk ExecCom Intelligence Reports · ${dateStr} · Not for external distribution</div>
 </body></html>`;
 
-  const blob = new Blob([wordHtml], { type: 'application/msword;charset=utf-8' });
+  const blob = new Blob([wordHtml], { type: 'application/octet-stream' });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
   a.href     = url;
