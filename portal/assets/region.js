@@ -348,6 +348,18 @@ function renderMI(news) {
 // ── Render reference feed ─────────────────────────────────────────────────────
 let _allNews = [];
 let _activeSev = 'ALL';
+let _showNewBadge = false;
+
+const _FEED_TS_KEY = `govisk_feed_ts_${_slug}`;
+
+function _checkNewFeedData(sourcedDate) {
+  if (!sourcedDate) return;
+  const prev = localStorage.getItem(_FEED_TS_KEY) || '';
+  if (sourcedDate !== prev) {
+    _showNewBadge = true;
+    localStorage.setItem(_FEED_TS_KEY, sourcedDate);
+  }
+}
 
 function renderRefFeed(news, filterSev) {
   const feed = document.getElementById('rp-ref-feed');
@@ -359,6 +371,7 @@ function renderRefFeed(news, filterSev) {
     feed.innerHTML = '<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">No items for this filter.</div></div></div>';
     return;
   }
+  const newBadge = _showNewBadge ? '<span class="reg-new-badge">NEW</span>' : '';
   feed.innerHTML = items.map(n => {
     const country = n.country ? `<span class="reg-country">${n.country}</span>` : '';
     const regBadge = n.regulator ? `<span class="reg-type">${n.regulator}</span>` : '';
@@ -367,7 +380,7 @@ function renderRefFeed(news, filterSev) {
       <div class="reg-dot"></div>
       <div class="reg-body">
         <div class="reg-meta">
-          <span class="reg-date">${n.date || ''}</span>
+          ${newBadge}<span class="reg-date">${n.date || ''}</span>
           ${regBadge}${country}
           <span class="reg-type">${n.type || ''}</span>
         </div>
@@ -655,6 +668,19 @@ function injectSuiteStyles() {
       margin-top: 4px;
     }
     .rp-cat-header:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+    .reg-new-badge {
+      display: inline-block; font-size: 0.55rem; font-weight: 800;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      padding: 1px 6px; border-radius: 8px;
+      background: var(--accent, #22c55e); color: #000;
+      font-family: 'IBM Plex Mono', monospace;
+      margin-right: 5px; vertical-align: middle;
+      animation: reg-new-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes reg-new-pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.6; }
+    }
   `;
   document.head.appendChild(s);
 }
@@ -735,6 +761,7 @@ async function init() {
       const updated = data.sourced_date || (news[0] && news[0].date) || '';
       if (updated) document.getElementById('rp-updated').textContent = `${_cfg.countries} · ${updated}`;
 
+      _checkNewFeedData(data.sourced_date || updated);
       renderMI(news);
       renderRefFeed(news, 'ALL');
     } catch { /* render will stay at loading placeholder */ }
