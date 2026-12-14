@@ -2004,6 +2004,8 @@ async function loadAIStatus() {
       const chip = document.createElement('div');
       chip.className = `ai-chip ${online ? 'online' : 'offline'}`;
       chip.title = meta.tip + (online ? ' — configured' : ' — add key to .env');
+      chip.dataset.label = meta.label;
+      chip.dataset.online = online ? '1' : '0';
       chip.innerHTML = `<span class="dot"></span>${meta.label}${meta.badge ? `<span class="ai-badge ${meta.cls}">${meta.badge}</span>` : ''}`;
       bar.appendChild(chip);
     });
@@ -2029,49 +2031,249 @@ async function loadAIStatus() {
   }
 }
 
-// -- AI Bounce (DVD-screensaver) ---------------------------------------------
+// -- AI Air Hockey Table -----------------------------------------------------
 function initBounce() {
-  const wrap = document.getElementById('ai-bounce-wrap');
-  const card = document.getElementById('ai-bounce-card');
-  if (!wrap || !card) return;
+  const canvas = document.getElementById('ai-table-canvas');
+  const wrap   = document.getElementById('ai-bounce-wrap');
+  if (!canvas || !wrap) return;
 
-  const ACCENT = ['#3b82f6','#10b981','#f59e0b','#ec4899','#8b5cf6','#06b6d4','#f97316'];
-  let ci = 0;
-  let x = 24, y = 20;
-  let vx = 1.3, vy = 0.85;
+  const chipEls = document.querySelectorAll('#ai-chips .ai-chip');
+  if (!chipEls.length) return;
 
-  function applyAccent(col) {
-    card.style.borderTopColor = col;
-    card.style.boxShadow = `0 4px 22px rgba(0,0,0,0.28), 0 0 0 1.5px rgba(255,255,255,0.08), 0 0 14px ${col}55`;
+  const ctx = canvas.getContext('2d');
+  const HDR_H = 34; // header strip height
+
+  function resize() {
+    canvas.width  = wrap.offsetWidth;
+    canvas.height = wrap.offsetHeight - HDR_H;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); });
+
+  const W = () => canvas.width;
+  const H = () => canvas.height;
+
+  const HOLE_R   = 24;  // black hole radius
+  const PUCK_H   = 24;  // chip pill height
+  const FONT     = '500 11px "IBM Plex Mono", monospace';
+  const PALETTE  = ['#38bdf8','#34d399','#fbbf24','#f472b6','#a78bfa','#fb923c','#4ade80','#60a5fa','#f87171','#e879f9'];
+  const SCALE_SPD = 0.055;
+
+  // ── Measure chip widths via offscreen canvas ──
+  ctx.font = FONT;
+  let pOnline = 0;
+
+  const pucks = Array.from(chipEls).map((el, i) => {
+    const label   = el.dataset.label || el.textContent.replace(/\s+/g,' ').trim();
+    const online  = el.dataset.online === '1';
+    const tw      = ctx.measureText(label).width;
+    const chipW   = tw + 36; // dot(6) + gap(5) + text + padding(25)
+    const color   = online ? PALETTE[pOnline++ % PALETTE.length] : '#475569';
+    const angle   = (Math.PI * 2 / chipEls.length) * i + Math.random() * 0.5;
+    const spd     = 1.8 + Math.random() * 1.4;
+    return {
+      x: W() * 0.15 + Math.random() * W() * 0.7,
+      y: H() * 0.15 + Math.random() * H() * 0.7,
+      vx: Math.cos(angle) * spd,
+      vy: Math.sin(angle) * spd,
+      label, online, color, chipW,
+      state: 'sliding',  // 'sliding' | 'entering' | 'exiting'
+      scale: 1,
+      enteredHole: -1,
+    };
+  });
+
+  // ── Corner holes ──
+  function holes() {
+    const pad = HOLE_R + 2;
+    return [
+      { x: pad,       y: pad },
+      { x: W() - pad, y: pad },
+      { x: pad,       y: H() - pad },
+      { x: W() - pad, y: H() - pad },
+    ];
   }
 
-  applyAccent(ACCENT[0]);
+  let swirl = 0;
 
-  function step() {
-    const ww = wrap.offsetWidth, wh = wrap.offsetHeight;
-    const cw = card.offsetWidth, ch = card.offsetHeight;
-    if (!cw || !ch) { requestAnimationFrame(step); return; }
-    const maxX = ww - cw, maxY = wh - ch;
+  function drawTable() {
+    const cw = W(), ch = H();
+    ctx.fillStyle = '#060d1a';
+    ctx.fillRect(0, 0, cw, ch);
 
-    x += vx;
-    y += vy;
+    // Faint centre divider
+    ctx.save();
+    ctx.setLineDash([5,8]);
+    ctx.beginPath(); ctx.moveTo(cw/2, 0); ctx.lineTo(cw/2, ch);
+    ctx.strokeStyle = 'rgba(56,189,248,0.06)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cw/2, ch/2, 36, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
 
-    let bounced = false;
-    if (x <= 0)    { x = 0;    vx =  Math.abs(vx); bounced = true; }
-    if (x >= maxX) { x = maxX; vx = -Math.abs(vx); bounced = true; }
-    if (y <= 0)    { y = 0;    vy =  Math.abs(vy); bounced = true; }
-    if (y >= maxY) { y = maxY; vy = -Math.abs(vy); bounced = true; }
+    // Corner pocket shadow zones
+    holes().forEach(h => {
+      const g = ctx.createRadialGradient(h.x, h.y, HOLE_R, h.x, h.y, HOLE_R * 3.5);
+      g.addColorStop(0, 'rgba(80,0,140,0.28)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath(); ctx.arc(h.x, h.y, HOLE_R * 3.5, 0, Math.PI*2);
+      ctx.fillStyle = g; ctx.fill();
+    });
+  }
 
-    if (bounced) {
-      ci = (ci + 1) % ACCENT.length;
-      applyAccent(ACCENT[ci]);
+  function drawHoles() {
+    swirl += 0.03;
+    holes().forEach(h => {
+      // Black fill
+      ctx.beginPath(); ctx.arc(h.x, h.y, HOLE_R, 0, Math.PI*2);
+      ctx.fillStyle = '#000'; ctx.fill();
+
+      // Swirling arms
+      for (let s = 0; s < 3; s++) {
+        const a = swirl + (Math.PI * 2 / 3) * s;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, HOLE_R * 0.58, a, a + Math.PI * 0.85);
+        ctx.strokeStyle = 'rgba(160,0,255,0.55)';
+        ctx.lineWidth = 1.8; ctx.stroke();
+      }
+
+      // Rim glow
+      ctx.beginPath(); ctx.arc(h.x, h.y, HOLE_R, 0, Math.PI*2);
+      ctx.strokeStyle = `rgba(140,0,220,${0.5 + 0.2 * Math.sin(swirl * 2)})`;
+      ctx.lineWidth = 1.5; ctx.stroke();
+    });
+  }
+
+  function drawPuck(p) {
+    if (p.scale <= 0) return;
+    const cw = p.chipW, ch = PUCK_H, r = ch / 2;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.scale(p.scale, p.scale);
+
+    // Pill shape
+    ctx.beginPath();
+    ctx.moveTo(-cw/2 + r, -ch/2);
+    ctx.lineTo(cw/2 - r, -ch/2);
+    ctx.arcTo(cw/2, -ch/2, cw/2, 0, r);
+    ctx.arcTo(cw/2, ch/2, cw/2 - r, ch/2, r);
+    ctx.lineTo(-cw/2 + r, ch/2);
+    ctx.arcTo(-cw/2, ch/2, -cw/2, 0, r);
+    ctx.arcTo(-cw/2, -ch/2, -cw/2 + r, -ch/2, r);
+    ctx.closePath();
+
+    ctx.fillStyle = 'rgba(10,20,40,0.90)';
+    ctx.fill();
+
+    if (p.online) {
+      ctx.shadowColor = p.color; ctx.shadowBlur = 10;
     }
+    ctx.strokeStyle = p.online ? p.color : 'rgba(71,85,105,0.5)';
+    ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.shadowBlur = 0;
 
-    card.style.transform = `translate(${x}px,${y}px)`;
-    requestAnimationFrame(step);
+    // Status dot
+    const dotX = -cw/2 + 12;
+    ctx.beginPath(); ctx.arc(dotX, 0, 3.5, 0, Math.PI*2);
+    ctx.fillStyle = p.online ? p.color : '#475569';
+    if (p.online) { ctx.shadowColor = p.color; ctx.shadowBlur = 7; }
+    ctx.fill(); ctx.shadowBlur = 0;
+
+    // Label
+    ctx.font = FONT;
+    ctx.fillStyle = p.online ? '#e2e8f0' : '#64748b';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(p.label, dotX + 10, 0);
+
+    ctx.restore();
   }
 
-  requestAnimationFrame(step);
+  function update() {
+    const cw = W(), ch = H();
+    const hs = holes();
+
+    pucks.forEach(p => {
+      // ── Entering (shrink) ──
+      if (p.state === 'entering') {
+        p.scale -= SCALE_SPD;
+        if (p.scale <= 0) {
+          p.scale = 0;
+          p.state = 'exiting';
+          // Pick a different hole
+          const otherIdx = hs
+            .map((_, i) => i)
+            .filter(i => i !== p.enteredHole);
+          const newIdx = otherIdx[Math.floor(Math.random() * otherIdx.length)];
+          p.enteredHole = newIdx;
+          const nh = hs[newIdx];
+          p.x = nh.x; p.y = nh.y;
+          // Fire toward centre with spread
+          const toCenter = Math.atan2(ch/2 - nh.y, cw/2 - nh.x);
+          const spread = (Math.random() - 0.5) * 1.1;
+          const spd = 2.0 + Math.random() * 1.5;
+          p.vx = Math.cos(toCenter + spread) * spd;
+          p.vy = Math.sin(toCenter + spread) * spd;
+        }
+        return;
+      }
+
+      // ── Exiting (grow) ──
+      if (p.state === 'exiting') {
+        p.scale += SCALE_SPD;
+        if (p.scale >= 1) { p.scale = 1; p.state = 'sliding'; p.enteredHole = -1; }
+        return;
+      }
+
+      // ── Sliding ──
+      p.x += p.vx; p.y += p.vy;
+      const hw = p.chipW / 2, hh = PUCK_H / 2;
+
+      if (p.x - hw < 0)   { p.x = hw;      p.vx =  Math.abs(p.vx); }
+      if (p.x + hw > cw)  { p.x = cw - hw; p.vx = -Math.abs(p.vx); }
+      if (p.y - hh < 0)   { p.y = hh;      p.vy =  Math.abs(p.vy); }
+      if (p.y + hh > ch)  { p.y = ch - hh; p.vy = -Math.abs(p.vy); }
+
+      // Hole attraction + entry
+      hs.forEach((h, hi) => {
+        const d = Math.hypot(p.x - h.x, p.y - h.y);
+        if (d < HOLE_R * 0.85 && p.state === 'sliding') {
+          p.state = 'entering'; p.enteredHole = hi; p.scale = 1;
+        }
+      });
+    });
+
+    // Puck-puck collisions (elastic, treat as circles r=12)
+    for (let i = 0; i < pucks.length; i++) {
+      if (pucks[i].state !== 'sliding') continue;
+      for (let j = i + 1; j < pucks.length; j++) {
+        if (pucks[j].state !== 'sliding') continue;
+        const dx = pucks[j].x - pucks[i].x;
+        const dy = pucks[j].y - pucks[i].y;
+        const d  = Math.hypot(dx, dy);
+        if (d < 20 && d > 0) {
+          const nx = dx / d, ny = dy / d;
+          const dv = (pucks[i].vx - pucks[j].vx) * nx + (pucks[i].vy - pucks[j].vy) * ny;
+          if (dv > 0) {
+            pucks[i].vx -= dv * nx; pucks[i].vy -= dv * ny;
+            pucks[j].vx += dv * nx; pucks[j].vy += dv * ny;
+          }
+          const ov = (20 - d) / 2;
+          pucks[i].x -= nx * ov; pucks[i].y -= ny * ov;
+          pucks[j].x += nx * ov; pucks[j].y += ny * ov;
+        }
+      }
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W(), H());
+    drawTable();
+    drawHoles();
+    update();
+    pucks.forEach(p => drawPuck(p));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 }
 
 // -- Category filter ---------------------------------------------------------
