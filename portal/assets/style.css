@@ -87,14 +87,54 @@ body {
   opacity: 0.75;
 }
 
-/* ── Particle canvas ── */
+/* ── Particle canvas (cinematic upgrade) ── */
 #particle-canvas {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.08;
+  opacity: 1;
 }
+
+/* ── Portal Hero (Higgsfield video slot) ── */
+.portal-hero {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 0;
+  padding-bottom: 4px;
+}
+.portal-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: -28px; right: -28px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  border-radius: 0;
+}
+.hero-video.ready { opacity: 1; }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(10,15,28,0.55) 0%,
+    rgba(10,15,28,0.70) 60%,
+    rgba(10,15,28,0.90) 100%);
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+}
+.hero-video.ready ~ .hero-overlay { display: block; }
 
 /* ── Background orbs — soft light-mode tints ── */
 .orb {

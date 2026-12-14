@@ -1677,41 +1677,109 @@ function initParticles() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
   });
-  const particles = Array.from({ length: 40 }, () => ({
+
+  // 8 bright nexus nodes + 57 regular particles
+  const nodes = Array.from({ length: 65 }, (_, i) => ({
     x: Math.random() * W, y: Math.random() * H,
-    vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
-    r: Math.random() * 1.0 + 0.3,
-    a: Math.random() * 0.25 + 0.04,
+    vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18,
+    r: i < 8 ? Math.random() * 2.2 + 1.6 : Math.random() * 0.9 + 0.35,
+    a: i < 8 ? Math.random() * 0.45 + 0.3 : Math.random() * 0.18 + 0.04,
+    nexus: i < 8,
+    pulse: Math.random() * Math.PI * 2,
   }));
+
+  // Horizontal data-stream segments
+  const streams = Array.from({ length: 14 }, () => ({
+    x: Math.random() * W, y: Math.floor(Math.random() * H),
+    spd: Math.random() * 1.6 + 0.5,
+    len: Math.random() * 90 + 35,
+    a: Math.random() * 0.11 + 0.03,
+  }));
+
+  // Vertical scan line
+  let scanY = Math.random() * H;
+
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+    // Scan line sweep
+    scanY += 0.45;
+    if (scanY > H + 80) scanY = -80;
+    const sg = ctx.createLinearGradient(0, scanY - 70, 0, scanY + 2);
+    sg.addColorStop(0, 'rgba(34,211,238,0)');
+    sg.addColorStop(0.75, 'rgba(34,211,238,0.025)');
+    sg.addColorStop(1, 'rgba(34,211,238,0.07)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, scanY - 70, W, 72);
+
+    // Data streams
+    streams.forEach(s => {
+      s.x += s.spd;
+      if (s.x - s.len > W) s.x = -s.len;
+      const g = ctx.createLinearGradient(s.x - s.len, 0, s.x, 0);
+      g.addColorStop(0, 'rgba(14,165,233,0)');
+      g.addColorStop(1, `rgba(14,165,233,${s.a})`);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(62, 189, 250, ${p.a})`;
-      ctx.fill();
+      ctx.moveTo(s.x - s.len, s.y);
+      ctx.lineTo(s.x, s.y);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 0.65;
+      ctx.stroke();
     });
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
+
+    // Connections
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
         const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 110) {
+        const lim = (nodes[i].nexus || nodes[j].nexus) ? 170 : 100;
+        if (d < lim) {
+          const alpha = ((nodes[i].nexus || nodes[j].nexus) ? 0.13 : 0.055) * (1 - d / lim);
           ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(62, 130, 250, ${0.06 * (1 - d / 110)})`;
-          ctx.lineWidth = 0.5;
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = `rgba(56,189,248,${alpha})`;
+          ctx.lineWidth = (nodes[i].nexus || nodes[j].nexus) ? 0.8 : 0.4;
           ctx.stroke();
         }
       }
     }
+
+    // Nodes
+    nodes.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+      if (p.nexus) {
+        p.pulse += 0.022;
+        const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 7);
+        glow.addColorStop(0, `rgba(34,211,238,${0.22 + 0.09 * Math.sin(p.pulse)})`);
+        glow.addColorStop(1, 'rgba(34,211,238,0)');
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 7, 0, Math.PI * 2);
+        ctx.fillStyle = glow; ctx.fill();
+      }
+
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.nexus
+        ? `rgba(34,211,238,${p.a + 0.08 * Math.sin(p.pulse)})`
+        : `rgba(56,189,248,${p.a})`;
+      ctx.fill();
+    });
+
     requestAnimationFrame(draw);
   }
   draw();
+}
+
+function initHeroVideo() {
+  const vid = document.getElementById('hero-video');
+  if (!vid) return;
+  const onReady = () => vid.classList.add('ready');
+  vid.addEventListener('canplay', onReady, { once: true });
+  vid.addEventListener('error', () => vid.style.display = 'none', { once: true });
+  // If already loaded from cache
+  if (vid.readyState >= 3) onReady();
 }
 
 // -- Clock -------------------------------------------------------------------
@@ -2932,6 +3000,7 @@ async function runDailyUpdate() {
 document.addEventListener('DOMContentLoaded', () => {
   initFromURL();
   initParticles();
+  initHeroVideo();
   initClock();
   renderCards();
   renderRegionSelector();
