@@ -211,6 +211,11 @@ body {
   color: var(--gold);
 }
 
+.brand-execcom {
+  color: #ef4444;
+  font-style: normal;
+}
+
 .logo-text p {
   font-size: 0.72rem;
   color: var(--text-3);
