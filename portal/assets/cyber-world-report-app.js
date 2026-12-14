@@ -260,6 +260,27 @@ document.addEventListener('DOMContentLoaded', () => {
     filterFeed(slug, btn.dataset.sev, btn);
   });
 
+  // Drill-down card click delegation (CSP-safe — replaces inline onclick on KPI cards)
+  const _cwrGrid = document.getElementById('wr-exec-grid');
+  if (_cwrGrid) _cwrGrid.addEventListener('click', e => {
+    const card = e.target.closest('.cwr-drill-card[data-drill]');
+    if (card) cwrShowDrillModal(card.dataset.drill);
+  });
+
+  // Overlay and modal button wiring (CSP-safe)
+  const _cwrOverlay = document.getElementById('cwr-drill-overlay');
+  if (_cwrOverlay) {
+    _cwrOverlay.addEventListener('click', e => { if (e.target === _cwrOverlay) cwrCloseDrillModal(); });
+    const _cwrModal = _cwrOverlay.querySelector('.cwr-drill-modal');
+    if (_cwrModal) _cwrModal.addEventListener('click', e => e.stopPropagation());
+    const _cwrClose = _cwrOverlay.querySelector('.cwr-drill-close');
+    if (_cwrClose) _cwrClose.addEventListener('click', cwrCloseDrillModal);
+    const _cwrWord  = _cwrOverlay.querySelector('.cwr-drill-btn-word');
+    if (_cwrWord)  _cwrWord.addEventListener('click', cwrDrillExportWord);
+    const _cwrPdf   = _cwrOverlay.querySelector('.cwr-drill-btn-pdf');
+    if (_cwrPdf)   _cwrPdf.addEventListener('click', cwrDrillExportPDF);
+  }
+
   // Live intel ticker — load on page open and refresh every 10 minutes
   _loadLiveIntelTicker();
   setInterval(_loadLiveIntelTicker, 10 * 60 * 1000);
@@ -1225,8 +1246,7 @@ function cwrShowDrillModal(type) {
   document.body.style.overflow = 'hidden';
 }
 
-function cwrCloseDrillModal(e) {
-  if (e && e.target !== document.getElementById('cwr-drill-overlay')) return;
+function cwrCloseDrillModal() {
   const overlay = document.getElementById('cwr-drill-overlay');
   if (overlay) overlay.style.display = 'none';
   document.body.style.overflow = '';

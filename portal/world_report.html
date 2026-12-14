@@ -868,35 +868,35 @@
 
   <!-- Executive Summary Cards — click any card to drill into the full list -->
   <div class="wr-exec-grid" id="wr-exec-grid">
-    <div class="wr-exec-card c-teal wr-drill-card" onclick="wrShowDrillModal('total')" title="Click to view full intelligence list">
+    <div class="wr-exec-card c-teal wr-drill-card" data-drill="total" title="Click to view full intelligence list">
       <span class="wr-exec-icon">📊</span>
       <div class="wr-exec-label">Total Intel Items</div>
       <div class="wr-exec-value" id="wr-stat-total">—</div>
       <div class="wr-exec-sub">Across all selected regions</div>
       <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-red wr-drill-card" onclick="wrShowDrillModal('high')" title="Click to view high risk signals">
+    <div class="wr-exec-card c-red wr-drill-card" data-drill="high" title="Click to view high risk signals">
       <span class="wr-exec-icon">🔴</span>
       <div class="wr-exec-label">High Risk Signals</div>
       <div class="wr-exec-value" id="wr-stat-high">—</div>
       <div class="wr-exec-sub">Requiring immediate attention</div>
       <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-amber wr-drill-card" onclick="wrShowDrillModal('enforcement')" title="Click to view enforcement actions">
+    <div class="wr-exec-card c-amber wr-drill-card" data-drill="enforcement" title="Click to view enforcement actions">
       <span class="wr-exec-icon">⚡</span>
       <div class="wr-exec-label">Enforcement Actions</div>
       <div class="wr-exec-value" id="wr-stat-enf">—</div>
       <div class="wr-exec-sub">Across jurisdiction scope</div>
       <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-purple wr-drill-card" style="border-top:2px solid var(--purple)" onclick="wrShowDrillModal('fatf')" title="Click to view FATF listed jurisdictions">
+    <div class="wr-exec-card c-purple wr-drill-card" style="border-top:2px solid var(--purple)" data-drill="fatf" title="Click to view FATF listed jurisdictions">
       <span class="wr-exec-icon">🚨</span>
       <div class="wr-exec-label" style="color:var(--text-3)">FATF Listed</div>
       <div class="wr-exec-value" style="color:var(--purple)" id="wr-stat-fatf">—</div>
       <div class="wr-exec-sub">Black + Grey list jurisdictions</div>
       <div class="wr-drill-hint">Click to view list ↗</div>
     </div>
-    <div class="wr-exec-card c-blue wr-drill-card" onclick="wrShowDrillModal('regions')" title="Click to view regions covered">
+    <div class="wr-exec-card c-blue wr-drill-card" data-drill="regions" title="Click to view regions covered">
       <span class="wr-exec-icon">🌐</span>
       <div class="wr-exec-label">Regions Covered</div>
       <div class="wr-exec-value" id="wr-stat-regions">—</div>
@@ -1016,11 +1016,11 @@
       Verify material findings at source regulators before action.
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <button class="wr-export-btn" id="wr-export-pdf-btn-footer" onclick="window.print()" title="Print / Save as PDF" style="display:none">
+      <button class="wr-export-btn" id="wr-export-pdf-btn-footer" title="Print / Save as PDF" style="display:none">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         Export PDF
       </button>
-      <button class="wr-export-btn" id="wr-export-word-btn-footer" onclick="downloadWord()" title="Download as Word document" style="display:none">
+      <button class="wr-export-btn" id="wr-export-word-btn-footer" title="Download as Word document" style="display:none">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Download Word
       </button>
@@ -1034,8 +1034,8 @@
 <div class="toast-stack" id="toast-stack"></div>
 
 <!-- ── Drill-Down Modal ──────────────────────────────────────────────────── -->
-<div id="wr-drill-overlay" class="wr-drill-overlay" onclick="wrCloseDrillModal(event)" role="dialog" aria-modal="true" aria-labelledby="wr-drill-title" style="display:none">
-  <div class="wr-drill-modal" onclick="event.stopPropagation()">
+<div id="wr-drill-overlay" class="wr-drill-overlay" role="dialog" aria-modal="true" aria-labelledby="wr-drill-title" style="display:none">
+  <div class="wr-drill-modal">
     <div class="wr-drill-header">
       <div>
         <div class="wr-drill-kicker">Intelligence Drill-Down</div>
@@ -1043,15 +1043,15 @@
         <div class="wr-drill-meta" id="wr-drill-meta"></div>
       </div>
       <div class="wr-drill-actions">
-        <button class="wr-drill-btn wr-drill-btn-word" onclick="wrDrillExportWord()" title="Export to Word">
+        <button class="wr-drill-btn wr-drill-btn-word" title="Export to Word">
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           Word
         </button>
-        <button class="wr-drill-btn wr-drill-btn-pdf" onclick="wrDrillExportPDF()" title="Print / Save as PDF">
+        <button class="wr-drill-btn wr-drill-btn-pdf" title="Print / Save as PDF">
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           PDF
         </button>
-        <button class="wr-drill-close" onclick="wrCloseDrillModal()" aria-label="Close">✕</button>
+        <button class="wr-drill-close" aria-label="Close">✕</button>
       </div>
     </div>
     <div class="wr-drill-body" id="wr-drill-body"></div>

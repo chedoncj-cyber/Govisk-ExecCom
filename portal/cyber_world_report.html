@@ -782,35 +782,35 @@
 
   <!-- KPI Cards -->
   <div class="wr-exec-grid" id="wr-exec-grid">
-    <div class="wr-exec-card c-cyan cwr-drill-card" onclick="cwrShowDrillModal('total')" title="Click to view full list">
+    <div class="wr-exec-card c-cyan cwr-drill-card" data-drill="total" title="Click to view full list">
       <span class="wr-exec-icon">🛡️</span>
       <div class="wr-exec-label">Threat Advisories</div>
       <div class="wr-exec-value" id="wr-stat-total">—</div>
       <div class="wr-exec-sub">Across all selected regions</div>
       <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-red cwr-drill-card" onclick="cwrShowDrillModal('critical')" title="Click to view full list">
+    <div class="wr-exec-card c-red cwr-drill-card" data-drill="critical" title="Click to view full list">
       <span class="wr-exec-icon">🔴</span>
       <div class="wr-exec-label">Critical Threats</div>
       <div class="wr-exec-value" id="wr-stat-critical">—</div>
       <div class="wr-exec-sub">Requiring immediate action</div>
       <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-amber cwr-drill-card" onclick="cwrShowDrillModal('ransomware')" title="Click to view full list">
+    <div class="wr-exec-card c-amber cwr-drill-card" data-drill="ransomware" title="Click to view full list">
       <span class="wr-exec-icon">🦠</span>
       <div class="wr-exec-label">Ransomware Alerts</div>
       <div class="wr-exec-value" id="wr-stat-ransomware">—</div>
       <div class="wr-exec-sub">Active ransomware campaigns</div>
       <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-blue cwr-drill-card" onclick="cwrShowDrillModal('cve')" title="Click to view full list">
+    <div class="wr-exec-card c-blue cwr-drill-card" data-drill="cve" title="Click to view full list">
       <span class="wr-exec-icon">⚡</span>
       <div class="wr-exec-label">Active CVEs</div>
       <div class="wr-exec-value" id="wr-stat-cve">—</div>
       <div class="wr-exec-sub">Vulnerability intelligence</div>
       <div class="cwr-drill-hint">↗ CLICK TO DRILL DOWN</div>
     </div>
-    <div class="wr-exec-card c-green cwr-drill-card" onclick="cwrShowDrillModal('regions')" title="Click to view full list">
+    <div class="wr-exec-card c-green cwr-drill-card" data-drill="regions" title="Click to view full list">
       <span class="wr-exec-icon">🏛️</span>
       <div class="wr-exec-label">Bodies Monitoring</div>
       <div class="wr-exec-value" id="wr-stat-bodies">—</div>
@@ -932,11 +932,11 @@
       Verify material findings at source agencies before action.
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <button class="wr-export-btn" id="wr-export-pdf-btn-footer" onclick="window.print()" title="Print / Save as PDF" style="display:none">
+      <button class="wr-export-btn" id="wr-export-pdf-btn-footer" title="Print / Save as PDF" style="display:none">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         Export PDF
       </button>
-      <button class="wr-export-btn" id="wr-export-word-btn-footer" onclick="downloadWord()" title="Download as Word document" style="display:none">
+      <button class="wr-export-btn" id="wr-export-word-btn-footer" title="Download as Word document" style="display:none">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Download Word
       </button>
@@ -950,8 +950,8 @@
 <div class="toast-stack" id="toast-stack"></div>
 
 <!-- ── Cyber Drill-Down Modal ───────────────────────────────────────────────── -->
-<div id="cwr-drill-overlay" class="cwr-drill-overlay" onclick="cwrCloseDrillModal(event)" role="dialog" aria-modal="true" aria-labelledby="cwr-drill-title" style="display:none">
-  <div class="cwr-drill-modal" onclick="event.stopPropagation()">
+<div id="cwr-drill-overlay" class="cwr-drill-overlay" role="dialog" aria-modal="true" aria-labelledby="cwr-drill-title" style="display:none">
+  <div class="cwr-drill-modal">
     <div class="cwr-drill-header">
       <div>
         <div class="cwr-drill-kicker">Cyber Intelligence Drill-Down</div>
@@ -959,15 +959,15 @@
         <div class="cwr-drill-meta" id="cwr-drill-meta"></div>
       </div>
       <div class="cwr-drill-actions">
-        <button class="cwr-drill-btn cwr-drill-btn-word" onclick="cwrDrillExportWord()" title="Export to Word">
+        <button class="cwr-drill-btn cwr-drill-btn-word" title="Export to Word">
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           Word
         </button>
-        <button class="cwr-drill-btn cwr-drill-btn-pdf" onclick="cwrDrillExportPDF()" title="Print / Save as PDF">
+        <button class="cwr-drill-btn cwr-drill-btn-pdf" title="Print / Save as PDF">
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           PDF
         </button>
-        <button class="cwr-drill-close" onclick="cwrCloseDrillModal()" aria-label="Close">✕</button>
+        <button class="cwr-drill-close" aria-label="Close">✕</button>
       </div>
     </div>
     <div class="cwr-drill-body" id="cwr-drill-body"></div>

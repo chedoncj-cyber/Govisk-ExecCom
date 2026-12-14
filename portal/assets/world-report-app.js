@@ -346,6 +346,27 @@ function _init() {
     const slug = filterEl.id.replace('wr-filter-', '');
     filterFeed(slug, btn.dataset.sev, btn);
   });
+
+  // Drill-down card click delegation (CSP-safe — replaces inline onclick on KPI cards)
+  const _wrGrid = document.getElementById('wr-exec-grid');
+  if (_wrGrid) _wrGrid.addEventListener('click', e => {
+    const card = e.target.closest('.wr-drill-card[data-drill]');
+    if (card) wrShowDrillModal(card.dataset.drill);
+  });
+
+  // Overlay and modal button wiring (CSP-safe)
+  const _wrOverlay = document.getElementById('wr-drill-overlay');
+  if (_wrOverlay) {
+    _wrOverlay.addEventListener('click', e => { if (e.target === _wrOverlay) wrCloseDrillModal(); });
+    const _wrModal = _wrOverlay.querySelector('.wr-drill-modal');
+    if (_wrModal) _wrModal.addEventListener('click', e => e.stopPropagation());
+    const _wrClose = _wrOverlay.querySelector('.wr-drill-close');
+    if (_wrClose) _wrClose.addEventListener('click', wrCloseDrillModal);
+    const _wrWord  = _wrOverlay.querySelector('.wr-drill-btn-word');
+    if (_wrWord)  _wrWord.addEventListener('click', wrDrillExportWord);
+    const _wrPdf   = _wrOverlay.querySelector('.wr-drill-btn-pdf');
+    if (_wrPdf)   _wrPdf.addEventListener('click', wrDrillExportPDF);
+  }
 }
 
 // Script is at bottom of <body> so DOM is already complete — wire immediately
@@ -1499,10 +1520,7 @@ function wrShowDrillModal(type) {
   document.body.style.overflow = 'hidden';
 }
 
-function wrCloseDrillModal(e) {
-  // If called from overlay onclick, only close when clicking the backdrop itself
-  // (inner modal panel uses event.stopPropagation so it won't reach here anyway)
-  if (e && e.target !== document.getElementById('wr-drill-overlay')) return;
+function wrCloseDrillModal() {
   const overlay = document.getElementById('wr-drill-overlay');
   if (overlay) overlay.style.display = 'none';
   document.body.style.overflow = '';
