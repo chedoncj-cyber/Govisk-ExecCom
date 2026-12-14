@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261213" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261215" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261214" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a3c6e">
@@ -96,11 +96,15 @@
     </div>
   </header>
 
-  <!-- AI Connectors hidden -->
-  <div class="ai-bar" id="ai-bar" style="display:none">
-    <span class="ai-bar-label">AI</span>
-    <div id="ai-chips" style="display:flex;gap:6px;flex-wrap:wrap;">
-      <div class="ai-chip"><span class="dot"></span>Connecting…</div>
+  <!-- AI Connectors Bounce Showcase -->
+  <div class="ai-bounce-wrap" id="ai-bounce-wrap">
+    <div class="ai-bounce-card" id="ai-bounce-card">
+      <div class="ai-bounce-hdr">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14M4.93 19.07 19.07 4.93"/></svg>
+        AI Connectors
+        <span class="ai-bounce-count" id="ai-bounce-count"></span>
+      </div>
+      <div id="ai-chips"></div>
     </div>
   </div>
 
@@ -585,6 +589,6 @@
 
 <script src="/assets/globe.js?v=20261214"></script>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-<script src="/assets/app.js?v=20261214"></script>
+<script src="/assets/app.js?v=20261215"></script>
 <script src="/assets/megamenu.js?v=20261214"></script></body>
 </html>

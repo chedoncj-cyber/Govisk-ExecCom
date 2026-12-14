@@ -1740,7 +1740,6 @@ const AI_PROVIDER_META = {
   Cohere:      { label: 'Cohere',     badge: 'CMD',  cls: 'badge-free', tip: 'Command-A — 1,000 req/month free' },
   Gemini:      { label: 'Gemini',     badge: '1.5K', cls: 'badge-free', tip: 'Gemini Flash — 1,500 RPD' },
   Anthropic:   { label: 'Anthropic',  badge: 'HAI',  cls: 'badge-free', tip: 'Claude Haiku 4.5 — 50 RPM' },
-  DeepSeek:    { label: 'DeepSeek',   badge: 'V3',   cls: 'badge-fast', tip: 'DeepSeek V3 — strong reasoning, 60 RPM' },
   OpenAI:      { label: 'OpenAI',     badge: 'PAID', cls: 'badge-paid', tip: 'Paid OpenAI key configured' },
 };
 
@@ -1774,6 +1773,11 @@ async function loadAIStatus() {
     const aiStat = document.getElementById('stat-ai-connectors');
     if (aiStat) animateStat(aiStat, onlineCount);
 
+    const countEl = document.getElementById('ai-bounce-count');
+    if (countEl) countEl.textContent = `${onlineCount} online`;
+
+    initBounce();
+
     if (data.uk_hosted_available) {
       showToast('UK-hosted AI (LLM7.io) active — optimised for FCA workloads', 'success');
     } else if (onlineCount > 0) {
@@ -1782,6 +1786,51 @@ async function loadAIStatus() {
   } catch (e) {
     console.warn('Status fetch failed', e);
   }
+}
+
+// -- AI Bounce (DVD-screensaver) ---------------------------------------------
+function initBounce() {
+  const wrap = document.getElementById('ai-bounce-wrap');
+  const card = document.getElementById('ai-bounce-card');
+  if (!wrap || !card) return;
+
+  const ACCENT = ['#3b82f6','#10b981','#f59e0b','#ec4899','#8b5cf6','#06b6d4','#f97316'];
+  let ci = 0;
+  let x = 24, y = 20;
+  let vx = 1.3, vy = 0.85;
+
+  function applyAccent(col) {
+    card.style.borderTopColor = col;
+    card.style.boxShadow = `0 4px 22px rgba(0,0,0,0.28), 0 0 0 1.5px rgba(255,255,255,0.08), 0 0 14px ${col}55`;
+  }
+
+  applyAccent(ACCENT[0]);
+
+  function step() {
+    const ww = wrap.offsetWidth, wh = wrap.offsetHeight;
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    if (!cw || !ch) { requestAnimationFrame(step); return; }
+    const maxX = ww - cw, maxY = wh - ch;
+
+    x += vx;
+    y += vy;
+
+    let bounced = false;
+    if (x <= 0)    { x = 0;    vx =  Math.abs(vx); bounced = true; }
+    if (x >= maxX) { x = maxX; vx = -Math.abs(vx); bounced = true; }
+    if (y <= 0)    { y = 0;    vy =  Math.abs(vy); bounced = true; }
+    if (y >= maxY) { y = maxY; vy = -Math.abs(vy); bounced = true; }
+
+    if (bounced) {
+      ci = (ci + 1) % ACCENT.length;
+      applyAccent(ACCENT[ci]);
+    }
+
+    card.style.transform = `translate(${x}px,${y}px)`;
+    requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
 }
 
 // -- Category filter ---------------------------------------------------------
