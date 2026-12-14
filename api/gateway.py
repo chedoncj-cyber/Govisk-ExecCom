@@ -1942,8 +1942,7 @@ async def serve_region_page(slug: str, request: Request):
     """Serve the regional MI intelligence page for any valid region slug."""
     if not _resolve_session(request.cookies.get(_SESSION_COOKIE)):
         return RedirectResponse(url=f"/login?next=/region/{slug}", status_code=302)
-    valid = {"uk", "north-america", "latin-america", "asia-pacific", "africa", "europe"}
-    if slug not in valid:
+    if slug not in set(_CYBER_ALL_SLUGS):
         return HTMLResponse("<h1>Unknown region</h1>", status_code=404)
     html_path = PORTAL_DIR / "region.html"
     if html_path.exists():
@@ -2327,6 +2326,91 @@ _CYBER_REGION_QUERIES = {
         "Africa bank data breach ransomware hack 2026 site:reuters.com OR site:aljazeera.com OR site:dw.com OR site:theguardian.com OR site:sky.com",
         "ngCERT CSIRT-SA cybersecurity Africa financial 2026 Reuters BBC Al Jazeera CNN Bloomberg DW",
     ],
+    "middle-east": [
+        "cyber attack hack data breach UAE Saudi Arabia Qatar banking financial sector 2026 site:arabnews.com OR site:gulfnews.com OR site:thenationalnews.com OR site:reuters.com OR site:aljazeera.com OR site:bloomberg.com",
+        "ransomware CBUAE SAMA DFSA cyber incident Gulf Middle East bank 2026 site:khaleejtimes.com OR site:arabnews.com OR site:gulfnews.com OR site:reuters.com OR site:ft.com",
+        "aeCERT CERT-SA QCERT cybersecurity Middle East financial services 2026 Arab News Gulf News The National Al Jazeera Reuters Bloomberg",
+    ],
+    "south-asia": [
+        "cyber attack hack data breach India Pakistan Bangladesh banking RBI SEBI SBP 2026 site:economictimes.indiatimes.com OR site:thehindu.com OR site:dawn.com OR site:thedailystar.net OR site:reuters.com OR site:bloomberg.com",
+        "India Pakistan Bangladesh cyber incident bank financial services 2026 site:economictimes.indiatimes.com OR site:hindustantimes.com OR site:dawn.com OR site:thedailystar.net OR site:bbc.com",
+        "CERT-In NCIIPC PKCERT cyber South Asia bank 2026 Economic Times The Hindu Dawn Daily Star Reuters Bloomberg BBC",
+    ],
+    "southeast-asia": [
+        "cyber attack hack data breach Singapore Malaysia Indonesia Thailand Philippines bank MAS BNM OJK 2026 site:straitstimes.com OR site:bangkokpost.com OR site:thejakartapost.com OR site:reuters.com OR site:bloomberg.com OR site:channelnewsasia.com",
+        "ransomware ASEAN financial institution cyber incident 2026 site:straitstimes.com OR site:philstar.com OR site:bangkokpost.com OR site:thejakartapost.com OR site:vnexpress.net OR site:reuters.com",
+        "SingCERT MyCERT BSSN ID-SIRTII cybersecurity Southeast Asia bank 2026 Straits Times Bangkok Post Jakarta Post CNA Reuters Bloomberg",
+    ],
+    "eastern-europe": [
+        "cyber attack hack data breach Poland Romania Ukraine Czech Republic bank KNF BNR NBU 2026 site:kyivpost.com OR site:romaniainsider.com OR site:notesfrompoland.com OR site:reuters.com OR site:bloomberg.com OR site:euronews.com",
+        "ransomware hack Eastern Europe financial services bank 2026 site:kyivpost.com OR site:wbjournal.com OR site:reuters.com OR site:dw.com OR site:bbc.com OR site:rferl.org",
+        "CERT Ukraine CSIRT Poland CERT-RO cybersecurity Eastern Europe bank 2026 Kyiv Post Romania Insider Warsaw Business Journal Reuters DW BBC RFE/RL",
+    ],
+    "nordic-baltic": [
+        "cyber attack hack Scandinavia Nordic Baltic bank financial services Finanstilsynet FI Fin-FSA 2026 site:yle.fi OR site:sverigesradio.se OR site:thebalticreview.com OR site:reuters.com OR site:bloomberg.com OR site:dn.se",
+        "ransomware Nordic Baltic financial institution cyber incident 2026 site:yle.fi OR site:aftenposten.no OR site:dr.dk OR site:baltic-review.com OR site:reuters.com OR site:ft.com",
+        "NCSC-NO NCSC-FI CERT-SE CERT.lv CERT.lt cybersecurity Nordic Baltic bank 2026 YLE Reuters Bloomberg DW Baltic Times BBC",
+    ],
+    "caribbean": [
+        "cyber attack hack data breach Caribbean Cayman Islands BVI Bermuda financial CIMA BMA ECCB 2026 site:caymancompass.com OR site:loopnews.com OR site:trinidadexpress.com OR site:reuters.com OR site:bloomberg.com OR site:bbc.com",
+        "ransomware offshore financial centre Caribbean bank cyber incident 2026 site:jamaicagleaner.com OR site:caymancompass.com OR site:trinidadexpress.com OR site:reuters.com OR site:aljazeera.com",
+        "CIRT-TT CERT Caribbean cybersecurity offshore financial services 2026 Jamaica Gleaner Cayman Compass Trinidad Express Reuters Bloomberg BBC",
+    ],
+    "oceania": [
+        "cyber attack hack Australia New Zealand bank ASIC APRA RBNZ RBA 2026 site:smh.com.au OR site:nzherald.co.nz OR site:abc.net.au OR site:reuters.com OR site:bloomberg.com OR site:afr.com",
+        "ransomware Australian New Zealand financial institution cyber incident 2026 site:theaustralian.com.au OR site:afr.com OR site:nzherald.co.nz OR site:abc.net.au OR site:bbc.com OR site:reuters.com",
+        "ACSC ASD CERT NZ cybersecurity Australia New Zealand bank 2026 SMH AFR The Australian NZ Herald ABC Reuters Bloomberg",
+    ],
+    "central-america": [
+        "cyber attack hack Mexico Guatemala El Salvador Honduras Panama bank CNBV SUGEF 2026 site:mexiconewsdaily.com OR site:prensalibre.com OR site:ticotimes.net OR site:reuters.com OR site:bloomberg.com OR site:bbc.com",
+        "ransomware Central America financial institution bank hack 2026 site:mexiconewsdaily.com OR site:laprensa.hn OR site:thenewspanamacity.com OR site:reuters.com OR site:aljazeera.com",
+        "CERT-MX CSIRT Honduras cybersecurity Central America bank 2026 Mexico News Daily Prensa Libre Tico Times Reuters Bloomberg BBC",
+    ],
+    "north-africa": [
+        "cyber attack hack Egypt Morocco Tunisia Algeria bank CBE BAM BCT financial services 2026 site:egypttoday.com OR site:moroccoworldnews.com OR site:tunisialive.net OR site:reuters.com OR site:aljazeera.com OR site:bloomberg.com",
+        "ransomware North Africa bank data breach financial institution 2026 site:egypttoday.com OR site:moroccoworldnews.com OR site:dz-enterprise.com OR site:reuters.com OR site:dw.com OR site:bbc.com",
+        "EGCERT EG-CERT cybersecurity North Africa bank 2026 Egypt Today Morocco World News Tunisia Live Reuters Al Jazeera DW BBC",
+    ],
+    "west-africa": [
+        "cyber attack hack Nigeria Ghana Senegal Côte d'Ivoire bank CBN BoG BCEAO 2026 site:vanguardngr.com OR site:businessday.ng OR site:myjoyonline.com OR site:reuters.com OR site:bbc.com OR site:aljazeera.com",
+        "ransomware West Africa financial institution bank hack 2026 site:vanguardngr.com OR site:businessday.ng OR site:graphic.com.gh OR site:reuters.com OR site:dw.com OR site:theguardian.com",
+        "ngCERT GH-CERT cybersecurity West Africa bank 2026 Vanguard BusinessDay Joy Online Reuters BBC Al Jazeera DW",
+    ],
+    "east-africa": [
+        "cyber attack hack Kenya Tanzania Uganda Rwanda Ethiopia bank CBK BNR NBE BoU 2026 site:nation.africa OR site:theeastafrican.co.ke OR site:allafrica.com OR site:reuters.com OR site:bbc.com OR site:bloomberg.com",
+        "ransomware East Africa financial institution bank data breach 2026 site:nation.africa OR site:monitor.co.ug OR site:newvision.co.ug OR site:reuters.com OR site:aljazeera.com OR site:dw.com",
+        "KE-CIRT CERT Uganda cybersecurity East Africa bank 2026 Daily Nation The East African AllAfrica Reuters BBC Al Jazeera DW",
+    ],
+    "southern-africa": [
+        "cyber attack hack South Africa Namibia Zimbabwe Zambia bank SARB FSCA NBFIRA RBZ 2026 site:businesslive.co.za OR site:dailymaverick.co.za OR site:mg.co.za OR site:reuters.com OR site:bloomberg.com OR site:bbc.com",
+        "ransomware Southern Africa bank financial institution data breach hack 2026 site:businesslive.co.za OR site:namibian.com.na OR site:dailymaverick.co.za OR site:reuters.com OR site:aljazeera.com",
+        "CSIRT-SA cybersecurity Southern Africa bank 2026 Business Day Daily Maverick Mail & Guardian The Namibian Reuters Bloomberg BBC",
+    ],
+    "central-africa": [
+        "cyber attack hack DRC Cameroon Congo Central Africa bank BEAC COBAC BCC financial 2026 site:congoplanet.com OR site:apacontents.com OR site:allafrica.com OR site:reuters.com OR site:aljazeera.com OR site:dw.com",
+        "ransomware Central Africa financial institution bank hack 2026 site:allafrica.com OR site:congoplanet.com OR site:reuters.com OR site:dw.com OR site:bbc.com",
+        "CERT cybersecurity Central Africa bank 2026 Congo Planet APA AllAfrica Reuters Al Jazeera DW BBC",
+    ],
+    "central-asia": [
+        "cyber attack hack Kazakhstan Uzbekistan Kyrgyzstan Tajikistan bank NBK CBU NBKR financial 2026 site:kazakhstantoday.kz OR site:tengrinews.kz OR site:kun.uz OR site:reuters.com OR site:reuters.com OR site:azernews.az OR site:rferl.org",
+        "ransomware Central Asia financial institution bank data breach 2026 site:tengrinews.kz OR site:kun.uz OR site:kabar.kg OR site:reuters.com OR site:dw.com OR site:bbc.com",
+        "KZ-CERT cybersecurity Central Asia bank 2026 Kazakhstan Today Tengri News Kun.uz Reuters RFE/RL DW BBC",
+    ],
+    "caucasus": [
+        "cyber attack hack Georgia Armenia Azerbaijan bank NBG CBA CBAR financial services 2026 site:georgiatoday.ge OR site:azernews.az OR site:arminfo.info OR site:reuters.com OR site:rferl.org OR site:euronews.com",
+        "ransomware Caucasus financial institution bank data breach 2026 site:georgiatoday.ge OR site:azernews.az OR site:reuters.com OR site:dw.com OR site:bbc.com",
+        "CERT Georgia CERT Azerbaijan cybersecurity Caucasus bank 2026 Georgia Today AzerNews ArmInfo Reuters RFE/RL DW BBC",
+    ],
+    "indian-ocean": [
+        "cyber attack hack Mauritius Seychelles Maldives bank BOM FSC CBS MMA financial services 2026 site:lexpress.mu OR site:seychellesnation.sc OR site:avas.mv OR site:reuters.com OR site:aljazeera.com OR site:bbc.com",
+        "ransomware Indian Ocean islands financial institution data breach hack 2026 site:lexpress.mu OR site:seychellesnation.sc OR site:reuters.com OR site:dw.com OR site:theguardian.com",
+        "CERT Mauritius cybersecurity Indian Ocean bank 2026 L'Express Mauritius Seychelles Nation Avas Maldives Reuters Al Jazeera BBC",
+    ],
+    "pacific-islands": [
+        "cyber attack hack Fiji PNG Vanuatu Solomon Islands bank RBF BPNG CBSI financial 2026 site:fijitimes.com OR site:postpng.com OR site:rnz.co.nz OR site:reuters.com OR site:bbc.com OR site:rnz.co.nz",
+        "ransomware Pacific Islands financial institution data breach bank 2026 site:fijitimes.com OR site:postpng.com OR site:rnz.co.nz OR site:reuters.com OR site:theguardian.com",
+        "CERT Pacific cybersecurity Pacific Islands bank 2026 Fiji Times PNG Post-Courier RNZ Pacific Reuters BBC The Guardian",
+    ],
 }
 
 def _cyber_live_system() -> str:
@@ -2518,8 +2602,7 @@ async def get_cyber_ticker(
 @app.get("/api/cyber-live-news/{slug}")
 async def cyber_live_news(slug: str, user: str = Depends(_get_session_user)):
     """Fetch real-time worldwide cyber attack/hack news via Perplexity for a region."""
-    valid = {"uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"}
-    if slug not in valid:
+    if slug not in set(_CYBER_ALL_SLUGS):
         raise HTTPException(status_code=404, detail=f"Unknown region '{slug}'")
     items = await _fetch_live_cyber_items(slug)
     return {"slug": slug, "live": True, "items": items, "count": len(items)}
@@ -2559,6 +2642,91 @@ _WORLD_LIVE_REGION_QUERIES = {
         "FSCA CBN CMA SARB enforcement fines Africa banking financial services 2026 site:reuters.com OR site:bloomberg.com OR site:bbc.com OR site:aljazeera.com OR site:cnn.com OR site:ft.com",
         "South Africa Nigeria Kenya financial regulation enforcement banking 2026 site:reuters.com OR site:aljazeera.com OR site:dw.com OR site:theguardian.com OR site:bloomberg.com OR site:sky.com",
         "Africa FATF AML enforcement financial services 2026 Reuters Bloomberg BBC Al Jazeera CNN DW Sky FT",
+    ],
+    "middle-east": [
+        "CBUAE DFSA SAMA QCB CBB enforcement fines UAE Saudi Arabia Qatar banking financial services 2026 site:arabnews.com OR site:gulfnews.com OR site:thenationalnews.com OR site:reuters.com OR site:bloomberg.com OR site:aljazeera.com",
+        "Middle East Gulf banking financial regulation new rules enforcement penalty 2026 site:arabnews.com OR site:khaleejtimes.com OR site:gulfnews.com OR site:reuters.com OR site:ft.com OR site:aljazeera.com",
+        "MENAFATF AML enforcement Gulf financial services 2026 Arab News Gulf News The National Khaleej Times Reuters Bloomberg Al Jazeera FT",
+    ],
+    "south-asia": [
+        "RBI SEBI IFSCA SBP Bangladesh Bank enforcement fines India Pakistan Bangladesh financial services 2026 site:economictimes.indiatimes.com OR site:thehindu.com OR site:dawn.com OR site:thedailystar.net OR site:reuters.com OR site:bloomberg.com",
+        "India Pakistan Bangladesh banking financial regulation new rule enforcement 2026 site:economictimes.indiatimes.com OR site:hindustantimes.com OR site:dawn.com OR site:thedailystar.net OR site:reuters.com OR site:ft.com",
+        "APG South Asia AML enforcement financial services 2026 Economic Times The Hindu Dawn Daily Star Reuters Bloomberg BBC FT",
+    ],
+    "southeast-asia": [
+        "MAS BNM OJK BOT BSP SEC enforcement fines Singapore Malaysia Indonesia Thailand Philippines banking 2026 site:straitstimes.com OR site:thestar.com.my OR site:thejakartapost.com OR site:bangkokpost.com OR site:reuters.com OR site:bloomberg.com OR site:channelnewsasia.com",
+        "ASEAN banking financial regulation enforcement penalty new rules 2026 site:straitstimes.com OR site:bangkokpost.com OR site:philstar.com OR site:thejakartapost.com OR site:reuters.com OR site:ft.com",
+        "APG AMLO FATF Southeast Asia AML enforcement financial 2026 Straits Times Bangkok Post Jakarta Post CNA Reuters Bloomberg FT",
+    ],
+    "eastern-europe": [
+        "KNF CNB BNR NBU enforcement fines Poland Romania Ukraine Czech Republic banking financial services 2026 site:notesfrompoland.com OR site:romaniainsider.com OR site:kyivpost.com OR site:euronews.com OR site:reuters.com OR site:bloomberg.com",
+        "Eastern Europe banking regulation enforcement new rule penalty 2026 site:wbjournal.com OR site:romaniainsider.com OR site:kyivpost.com OR site:reuters.com OR site:dw.com OR site:bbc.com OR site:rferl.org",
+        "MONEYVAL Eastern Europe AML enforcement banking 2026 Warsaw Business Journal Romania Insider Kyiv Post Reuters DW BBC RFE/RL Bloomberg",
+    ],
+    "nordic-baltic": [
+        "Finanstilsynet FI Fin-FSA Finantsinspektsioon enforcement fines Nordic Baltic banking financial services 2026 site:yle.fi OR site:aftenposten.no OR site:dr.dk OR site:dn.se OR site:reuters.com OR site:bloomberg.com OR site:ft.com",
+        "Norway Denmark Sweden Finland Estonia Latvia Lithuania banking regulation enforcement penalty 2026 site:yle.fi OR site:sverigesradio.se OR site:thebalticreview.com OR site:reuters.com OR site:ft.com OR site:dw.com",
+        "Nordic Baltic AML enforcement MONEYVAL FATF financial services 2026 YLE Aftenposten Dagens Nyheter Baltic Review Reuters Bloomberg FT DW",
+    ],
+    "caribbean": [
+        "CIMA BMA ECCB BVIFSC enforcement fines Cayman Islands BVI Bermuda Caribbean banking financial 2026 site:caymancompass.com OR site:loopnews.com OR site:trinidadexpress.com OR site:reuters.com OR site:bloomberg.com OR site:bbc.com",
+        "Caribbean offshore financial centres regulation enforcement penalty new rules 2026 site:jamaicagleaner.com OR site:caymancompass.com OR site:trinidadexpress.com OR site:reuters.com OR site:ft.com OR site:aljazeera.com",
+        "CFATF FATF Caribbean AML enforcement offshore financial services 2026 Jamaica Gleaner Cayman Compass Trinidad Express Reuters Bloomberg BBC FT",
+    ],
+    "oceania": [
+        "ASIC APRA RBNZ FMA enforcement fines Australia New Zealand banking financial services 2026 site:afr.com OR site:smh.com.au OR site:nzherald.co.nz OR site:abc.net.au OR site:reuters.com OR site:bloomberg.com",
+        "Australia New Zealand banking regulation enforcement penalty new rule AUSTRAC 2026 site:theaustralian.com.au OR site:afr.com OR site:nzherald.co.nz OR site:abc.net.au OR site:reuters.com OR site:ft.com",
+        "FATF APG Oceania AML enforcement financial services 2026 AFR The Australian NZ Herald ABC Reuters Bloomberg BBC FT",
+    ],
+    "central-america": [
+        "CNBV Banxico SUGEF SBP SIB enforcement fines Mexico Guatemala Panama Costa Rica banking financial 2026 site:mexiconewsdaily.com OR site:prensalibre.com OR site:ticotimes.net OR site:reuters.com OR site:bloomberg.com OR site:bbc.com",
+        "Central America banking regulation enforcement penalty new rules 2026 site:mexiconewsdaily.com OR site:laprensa.hn OR site:thenewspanamacity.com OR site:reuters.com OR site:aljazeera.com OR site:dw.com",
+        "GAFILAT FATF Central America AML enforcement financial services 2026 Mexico News Daily Prensa Libre Tico Times Reuters Bloomberg BBC Al Jazeera",
+    ],
+    "north-africa": [
+        "CBE BAM BCT Bank of Algeria COSOB enforcement fines Egypt Morocco Tunisia Algeria banking financial services 2026 site:egypttoday.com OR site:moroccoworldnews.com OR site:tunisialive.net OR site:reuters.com OR site:aljazeera.com OR site:bloomberg.com",
+        "North Africa banking regulation enforcement penalty new rules FATF MENAFATF 2026 site:egypttoday.com OR site:moroccoworldnews.com OR site:dz-enterprise.com OR site:reuters.com OR site:dw.com OR site:bbc.com",
+        "MENAFATF ESAAMLG North Africa AML enforcement banking 2026 Egypt Today Morocco World News Tunisia Live Reuters Al Jazeera DW BBC Bloomberg",
+    ],
+    "west-africa": [
+        "CBN BoG BCEAO CB-UMOA enforcement fines Nigeria Ghana Senegal Côte d'Ivoire banking financial services 2026 site:vanguardngr.com OR site:businessday.ng OR site:myjoyonline.com OR site:reuters.com OR site:bbc.com OR site:aljazeera.com",
+        "West Africa banking regulation enforcement penalty new rules GIABA 2026 site:vanguardngr.com OR site:graphic.com.gh OR site:businessday.ng OR site:reuters.com OR site:dw.com OR site:theguardian.com",
+        "GIABA FATF West Africa AML enforcement banking 2026 Vanguard BusinessDay Joy Online Reuters BBC Al Jazeera DW The Guardian",
+    ],
+    "east-africa": [
+        "CBK BNR NBE BoU BoT enforcement fines Kenya Rwanda Ethiopia Uganda Tanzania banking financial services 2026 site:nation.africa OR site:theeastafrican.co.ke OR site:allafrica.com OR site:reuters.com OR site:bbc.com OR site:bloomberg.com",
+        "East Africa banking regulation enforcement penalty new rules ESAAMLG 2026 site:nation.africa OR site:monitor.co.ug OR site:newvision.co.ug OR site:reuters.com OR site:aljazeera.com OR site:dw.com",
+        "ESAAMLG FATF East Africa AML enforcement banking 2026 Daily Nation The East African AllAfrica Reuters BBC Al Jazeera DW Bloomberg",
+    ],
+    "southern-africa": [
+        "SARB PA FSCA BNA RBZ BoZ enforcement fines South Africa Angola Zimbabwe Zambia banking financial 2026 site:businesslive.co.za OR site:dailymaverick.co.za OR site:mg.co.za OR site:reuters.com OR site:bloomberg.com OR site:bbc.com",
+        "Southern Africa banking regulation enforcement penalty new rules ESAAMLG 2026 site:businesslive.co.za OR site:namibian.com.na OR site:dailymaverick.co.za OR site:reuters.com OR site:aljazeera.com OR site:dw.com",
+        "ESAAMLG FATF Southern Africa AML enforcement banking 2026 Business Day Daily Maverick Mail & Guardian The Namibian Reuters Bloomberg BBC",
+    ],
+    "central-africa": [
+        "BEAC COBAC COSUMAF BCC enforcement fines DRC Cameroon Congo Central Africa banking financial 2026 site:congoplanet.com OR site:apacontents.com OR site:allafrica.com OR site:reuters.com OR site:aljazeera.com OR site:dw.com",
+        "Central Africa banking regulation enforcement penalty new rules GABAC 2026 site:allafrica.com OR site:congoplanet.com OR site:reuters.com OR site:dw.com OR site:bbc.com",
+        "GABAC FATF Central Africa AML enforcement banking 2026 Congo Planet APA AllAfrica Reuters Al Jazeera DW BBC",
+    ],
+    "central-asia": [
+        "NBK CBU NBKR NBT enforcement fines Kazakhstan Uzbekistan Kyrgyzstan Tajikistan banking financial 2026 site:kazakhstantoday.kz OR site:tengrinews.kz OR site:kun.uz OR site:reuters.com OR site:rferl.org OR site:eurasianet.org",
+        "Central Asia banking regulation enforcement penalty new rules CARICC 2026 site:tengrinews.kz OR site:kun.uz OR site:kabar.kg OR site:reuters.com OR site:dw.com OR site:rferl.org",
+        "EAG FATF Central Asia AML enforcement banking 2026 Kazakhstan Today Tengri News Kun.uz Reuters RFE/RL Eurasianet DW BBC",
+    ],
+    "caucasus": [
+        "NBG CBA CBAR enforcement fines Georgia Armenia Azerbaijan banking financial services 2026 site:georgiatoday.ge OR site:azernews.az OR site:arminfo.info OR site:reuters.com OR site:euronews.com OR site:rferl.org",
+        "Caucasus banking regulation enforcement penalty new rules MONEYVAL 2026 site:georgiatoday.ge OR site:azernews.az OR site:arminfo.info OR site:reuters.com OR site:dw.com OR site:bbc.com",
+        "MONEYVAL FATF Caucasus AML enforcement banking 2026 Georgia Today AzerNews ArmInfo Reuters RFE/RL Euronews DW BBC",
+    ],
+    "indian-ocean": [
+        "BOM FSC CBS MMA enforcement fines Mauritius Seychelles Maldives banking financial services 2026 site:lexpress.mu OR site:seychellesnation.sc OR site:avas.mv OR site:reuters.com OR site:aljazeera.com OR site:bbc.com",
+        "Indian Ocean islands banking regulation enforcement penalty new rules ESAAMLG 2026 site:lexpress.mu OR site:seychellesnation.sc OR site:avas.mv OR site:reuters.com OR site:dw.com OR site:theguardian.com",
+        "ESAAMLG FATF Indian Ocean islands AML enforcement banking 2026 L'Express Mauritius Seychelles Nation Avas Maldives Reuters Al Jazeera BBC",
+    ],
+    "pacific-islands": [
+        "RBF BPNG RBV CBSI enforcement fines Fiji PNG Vanuatu Solomon Islands banking financial services 2026 site:fijitimes.com OR site:postpng.com OR site:rnz.co.nz OR site:reuters.com OR site:bbc.com OR site:theguardian.com",
+        "Pacific Islands banking regulation enforcement penalty new rules APG 2026 site:fijitimes.com OR site:postpng.com OR site:rnz.co.nz OR site:reuters.com OR site:aljazeera.com",
+        "APG FATF Pacific Islands AML enforcement banking 2026 Fiji Times PNG Post-Courier RNZ Pacific Reuters BBC The Guardian",
     ],
 }
 
@@ -2704,8 +2872,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
 @app.get("/api/world-live-news/{slug}")
 async def world_live_news(slug: str, user: str = Depends(_get_session_user)):
     """Fetch real-time worldwide regulatory/enforcement news via Perplexity for a region."""
-    valid = {"uk", "north-america", "latin-america", "europe", "asia-pacific", "africa"}
-    if slug not in valid:
+    if slug not in set(_CYBER_ALL_SLUGS):
         raise HTTPException(status_code=404, detail=f"Unknown region '{slug}'")
     items = await _fetch_live_world_items(slug)
     return {"slug": slug, "live": True, "items": items, "count": len(items)}
