@@ -553,11 +553,7 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         if request.method in ("POST", "PUT", "DELETE", "PATCH") and path not in {"/api/auth/login"}:
             origin  = request.headers.get("origin", "")
             referer = request.headers.get("referer", "")
-            allowed = {
-                o.strip()
-                for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:8080,http://localhost:3000").split(",")
-                if o.strip()
-            }
+            allowed = set(_ALLOWED_ORIGINS)  # reuse the module-level list
             if origin and origin not in allowed:
                 return JSONResponse({"detail": "CSRF validation failed"}, status_code=403)
             if not origin and referer:
@@ -1331,6 +1327,7 @@ def _load_world_cache_from_disk():
 
 @asynccontextmanager
 async def _lifespan(app_: "FastAPI"):  # noqa: F821
+    _log.info(f"govisk_startup: BASE_DIR={BASE_DIR} PORTAL_DIR={PORTAL_DIR} ALLOWED_ORIGINS={_ALLOWED_ORIGINS}")
     _sessions_load()         # CC-6: restore persisted sessions so users aren't logged out on restart
     _login_failures_load()   # BA-1: restore lockouts so a redeploy doesn't bypass brute-force protection
     _login_history_load()    # SEC: restore per-user IP/UA history for anomaly detection
@@ -1371,10 +1368,15 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
 app = FastAPI(title="Govisk ExecCom", version="1.0.0", lifespan=_lifespan)
 
 # Tighten CORS — read allowed origins from env (comma-separated).
-# Default: localhost dev only. Override via ALLOWED_ORIGINS in .env for prod.
+# Default includes both Render URLs (single/double-c) so the portal works without env config.
 _ALLOWED_ORIGINS = [
     o.strip()
-    for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:8080,http://localhost:3000").split(",")
+    for o in os.getenv(
+        "ALLOWED_ORIGINS",
+        "https://govisk-execom-portal.onrender.com,"
+        "https://govisk-execcom-portal.onrender.com,"
+        "http://localhost:8080,http://localhost:3000",
+    ).split(",")
     if o.strip()
 ]
 
@@ -1622,8 +1624,20 @@ def _serve_html(name: str) -> HTMLResponse:
     return HTMLResponse(f"<h1>{name} not found</h1>", status_code=404)
 
 
+@app.exception_handler(404)
+async def _404_handler(request: Request, _exc):
+    if request.url.path.startswith("/api/"):
+        return JSONResponse({"detail": "Not found"}, status_code=404)
+    path = PORTAL_DIR / "404.html"
+    if path.exists():
+        return HTMLResponse(content=path.read_text(encoding="utf-8"), status_code=404)
+    return HTMLResponse("<h1>404 — Page not found</h1>", status_code=404)
+
+
 @app.get("/", response_class=HTMLResponse)
-async def serve_home():
+async def serve_home(request: Request):
+    if _resolve_session(request.cookies.get(_SESSION_COOKIE)):
+        return RedirectResponse(url="/portal", status_code=302)
     return _serve_html("home.html")
 
 
@@ -1692,6 +1706,65 @@ async def health_check():
         "scheduler_alive":          scheduler_ok,
     }
     return JSONResponse(payload, status_code=200 if overall_ok else 503)
+
+
+@app.get("/api/providers/health")
+async def providers_health(user: str = Depends(_get_session_user)):
+    """
+    Data Caucus provider health report — shows each AI provider's current status,
+    failure class, last error, and when it will auto-retry.
+    Useful for diagnosing why a report is falling through to a lower-tier provider.
+    """
+    import sys as _sys
+    _sys.path.insert(0, str(TOOLS_DIR))
+    from provider_health import get_health_report, is_healthy
+    from ai_connector import PROVIDERS, get_configured_providers, UK_PREFERRED_ORDER
+
+    report = get_health_report()
+    configured_names = {p.name for p in get_configured_providers(UK_PREFERRED_ORDER)}
+    provider_meta = {p.name: {"model": p.model, "region": p.region} for p in PROVIDERS}
+
+    summary = []
+    for provider_name in UK_PREFERRED_ORDER:
+        entry = report.get(provider_name, {})
+        meta  = provider_meta.get(provider_name, {})
+        summary.append({
+            "provider":      provider_name,
+            "configured":    provider_name in configured_names,
+            "healthy":       is_healthy(provider_name),
+            "status":        entry.get("status", "OK"),
+            "failure_count": entry.get("failure_count", 0),
+            "last_error":    entry.get("last_error", ""),
+            "first_failed":  entry.get("first_failed", ""),
+            "last_success":  entry.get("last_success", ""),
+            "retry_at":      entry.get("retry_at"),
+            "action":        entry.get("action", ""),
+            "model":         meta.get("model", ""),
+            "region":        meta.get("region", "US"),
+            "latency":       entry.get("latency"),
+        })
+
+    degraded = [p for p in summary if not p["healthy"] and p["configured"]]
+    return JSONResponse({
+        "timestamp":        datetime.now().isoformat(),
+        "total_configured": len(configured_names),
+        "total_healthy":    len([p for p in summary if p["healthy"] and p["configured"]]),
+        "total_degraded":   len(degraded),
+        "providers":        summary,
+    })
+
+
+@app.post("/api/providers/reset/{provider_name}")
+async def reset_provider_health(provider_name: str, user: str = Depends(_get_session_user)):
+    """
+    Re-enable a provider after deploying a code fix or rotating an API key.
+    Use after migrating a deprecated endpoint or updating a key in .env / Render dashboard.
+    """
+    import sys as _sys
+    _sys.path.insert(0, str(TOOLS_DIR))
+    from provider_health import reset_provider
+    msg = reset_provider(provider_name)
+    return JSONResponse({"status": "ok", "message": msg})
 
 
 @app.get("/metrics")
@@ -2087,6 +2160,15 @@ async def serve_grc_dashboard(request: Request):
     if not _resolve_session(request.cookies.get(_SESSION_COOKIE)):
         return RedirectResponse(url="/login?next=/grc-dashboard", status_code=302)
     return _serve_html("grc_dashboard.html")
+
+
+@app.get("/provider-health", response_class=HTMLResponse)
+@app.get("/provider_health.html", response_class=HTMLResponse)
+async def serve_provider_health(request: Request):
+    """Data Caucus Provider Health Monitor — AI chain status dashboard."""
+    if not _resolve_session(request.cookies.get(_SESSION_COOKIE)):
+        return RedirectResponse(url="/login?next=/provider-health", status_code=302)
+    return _serve_html("provider_health.html")
 
 
 @app.get("/world-report", response_class=HTMLResponse)

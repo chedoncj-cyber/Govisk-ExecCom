@@ -1,4 +1,4 @@
-/* ===== Govisk ExecCom — Dual Globe Background ===== */
+/* globe.js — cinematic wireframe Earth · Govisk ExecCom */
 (function () {
   'use strict';
 
@@ -6,583 +6,464 @@
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  let W, H;
-  let cxR, cyR, rR;
-  let cxL, cyL, rL;
-  let lastTs = null;
+  // ── Config ────────────────────────────────────────────────────────────────
+  const TILT        = 23.5 * Math.PI / 180;   // Earth axial tilt
+  const ROT_SPEED   = (Math.PI * 2) / 90;     // 1 full rotation per 90 s
+  const SEG         = 80;                      // arc segments
+  const LON_COUNT   = 18;                      // meridian lines (every 20°)
+  const WIRE        = '#3EBDFA';
+  const TEAL        = '#14B8A6';
+  const GLOW        = 'rgba(62,189,250,';
+  const TEAL_GLOW   = 'rgba(20,184,166,';
 
-  // ── Hemisphere clip ──────────────────────────────────────────────────────────
-  function clipHemi(pts) {
-    if (!pts.length) return [];
-    const out = [];
-    for (let i = 0, n = pts.length; i < n; i++) {
-      const a = pts[i], b = pts[(i + 1) % n];
-      if (a.z >= 0) out.push(a);
-      if ((a.z >= 0) !== (b.z >= 0)) {
-        const t = a.z / (a.z - b.z);
-        out.push({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y), z: 0 });
-      }
-    }
-    return out;
-  }
-
-  function toSphere(lat, lng, rot) {
-    const phi   = (90 - lat)  * Math.PI / 180;
-    const theta = (lng + rot) * Math.PI / 180;
-    return { x: Math.sin(phi)*Math.cos(theta), y: Math.cos(phi), z: Math.sin(phi)*Math.sin(theta) };
-  }
-
-  function proj(lat, lng, cx, cy, r, rot) {
-    const p = toSphere(lat, lng, rot);
-    return { sx: cx + p.x * r, sy: cy - p.y * r, z: p.z };
-  }
-
-  // ── Continent data ───────────────────────────────────────────────────────────
-  const CONTINENTS = [
-    {
-      label: 'AFRICA', center: [0, 22],
-      fill: 'rgba(180,83,9,0.22)', stroke: 'rgba(180,83,9,0.60)', lw: 1.0,
-      coords: [
-        [35.8,-5.9],[34.0,-6.8],[31.0,-9.8],[28.5,-12.5],[23.0,-16.5],
-        [21.0,-17.0],[15.0,-17.5],[12.5,-16.8],[10.5,-15.0],[9.0,-13.5],
-        [7.0,-11.5],[5.0,-5.5],[4.5,1.5],[4.0,2.5],[6.5,3.0],
-        [4.0,6.5],[4.0,8.5],[2.0,9.5],[0.5,8.5],[0.0,9.0],
-        [-1.0,9.3],[-3.0,10.0],[-5.0,12.0],[-6.0,12.2],[-8.5,13.0],
-        [-15.0,12.0],[-17.0,11.8],[-22.5,14.5],[-28.5,16.5],
-        [-33.5,18.5],[-34.5,20.0],[-34.0,26.0],[-30.0,30.5],
-        [-26.0,32.5],[-22.0,35.5],[-18.0,37.5],[-15.0,40.5],
-        [-10.0,40.5],[-7.0,39.5],[-4.5,39.5],[-2.0,41.0],
-        [0.0,41.5],[2.0,41.0],[5.0,43.0],[10.0,44.0],[11.5,43.5],
-        [15.0,41.5],[18.0,39.5],[20.0,37.5],[22.0,36.5],[24.0,35.0],
-        [27.0,34.0],[30.0,32.5],[31.2,30.0],[31.0,25.0],[32.5,13.5],
-        [37.0,10.0],[37.5,9.0],[36.5,5.0],[36.0,1.0],[35.8,-5.9]
-      ]
-    },
-    {
-      label: 'EUROPE', center: [54, 15],
-      fill: 'rgba(29,107,181,0.20)', stroke: 'rgba(29,107,181,0.55)', lw: 1.0,
-      coords: [
-        [36.0,-9.0],[38.5,-1.5],[40.0,-0.5],[43.5,3.2],[43.5,7.5],
-        [44.0,8.0],[44.5,12.0],[43.5,13.5],[40.5,14.5],[38.0,15.5],
-        [40.0,18.5],[42.0,19.5],[42.0,22.0],[42.0,26.5],[42.0,28.0],
-        [43.5,28.5],[44.0,28.8],[45.5,29.5],[46.5,30.5],[47.0,37.5],
-        [42.0,43.5],[45.5,49.5],[47.5,53.5],[55.0,59.0],[60.0,28.0],
-        [60.5,24.5],[65.0,25.5],[68.5,28.0],[70.5,28.0],[71.5,25.5],
-        [71.5,22.0],[70.5,18.5],[68.0,14.0],[63.5,9.5],[62.0,5.5],
-        [57.5,8.0],[56.0,10.5],[57.5,11.5],[55.5,12.5],[54.5,12.0],
-        [54.0,10.0],[53.5,8.0],[52.5,5.0],[51.0,2.0],[50.5,0.0],
-        [51.0,-2.0],[50.0,-5.5],[53.5,-10.0],[51.5,-10.0],[50.0,-10.0],
-        [48.5,-4.5],[47.0,-2.0],[45.5,-1.0],[43.5,-1.5],[43.5,-4.0],
-        [41.5,-8.5],[37.0,-7.5],[36.0,-9.0]
-      ]
-    },
-    {
-      label: 'ASIA', center: [45, 90],
-      fill: 'rgba(14,116,144,0.18)', stroke: 'rgba(14,116,144,0.50)', lw: 1.0,
-      coords: [
-        [41,28],[41,36],[42,41],[43,47],[40,50],
-        [37,54],[22,59],[23,57],[26,57],[23,68],
-        [22,70],[20,73],[8,77],[8,80],[12,80],
-        [16,82],[21,87],[22,92],[18,100],[5,100],
-        [1,104],[11,107],[20,107],[22,114],[30,122],
-        [35,120],[38,122],[42,130],[48,140],[52,141],
-        [56,140],[60,162],[64,170],[68,162],[70,150],
-        [73,120],[73,90],[73,73],[67,64],[60,60],
-        [55,60],[50,58],[44,50],[42,41],[41,28]
-      ]
-    },
-    {
-      label: 'N. AMERICA', center: [45, -100],
-      fill: 'rgba(22,163,74,0.18)', stroke: 'rgba(22,163,74,0.50)', lw: 1.0,
-      coords: [
-        [71,-141],[65,-168],[57,-153],[58,-137],[55,-130],
-        [49,-124],[40,-124],[37,-122],[32,-117],[22,-106],
-        [15,-93],[9,-79],[10,-75],[12,-72],[18,-66],
-        [25,-77],[25,-80],[30,-81],[35,-76],[41,-70],
-        [44,-63],[47,-53],[52,-56],[58,-62],[62,-78],
-        [65,-83],[68,-87],[72,-80],[76,-82],[80,-95],
-        [80,-115],[72,-128],[70,-135],[71,-141]
-      ]
-    },
-    {
-      label: 'L. AMERICA', center: [-15, -58],
-      fill: 'rgba(22,163,74,0.18)', stroke: 'rgba(22,163,74,0.50)', lw: 1.0,
-      coords: [
-        [12,-72],[11,-64],[6,-61],[4,-52],[0,-51],
-        [-3,-39],[-8,-35],[-13,-38],[-20,-40],[-23,-43],
-        [-29,-50],[-33,-53],[-38,-57],[-41,-63],[-47,-66],
-        [-52,-69],[-55,-67],[-50,-68],[-46,-75],[-38,-73],
-        [-30,-71],[-22,-70],[-18,-70],[-8,-80],[-2,-81],
-        [0,-80],[4,-77],[8,-77],[10,-75],[12,-72]
-      ]
-    },
-    {
-      label: 'AUSTRALIA', center: [-25, 133],
-      fill: 'rgba(14,116,144,0.20)', stroke: 'rgba(14,116,144,0.52)', lw: 1.0,
-      coords: [
-        [-14,130],[-14.5,129],[-15,128.5],[-14.5,127],[-15.5,124.5],
-        [-16.5,123.5],[-19.5,122],[-20.5,120],[-22,114],
-        [-25.5,113.5],[-26.5,114],[-29.5,115],[-32,115.5],
-        [-34.5,116],[-35.5,117.5],[-34.5,119],[-34,122.5],[-33.5,124],
-        [-33,126],[-33.5,134.5],[-33.5,135.5],[-32.5,137],
-        [-35,138.5],[-37.5,140],[-38.5,141.5],[-39,146.5],
-        [-37,149.5],[-36.5,150.5],[-34,151.5],[-31,153],
-        [-27.5,153.5],[-24.5,151.5],[-22,150],[-20.5,149],
-        [-18.5,146.5],[-16.5,145.5],[-15,145.5],[-13.5,143.5],
-        [-13,141],[-13.5,136.5],[-14,135.5],[-14.5,135],[-14,133.5],
-        [-14,130]
-      ]
-    },
-    {
-      label: 'ANTARCT.', center: [-75, 0],
-      fill: 'rgba(148,163,184,0.18)', stroke: 'rgba(148,163,184,0.40)', lw: 0.8,
-      coords: (function () {
-        const pts = [];
-        for (let lng = -180; lng <= 180; lng += 10) pts.push([-65, lng]);
-        pts.push([-65, -180]);
-        return pts;
-      }())
-    }
-  ];
-
-  // ── Regional intelligence hubs ───────────────────────────────────────────────
+  // Financial intelligence hubs — pulsing dots + arcs
   const HUBS = [
-    { lat: 51.5,  lng:   0.1, label: 'London'    },
-    { lat: 40.7,  lng: -74.0, label: 'New York'  },
-    { lat: 25.2,  lng:  55.3, label: 'Dubai'     },
-    { lat:  6.5,  lng:   3.4, label: 'Lagos'     },
-    { lat:  1.3,  lng: 103.8, label: 'Singapore' },
-    { lat: -23.5, lng: -46.6, label: 'São Paulo' },
-    { lat: 50.1,  lng:   8.7, label: 'Frankfurt' },
+    { lat: 51.5,  lon:   0.1, label: 'LONDON',    region: '/region/uk'             },
+    { lat: 40.7,  lon: -74.0, label: 'NEW YORK',  region: '/region/north-america'  },
+    { lat: 25.2,  lon:  55.3, label: 'DUBAI',     region: '/region/middle-east'    },
+    { lat:  1.3,  lon: 103.8, label: 'SINGAPORE', region: '/region/southeast-asia' },
+    { lat: 50.1,  lon:   8.7, label: 'FRANKFURT', region: '/region/europe'         },
+    { lat: -33.8, lon: 151.2, label: 'SYDNEY',    region: '/region/asia-pacific'   },
+    { lat: 35.7,  lon: 139.7, label: 'TOKYO',     region: '/region/asia-pacific'   },
   ];
 
-  const CONNECTIONS = [
-    [0, 1, 0.00], [0, 6, 0.15], [0, 2, 0.30], [0, 3, 0.45],
-    [1, 5, 0.60], [2, 3, 0.10], [2, 4, 0.25], [6, 2, 0.70],
-    [4, 1, 0.40], [3, 5, 0.80],
-  ];
+  // Projected screen positions updated each frame — used for hit-testing
+  const _hubPos = HUBS.map(() => ({ sx: -999, sy: -999, z: -1, visible: false }));
+  let   _hoveredHub = -1;
+  const ARCS = [[0,1],[0,4],[0,2],[1,3],[2,3],[4,2],[3,6],[5,3]];
+  const ARC_PHASES = ARCS.map((_, i) => i * 0.13);
 
-  // ── Sphere helpers ───────────────────────────────────────────────────────────
-  function toSphere0(lat, lng) {
-    var phi = (90 - lat) * Math.PI / 180;
-    var tht = lng * Math.PI / 180;
-    return { x: Math.sin(phi)*Math.cos(tht), y: Math.cos(phi), z: Math.sin(phi)*Math.sin(tht) };
+  let W, H, R, cx, cy, rot = 0, lastTs = 0;
+  const STARS = [];
+
+  // ── Resize ────────────────────────────────────────────────────────────────
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    R  = Math.min(W, H) * 0.40;
+    cx = W * 0.5;
+    cy = H * 0.47;   // slightly above centre for cinematic headroom
+    buildStars(420);
   }
 
-  function applyRotY(p, rotDeg) {
-    var r = rotDeg * Math.PI / 180;
-    var c = Math.cos(r), s = Math.sin(r);
-    return { x: p.x*c + p.z*s, y: p.y, z: -p.x*s + p.z*c };
-  }
-
-  function slerpUnit(a, b, t) {
-    var dot   = Math.max(-1, Math.min(1, a.x*b.x + a.y*b.y + a.z*b.z));
-    var omega = Math.acos(dot);
-    if (omega < 0.0001) return { x: a.x, y: a.y, z: a.z };
-    var s = Math.sin(omega);
-    return {
-      x: (Math.sin((1-t)*omega)/s)*a.x + (Math.sin(t*omega)/s)*b.x,
-      y: (Math.sin((1-t)*omega)/s)*a.y + (Math.sin(t*omega)/s)*b.y,
-      z: (Math.sin((1-t)*omega)/s)*a.z + (Math.sin(t*omega)/s)*b.z
-    };
-  }
-
-  // ── Currency train lanes — longitude meridians (symbols orbit pole-to-pole) ──
-  const LANES = [
-    {
-      lng: 0,   dir:  1, speed: 14, rot: 0,
-      rgb: '56,189,248',           // sky blue
-      syms: ['$','€','£','¥','₹','₩','Fr','₦','₺','₽','₿','฿','R$','kr','A$','C$','Rp','₱','৳','RM']
-    },
-    {
-      lng: 120, dir: -1, speed: 10, rot: 120,
-      rgb: '74,222,128',           // bright green
-      syms: ['€','£','¥','₹','₩','Fr','₦','₺','₽','A$','C$','$']
-    },
-    {
-      lng: 240, dir: 1, speed: 7, rot: 240,
-      rgb: '251,146,60',           // bright amber
-      syms: ['R','A$','C$','Rp','₱','₴','৳','RM','$','€','£']
+  function buildStars(n) {
+    STARS.length = 0;
+    for (let i = 0; i < n; i++) {
+      STARS.push({
+        x  : Math.random() * W,
+        y  : Math.random() * H,
+        r  : Math.random() * 1.5 + 0.1,
+        a  : Math.random() * 0.55 + 0.07,
+        tw : Math.random() * 5 + 2,
+        tp : Math.random() * Math.PI * 2,
+      });
     }
-  ];
+  }
 
-  // ── Grid helpers ─────────────────────────────────────────────────────────────
-  function latCircle(lat, cx, cy, r, rot, stroke, lw) {
-    ctx.beginPath(); ctx.strokeStyle = stroke; ctx.lineWidth = lw;
-    let pen = false;
-    for (let i = 0; i <= 120; i++) {
-      const p = proj(lat, (i / 120) * 360 - 180, cx, cy, r, rot);
-      if (p.z >= 0) { pen ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy); pen = true; }
-      else pen = false;
-    }
+  // ── 3-D projection ────────────────────────────────────────────────────────
+  // lat ∈ [−π/2, π/2]   lon ∈ [0, 2π]
+  function project(lat, lon) {
+    const x  = Math.cos(lat) * Math.sin(lon + rot);
+    const y0 = Math.sin(lat);
+    const z0 = Math.cos(lat) * Math.cos(lon + rot);
+    // axial tilt — rotate around x-axis
+    const y  = y0 * Math.cos(TILT) - z0 * Math.sin(TILT);
+    const z  = y0 * Math.sin(TILT) + z0 * Math.cos(TILT);
+    return { sx: cx + R * x, sy: cy - R * y, z };
+  }
+
+  function projectDeg(latDeg, lonDeg) {
+    return project(latDeg * Math.PI / 180, lonDeg * Math.PI / 180);
+  }
+
+  function arcSeg(lat1, lon1, lat2, lon2, baseAlpha) {
+    const a = project(lat1, lon1);
+    const b = project(lat2, lon2);
+    if (a.z < -0.28 && b.z < -0.28) return;
+    const vis = Math.max(0, (Math.min(a.z, b.z) + 0.42) / 0.68);
+    ctx.globalAlpha = baseAlpha * vis;
+    ctx.beginPath();
+    ctx.moveTo(a.sx, a.sy);
+    ctx.lineTo(b.sx, b.sy);
     ctx.stroke();
   }
 
-  function lngCircle(lng, cx, cy, r, rot, stroke, lw) {
-    ctx.beginPath(); ctx.strokeStyle = stroke; ctx.lineWidth = lw;
-    let pen = false;
-    for (let i = 0; i <= 60; i++) {
-      const p = proj((i / 60) * 180 - 90, lng, cx, cy, r, rot);
-      if (p.z >= 0) { pen ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy); pen = true; }
-      else pen = false;
-    }
-    ctx.stroke();
+  // ── Slerp for great-circle arcs ───────────────────────────────────────────
+  function latLonToVec(latDeg, lonDeg) {
+    const lat = latDeg * Math.PI / 180;
+    const lon = lonDeg * Math.PI / 180;
+    return { x: Math.cos(lat)*Math.cos(lon), y: Math.sin(lat), z: Math.cos(lat)*Math.sin(lon) };
+  }
+  function slerp(a, b, t) {
+    const dot = Math.min(1, Math.max(-1, a.x*b.x + a.y*b.y + a.z*b.z));
+    const om  = Math.acos(dot);
+    if (om < 1e-6) return { ...a };
+    const s = Math.sin(om);
+    const f0 = Math.sin((1-t)*om)/s, f1 = Math.sin(t*om)/s;
+    return { x: f0*a.x+f1*b.x, y: f0*a.y+f1*b.y, z: f0*a.z+f1*b.z };
+  }
+  function projectVec(v) {
+    // rotate around y-axis by 'rot', then apply tilt
+    const x  =  v.x * Math.cos(rot) + v.z * Math.sin(rot);
+    const z0 = -v.x * Math.sin(rot) + v.z * Math.cos(rot);
+    const y  = v.y * Math.cos(TILT) - z0 * Math.sin(TILT);
+    const z  = v.y * Math.sin(TILT) + z0 * Math.cos(TILT);
+    return { sx: cx + R * x, sy: cy - R * y, z };
   }
 
-  // ── Hub connections ──────────────────────────────────────────────────────────
-  function drawHubConnections(rot, ts) {
-    var ARC_STEPS = 48;
+  // ── Stars ─────────────────────────────────────────────────────────────────
+  function drawStars(t) {
+    ctx.shadowBlur = 0;
+    ctx.fillStyle  = '#ffffff';
+    for (const s of STARS) {
+      ctx.globalAlpha = s.a * (0.76 + 0.24 * Math.sin(t / s.tw + s.tp));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
-    CONNECTIONS.forEach(function(conn) {
-      var A0 = toSphere0(HUBS[conn[0]].lat, HUBS[conn[0]].lng);
-      var B0 = toSphere0(HUBS[conn[1]].lat, HUBS[conn[1]].lng);
-      var prev = null;
+  // ── Wireframe grid ────────────────────────────────────────────────────────
+  function drawGrid() {
+    ctx.strokeStyle = WIRE;
 
-      for (var i = 0; i <= ARC_STEPS; i++) {
-        var t  = i / ARC_STEPS;
-        var p0 = slerpUnit(A0, B0, t);
-        var p  = applyRotY(p0, rot);
-        var sx = cxR + p.x * rR, sy = cyR - p.y * rR;
-        if (prev !== null) {
-          var avgZ = (prev.z + p.z) * 0.5;
-          if (avgZ > -0.05) {
-            var alpha = Math.max(0, avgZ) * 0.55 + 0.08;
-            ctx.beginPath();
-            ctx.moveTo(prev.sx, prev.sy);
-            ctx.lineTo(sx, sy);
-            ctx.strokeStyle = 'rgba(160,220,255,' + alpha.toFixed(3) + ')';
-            ctx.lineWidth = 1.1;
-            ctx.stroke();
-          }
+    // Latitude rings
+    const latDefs = [
+      { deg: -60, w: 0.45, blur: 5,  a: 0.35 },
+      { deg: -30, w: 0.60, blur: 7,  a: 0.45 },
+      { deg:   0, w: 1.30, blur: 18, a: 0.90 }, // equator
+      { deg:  30, w: 0.60, blur: 7,  a: 0.45 },
+      { deg:  60, w: 0.45, blur: 5,  a: 0.35 },
+      { deg: -75, w: 0.30, blur: 3,  a: 0.20 },
+      { deg:  75, w: 0.30, blur: 3,  a: 0.20 },
+    ];
+    for (const ll of latDefs) {
+      const lat = ll.deg * Math.PI / 180;
+      ctx.lineWidth   = ll.w;
+      ctx.shadowBlur  = ll.blur;
+      ctx.shadowColor = ll.deg === 0 ? GLOW + '0.95)' : GLOW + '0.52)';
+      for (let i = 0; i < SEG; i++) {
+        arcSeg(lat, (i/SEG)*Math.PI*2, lat, ((i+1)/SEG)*Math.PI*2, ll.a);
+      }
+    }
+
+    // Tropics (teal accent, matching portal teal)
+    ctx.strokeStyle = TEAL;
+    for (const deg of [-23.5, 23.5]) {
+      const lat = deg * Math.PI / 180;
+      ctx.lineWidth  = 0.50;
+      ctx.shadowBlur = 5;
+      ctx.shadowColor = TEAL_GLOW + '0.65)';
+      for (let i = 0; i < SEG; i++) {
+        arcSeg(lat, (i/SEG)*Math.PI*2, lat, ((i+1)/SEG)*Math.PI*2, 0.42);
+      }
+    }
+    ctx.strokeStyle = WIRE;
+
+    // Meridians
+    ctx.lineWidth  = 0.50;
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = GLOW + '0.42)';
+    for (let j = 0; j < LON_COUNT; j++) {
+      const lon = (j / LON_COUNT) * Math.PI * 2;
+      for (let i = 0; i < SEG; i++) {
+        const lat1 = -Math.PI/2 + (i/SEG)*Math.PI;
+        const lat2 = -Math.PI/2 + ((i+1)/SEG)*Math.PI;
+        arcSeg(lat1, lon, lat2, lon, 0.40);
+      }
+    }
+
+    // Prime meridian highlight
+    ctx.lineWidth  = 1.0;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = GLOW + '0.75)';
+    for (let i = 0; i < SEG; i++) {
+      arcSeg(-Math.PI/2+(i/SEG)*Math.PI, 0, -Math.PI/2+((i+1)/SEG)*Math.PI, 0, 0.62);
+    }
+  }
+
+  // ── Hub dots + arcs ───────────────────────────────────────────────────────
+  function drawHubs(ts) {
+    const STEPS = 60;
+
+    // Connection arcs with animated packet
+    ARCS.forEach(([ai, bi], idx) => {
+      const A = latLonToVec(HUBS[ai].lat, HUBS[ai].lon);
+      const B = latLonToVec(HUBS[bi].lat, HUBS[bi].lon);
+
+      // Static arc
+      let prev = null;
+      for (let i = 0; i <= STEPS; i++) {
+        const v = slerp(A, B, i / STEPS);
+        const p = projectVec(v);
+        if (p.z < -0.1) { prev = null; continue; }
+        if (prev) {
+          const vis = Math.max(0, (Math.min(prev.z, p.z) + 0.25) / 0.6);
+          ctx.globalAlpha = vis * 0.28;
+          ctx.strokeStyle = WIRE;
+          ctx.lineWidth   = 0.8;
+          ctx.shadowBlur  = 4;
+          ctx.shadowColor = GLOW + '0.5)';
+          ctx.beginPath();
+          ctx.moveTo(prev.sx, prev.sy);
+          ctx.lineTo(p.sx, p.sy);
+          ctx.stroke();
         }
-        prev = { sx, sy, z: p.z };
+        prev = p;
       }
 
-      // Animated packet + trail
-      var speed = 0.00022;
-      var tPkt  = ((ts * speed) + conn[2]) % 1;
-      var TRAIL = 6;
-      for (var ti = TRAIL; ti >= 0; ti--) {
-        var tT  = (tPkt - ti * 0.012 + 1) % 1;
-        var pT0 = slerpUnit(A0, B0, tT);
-        var pT  = applyRotY(pT0, rot);
-        if (pT.z < 0) continue;
-        var depth = Math.max(0, pT.z);
-        var frac  = 1 - ti / (TRAIL + 1);
-        var dotA  = depth * frac * (ti === 0 ? 1.0 : 0.5);
-        var dotR  = ti === 0 ? 3.8 : 1.8 * frac;
-        var sxT   = cxR + pT.x * rR, syT = cyR - pT.y * rR;
+      // Packet + trail
+      const tPkt  = ((ts * 0.00018) + ARC_PHASES[idx]) % 1;
+      const TRAIL = 8;
+      for (let ti = TRAIL; ti >= 0; ti--) {
+        const tT = (tPkt - ti * 0.014 + 1) % 1;
+        const v  = slerp(A, B, tT);
+        const p  = projectVec(v);
+        if (p.z < 0) continue;
+        const depth = Math.max(0, p.z);
+        const frac  = 1 - ti / (TRAIL + 1);
         if (ti === 0) {
-          var grd = ctx.createRadialGradient(sxT, syT, 0, sxT, syT, 12);
-          grd.addColorStop(0, 'rgba(180,235,255,' + (dotA * 0.85).toFixed(3) + ')');
-          grd.addColorStop(1, 'rgba(180,235,255,0)');
-          ctx.beginPath(); ctx.arc(sxT, syT, 12, 0, Math.PI * 2);
-          ctx.fillStyle = grd; ctx.fill();
+          // leading glow halo
+          const halo = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, 14);
+          halo.addColorStop(0, GLOW + (depth * 0.6).toFixed(3) + ')');
+          halo.addColorStop(1, GLOW + '0)');
+          ctx.globalAlpha = 1;
+          ctx.shadowBlur  = 0;
+          ctx.fillStyle   = halo;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 14, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.globalAlpha = depth * frac * (ti === 0 ? 0.95 : 0.45);
+        ctx.shadowBlur  = ti === 0 ? 8 : 0;
+        ctx.shadowColor = GLOW + '0.9)';
+        ctx.fillStyle   = ti === 0 ? '#ffffff' : WIRE;
         ctx.beginPath();
-        ctx.arc(sxT, syT, dotR, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,' + dotA.toFixed(3) + ')';
+        ctx.arc(p.sx, p.sy, ti === 0 ? 3.5 : 1.8 * frac, 0, Math.PI * 2);
         ctx.fill();
       }
     });
 
-    // Hub dots + city name labels
-    HUBS.forEach(function(hub) {
-      var p0    = toSphere0(hub.lat, hub.lng);
-      var p     = applyRotY(p0, rot);
-      if (p.z < -0.05) return;
-      var depth = Math.max(0, p.z);
-      var sx    = cxR + p.x * rR, sy = cyR - p.y * rR;
-      var pulse = 0.5 + 0.5 * Math.sin(ts * 0.0025 + p0.x * 10);
+    // Hub dots + labels
+    ctx.shadowBlur = 0;
+    HUBS.forEach((hub, hi) => {
+      const p = projectDeg(hub.lat, hub.lon);
+      const visible = p.z >= -0.08;
+      _hubPos[hi] = { sx: p.sx, sy: p.sy, z: p.z, visible };
+      if (!visible) return;
+      const depth   = Math.max(0, p.z);
+      const pulse   = 0.5 + 0.5 * Math.sin(ts * 0.0022 + hub.lat);
+      const hovered = hi === _hoveredHub;
+
+      // Hover extra bloom
+      if (hovered) {
+        const hg = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, 28);
+        hg.addColorStop(0, 'rgba(62,189,250,0.22)');
+        hg.addColorStop(1, 'rgba(62,189,250,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle   = hg;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, 28, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       // Pulse ring
+      ctx.globalAlpha = depth * (hovered ? 0.70 : 0.45);
+      ctx.strokeStyle = hovered ? '#ffffff' : WIRE;
+      ctx.lineWidth   = hovered ? 1.2 : 0.9;
+      ctx.shadowBlur  = 0;
       ctx.beginPath();
-      ctx.arc(sx, sy, 6 + pulse * 6, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(180,235,255,' + (depth * 0.38).toFixed(3) + ')';
-      ctx.lineWidth = 0.9;
+      ctx.arc(p.sx, p.sy, 6 + pulse * 7, 0, Math.PI * 2);
       ctx.stroke();
 
       // Outer glow
-      var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 14);
-      g.addColorStop(0, 'rgba(160,220,255,' + (depth * 0.70).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(160,220,255,0)');
-      ctx.beginPath(); ctx.arc(sx, sy, 14, 0, Math.PI * 2);
-      ctx.fillStyle = g; ctx.fill();
-
-      // Core dot
+      const g = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, 16);
+      g.addColorStop(0, GLOW + (depth * 0.65).toFixed(3) + ')');
+      g.addColorStop(1, GLOW + '0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle   = g;
       ctx.beginPath();
-      ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + (depth * 0.98).toFixed(3) + ')';
+      ctx.arc(p.sx, p.sy, 16, 0, Math.PI * 2);
       ctx.fill();
 
-      // City label — only draw when clearly visible
-      if (depth > 0.12) {
-        var labelAlpha = Math.min(1, (depth - 0.12) / 0.20);
-        var labelSz    = Math.max(9, rR * 0.032);
+      // Core dot
+      ctx.globalAlpha = depth * 0.95 + 0.05;
+      ctx.shadowBlur  = hovered ? 18 : 10;
+      ctx.shadowColor = GLOW + '0.9)';
+      ctx.fillStyle   = hovered ? '#ffffff' : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, hovered ? 4.0 : 3.0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // City label + region link arrow
+      if (depth > 0.14) {
+        const la  = Math.min(1, (depth - 0.14) / 0.22);
+        const sz  = Math.max(9, R * 0.030);
+        const szS = Math.max(7, R * 0.023);
+        const lY  = p.sy + 9;
         ctx.save();
-        ctx.font         = '700 ' + labelSz + 'px \'IBM Plex Sans\',\'Inter\',sans-serif';
+
+        // Label text
+        ctx.font         = '700 ' + sz + 'px \'IBM Plex Sans\',\'Inter\',sans-serif';
         ctx.textAlign    = 'center';
         ctx.textBaseline = 'top';
-        // Dark outline for contrast against globe
-        ctx.shadowColor  = 'rgba(0,10,30,0.95)';
-        ctx.shadowBlur   = 6;
-        ctx.fillStyle    = 'rgba(255,255,255,' + labelAlpha.toFixed(3) + ')';
-        ctx.fillText(hub.label, sx, sy + 8);
-        // Second pass: crisp white on top
+        ctx.shadowColor  = 'rgba(0,8,24,0.98)';
+        ctx.shadowBlur   = 7;
+        ctx.fillStyle    = 'rgba(255,255,255,' + la.toFixed(3) + ')';
+        ctx.fillText(hub.label, p.sx, lY);
         ctx.shadowBlur   = 0;
-        ctx.fillStyle    = 'rgba(255,255,255,' + (labelAlpha * 0.90).toFixed(3) + ')';
-        ctx.fillText(hub.label, sx, sy + 8);
+        const labelColor = hovered ? 'rgba(255,255,255,' : 'rgba(190,230,255,';
+        ctx.fillStyle    = labelColor + la.toFixed(3) + ')';
+        ctx.fillText(hub.label, p.sx, lY);
+
+        // Hover underline
+        if (hovered) {
+          const tw = ctx.measureText(hub.label).width;
+          ctx.strokeStyle = 'rgba(62,189,250,' + la.toFixed(3) + ')';
+          ctx.lineWidth   = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(p.sx - tw / 2, lY + sz + 2);
+          ctx.lineTo(p.sx + tw / 2, lY + sz + 2);
+          ctx.stroke();
+        }
+
+        // "→ REGION" link badge below the label
+        const badgeY = lY + sz + 5;
+        ctx.font         = '500 ' + szS + 'px \'IBM Plex Mono\',monospace';
+        ctx.textAlign    = 'center';
+        ctx.textBaseline = 'top';
+        ctx.shadowBlur   = 0;
+        const badgeAlpha = la * (hovered ? 0.95 : 0.52);
+        ctx.fillStyle    = hovered
+          ? 'rgba(62,189,250,' + badgeAlpha.toFixed(3) + ')'
+          : 'rgba(20,184,166,' + badgeAlpha.toFixed(3) + ')';
+        ctx.fillText('↗ REGION INTEL', p.sx, badgeY);
+
         ctx.restore();
       }
     });
   }
 
-  // ── Continent globe (RIGHT) ──────────────────────────────────────────────────
-  function drawContinent(c, rot, fillOvr, strokeOvr, lwOvr) {
-    const pts3d   = c.coords.map(([lat, lng]) => toSphere(lat, lng, rot));
-    const clipped = clipHemi(pts3d);
-    if (clipped.length < 3) return;
+  // ── Globe shell & atmosphere ───────────────────────────────────────────────
+  function drawShell() {
+    // Outer limb — bright glowing ring
+    ctx.globalAlpha = 0.72;
+    ctx.lineWidth   = 1.6;
+    ctx.strokeStyle = WIRE;
+    ctx.shadowBlur  = 30;
+    ctx.shadowColor = GLOW + '0.95)';
     ctx.beginPath();
-    clipped.forEach((p, i) => {
-      const sx = cxR + p.x * rR, sy = cyR - p.y * rR;
-      i === 0 ? ctx.moveTo(sx, sy) : ctx.lineTo(sx, sy);
-    });
-    ctx.closePath();
-    ctx.fillStyle   = fillOvr   !== undefined ? fillOvr   : c.fill;
-    ctx.fill();
-    ctx.strokeStyle = strokeOvr !== undefined ? strokeOvr : c.stroke;
-    ctx.lineWidth   = lwOvr     !== undefined ? lwOvr     : c.lw;
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.stroke();
-  }
 
-  function drawContinentLabel(c, rot) {
-    const p = proj(c.center[0], c.center[1], cxR, cyR, rR, rot);
-    if (p.z < 0.10) return;
-    const alpha = Math.min(1, (p.z - 0.10) / 0.18);
-    const sz    = Math.max(10, rR * 0.036);
+    // Second pass — wider outer bloom
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth   = 4;
+    ctx.shadowBlur  = 55;
+    ctx.shadowColor = GLOW + '0.5)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
 
-    ctx.save();
-    ctx.font         = '800 ' + sz + 'px \'IBM Plex Sans\',\'Inter\',sans-serif';
-    ctx.textAlign    = 'center';
-    ctx.textBaseline = 'middle';
-    // Bold dark halo for contrast against ocean/land
-    ctx.shadowColor  = 'rgba(0,8,24,0.98)';
-    ctx.shadowBlur   = 8;
-    ctx.fillStyle    = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
-    ctx.fillText(c.label, p.sx, p.sy);
-    // Second crisp pass
-    ctx.shadowBlur   = 0;
-    ctx.fillStyle    = 'rgba(255,255,255,' + (alpha * 0.92).toFixed(3) + ')';
-    ctx.fillText(c.label, p.sx, p.sy);
-    ctx.restore();
-  }
+    // Atmospheric halo
+    ctx.shadowBlur  = 0;
+    ctx.globalAlpha = 1;
+    const atm = ctx.createRadialGradient(cx, cy, R * 0.87, cx, cy, R * 1.24);
+    atm.addColorStop(0,    GLOW + '0.13)');
+    atm.addColorStop(0.35, GLOW + '0.06)');
+    atm.addColorStop(0.72, GLOW + '0.02)');
+    atm.addColorStop(1,    GLOW + '0.00)');
+    ctx.fillStyle = atm;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.24, 0, Math.PI * 2);
+    ctx.fill();
 
-  function drawContinentGlobe(rot, ts) {
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cxR, cyR, rR, 0, Math.PI * 2); ctx.clip();
+    // Polar aurora (teal at poles)
+    for (const [off, str] of [[-0.97, 0.08], [0.97, 0.05]]) {
+      const py = cy - R * off;
+      const pg = ctx.createRadialGradient(cx, py, 0, cx, py, R * 0.38);
+      pg.addColorStop(0, TEAL_GLOW + str + ')');
+      pg.addColorStop(1, TEAL_GLOW + '0)');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.arc(cx, py, R * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
-    // Ocean sphere gradient
-    const sg = ctx.createRadialGradient(
-      cxR - rR * 0.32, cyR - rR * 0.32, rR * 0.04,
-      cxR, cyR, rR
+    // Dark volume shading — sells the spherical depth
+    const inner = ctx.createRadialGradient(
+      cx - R * 0.1, cy - R * 0.14, 0,
+      cx, cy, R
     );
-    sg.addColorStop(0,    '#c2ebff');
-    sg.addColorStop(0.42, '#4ab2e8');
-    sg.addColorStop(1,    '#1a68b8');
-    ctx.beginPath(); ctx.arc(cxR, cyR, rR, 0, Math.PI * 2);
-    ctx.fillStyle = sg; ctx.fill();
-
-    // Grid lines
-    for (let lat = -80; lat <= 80; lat += 20)
-      latCircle(lat, cxR, cyR, rR, rot, 'rgba(255,255,255,0.22)', 0.6);
-    for (let lng = 0; lng < 360; lng += 20)
-      lngCircle(lng, cxR, cyR, rR, rot, 'rgba(255,255,255,0.22)', 0.6);
-
-    // Continents
-    CONTINENTS.forEach(c => {
-      const ice = c.label === 'ANTARCT.';
-      drawContinent(c, rot,
-        ice ? 'rgba(210,238,255,0.92)' : 'rgba(56,142,60,0.88)',
-        ice ? 'rgba(180,215,245,0.76)' : 'rgba(27,94,32,0.85)',
-        0.8
-      );
-    });
-
-    // Continent labels
-    CONTINENTS.forEach(c => drawContinentLabel(c, rot));
-
-    // Equator line
-    latCircle(0, cxR, cyR, rR, rot, 'rgba(255,255,255,0.50)', 1.3);
-
-    // Hub arcs + packets + city labels
-    drawHubConnections(rot, ts);
-
-    // Specular glint
-    const hg = ctx.createRadialGradient(
-      cxR - rR * 0.32, cyR - rR * 0.32, 0,
-      cxR - rR * 0.32, cyR - rR * 0.32, rR * 0.65
-    );
-    hg.addColorStop(0, 'rgba(255,255,255,0.24)');
-    hg.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.beginPath(); ctx.arc(cxR, cyR, rR, 0, Math.PI * 2);
-    ctx.fillStyle = hg; ctx.fill();
-
-    ctx.restore();
-
-    // Atmosphere glow
-    const ag = ctx.createRadialGradient(cxR, cyR, rR * 0.80, cxR, cyR, rR * 1.12);
-    ag.addColorStop(0, 'rgba(80,170,240,0)');
-    ag.addColorStop(1, 'rgba(80,170,240,0.35)');
-    ctx.beginPath(); ctx.arc(cxR, cyR, rR * 1.12, 0, Math.PI * 2);
-    ctx.fillStyle = ag; ctx.fill();
-
-    // Sphere border
-    ctx.beginPath(); ctx.arc(cxR, cyR, rR, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(120,200,255,0.60)'; ctx.lineWidth = 1.8; ctx.stroke();
+    inner.addColorStop(0,    'rgba(2,6,20,0.00)');
+    inner.addColorStop(0.52, 'rgba(2,6,20,0.05)');
+    inner.addColorStop(0.82, 'rgba(2,6,20,0.20)');
+    inner.addColorStop(1,    'rgba(2,6,20,0.52)');
+    ctx.fillStyle = inner;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  // ── Currency globe (LEFT) ────────────────────────────────────────────────────
-  function drawCurrencyGlobe(rot) {
-    // Ocean disc
-    ctx.beginPath(); ctx.arc(cxL, cyL, rL, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(29,107,181,0.07)'; ctx.fill();
-
-    // Grid
-    for (let lat = -80; lat <= 80; lat += 20)
-      latCircle(lat, cxL, cyL, rL, rot, 'rgba(56,189,248,0.10)', 0.5);
-    for (let lng = 0; lng < 360; lng += 20)
-      lngCircle(lng, cxL, cyL, rL, rot, 'rgba(56,189,248,0.10)', 0.5);
-
-    // Orbit track dashes — longitude meridians
-    LANES.forEach(lane => {
-      ctx.setLineDash([2, 6]);
-      lngCircle(lane.lng, cxL, cyL, rL, rot, `rgba(${lane.rgb},0.28)`, 0.9);
-      ctx.setLineDash([]);
-    });
-
-    // Back-half ghost symbols (faded, receding side)
-    LANES.forEach(lane => {
-      const n = lane.syms.length;
-      lane.syms.forEach((sym, i) => {
-        const p = proj((i / n) * 360 - 180 + lane.rot, lane.lng, cxL, cyL, rL, rot);
-        if (p.z >= -0.04 || p.z < -0.55) return;
-        const a  = (0.55 + p.z) * 0.28;
-        const sz = rL * 0.072 * (0.45 + (p.z + 0.55) * 0.2);
-        ctx.save();
-        ctx.font         = '700 ' + sz + 'px \'IBM Plex Mono\',monospace';
-        ctx.textAlign    = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.strokeStyle  = `rgba(180,0,0,${(a * 0.6).toFixed(3)})`;
-        ctx.lineWidth    = Math.max(0.5, sz * 0.06);
-        ctx.lineJoin     = 'round';
-        ctx.strokeText(sym, p.sx, p.sy);
-        ctx.fillStyle    = `rgba(0,0,0,${a.toFixed(3)})`;
-        ctx.fillText(sym, p.sx, p.sy);
-        ctx.restore();
-      });
-    });
-
-    // Equator
-    latCircle(0, cxL, cyL, rL, rot, 'rgba(56,189,248,0.30)', 1.1);
-
-    // Front-half currency symbols — black fill, red outline
-    LANES.forEach(lane => {
-      const n = lane.syms.length;
-      const visible = [];
-      lane.syms.forEach((sym, i) => {
-        const p = proj((i / n) * 360 - 180 + lane.rot, lane.lng, cxL, cyL, rL, rot);
-        if (p.z >= -0.04) visible.push({ sym, p });
-      });
-
-      // Connecting rail
-      if (visible.length > 1) {
-        ctx.beginPath();
-        ctx.strokeStyle = 'rgba(200,0,0,0.20)';
-        ctx.lineWidth = 1.2;
-        visible.forEach((v, vi) => vi === 0 ? ctx.moveTo(v.p.sx, v.p.sy) : ctx.lineTo(v.p.sx, v.p.sy));
-        ctx.stroke();
-      }
-
-      visible.forEach(({ sym, p }) => {
-        const depth  = Math.max(0, p.z);
-        const alpha  = 0.55 + depth * 0.45;        // solid from 0.55 upward
-        const sz     = rL * 0.095 * (0.65 + depth * 0.35);
-        const outW   = Math.max(1.2, sz * 0.10);   // red outline weight scales with font
-
-        ctx.save();
-        ctx.font         = '800 ' + sz + 'px \'IBM Plex Mono\',monospace';
-        ctx.textAlign    = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.lineJoin     = 'round';
-
-        // Red outline pass
-        ctx.strokeStyle  = `rgba(220,0,0,${alpha.toFixed(3)})`;
-        ctx.lineWidth    = outW;
-        ctx.strokeText(sym, p.sx, p.sy);
-
-        // Black fill pass
-        ctx.fillStyle    = `rgba(0,0,0,${alpha.toFixed(3)})`;
-        ctx.fillText(sym, p.sx, p.sy);
-        ctx.restore();
-      });
-    });
-
-    // Rim glow
-    const g = ctx.createRadialGradient(cxL, cyL, rL * 0.80, cxL, cyL, rL * 1.04);
-    g.addColorStop(0, 'rgba(56,189,248,0.00)');
-    g.addColorStop(1, 'rgba(56,189,248,0.18)');
-    ctx.beginPath(); ctx.arc(cxL, cyL, rL, 0, Math.PI * 2);
-    ctx.fillStyle = g; ctx.fill();
-    ctx.beginPath(); ctx.arc(cxL, cyL, rL, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(56,189,248,0.25)'; ctx.lineWidth = 1.2; ctx.stroke();
-
-    // "WORLD CURRENCIES" label — bright and clear
-    const sz = Math.max(10, rL * 0.055);
-    ctx.save();
-    ctx.font         = '700 ' + sz + 'px \'IBM Plex Sans\',\'Inter\',sans-serif';
-    ctx.textAlign    = 'center';
-    ctx.textBaseline = 'top';
-    ctx.shadowColor  = 'rgba(0,8,24,0.95)';
-    ctx.shadowBlur   = 6;
-    ctx.fillStyle    = 'rgba(186,230,253,0.92)';   // bright sky-blue-100
-    ctx.fillText('WORLD CURRENCIES', cxL, cyL + rL + 12);
-    ctx.shadowBlur   = 0;
-    ctx.fillText('WORLD CURRENCIES', cxL, cyL + rL + 12);
-    ctx.restore();
-  }
-
-  // ── Layout ───────────────────────────────────────────────────────────────────
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-    cxR = W > 860 ? W * 0.78 : W * 0.5;
-    cyR = H * 0.5;
-    rR  = Math.min(W, H) * (W > 860 ? 0.36 : 0.42);
-    cxL = W * 0.16;
-    cyL = H * 0.5;
-    rL  = Math.min(W, H) * 0.24;
-  }
-
-  // ── Main loop ────────────────────────────────────────────────────────────────
+  // ── Frame ─────────────────────────────────────────────────────────────────
   function frame(ts) {
-    if (lastTs === null) lastTs = ts;
     const dt = Math.min((ts - lastTs) / 1000, 0.05);
     lastTs = ts;
-
-    LANES.forEach(lane => { lane.rot += lane.dir * lane.speed * dt; });
+    rot   += ROT_SPEED * dt;
 
     ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur  = 0;
 
-    const rotR = ts * 0.010;
-    const rotL = ts * 0.007;
+    drawStars(ts / 1000);
+    drawGrid();
+    drawHubs(ts);
+    drawShell();
 
-    if (W > 860) drawCurrencyGlobe(rotL);
-    drawContinentGlobe(rotR, ts);
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur  = 0;
 
     requestAnimationFrame(frame);
   }
 
+  // ── Hub hit-test helper ───────────────────────────────────────────────────
+  const HIT_R = 36; // px radius for click/hover target
+  function hubAtPoint(x, y) {
+    for (let i = 0; i < _hubPos.length; i++) {
+      const h = _hubPos[i];
+      if (!h.visible) continue;
+      const dx = x - h.sx, dy = y - h.sy;
+      if (dx * dx + dy * dy < HIT_R * HIT_R) return i;
+    }
+    return -1;
+  }
+
+  // ── Mouse interactions ────────────────────────────────────────────────────
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const hi = hubAtPoint(e.clientX - rect.left, e.clientY - rect.top);
+    if (hi !== _hoveredHub) {
+      _hoveredHub = hi;
+      canvas.style.cursor = hi >= 0 ? 'pointer' : 'default';
+    }
+  });
+
+  canvas.addEventListener('click', e => {
+    const rect = canvas.getBoundingClientRect();
+    const hi   = hubAtPoint(e.clientX - rect.left, e.clientY - rect.top);
+    if (hi >= 0 && HUBS[hi].region) {
+      window.location.href = HUBS[hi].region;
+    }
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    _hoveredHub = -1;
+    canvas.style.cursor = 'default';
+  });
+
+  // ── Boot ──────────────────────────────────────────────────────────────────
   window.addEventListener('resize', resize);
   resize();
-  requestAnimationFrame(frame);
-})();
+  requestAnimationFrame(ts => { lastTs = ts; requestAnimationFrame(frame); });
+
+}());

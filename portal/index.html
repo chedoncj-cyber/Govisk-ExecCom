@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261216c" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261216i" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261214" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a3c6e">
@@ -21,8 +21,20 @@
 </head>
 <body class="has-nav">
 
+<video class="page-cinematic-bg" autoplay loop muted playsinline>
+  <source src="/assets/cinematic-bg.mp4" type="video/mp4">
+</video>
+<video class="page-underground-bg" autoplay loop muted playsinline>
+  <source src="/assets/underground-bg.mp4" type="video/mp4">
+</video>
+<video class="page-godseye-bg" autoplay loop muted playsinline>
+  <source src="/assets/topdown-bg.mp4" type="video/mp4">
+</video>
+
 <canvas id="particle-canvas"></canvas>
-<canvas id="globe-canvas"></canvas>
+<video id="cinematic-globe-video" class="cinematic-globe-video" autoplay loop muted playsinline>
+  <source src="/assets/cinematic-globe.mp4" type="video/mp4">
+</video>
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
@@ -96,6 +108,10 @@
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
         GRC Dashboard
       </a>
+      <a class="grc-btn" href="/provider-health" title="Data Caucus Health Monitor" id="provider-health-btn">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span id="provider-health-label">AI Chain</span>
+      </a>
       <button class="qs-trigger" id="qs-trigger" title="Quick search reports">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <span>Search</span>
@@ -128,7 +144,7 @@
       <div class="stat-label">Generated</div>
     </div>
     <div class="stat-card">
-      <div class="stat-value" id="stat-ai-connectors">11</div>
+      <div class="stat-value" id="stat-ai-connectors">20</div>
       <div class="stat-label">AI Connectors</div>
     </div>
     <div class="stat-card">
@@ -146,10 +162,32 @@
   </div>
   </div><!-- /portal-hero -->
 
-  <!-- ── Report Suite (cinematic video zone) ── -->
-  <div class="section-video-zone">
+  <!-- ── World Intelligence Hub ── -->
+  <section class="world-hub" id="world-hub">
+    <video class="world-hub-bg" autoplay loop muted playsinline>
+      <source src="/assets/abstract-bg.mp4" type="video/mp4">
+    </video>
+    <div class="world-hub-content">
+      <div class="world-hub-header">
+        <div class="world-hub-title">WORLD INTELLIGENCE NETWORK</div>
+        <div class="world-hub-sub">23 Regions · 12 Report Types · 350+ Regulators worldwide</div>
+      </div>
+      <div class="world-hub-body">
+        <div class="world-hub-globe-wrap">
+          <canvas id="region-globe"></canvas>
+          <div class="world-hub-hint">Hover &amp; click any region dot to open Regional MI</div>
+        </div>
+        <div class="world-hub-reports" id="world-hub-reports">
+          <!-- Report cards injected by world-hub.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Report Suite (abstract video zone) ── -->
+  <div class="section-video-zone" id="report-suite-section">
   <video class="section-video-bg" autoplay loop muted playsinline>
-    <source src="/assets/cinematic-bg.mp4" type="video/mp4">
+    <source src="/assets/abstract-bg.mp4" type="video/mp4">
   </video>
   <div class="section-header">
     <div class="section-title">Report Suite</div>
@@ -521,7 +559,7 @@
       <span style="font-size:0.65rem;font-weight:600;padding:3px 10px;border-radius:12px;border:1px solid rgba(100,116,139,0.35);color:#94A3B8;font-family:'IBM Plex Mono',monospace;white-space:nowrap">🌏 MAS · HKMA · ASIC Notice Dec 2026</span>
       <span style="font-size:0.65rem;font-weight:600;padding:3px 10px;border-radius:12px;border:1px solid rgba(100,116,139,0.35);color:#94A3B8;font-family:'IBM Plex Mono',monospace;white-space:nowrap">🌍 FSCA · CBN · CBK Handbook Nov 2026</span>
     </div>
-    Govisk <span class="brand-execcom">ExecCom</span> Intelligence &nbsp;·&nbsp; <span>Perplexity · Cerebras · Groq · Mistral · LLM7.io · OpenRouter · Cohere · Gemini</span></footer>
+    Govisk <span class="brand-execcom">ExecCom</span> Intelligence &nbsp;·&nbsp; <span>Perplexity · Cerebras · Groq · Mistral · LLM7.io · OpenRouter · Cohere · Gemini</span> &nbsp;·&nbsp; <span style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:#334155;opacity:0.6;letter-spacing:0.04em">BUILD v20261216i</span></footer>
 
 </div><!-- /wrapper -->
 
@@ -612,8 +650,56 @@
 
 <div class="toast-stack" id="toast-stack"></div>
 
-<script src="/assets/globe.js?v=20261214"></script>
+<!-- ── Report Suite / MI Dashboard Overlay ── -->
+<div class="rs-overlay" id="rs-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rs-overlay-title">
+  <video class="rs-overlay-bg" autoplay loop muted playsinline>
+    <source src="/assets/abstract-bg.mp4" type="video/mp4">
+  </video>
+  <div class="rs-overlay-panel">
+    <div class="rs-overlay-hdr">
+      <div>
+        <div class="rs-overlay-title" id="rs-overlay-title">Report Suite · MI Dashboard</div>
+        <div class="rs-overlay-sub">12 intelligence report types · Select to generate</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="/grc_dashboard.html" class="rs-mi-btn" target="_blank">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          Open GRC MI Dashboard
+        </a>
+        <button class="rs-close-btn" id="rs-close-btn" aria-label="Close report suite">✕</button>
+      </div>
+    </div>
+    <div class="rs-overlay-grid" id="rs-overlay-grid">
+      <!-- Populated by world-hub.js -->
+    </div>
+  </div>
+</div>
+
+<script src="/assets/world-hub.js?v=20261216h"></script>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-<script src="/assets/app.js?v=20261216c"></script>
-<script src="/assets/megamenu.js?v=20261214"></script></body>
+<script src="/assets/app.js?v=20261216f"></script>
+<script src="/assets/megamenu.js?v=20261214"></script>
+<script>
+// Data Caucus health indicator on the nav button
+(async () => {
+  try {
+    const r = await fetch('/api/providers/health');
+    if (!r.ok) return;
+    const d = await r.json();
+    const btn = document.getElementById('provider-health-btn');
+    const lbl = document.getElementById('provider-health-label');
+    if (!btn) return;
+    if (d.total_degraded > 0) {
+      lbl.textContent = `AI Chain ⚠ ${d.total_degraded}`;
+      btn.style.color = '#F59E0B';
+      btn.style.borderColor = 'rgba(245,158,11,0.4)';
+      btn.title = `${d.total_degraded} AI provider(s) degraded — click to view`;
+    } else if (d.total_healthy < d.total_configured) {
+      lbl.textContent = 'AI Chain ●';
+      btn.style.color = '#EF4444';
+      btn.title = 'Some AI providers broken — click to view';
+    }
+  } catch (_) {}
+})();
+</script></body>
 </html>

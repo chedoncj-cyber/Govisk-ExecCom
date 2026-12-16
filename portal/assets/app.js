@@ -3172,6 +3172,7 @@ function renderRegionsPanel(data) {
         </div>
         <span class="rc-status ${statusCls}">${statusText}</span>
         ${snippet ? `<div class="rc-snippet">${snippet.replace(/^[•\-*]\s*/, '').slice(0, 120)}…</div>` : ''}
+        <button class="rc-drill-btn" data-action="drill">Drill Down ›</button>
       </div>
     </div>`;
   }).join('');
@@ -3548,6 +3549,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const regionsPanel = document.getElementById('regions-panel');
   if (regionsPanel) {
     regionsPanel.addEventListener('click', e => {
+      const drillBtn = e.target.closest('[data-action="drill"]');
+      if (drillBtn) {
+        const card = drillBtn.closest('.region-card[data-region]');
+        if (card) { e.stopPropagation(); openCountryPanel(card.dataset.region); }
+        return;
+      }
       const card = e.target.closest('.region-card[data-region]');
       if (card) scrollToRegion(card.dataset.region);
     });
@@ -3632,4 +3639,157 @@ async function loadLiveTicker() {
   scroll.style.animation = '';
 
   if (label) label.innerHTML = '<span class="ticker-live-dot"></span>LIVE INTEL';
+}
+
+// ── Country Drill-Down ────────────────────────────────────────────────────
+
+function openCountryPanel(region) {
+  let panel = document.getElementById('country-panel');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'country-panel';
+    panel.className = 'country-panel';
+    panel.innerHTML =
+      '<div class="country-panel-header">' +
+        '<div class="country-panel-title" id="cp-title">Countries</div>' +
+        '<button class="country-panel-close" onclick="closeCountryPanel()">×</button>' +
+      '</div>' +
+      '<div class="country-panel-body" id="cp-body"></div>';
+    document.body.appendChild(panel);
+  }
+
+  // Set title (use emoji icon if short, else skip)
+  const meta = REGIONS_META[region] || {};
+  const icon = typeof meta.icon === 'string' && meta.icon.length <= 4 ? meta.icon : '🌐';
+  const titleEl = document.getElementById('cp-title');
+  if (titleEl) titleEl.innerHTML = '<span>' + icon + '</span> ' + region;
+
+  const bodyEl = document.getElementById('cp-body');
+  if (bodyEl) bodyEl.innerHTML =
+    '<div class="country-panel-loading"><div class="cp-spinner"></div>Loading country intelligence…</div>';
+
+  panel.classList.add('open');
+
+  // Remove old body click listener
+  if (window._cpBodyListener && bodyEl) {
+    bodyEl.removeEventListener('click', window._cpBodyListener);
+    window._cpBodyListener = null;
+  }
+
+  fetch('/api/country-intel/' + encodeURIComponent(region), { credentials: 'same-origin' })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      const body = document.getElementById('cp-body');
+      if (!body) return;
+      if (!data || !data.countries || !data.countries.length) {
+        body.innerHTML = '<div class="country-panel-loading">No country data available yet. Trigger a region scan first.</div>';
+        return;
+      }
+      body.innerHTML = _renderCountryGrid(data.countries);
+      // Attach delegated click for country cards
+      window._cpBodyListener = function(e) {
+        const card = e.target.closest('.country-card[data-code]');
+        if (card) openCountryDetail(region, card.dataset.code, card.dataset.name || card.dataset.code);
+      };
+      body.addEventListener('click', window._cpBodyListener);
+    })
+    .catch(function() {
+      const body = document.getElementById('cp-body');
+      if (body) body.innerHTML = '<div class="country-panel-loading">Could not load country data. Check API key configuration.</div>';
+    });
+}
+
+function closeCountryPanel() {
+  const panel = document.getElementById('country-panel');
+  if (panel) panel.classList.remove('open');
+  closeCountryDetail();
+}
+
+function _renderCountryGrid(countries) {
+  const cards = countries.map(function(c) {
+    const rag = (c.overall_rag || 'PENDING').toUpperCase();
+    const badgeCls = 'rag-badge rag-badge--' + (rag === 'PENDING' ? 'pending' : rag.toLowerCase());
+    const flag = c.flag || '🏳';
+    const name = (c.name || c.code).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const nameAttr = (c.name || c.code).replace(/"/g, '&quot;');
+    return '<div class="country-card" data-code="' + c.code + '" data-name="' + nameAttr + '">' +
+      '<div class="country-card-top">' +
+        '<span class="country-flag">' + flag + '</span>' +
+        '<span class="' + badgeCls + '">' + (rag === 'PENDING' ? '—' : rag) + '</span>' +
+      '</div>' +
+      '<div class="country-name">' + name + '</div>' +
+    '</div>';
+  }).join('');
+  return '<div class="country-grid">' + cards + '</div>';
+}
+
+function openCountryDetail(region, countryCode, countryName) {
+  let panel = document.getElementById('country-detail-panel');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'country-detail-panel';
+    panel.className = 'country-detail-panel';
+    document.body.appendChild(panel);
+  }
+
+  const safeName = (countryName || countryCode).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  panel.innerHTML =
+    '<div class="cdp-header">' +
+      '<span class="cdp-flag" id="cdp-flag">🏳</span>' +
+      '<div class="cdp-title" id="cdp-cname">' + safeName + '</div>' +
+      '<div class="cdp-overall" id="cdp-overall"></div>' +
+      '<button class="country-panel-close" onclick="closeCountryDetail()">×</button>' +
+    '</div>' +
+    '<div class="cdp-body" id="cdp-body">' +
+      '<div class="cdp-loading"><div class="cp-spinner"></div>Analysing intelligence…</div>' +
+    '</div>';
+  panel.classList.add('open');
+
+  fetch('/api/country-intel/' + encodeURIComponent(region) + '/' + encodeURIComponent(countryCode),
+        { credentials: 'same-origin' })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      if (!data) return;
+      const flagEl = document.getElementById('cdp-flag');
+      if (flagEl && data.flag) flagEl.textContent = data.flag;
+      const nameEl = document.getElementById('cdp-cname');
+      if (nameEl && data.name) nameEl.textContent = data.name;
+      const overallEl = document.getElementById('cdp-overall');
+      if (overallEl && data.overall_rag) {
+        const rag = data.overall_rag.toUpperCase();
+        const cls = 'rag-badge rag-badge--' + rag.toLowerCase();
+        overallEl.innerHTML =
+          '<div class="cdp-label">OVERALL</div>' +
+          '<span class="' + cls + '">' + rag + '</span>';
+      }
+      const body = document.getElementById('cdp-body');
+      if (!body) return;
+      const cats = data.categories || {};
+      const keys = Object.keys(cats);
+      if (!keys.length) {
+        body.innerHTML = '<div class="cdp-loading">No category data yet. Trigger a fresh country scan to populate.</div>';
+        return;
+      }
+      const rows = keys.map(function(cat) {
+        const info = cats[cat] || {};
+        const catRag = (info.rag || 'PENDING').toUpperCase();
+        const catCls = 'rag-badge rag-badge--' + (catRag === 'PENDING' ? 'pending' : catRag.toLowerCase());
+        const summary = (info.summary || 'No data available').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return '<div class="category-row">' +
+          '<div class="category-label">' + cat + '</div>' +
+          '<div><span class="' + catCls + '">' + catRag + '</span></div>' +
+          '<div class="category-summary">' + summary + '</div>' +
+        '</div>';
+      }).join('');
+      body.innerHTML = rows;
+    })
+    .catch(function() {
+      const body = document.getElementById('cdp-body');
+      if (body) body.innerHTML = '<div class="cdp-loading">Failed to load country intelligence.</div>';
+    });
+}
+
+function closeCountryDetail() {
+  const panel = document.getElementById('country-detail-panel');
+  if (panel) panel.classList.remove('open');
 }
