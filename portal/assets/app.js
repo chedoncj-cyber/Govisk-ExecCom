@@ -2032,16 +2032,16 @@ async function loadAIStatus() {
 }
 
 // -- AI Air Hockey Table -----------------------------------------------------
+let _bounceRunning = false;
 function initBounce() {
+  if (_bounceRunning) return;
+  _bounceRunning = true;
   const canvas = document.getElementById('ai-table-canvas');
   const wrap   = document.getElementById('ai-bounce-wrap');
   if (!canvas || !wrap) return;
 
-  const chipEls = document.querySelectorAll('#ai-chips .ai-chip');
-  if (!chipEls.length) return;
-
   const ctx = canvas.getContext('2d');
-  const HDR_H = 34; // header strip height
+  const HDR_H = 34;
 
   function resize() {
     canvas.width  = wrap.offsetWidth;
@@ -2053,35 +2053,24 @@ function initBounce() {
   const W = () => canvas.width;
   const H = () => canvas.height;
 
-  const HOLE_R   = 24;  // black hole radius
-  const PUCK_H   = 24;  // chip pill height
-  const FONT     = '500 11px "IBM Plex Mono", monospace';
-  const PALETTE  = ['#38bdf8','#34d399','#fbbf24','#f472b6','#a78bfa','#fb923c','#4ade80','#60a5fa','#f87171','#e879f9'];
+  const HOLE_R    = 20;
+  const PUCK_H    = 30;
+  const PUCK_W    = 170;
   const SCALE_SPD = 0.055;
 
-  // ── Measure chip widths via offscreen canvas ──
-  ctx.font = FONT;
-  let pOnline = 0;
-
-  const pucks = Array.from(chipEls).map((el, i) => {
-    const label   = el.dataset.label || el.textContent.replace(/\s+/g,' ').trim();
-    const online  = el.dataset.online === '1';
-    const tw      = ctx.measureText(label).width;
-    const chipW   = tw + 36; // dot(6) + gap(5) + text + padding(25)
-    const color   = online ? PALETTE[pOnline++ % PALETTE.length] : '#475569';
-    const angle   = (Math.PI * 2 / chipEls.length) * i + Math.random() * 0.5;
-    const spd     = 1.8 + Math.random() * 1.4;
-    return {
-      x: W() * 0.15 + Math.random() * W() * 0.7,
-      y: H() * 0.15 + Math.random() * H() * 0.7,
-      vx: Math.cos(angle) * spd,
-      vy: Math.sin(angle) * spd,
-      label, online, color, chipW,
-      state: 'sliding',  // 'sliding' | 'entering' | 'exiting'
-      scale: 1,
-      enteredHole: -1,
-    };
-  });
+  // Single AI GENERATED puck
+  let colorHue = 190; // start cyan-blue
+  const pucks = [{
+    x: W() / 2,
+    y: H() / 2,
+    vx: 2.4,
+    vy: 1.7,
+    label: 'AI GENERATED',
+    chipW: PUCK_W,
+    state: 'sliding',
+    scale: 1,
+    enteredHole: -1,
+  }];
 
   // ── Corner holes ──
   function holes() {
@@ -2095,10 +2084,40 @@ function initBounce() {
   }
 
   let swirl = 0;
+  let borderT = 0;
+
+  function perimToXY(pos, cw, ch) {
+    const p = ((pos % (2*(cw+ch))) + 2*(cw+ch)) % (2*(cw+ch));
+    if (p < cw)         return { x: p,            y: 0 };
+    if (p < cw+ch)      return { x: cw,            y: p - cw };
+    if (p < 2*cw+ch)    return { x: cw-(p-cw-ch),  y: ch };
+    return                     { x: 0,             y: ch-(p-2*cw-ch) };
+  }
+
+  function drawBorder() {
+    borderT += 0.0035;
+    const cw = W(), ch = H();
+    const perim = 2 * (cw + ch);
+    const trails = 2;
+    for (let t = 0; t < trails; t++) {
+      const base = (borderT + t * (1/trails)) % 1;
+      for (let s = 0; s < 24; s++) {
+        const frac = ((base - s * 3 / perim) + 1) % 1;
+        const { x, y } = perimToXY(frac * perim, cw, ch);
+        const a = (1 - s/24) * 0.85;
+        const h = (colorHue + t * 140 + s * 1.5) % 360;
+        const r = Math.max(0.5, 2.8 - s * 0.1);
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${h},95%,68%,${a})`;
+        ctx.fill();
+      }
+    }
+  }
 
   function drawTable() {
     const cw = W(), ch = H();
-    ctx.fillStyle = '#060d1a';
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(4,10,24,0.55)';
     ctx.fillRect(0, 0, cw, ch);
 
     // Faint centre divider
@@ -2106,7 +2125,7 @@ function initBounce() {
     ctx.setLineDash([5,8]);
     ctx.beginPath(); ctx.moveTo(cw/2, 0); ctx.lineTo(cw/2, ch);
     ctx.strokeStyle = 'rgba(56,189,248,0.06)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cw/2, ch/2, 36, 0, Math.PI*2);
+    ctx.beginPath(); ctx.arc(cw/2, ch/2, 30, 0, Math.PI*2);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
@@ -2119,6 +2138,8 @@ function initBounce() {
       ctx.beginPath(); ctx.arc(h.x, h.y, HOLE_R * 3.5, 0, Math.PI*2);
       ctx.fillStyle = g; ctx.fill();
     });
+
+    drawBorder();
   }
 
   function drawHoles() {
@@ -2146,7 +2167,9 @@ function initBounce() {
 
   function drawPuck(p) {
     if (p.scale <= 0) return;
+    colorHue = (colorHue + 0.4) % 360;
     const cw = p.chipW, ch = PUCK_H, r = ch / 2;
+    const col = `hsl(${colorHue},90%,62%)`;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.scale(p.scale, p.scale);
@@ -2154,36 +2177,30 @@ function initBounce() {
     // Pill shape
     ctx.beginPath();
     ctx.moveTo(-cw/2 + r, -ch/2);
-    ctx.lineTo(cw/2 - r, -ch/2);
+    ctx.lineTo(cw/2 - r,  -ch/2);
     ctx.arcTo(cw/2, -ch/2, cw/2, 0, r);
-    ctx.arcTo(cw/2, ch/2, cw/2 - r, ch/2, r);
+    ctx.arcTo(cw/2, ch/2,  cw/2 - r, ch/2, r);
     ctx.lineTo(-cw/2 + r, ch/2);
-    ctx.arcTo(-cw/2, ch/2, -cw/2, 0, r);
+    ctx.arcTo(-cw/2, ch/2,  -cw/2, 0, r);
     ctx.arcTo(-cw/2, -ch/2, -cw/2 + r, -ch/2, r);
     ctx.closePath();
 
-    ctx.fillStyle = 'rgba(10,20,40,0.90)';
+    ctx.fillStyle = 'rgba(6,14,30,0.92)';
     ctx.fill();
 
-    if (p.online) {
-      ctx.shadowColor = p.color; ctx.shadowBlur = 10;
-    }
-    ctx.strokeStyle = p.online ? p.color : 'rgba(71,85,105,0.5)';
-    ctx.lineWidth = 1.5; ctx.stroke();
+    // Glowing border
+    ctx.shadowColor = col; ctx.shadowBlur = 14;
+    ctx.strokeStyle = col; ctx.lineWidth = 1.8;
+    ctx.stroke();
     ctx.shadowBlur = 0;
 
-    // Status dot
-    const dotX = -cw/2 + 12;
-    ctx.beginPath(); ctx.arc(dotX, 0, 3.5, 0, Math.PI*2);
-    ctx.fillStyle = p.online ? p.color : '#475569';
-    if (p.online) { ctx.shadowColor = p.color; ctx.shadowBlur = 7; }
-    ctx.fill(); ctx.shadowBlur = 0;
-
-    // Label
-    ctx.font = FONT;
-    ctx.fillStyle = p.online ? '#e2e8f0' : '#64748b';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(p.label, dotX + 10, 0);
+    // Label — bold centred
+    ctx.font = '700 12px "IBM Plex Mono", monospace';
+    ctx.fillStyle = col;
+    ctx.shadowColor = col; ctx.shadowBlur = 8;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(p.label, 0, 0);
+    ctx.shadowBlur = 0;
 
     ctx.restore();
   }

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261216b" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261216c" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261214" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a3c6e">
@@ -146,7 +146,11 @@
   </div>
   </div><!-- /portal-hero -->
 
-  <!-- ── Report Suite ── -->
+  <!-- ── Report Suite (cinematic video zone) ── -->
+  <div class="section-video-zone">
+  <video class="section-video-bg" autoplay loop muted playsinline>
+    <source src="/assets/cinematic-bg.mp4" type="video/mp4">
+  </video>
   <div class="section-header">
     <div class="section-title">Report Suite</div>
     <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter reports by category">
@@ -166,6 +170,7 @@
     </div>
   </div>
   <div class="reports-grid" id="reports-grid"></div>
+  </div><!-- /section-video-zone cinematic -->
 
   <!-- ── Consumer Duty Alert ── -->
   <div class="duty-strip" id="duty-strip" style="display:none">
@@ -418,6 +423,11 @@
     <div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">Loading…</div></div></div>
   </div>
 
+  <!-- ── Global Intelligence (topdown video zone) ── -->
+  <div class="section-video-zone">
+  <video class="section-video-bg" autoplay loop muted playsinline>
+    <source src="/assets/topdown-bg.mp4" type="video/mp4">
+  </video>
   <!-- ── Daily Intelligence Briefing ── -->
   <div class="section-header" style="margin-top:32px">
     <div class="section-title">Global Regulatory Intelligence</div>
@@ -478,6 +488,8 @@
     <div class="briefing-log" id="briefing-log"></div>
   </div>
 
+  </div><!-- /section-video-zone topdown -->
+
   <!-- ── Enforcement Fines ── -->
   <div class="section-title" id="enforcement-section-title" style="display:none">FCA Enforcement Actions</div>
   <div class="enforcement-grid" id="enforcement-grid"></div>
@@ -516,6 +528,9 @@
 <!-- ── Modal ── -->
 <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal">
+    <video class="modal-video-bg" autoplay loop muted playsinline>
+      <source src="/assets/abstract-bg.mp4" type="video/mp4">
+    </video>
     <div class="modal-header">
       <div class="modal-title-block">
         <div class="modal-icon" id="modal-icon-wrap"></div>
@@ -599,6 +614,6 @@
 
 <script src="/assets/globe.js?v=20261214"></script>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-<script src="/assets/app.js?v=20261216b"></script>
+<script src="/assets/app.js?v=20261216c"></script>
 <script src="/assets/megamenu.js?v=20261214"></script></body>
 </html>

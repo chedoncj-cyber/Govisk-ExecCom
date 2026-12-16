@@ -240,13 +240,13 @@ body {
 /* ── AI Air Hockey Table ── */
 .ai-bounce-wrap {
   margin: 16px 0 0;
-  height: 270px;
+  height: 105px;
   position: relative;
   overflow: hidden;
-  background: #060d1a;
-  border: 1px solid rgba(56,189,248,0.15);
+  background: transparent;
+  border: 1px solid rgba(56,189,248,0.12);
   border-radius: var(--r);
-  box-shadow: 0 0 0 1px rgba(56,189,248,0.06), inset 0 0 40px rgba(0,0,0,0.6);
+  box-shadow: 0 0 0 1px rgba(56,189,248,0.05);
 }
 
 .ai-table-hdr {
@@ -278,6 +278,44 @@ body {
 
 /* ── AI Connector Bar (legacy — hidden) ── */
 .ai-bar { display: none; }
+
+/* ── Kling Video Backgrounds ── */
+.modal {
+  position: relative;
+  isolation: isolate;
+}
+.modal-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.13;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.modal-header,
+.modal-body { position: relative; z-index: 1; }
+
+.section-video-zone {
+  position: relative;
+  isolation: isolate;
+}
+.section-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.09;
+  z-index: 0;
+  pointer-events: none;
+}
+.section-video-zone > *:not(.section-video-bg) {
+  position: relative;
+  z-index: 1;
+}
 
 .ai-chip {
   display: flex; align-items: center; gap: 6px;
