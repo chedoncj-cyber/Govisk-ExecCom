@@ -3708,10 +3708,96 @@ async def provider_status(user: str = Depends(_get_session_user)):
             "PERPLEXITY_API_KEY":  bool(os.getenv("PERPLEXITY_API_KEY")),
             "TAVILY_API_KEY":      bool(os.getenv("TAVILY_API_KEY")),
             "BRAVE_API_KEY":       bool(os.getenv("BRAVE_API_KEY")),
+            "EXA_API_KEY":         bool(os.getenv("EXA_API_KEY")),
+            "NEWSDATA_API_KEY":    bool(os.getenv("NEWSDATA_API_KEY")),
+            "GNEWS_API_KEY":       bool(os.getenv("GNEWS_API_KEY")),
             "GEMINI_API_KEY":      bool(os.getenv("GEMINI_API_KEY")),
             "MISTRAL_API_KEY":     bool(os.getenv("MISTRAL_API_KEY")),
             "COHERE_API_KEY":      bool(os.getenv("COHERE_API_KEY")),
+            "LLM7_API_KEY":        bool(os.getenv("LLM7_API_KEY")),
+            "GROQ_API_KEY":        bool(os.getenv("GROQ_API_KEY")),
+            "CEREBRAS_API_KEY":    bool(os.getenv("CEREBRAS_API_KEY")),
+            "OPENROUTER_API_KEY":  bool(os.getenv("OPENROUTER_API_KEY")),
+            "GDELT":               True,  # always active, no key required
         },
+    }
+
+
+# ── Country Intelligence — Data Caucus Drill-Down ─────────────────────────────
+
+try:
+    sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
+    from country_intelligence import (
+        get_countries_for_region,
+        get_country_intel,
+        INTEL_CATEGORIES,
+        REGION_COUNTRIES,
+    )
+    _COUNTRY_INTEL = True
+except ImportError:
+    _COUNTRY_INTEL = False
+
+
+@app.get("/api/country-intel/{region}")
+async def country_list(region: str, user: str = Depends(_get_session_user)):
+    """Returns all countries for a region with their Data Caucus RAG ratings.
+    Fires search + RAG caucus for each country in parallel."""
+    if not _COUNTRY_INTEL or not _MULTI_PROVIDER:
+        raise HTTPException(status_code=503, detail="Country intelligence not available")
+
+    region_slug = region.lower().strip()
+    countries = get_countries_for_region(region_slug)
+    if not countries:
+        raise HTTPException(status_code=404, detail=f"Region not found: {region_slug}")
+
+    async def _rate_country(c: dict) -> dict:
+        try:
+            intel = await get_country_intel(c["name"], region_slug, categories=["politics", "investment", "crime"])
+            return {
+                "code":    c["code"],
+                "name":    c["name"],
+                "flag":    c["flag"],
+                "rag":     intel["rag"],
+                "top_news": intel["news"][:3],
+            }
+        except Exception as exc:
+            _logger.warning(f"country_rag_failed country={c['name']}: {exc}")
+            return {"code": c["code"], "name": c["name"], "flag": c["flag"],
+                    "rag": {"rating": "AMBER", "confidence": 0.0, "flag_for_review": True}, "top_news": []}
+
+    tasks = [_rate_country(c) for c in countries]
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+    rated = [r for r in results if not isinstance(r, Exception)]
+    return {"region": region_slug, "countries": rated, "total": len(rated)}
+
+
+@app.get("/api/country-intel/{region}/{country_code}")
+async def country_detail(
+    region: str,
+    country_code: str,
+    user: str = Depends(_get_session_user),
+):
+    """Returns full Data Caucus intelligence for a single country across all 12 categories."""
+    if not _COUNTRY_INTEL or not _MULTI_PROVIDER:
+        raise HTTPException(status_code=503, detail="Country intelligence not available")
+
+    region_slug = region.lower().strip()
+    code = country_code.upper()
+    countries = get_countries_for_region(region_slug)
+    country = next((c for c in countries if c["code"] == code), None)
+    if not country:
+        raise HTTPException(status_code=404, detail=f"Country not found: {code} in {region_slug}")
+
+    intel = await get_country_intel(country["name"], region_slug)
+    return {
+        "code":               country["code"],
+        "name":               country["name"],
+        "flag":               country["flag"],
+        "region":             region_slug,
+        "rag":                intel["rag"],
+        "news":               intel["news"],
+        "category_summaries": intel["category_summaries"],
+        "categories":         INTEL_CATEGORIES,
     }
 
 
