@@ -3914,3 +3914,186 @@ body.has-nav .wrapper { padding-top: 8px; }
   z-index: 15;
 }
 
+/* ── Intelligence Corpus Section ─────────────────────────────────────────── */
+.ic-section {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(0,230,118,0.18);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+/* Stat bar */
+.ic-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.ic-stat {
+  flex: 1 1 100px;
+  background: rgba(0,230,118,0.05);
+  border: 1px solid rgba(0,230,118,0.18);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+.ic-stat-val {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-2);
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: -0.02em;
+}
+.ic-stat-lbl {
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* Tab bar */
+.ic-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(0,230,118,0.12);
+  padding-bottom: 10px;
+}
+.ic-tab {
+  background: transparent;
+  border: 1px solid rgba(0,230,118,0.20);
+  border-radius: 6px;
+  color: var(--text-3);
+  font-size: 0.65rem;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ic-tab:hover { color: var(--text-2); border-color: rgba(0,230,118,0.45); }
+.ic-tab--active {
+  background: rgba(0,230,118,0.10);
+  border-color: rgba(0,230,118,0.55);
+  color: var(--text-2);
+}
+
+/* Panels */
+.ic-panel { display: none; }
+.ic-panel--active { display: block; }
+
+/* Filter bar */
+.ic-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.ic-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,230,118,0.20);
+  border-radius: 6px;
+  color: var(--text-1);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  padding: 7px 11px;
+  outline: none;
+  transition: border-color 0.15s;
+  flex: 1 1 160px;
+}
+.ic-input:focus { border-color: rgba(0,230,118,0.55); }
+.ic-select {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,230,118,0.20);
+  border-radius: 6px;
+  color: var(--text-1);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.ic-btn-search {
+  background: rgba(0,230,118,0.12);
+  border: 1px solid rgba(0,230,118,0.40);
+  border-radius: 6px;
+  color: var(--text-2);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.ic-btn-search:hover { background: rgba(0,230,118,0.22); }
+
+/* Table */
+.ic-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(0,230,118,0.12);
+  border-radius: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.ic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.68rem;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.ic-table thead { position: sticky; top: 0; z-index: 2; }
+.ic-table thead th {
+  background: rgba(6,13,26,0.95);
+  color: rgba(0,230,118,0.72);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(0,230,118,0.15);
+  white-space: nowrap;
+}
+.ic-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.1s;
+}
+.ic-table tbody tr:hover { background: rgba(0,230,118,0.04); }
+.ic-table td {
+  padding: 7px 10px;
+  color: var(--text-1);
+  vertical-align: top;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ic-table td.wrap { white-space: normal; max-width: 300px; }
+
+/* Risk badges */
+.ic-badge {
+  display: inline-block;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.ic-badge--high   { background: rgba(255,30,0,0.20);  color: #ff6050; border: 1px solid rgba(255,30,0,0.4); }
+.ic-badge--medium { background: rgba(255,160,0,0.20); color: #ffa040; border: 1px solid rgba(255,160,0,0.4); }
+.ic-badge--low    { background: rgba(0,230,118,0.12); color: #00e676; border: 1px solid rgba(0,230,118,0.3); }
+.ic-badge--black  { background: rgba(255,0,0,0.25);   color: #ff4444; border: 1px solid rgba(255,0,0,0.5); }
+.ic-badge--grey   { background: rgba(148,163,184,0.15); color: #94a3b8; border: 1px solid rgba(148,163,184,0.3); }

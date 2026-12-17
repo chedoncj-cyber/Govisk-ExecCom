@@ -3798,6 +3798,239 @@ async function runDailyUpdate() {
   }
 }
 
+// ── Intelligence Corpus ────────────────────────────────────────────────────────
+const _IC = {
+  _activeTab: 'screen',
+
+  async loadStats() {
+    try {
+      const res = await fetch('/api/intel-corpus/stats', { credentials: 'same-origin' });
+      if (!res.ok) return;
+      const d = await res.json();
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = Number(val).toLocaleString(); };
+      set('ic-sanctions', (d.sanctions || 0));
+      set('ic-kev',       (d.cisa_kev  || 0));
+      set('ic-ico',       (d.ico_actions || 0));
+      set('ic-policy',    (d.fca_policies || 0));
+      set('ic-firms',     (d.fca_firms || 0));
+      set('ic-aml',       (d.aml_countries || 0));
+    } catch (_) {}
+  },
+
+  initTabs() {
+    const tabBar = document.getElementById('ic-tabs');
+    if (!tabBar) return;
+    tabBar.querySelectorAll('.ic-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        tabBar.querySelectorAll('.ic-tab').forEach(b => b.classList.remove('ic-tab--active'));
+        btn.classList.add('ic-tab--active');
+        document.querySelectorAll('.ic-panel').forEach(p => p.classList.remove('ic-panel--active'));
+        const panel = document.getElementById(`ic-tab-${tab}`);
+        if (panel) panel.classList.add('ic-panel--active');
+        this._activeTab = tab;
+      });
+    });
+  },
+
+  async searchSanctions() {
+    const q       = document.getElementById('ic-screen-q')?.value.trim() || '';
+    const country = document.getElementById('ic-screen-country')?.value.trim() || '';
+    const source  = document.getElementById('ic-screen-source')?.value || '';
+    const params  = new URLSearchParams({ q, country, source, limit: '100' });
+    try {
+      const res = await fetch(`/api/intel-corpus/sanctions/search?${params}`, { credentials: 'same-origin' });
+      const d   = await res.json();
+      const tbody = document.getElementById('ic-screen-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = (d.results || []).map(r => `
+        <tr>
+          <td title="${r.name}">${_IC._esc(r.name)}</td>
+          <td>${_IC._esc(r.type || 'entity')}</td>
+          <td><span class="ic-badge ic-badge--${r.source?.includes('BLACK') ? 'black' : 'high'}">${_IC._esc(r.source)}</span></td>
+          <td>${_IC._esc(r.regime || '—')}</td>
+          <td>${_IC._esc(r.country || '—')}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.reference || '—')}</td>
+        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:20px">No matches</td></tr>';
+    } catch (e) { console.warn('[IC] Sanctions search error', e); }
+  },
+
+  async searchKEV() {
+    const vendor  = document.getElementById('ic-kev-vendor')?.value.trim() || '';
+    const product = document.getElementById('ic-kev-product')?.value.trim() || '';
+    const date    = document.getElementById('ic-kev-date')?.value.trim() || '';
+    const params  = new URLSearchParams({ vendor, product, date_from: date, limit: '100' });
+    try {
+      const res = await fetch(`/api/intel-corpus/kev?${params}`, { credentials: 'same-origin' });
+      const d   = await res.json();
+      const tbody = document.getElementById('ic-kev-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = (d.results || []).map(r => `
+        <tr>
+          <td style="color:#38bdf8">${_IC._esc(r.cve_id)}</td>
+          <td>${_IC._esc(r.vendor)}</td>
+          <td>${_IC._esc(r.product)}</td>
+          <td class="wrap" title="${r.vuln_name}">${_IC._esc(r.vuln_name)}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.date_added)}</td>
+          <td>${r.ransomware === 'Known' ? '<span class="ic-badge ic-badge--high">Known</span>' : '<span class="ic-badge ic-badge--low">No</span>'}</td>
+        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:20px">No CVEs found</td></tr>';
+    } catch (e) { console.warn('[IC] KEV search error', e); }
+  },
+
+  async searchICO() {
+    const entity = document.getElementById('ic-ico-entity')?.value.trim() || '';
+    const year   = document.getElementById('ic-ico-year')?.value.trim() || '';
+    const params = new URLSearchParams({ entity, year, limit: '100' });
+    try {
+      const res = await fetch(`/api/intel-corpus/ico?${params}`, { credentials: 'same-origin' });
+      const d   = await res.json();
+      const tbody = document.getElementById('ic-ico-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = (d.results || []).map(r => `
+        <tr>
+          <td>${_IC._esc(r.entity)}</td>
+          <td>${_IC._esc(r.action_type || 'enforcement')}</td>
+          <td style="color:${r.amount > 100000 ? '#ff6050' : '#00e676'}">${r.amount ? '£' + Number(r.amount).toLocaleString() : '—'}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.issued_date || '—')}</td>
+          <td class="wrap">${_IC._esc((r.summary || '').slice(0, 120))}</td>
+        </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:20px">No actions found</td></tr>';
+    } catch (e) { console.warn('[IC] ICO search error', e); }
+  },
+
+  async searchPolicy() {
+    const type_  = document.getElementById('ic-pol-type')?.value || '';
+    const topic  = document.getElementById('ic-pol-topic')?.value.trim() || '';
+    const year   = document.getElementById('ic-pol-year')?.value.trim() || '';
+    const params = new URLSearchParams({ type_: type_, topic, year, limit: '100' });
+    try {
+      const res = await fetch(`/api/intel-corpus/fca-policy?${params}`, { credentials: 'same-origin' });
+      const d   = await res.json();
+      const tbody = document.getElementById('ic-pol-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = (d.results || []).map(r => `
+        <tr>
+          <td style="color:#38bdf8;font-weight:600">${_IC._esc(r.ref || '—')}</td>
+          <td><span class="ic-badge ic-badge--low">${_IC._esc(r.type)}</span></td>
+          <td class="wrap" title="${r.title}">${r.url ? `<a href="${r.url}" target="_blank" style="color:var(--text-2);text-decoration:underline">${_IC._esc(r.title)}</a>` : _IC._esc(r.title)}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.issued_date || '—')}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.topics || '—')}</td>
+        </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:20px">No publications found</td></tr>';
+    } catch (e) { console.warn('[IC] Policy search error', e); }
+  },
+
+  async searchAML() {
+    const region = document.getElementById('ic-aml-region')?.value || '';
+    const year   = parseInt(document.getElementById('ic-aml-year')?.value || '0') || 0;
+    const params = new URLSearchParams({ region, year: year || '', limit: '150' });
+    try {
+      const res = await fetch(`/api/intel-corpus/aml?${params}`, { credentials: 'same-origin' });
+      const d   = await res.json();
+      const tbody = document.getElementById('ic-aml-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = (d.results || []).map(r => {
+        const score = parseFloat(r.score || 0);
+        const cls   = score >= 6 ? 'high' : score >= 4 ? 'medium' : 'low';
+        const fatf  = r.fatf_status?.toUpperCase() || 'STANDARD';
+        const fatfCls = fatf === 'BLACK' ? 'black' : fatf === 'GREY' ? 'grey' : 'low';
+        return `<tr>
+          <td>${_IC._esc(r.country)}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.iso2 || '—')}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.region || '—')}</td>
+          <td><span class="ic-badge ic-badge--${cls}">${score.toFixed(1)}</span></td>
+          <td style="color:var(--text-3)">#${r.rank || '—'}</td>
+          <td><span class="ic-badge ic-badge--${fatfCls}">${fatf}</span></td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:20px">No data</td></tr>';
+    } catch (e) { console.warn('[IC] AML search error', e); }
+  },
+
+  async searchFCARegister() {
+    const name   = document.getElementById('ic-reg-name')?.value.trim() || '';
+    const status = document.getElementById('ic-reg-status')?.value || '';
+    const params = new URLSearchParams({ name, status, limit: '100' });
+    try {
+      const res = await fetch(`/api/intel-corpus/fca-register?${params}`, { credentials: 'same-origin' });
+      const d   = await res.json();
+      const tbody = document.getElementById('ic-reg-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = (d.results || []).map(r => `
+        <tr>
+          <td style="color:#38bdf8">${_IC._esc(r.firm_ref)}</td>
+          <td>${_IC._esc(r.firm_name)}</td>
+          <td><span class="ic-badge ic-badge--${r.status === 'Authorised' ? 'low' : 'medium'}">${_IC._esc(r.status || '—')}</span></td>
+          <td style="color:var(--text-3)">${_IC._esc(r.country || 'GB')}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.authorised || '—')}</td>
+        </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:20px">No firms found</td></tr>';
+    } catch (e) { console.warn('[IC] FCA Register search error', e); }
+  },
+
+  async ingest(source) {
+    const statusEl = document.getElementById('ic-ingest-status');
+    if (statusEl) statusEl.textContent = 'Ingesting…';
+    try {
+      const res = await fetch('/api/intel-corpus/ingest', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source, limit: 2000 }),
+      });
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const text = decoder.decode(value);
+        const match = text.match(/data: (.+)/);
+        if (match) {
+          try {
+            const d = JSON.parse(match[1]);
+            if (d.done) {
+              if (statusEl) statusEl.textContent = `Done — ${d.total} records`;
+              this.loadStats();
+            } else if (d.error) {
+              if (statusEl) statusEl.textContent = `Error: ${d.error}`;
+            }
+          } catch (_) {}
+        }
+      }
+    } catch (e) {
+      if (statusEl) statusEl.textContent = `Failed: ${e.message}`;
+    }
+  },
+
+  _esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  },
+
+  init() {
+    this.loadStats();
+    this.initTabs();
+
+    // Wire search buttons
+    document.getElementById('ic-screen-btn')?.addEventListener('click', () => this.searchSanctions());
+    document.getElementById('ic-kev-btn')?.addEventListener('click',    () => this.searchKEV());
+    document.getElementById('ic-ico-btn')?.addEventListener('click',    () => this.searchICO());
+    document.getElementById('ic-pol-btn')?.addEventListener('click',    () => this.searchPolicy());
+    document.getElementById('ic-aml-btn')?.addEventListener('click',    () => this.searchAML());
+    document.getElementById('ic-reg-btn')?.addEventListener('click',    () => this.searchFCARegister());
+
+    // Enter key on inputs
+    document.querySelectorAll('#ic-section input').forEach(inp => {
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); this['search' + {screen:'Sanctions',cyber:'KEV',ico:'ICO',regulatory:'Policy','country':'AML',firms:'FCARegister'}[this._activeTab] || 'Sanctions']?.(); } });
+    });
+
+    // Ingest button (admin only)
+    const adminBar = document.getElementById('ic-admin-bar');
+    if (adminBar && window._USER_ROLE === 'admin') adminBar.style.display = 'flex';
+    document.getElementById('ic-btn-ingest')?.addEventListener('click', () => {
+      const src = document.getElementById('ic-ingest-source')?.value || 'all';
+      this.ingest(src);
+    });
+
+    // Load default view: AML table (useful immediately)
+    this.searchAML();
+  },
+};
+
 // -- Init --------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
   initFromURL();
@@ -3812,6 +4045,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadAIStatus();
   loadRecentReports();
   _AC.init();
+  _IC.init();
   loadFCAUpdates();
   loadRegionalFeed('north-america',  'reg-feed-north-america');
   loadRegionalFeed('latin-america',  'reg-feed-latin-america');

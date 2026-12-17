@@ -1954,6 +1954,133 @@ async def audit_corpus_ingest(
     return StreamingResponse(_stream(), media_type="text/event-stream")
 
 
+# ── Intelligence Corpus API ───────────────────────────────────────────────────
+def _get_intel_db():
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from intel_corpus_db import get_intel_db
+        return get_intel_db()
+    except Exception:
+        return None
+
+
+@app.get("/api/intel-corpus/stats")
+async def intel_corpus_stats(user: str = Depends(_get_session_user)):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"error": "Intelligence corpus not available"}, status_code=503)
+    return JSONResponse(db.stats())
+
+
+@app.get("/api/intel-corpus/sanctions/search")
+async def intel_sanctions_search(
+    q: str = "", country: str = "", regime: str = "",
+    source: str = "", limit: int = 100,
+    user: str = Depends(_get_session_user),
+):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search_sanctions(q=q, country=country, regime=regime,
+                                  source=source, limit=limit)
+    return JSONResponse({"results": results, "total": len(results)})
+
+
+@app.get("/api/intel-corpus/kev")
+async def intel_kev_search(
+    vendor: str = "", product: str = "",
+    date_from: str = "", limit: int = 100,
+    user: str = Depends(_get_session_user),
+):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search_kev(vendor=vendor, product=product,
+                             date_from=date_from, limit=limit)
+    return JSONResponse({"results": results, "total": len(results)})
+
+
+@app.get("/api/intel-corpus/ico")
+async def intel_ico_search(
+    entity: str = "", year: str = "", limit: int = 100,
+    user: str = Depends(_get_session_user),
+):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search_ico(entity=entity, year=year, limit=limit)
+    return JSONResponse({"results": results, "total": len(results)})
+
+
+@app.get("/api/intel-corpus/fca-policy")
+async def intel_fca_policy_search(
+    type_: str = "", topic: str = "",
+    year: str = "", limit: int = 100,
+    user: str = Depends(_get_session_user),
+):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search_fca_policy(type_=type_, topic=topic,
+                                    year=year, limit=limit)
+    return JSONResponse({"results": results, "total": len(results)})
+
+
+@app.get("/api/intel-corpus/fca-register")
+async def intel_fca_register_search(
+    name: str = "", status: str = "", limit: int = 100,
+    user: str = Depends(_get_session_user),
+):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search_fca_register(name=name, status=status, limit=limit)
+    return JSONResponse({"results": results, "total": len(results)})
+
+
+@app.get("/api/intel-corpus/aml")
+async def intel_aml_search(
+    region: str = "", year: int = 0, limit: int = 100,
+    user: str = Depends(_get_session_user),
+):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search_aml(region=region, year=year, limit=limit)
+    return JSONResponse({"results": results, "total": len(results)})
+
+
+@app.post("/api/intel-corpus/ingest")
+async def intel_corpus_ingest(
+    request: Request,
+    user: str = Depends(_get_session_user),
+):
+    if _get_user_role(user) != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    body = await request.json()
+    source = str(body.get("source", "all"))[:32]
+    limit  = int(body.get("limit", 1000))
+
+    async def _stream():
+        try:
+            sys.path.insert(0, str(TOOLS_DIR))
+            from corpus.intel_scraper_runner import run_source, run_all, SOURCES
+            if source == "all":
+                results = await run_all(limit=limit)
+            elif source in SOURCES:
+                n = await run_source(source, limit=limit)
+                results = {source: n}
+            else:
+                yield f"data: {json.dumps({'error': f'Unknown source: {source}'})}\n\n"
+                return
+            total = sum(v for v in results.values() if v >= 0)
+            yield f"data: {json.dumps({'done': True, 'total': total, 'by_source': results})}\n\n"
+        except Exception as exc:
+            yield f"data: {json.dumps({'error': str(exc)})}\n\n"
+
+    return StreamingResponse(_stream(), media_type="text/event-stream")
+
+
 async def _bounded_generate_stream(
     report_type: str, client_name: str, data: dict, no_scan: bool,
     timeout_secs: float = 360.0,

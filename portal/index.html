@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261217r" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261217s" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261214" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a3c6e">
@@ -734,6 +734,174 @@
       </select>
       <button class="ac-btn-ingest" id="ac-btn-ingest">Ingest Now</button>
       <span class="ac-ingest-status" id="ac-ingest-status"></span>
+    </div>
+
+  </section>
+
+  <!-- ── Intelligence Corpus ── -->
+  <div class="section-title">Intelligence Corpus</div>
+  <section class="ic-section" id="ic-section">
+
+    <!-- Stat bar -->
+    <div class="ic-stats-bar" id="ic-stats-bar">
+      <div class="ic-stat"><span class="ic-stat-val" id="ic-sanctions">—</span><span class="ic-stat-lbl">Sanctions</span></div>
+      <div class="ic-stat"><span class="ic-stat-val" id="ic-kev">—</span><span class="ic-stat-lbl">CISA CVEs</span></div>
+      <div class="ic-stat"><span class="ic-stat-val" id="ic-ico">—</span><span class="ic-stat-lbl">ICO Actions</span></div>
+      <div class="ic-stat"><span class="ic-stat-val" id="ic-policy">—</span><span class="ic-stat-lbl">FCA Policies</span></div>
+      <div class="ic-stat"><span class="ic-stat-val" id="ic-firms">—</span><span class="ic-stat-lbl">FCA Firms</span></div>
+      <div class="ic-stat"><span class="ic-stat-val" id="ic-aml">—</span><span class="ic-stat-lbl">AML Countries</span></div>
+    </div>
+
+    <!-- Tab bar -->
+    <div class="ic-tabs" id="ic-tabs" role="tablist">
+      <button class="ic-tab ic-tab--active" data-tab="screen"    role="tab">Sanctions Screen</button>
+      <button class="ic-tab"                data-tab="cyber"     role="tab">Cyber Threats</button>
+      <button class="ic-tab"                data-tab="regulatory"role="tab">Regulatory Radar</button>
+      <button class="ic-tab"                data-tab="country"   role="tab">Country Risk</button>
+      <button class="ic-tab"                data-tab="firms"     role="tab">FCA Firms</button>
+    </div>
+
+    <!-- Tab: Sanctions Screen -->
+    <div class="ic-panel ic-panel--active" id="ic-tab-screen">
+      <div class="ic-filter-bar">
+        <input  class="ic-input" id="ic-screen-q"       placeholder="Entity or individual name…" />
+        <input  class="ic-input" id="ic-screen-country" placeholder="Country ISO (e.g. RU)" style="max-width:120px" />
+        <select class="ic-select" id="ic-screen-source">
+          <option value="">All sources</option>
+          <option value="OFSI">OFSI (UK)</option>
+          <option value="FATF_GREY">FATF Grey</option>
+          <option value="FATF_BLACK">FATF Black</option>
+        </select>
+        <button class="ic-btn-search" id="ic-screen-btn">Search</button>
+      </div>
+      <div class="ic-table-wrap">
+        <table class="ic-table">
+          <thead><tr>
+            <th>Name</th><th>Type</th><th>Source</th>
+            <th>Regime</th><th>Country</th><th>Reference</th>
+          </tr></thead>
+          <tbody id="ic-screen-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab: Cyber Threats -->
+    <div class="ic-panel" id="ic-tab-cyber">
+      <div class="ic-filter-bar">
+        <input  class="ic-input" id="ic-kev-vendor"  placeholder="Vendor (e.g. Microsoft)" />
+        <input  class="ic-input" id="ic-kev-product" placeholder="Product…" />
+        <input  class="ic-input" id="ic-kev-date"    placeholder="From date (YYYY-MM-DD)" style="max-width:160px" />
+        <button class="ic-btn-search" id="ic-kev-btn">Search CVEs</button>
+      </div>
+      <div class="ic-table-wrap">
+        <table class="ic-table">
+          <thead><tr>
+            <th>CVE ID</th><th>Vendor</th><th>Product</th>
+            <th>Vulnerability</th><th>Added</th><th>Ransomware</th>
+          </tr></thead>
+          <tbody id="ic-kev-tbody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px">
+        <div class="ac-section-title" style="font-size:0.65rem;text-transform:uppercase;letter-spacing:.07em;color:rgba(0,230,118,0.72);margin-bottom:10px">ICO Enforcement Actions</div>
+        <div class="ic-filter-bar">
+          <input  class="ic-input" id="ic-ico-entity" placeholder="Organisation name…" />
+          <input  class="ic-input" id="ic-ico-year"   placeholder="Year (e.g. 2024)" style="max-width:100px" />
+          <button class="ic-btn-search" id="ic-ico-btn">Search ICO</button>
+        </div>
+        <div class="ic-table-wrap">
+          <table class="ic-table">
+            <thead><tr><th>Entity</th><th>Type</th><th>Fine (£)</th><th>Date</th><th>Summary</th></tr></thead>
+            <tbody id="ic-ico-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Regulatory Radar -->
+    <div class="ic-panel" id="ic-tab-regulatory">
+      <div class="ic-filter-bar">
+        <select class="ic-select" id="ic-pol-type">
+          <option value="">All types</option>
+          <option value="CP">Consultation Paper</option>
+          <option value="PS">Policy Statement</option>
+          <option value="DP">Discussion Paper</option>
+          <option value="TR">Thematic Review</option>
+          <option value="MW">Market Watch</option>
+        </select>
+        <input  class="ic-input" id="ic-pol-topic" placeholder="Topic (e.g. CASS, AML, ESG)" />
+        <input  class="ic-input" id="ic-pol-year"  placeholder="Year" style="max-width:90px" />
+        <button class="ic-btn-search" id="ic-pol-btn">Search</button>
+      </div>
+      <div class="ic-table-wrap">
+        <table class="ic-table">
+          <thead><tr><th>Ref</th><th>Type</th><th>Title</th><th>Date</th><th>Topics</th></tr></thead>
+          <tbody id="ic-pol-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab: Country Risk -->
+    <div class="ic-panel" id="ic-tab-country">
+      <div class="ic-filter-bar">
+        <select class="ic-select" id="ic-aml-region">
+          <option value="">All regions</option>
+          <option value="uk">UK</option>
+          <option value="europe">Europe</option>
+          <option value="north-america">North America</option>
+          <option value="middle-east">Middle East</option>
+          <option value="africa">Africa</option>
+          <option value="asia-pacific">Asia Pacific</option>
+          <option value="south-asia">South Asia</option>
+          <option value="latin-america">Latin America</option>
+        </select>
+        <input  class="ic-input" id="ic-aml-year"  placeholder="Year" style="max-width:90px" />
+        <button class="ic-btn-search" id="ic-aml-btn">Search</button>
+      </div>
+      <div class="ic-table-wrap">
+        <table class="ic-table">
+          <thead><tr><th>Country</th><th>ISO</th><th>Region</th><th>AML Score</th><th>Rank</th><th>FATF</th></tr></thead>
+          <tbody id="ic-aml-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab: FCA Firms -->
+    <div class="ic-panel" id="ic-tab-firms">
+      <div class="ic-filter-bar">
+        <input  class="ic-input" id="ic-reg-name"   placeholder="Firm name…" />
+        <select class="ic-select" id="ic-reg-status">
+          <option value="">All statuses</option>
+          <option value="Authorised">Authorised</option>
+          <option value="Registered">Registered</option>
+          <option value="Appointed Representative">Appointed Rep</option>
+        </select>
+        <button class="ic-btn-search" id="ic-reg-btn">Search</button>
+      </div>
+      <div class="ic-table-wrap">
+        <table class="ic-table">
+          <thead><tr><th>FRN</th><th>Firm Name</th><th>Status</th><th>Country</th><th>Authorised</th></tr></thead>
+          <tbody id="ic-reg-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Admin ingest bar -->
+    <div class="ac-admin-bar" id="ic-admin-bar" style="display:none">
+      <span class="ac-admin-label">Intel Corpus Admin</span>
+      <select class="ac-select" id="ic-ingest-source">
+        <option value="all">All sources</option>
+        <option value="sanctions">Sanctions (OFSI + FATF)</option>
+        <option value="cisa">CISA KEV</option>
+        <option value="ico">ICO Enforcement</option>
+        <option value="fca_policy">FCA Policy Docs</option>
+        <option value="fca_register">FCA Register</option>
+        <option value="gleif">GLEIF Entities</option>
+        <option value="basel">Basel AML Index</option>
+        <option value="opencorporates">OpenCorporates</option>
+      </select>
+      <button class="ac-btn-ingest" id="ic-btn-ingest">Ingest Now</button>
+      <span class="ac-ingest-status" id="ic-ingest-status"></span>
     </div>
 
   </section>
