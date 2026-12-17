@@ -231,6 +231,207 @@ const FIELD_TOOLTIPS = {
 
 // -- Report catalogue --------------------------------------------------------
 const REPORTS = [
+  // ── CASS ─────────────────────────────────────────────────────────────────────
+  {
+    id: 'cass_health_check',
+    title: 'CASS Health Check',
+    tag: 'CASS 6 & 7',
+    tagClass: 'tag-cass',
+    iconClass: 'cat-cass',
+    icon: 'shield',
+    desc: 'Full CASS compliance health check covering client money segregation, custody asset reconciliation, acknowledgement letters, COOF oversight and breach status.',
+    regs: 'CASS 6 · CASS 7 · CASS 7.11.32R · CASS 6.3.2A R · SM&CR',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN', type: 'text', placeholder: 'e.g. 123456' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'assessment_period', label: 'Assessment Period', type: 'text', placeholder: 'e.g. Q4 2026' },
+        { id: 'cass_category', label: 'CASS Category', type: 'select', options: ['Small', 'Medium', 'Large'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'last_cm_reconciliation_date', label: 'Last Client Money Reconciliation', type: 'date' },
+        { id: 'last_custody_reconciliation_date', label: 'Last Custody Asset Reconciliation', type: 'date' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'client_money_calculation_method', label: 'Calculation Method', type: 'select', options: ['Standard', 'Alternative'] },
+        { id: 'alternative_method_fca_agreed', label: 'Alternative Method FCA Agreed?', type: 'select', options: ['Yes', 'No', 'N/A'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'max_single_institution_percentage', label: 'Max Single Institution %', type: 'number', placeholder: '20' },
+        { id: 'custody_assets_segregated', label: 'Custody Assets Segregated?', type: 'select', options: ['Yes', 'No', 'Partial'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'acknowledgement_letters_in_place', label: 'Acknowledgement Letters in Place?', type: 'select', options: ['Yes', 'No', 'Partial'] },
+        { id: 'coof_individual_named', label: 'COOF Individual Named?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'coof_last_review_date', label: 'COOF Last Review Date', type: 'date' },
+        { id: 'cass_breaches_last_12_months', label: 'CASS Breaches in Last 12 Months?', type: 'select', options: ['None', 'Minor', 'Material'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'has_retail_clients', label: 'Retail Clients?', type: 'select', options: ['Yes', 'No'] },
+        { id: 'is_payment_or_emoney_firm', label: 'Payment / E-Money Firm?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: null, fields: [
+        { id: 'cass_breach_details', label: 'Breach Details / Notes', type: 'textarea', placeholder: 'Rule breached, date, cause, FCA notification status, remediation...', rows: 3 },
+      ]},
+    ],
+  },
+  {
+    id: 'cass_resolution_pack',
+    title: 'CASS Resolution Pack Readiness',
+    tag: 'CASS 10',
+    tagClass: 'tag-cass',
+    iconClass: 'cat-cass',
+    icon: 'clipboard',
+    desc: 'CASS 10 resolution pack readiness assessment — 48-hour retrieval capability, document completeness, secure off-site storage, acknowledgement letters and system access credentials.',
+    regs: 'CASS 10 · CASS 10.2.2R · SM&CR',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN', type: 'text' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'assessment_period', label: 'Assessment Period', type: 'text', placeholder: 'e.g. Q4 2026' },
+        { id: 'crp_document_exists', label: 'CRP Document Exists?', type: 'select', options: ['Yes', 'No', 'Partial'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'crp_accessible_48hrs', label: 'Accessible Within 48 Hours?', type: 'select', options: ['Yes', 'No', 'Untested'] },
+        { id: 'crp_responsible_individual', label: 'Responsible Individual Named', type: 'text', placeholder: 'Full name and role' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'crp_last_review_date', label: 'CRP Last Reviewed', type: 'date' },
+        { id: 'crp_tested', label: '48-Hour Retrieval Tested?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'crp_last_test_date', label: 'Last Retrieval Test Date', type: 'date' },
+        { id: 'crp_secure_offsite_storage', label: 'Secure Off-Site Storage?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'acknowledgement_letters', label: 'Acknowledgement Letters Included?', type: 'select', options: ['Yes', 'No', 'Partial'] },
+        { id: 'reconciliation_records', label: 'Reconciliation Records Included?', type: 'select', options: ['Yes', 'No', 'Partial'] },
+      ]},
+      { row: null, fields: [
+        { id: 'system_access_credentials', label: 'System Access Credentials Documented', type: 'textarea', placeholder: 'Systems, login paths, IT contact details for insolvency administrator...', rows: 3 },
+      ]},
+    ],
+  },
+  {
+    id: 'cass_client_money_segregation',
+    title: 'Client Money Segregation Audit',
+    tag: 'CASS 7',
+    tagClass: 'tag-cass',
+    iconClass: 'cat-cass',
+    icon: 'lock',
+    desc: 'Detailed audit of client money segregation controls: calculation method, reconciliation dates and frequency, institution concentration, account designation and reconciliation breaks.',
+    regs: 'CASS 7.13.4R · CASS 7.13.6R · CASS 7.13.8R · CASS 7.18.2R',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN', type: 'text' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'assessment_period', label: 'Assessment Period', type: 'text', placeholder: 'e.g. Q4 2026' },
+        { id: 'calculation_method', label: 'Calculation Method', type: 'select', options: ['Standard', 'Alternative'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'last_internal_reconciliation_date', label: 'Last Internal Reconciliation', type: 'date' },
+        { id: 'internal_reconciliation_frequency', label: 'Reconciliation Frequency', type: 'select', options: ['Daily', 'Weekly', 'Monthly', 'Other'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'last_external_reconciliation_date', label: 'Last External Reconciliation', type: 'date' },
+        { id: 'max_single_institution_pct', label: 'Max Single Institution %', type: 'number', placeholder: '20' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'acknowledgement_letters_all_accounts', label: 'Ack. Letters — All Accounts?', type: 'select', options: ['Yes', 'No', 'Partial'] },
+        { id: 'all_accounts_designated', label: 'All Accounts Designated?', type: 'select', options: ['Yes', 'No', 'Partial'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'accounts_with_affiliated_entities', label: 'Accounts with Affiliates?', type: 'select', options: ['Yes', 'No'] },
+        { id: 'third_party_agent_arrangements', label: 'Third-Party Agent Arrangements?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'reconciliation_breaks_identified', label: 'Reconciliation Breaks?', type: 'select', options: ['None', 'Minor', 'Material'] },
+      ]},
+      { row: null, fields: [
+        { id: 'break_details', label: 'Break Details', type: 'textarea', placeholder: 'Amount, account, date identified, cause, resolution status...', rows: 3 },
+      ]},
+    ],
+  },
+  {
+    id: 'cass_breach_log',
+    title: 'CASS Breach Log & Remediation',
+    tag: 'CASS BREACH',
+    tagClass: 'tag-cass',
+    iconClass: 'cat-cass',
+    icon: 'alert',
+    desc: 'Documented CASS breach register with root cause analysis, FCA notification status, remediation tracking and lessons learned.',
+    regs: 'CASS 7.6.17R · SUP 15.3.1R · CASS 10.2 · SM&CR',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN', type: 'text' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'assessment_period', label: 'Assessment Period', type: 'text', placeholder: 'e.g. Q4 2026' },
+        { id: 'breach_register_maintained', label: 'Breach Register Maintained?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'breach_date', label: 'Breach Date / Identified Date', type: 'date' },
+        { id: 'breach_type', label: 'Breach Type', type: 'select', options: ['Segregation', 'Custody', 'Reporting', 'Reconciliation', 'Other'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'rule_breached', label: 'Rule Breached', type: 'text', placeholder: 'e.g. CASS 7.13.4R' },
+        { id: 'fca_notified', label: 'FCA Notified?', type: 'select', options: ['Yes', 'No', 'Not Required'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'notification_required', label: 'Notification Required?', type: 'select', options: ['Yes', 'No', 'Under Review'] },
+        { id: 'notification_date', label: 'Notification Date', type: 'date' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'remediation_status', label: 'Remediation Status', type: 'select', options: ['Open', 'Monitoring', 'Closed'] },
+      ]},
+      { row: null, fields: [
+        { id: 'root_cause_analysis', label: 'Root Cause Analysis', type: 'textarea', placeholder: 'Process failure, system error, human error, governance gap...', rows: 3 },
+      ]},
+    ],
+  },
+  {
+    id: 'cass_oversight',
+    title: 'CASS Oversight (COOF)',
+    tag: 'COOF',
+    tagClass: 'tag-cass',
+    iconClass: 'cat-cass',
+    icon: 'eye',
+    desc: 'CASS Operational Oversight Function assessment — COOF individual competency, review frequency, board reporting evidence and outstanding recommendations.',
+    regs: 'CASS 1A.3 · SM&CR · FIT 2.1 · COCON',
+    fields: [
+      { row: 'cols-2', fields: [
+        { id: 'firm_name', label: 'Firm Name', type: 'text', required: true },
+        { id: 'frn', label: 'FCA FRN', type: 'text' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'assessment_period', label: 'Assessment Period', type: 'text', placeholder: 'e.g. Q4 2026' },
+        { id: 'coof_individual_name', label: 'COOF Individual Name', type: 'text', placeholder: 'Full name' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'coof_individual_qualified', label: 'COOF Individual Qualified?', type: 'select', options: ['Yes', 'No', 'In Progress'] },
+        { id: 'coof_also_compliance_officer', label: 'COOF = Compliance Officer?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'last_coof_review_of_cass_date', label: 'Last COOF CASS Review', type: 'date' },
+        { id: 'last_coof_report_to_board_date', label: 'Last COOF Report to Board', type: 'date' },
+      ]},
+      { row: 'cols-2', fields: [
+        { id: 'board_minutes_confirm_coof_report', label: 'Board Minutes Confirm Report?', type: 'select', options: ['Yes', 'No'] },
+      ]},
+      { row: null, fields: [
+        { id: 'outstanding_coof_recommendations', label: 'Outstanding COOF Recommendations', type: 'textarea', placeholder: 'List any unimplemented COOF recommendations with target dates...', rows: 3 },
+      ]},
+    ],
+  },
   // ── GOVERNANCE & CONTROL Operations ──────────────────────────────────────────
   {
     id: 'gc_policy_governance',
@@ -1514,7 +1715,7 @@ let selectedRegion = 'uk';
 
 function _regionCfg() { return REGIONS.find(r => r.slug === selectedRegion) || REGIONS[0]; }
 
-// Regional card-title overrides for the 4 CASS report suite reports
+// Regional card-title overrides for the 5 CASS report suite reports
 const _CASS_TITLES = {
   cass_health_check:    {
     uk:'CASS Health Check', 'north-america':'SEC / BSA-AML Client Assets Health Check', 'latin-america':'BCB / CVM Client Funds Health Check', 'asia-pacific':'MAS / ASIC / HKMA Client Protection Check', europe:'MiCA / DORA Client Assets Health Check', africa:'FSCA / CBN / CBK Client Funds Health Check',
@@ -1543,6 +1744,13 @@ const _CASS_TITLES = {
     'nordic-baltic':'Finanstilsynet / FI Compliance Oversight', 'caribbean':'ECCB / CIMA Compliance Oversight', 'oceania':'ASIC / APRA Compliance Oversight', 'central-america':'SUGEF / SMV Compliance Oversight',
     'north-africa':'CBE / BAM Compliance Oversight', 'west-africa':'CBN / BoG Compliance Oversight', 'east-africa':'CBK / BNR Compliance Oversight', 'southern-africa':'SARB / FSCA Compliance Oversight',
     'central-africa':'BEAC / COSUMAF Compliance Oversight', 'central-asia':'NBK / CBU Compliance Oversight', 'caucasus':'NBG / CBA Compliance Oversight', 'indian-ocean':'BOM / FSC Compliance Oversight', 'pacific-islands':'RBF / BPNG Compliance Oversight',
+  },
+  cass_client_money_segregation: {
+    uk:'CASS 7 Client Money Segregation Audit', 'north-america':'SEC 15c3-3 / CFTC Part 190 Customer Fund Segregation', 'latin-america':'BCB / CVM Client Fund Segregation Audit', 'asia-pacific':'MAS / ASIC / HKMA Client Money Segregation Audit', europe:'MiFID II / DORA Client Money Segregation Audit', africa:'FSCA / CBN Client Fund Segregation Audit',
+    'middle-east':'CBUAE / SAMA Client Fund Segregation Audit', 'south-asia':'RBI / SEBI Client Fund Segregation Audit', 'southeast-asia':'MAS / BNM Client Fund Segregation Audit', 'eastern-europe':'KNF / CNB Client Fund Segregation Audit',
+    'nordic-baltic':'Finanstilsynet / FI Client Fund Segregation Audit', 'caribbean':'ECCB / CIMA Client Fund Segregation Audit', 'oceania':'ASIC / RBNZ Client Fund Segregation Audit', 'central-america':'SUGEF / SBP Client Fund Segregation Audit',
+    'north-africa':'CBE / BAM Client Fund Segregation Audit', 'west-africa':'CBN / BoG Client Fund Segregation Audit', 'east-africa':'CBK / BNR Client Fund Segregation Audit', 'southern-africa':'SARB / FSCA Client Fund Segregation Audit',
+    'central-africa':'BEAC / COBAC Client Fund Segregation Audit', 'central-asia':'NBK / AFSA Client Fund Segregation Audit', 'caucasus':'NBG / CBA Client Fund Segregation Audit', 'indian-ocean':'BOM / FSC Client Fund Segregation Audit', 'pacific-islands':'RBF / BPNG Client Fund Segregation Audit',
   },
 };
 const _CASS_TAGS = {
@@ -1573,6 +1781,13 @@ const _CASS_TAGS = {
     'nordic-baltic':'FINANSTIL / FI', 'caribbean':'ECCB / CIMA', 'oceania':'ASIC / APRA', 'central-america':'SUGEF / SMV',
     'north-africa':'CBE / BAM', 'west-africa':'CBN / BOG', 'east-africa':'CBK / BNR', 'southern-africa':'SARB / FSCA',
     'central-africa':'BEAC / COSUMAF', 'central-asia':'NBK / CBU', 'caucasus':'NBG / CBA', 'indian-ocean':'BOM / FSC', 'pacific-islands':'RBF / BPNG',
+  },
+  cass_client_money_segregation: {
+    uk:'CASS 7', 'north-america':'SEC 15c3-3', 'latin-america':'BCB / CVM', 'asia-pacific':'MAS / ASIC', europe:'MiFID II', africa:'FSCA / CBN',
+    'middle-east':'CBUAE / SAMA', 'south-asia':'RBI / SEBI', 'southeast-asia':'MAS / BNM', 'eastern-europe':'KNF / CNB',
+    'nordic-baltic':'FINANSTIL / FI', 'caribbean':'ECCB / CIMA', 'oceania':'ASIC / RBNZ', 'central-america':'SUGEF / SBP',
+    'north-africa':'CBE / BAM', 'west-africa':'CBN / BOG', 'east-africa':'CBK / BNR', 'southern-africa':'SARB / FSCA',
+    'central-africa':'BEAC / COBAC', 'central-asia':'NBK / AFSA', 'caucasus':'NBG / CBA', 'indian-ocean':'BOM / FSC', 'pacific-islands':'RBF / BPNG',
   },
 };
 const _FIELD_LABELS_NONUK = {

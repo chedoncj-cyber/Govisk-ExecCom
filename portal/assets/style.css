@@ -147,9 +147,206 @@ body {
   pointer-events: none;
 }
 /* All hero children sit above the canvas/video layers */
-.portal-hero > *:not(#hero-canvas):not(.hero-video):not(.hero-overlay) {
+.portal-hero > *:not(#hero-canvas):not(.hero-video):not(.hero-overlay):not(.cg-stage):not(.cg-country-panel) {
   position: relative;
   z-index: 4;
+}
+
+/* ── Dual Cinematic Globe Stage ──────────────────────────────────────────── */
+.cg-stage {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3%;
+  pointer-events: none;
+  z-index: 2;
+}
+.cg-unit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  pointer-events: auto;
+}
+.cg-unit-left  { flex-direction: row-reverse; }
+.cg-unit-right { flex-direction: row; }
+
+/* Globe unit wrapper (holds both video-wrap and region ring) */
+.cg-globe-unit {
+  --sz: clamp(200px, 25vw, 370px);
+  position: relative;
+  width: var(--sz);
+  height: var(--sz);
+  flex-shrink: 0;
+}
+.cg-globe-wrap {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 50px rgba(62,189,250,0.40),
+    0 0 110px rgba(62,189,250,0.18),
+    0 0 200px rgba(62,189,250,0.07);
+}
+.cg-vid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+.cg-vid-mirror { transform: scaleX(-1); }
+
+/* Region dot ring — sibling to .cg-globe-wrap, positioned over it */
+.cg-region-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+}
+.cg-region-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.25);
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.78;
+  transition: opacity .15s, transform .15s, box-shadow .15s;
+  transform-origin: center;
+  padding: 0;
+  outline: none;
+}
+.cg-region-dot:hover { opacity: 1; transform: scale(1.7); box-shadow: 0 0 7px currentColor; }
+.cg-region-dot.cg-active { opacity: 1; transform: scale(1.9); box-shadow: 0 0 10px currentColor, 0 0 20px currentColor; }
+
+/* Orbit cards */
+.cg-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cg-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(62,189,250,0.18);
+  background: rgba(9,14,28,0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(226,232,240,0.88);
+  font-size: .70rem;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: border-color .14s, background .14s, transform .14s;
+  white-space: nowrap;
+  min-width: 155px;
+}
+.cg-card:hover {
+  border-color: rgba(62,189,250,0.5);
+  background: rgba(62,189,250,0.1);
+}
+.cg-unit-left  .cg-card:hover { transform: translateX(-3px); }
+.cg-unit-right .cg-card:hover { transform: translateX(3px); }
+.cg-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c, #3EBDFA);
+  flex-shrink: 0;
+  display: inline-block;
+}
+.cg-ct {
+  margin-left: auto;
+  font-size: .62rem;
+  color: rgba(148,163,184,0.7);
+  padding-left: 8px;
+}
+.cg-card-link .cg-ct { color: rgba(239,68,68,0.8); }
+
+/* Country panel */
+.cg-country-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  transform: translateX(-50%) translateY(12px);
+  width: min(680px, 88vw);
+  background: rgba(7,11,22,0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(62,189,250,0.22);
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s, transform .22s;
+}
+.cg-country-panel[aria-hidden="false"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.cg-cp-inner { display: flex; flex-direction: column; gap: 10px; }
+.cg-cp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.cg-cp-name {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #3EBDFA;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+}
+.cg-cp-regs {
+  font-size: .64rem;
+  color: rgba(148,163,184,0.75);
+  margin-top: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.cg-cp-close {
+  background: none;
+  border: none;
+  color: rgba(148,163,184,0.6);
+  cursor: pointer;
+  font-size: .95rem;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color .12s;
+}
+.cg-cp-close:hover { color: #fff; }
+.cg-cp-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cg-cp-ctry {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(62,189,250,0.07);
+  border: 1px solid rgba(62,189,250,0.14);
+  font-size: .64rem;
+  color: rgba(203,213,225,0.85);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Hide on narrow screens */
+@media (max-width: 1100px) {
+  .cg-stage { display: none; }
+  .cg-country-panel { display: none; }
 }
 
 /* ── Background orbs — soft light-mode tints ── */

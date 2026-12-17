@@ -127,6 +127,63 @@
   </video>
   <div class="hero-overlay"></div>
 
+  <!-- ── Dual Cinematic Globes ── -->
+  <div class="cg-stage" id="cg-stage" aria-hidden="true">
+
+    <!-- LEFT GLOBE — CASS & Regulatory -->
+    <div class="cg-unit cg-unit-left">
+      <nav class="cg-cards cg-cards-left" aria-label="CASS and Regulatory sections">
+        <button class="cg-card" data-filter="cass"><span class="cg-pip" style="--c:#3B82F6"></span>CASS<span class="cg-ct">5</span></button>
+        <button class="cg-card" data-filter="fca"><span class="cg-pip" style="--c:#EF4444"></span>FCA &amp; Regulatory<span class="cg-ct">2</span></button>
+        <button class="cg-card" data-filter="risk"><span class="cg-pip" style="--c:#F97316"></span>Country &amp; Due Diligence<span class="cg-ct">2</span></button>
+        <button class="cg-card" data-filter="exec"><span class="cg-pip" style="--c:#22C55E"></span>Executive (SM&amp;CR)<span class="cg-ct">1</span></button>
+        <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#F59E0B"></span>Gov &amp; Control<span class="cg-ct">6</span></button>
+        <button class="cg-card" data-filter="idr"><span class="cg-pip" style="--c:#A855F7"></span>Identity &amp; Data<span class="cg-ct">6</span></button>
+      </nav>
+      <div class="cg-globe-unit" id="cg-globe-left-unit">
+        <div class="cg-globe-wrap">
+          <video class="cg-vid" autoplay loop muted playsinline>
+            <source src="/assets/cinematic-globe.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="cg-region-ring" id="cg-ring-left" aria-label="Region selector — left globe"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT GLOBE — Threat, GRC & Quantum -->
+    <div class="cg-unit cg-unit-right">
+      <div class="cg-globe-unit" id="cg-globe-right-unit">
+        <div class="cg-globe-wrap">
+          <video class="cg-vid cg-vid-mirror" autoplay loop muted playsinline>
+            <source src="/assets/cinematic-globe.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="cg-region-ring" id="cg-ring-right" aria-label="Region selector — right globe"></div>
+      </div>
+      <nav class="cg-cards cg-cards-right" aria-label="Threat, GRC and Quantum sections">
+        <button class="cg-card" data-filter="intel"><span class="cg-pip" style="--c:#14B8A6"></span>Threat Intelligence<span class="cg-ct">1</span></button>
+        <button class="cg-card" data-filter="cyber"><span class="cg-pip" style="--c:#06B6D4"></span>Cyber &amp; Quantum<span class="cg-ct">3</span></button>
+        <button class="cg-card" data-filter="phys"><span class="cg-pip" style="--c:#10B981"></span>Physical Security<span class="cg-ct">1</span></button>
+        <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#6366F1"></span>GRC<span class="cg-ct">12</span></button>
+        <button class="cg-card cg-card-link" data-href="/blacklist"><span class="cg-pip" style="--c:#EF4444"></span>Blacklist / Intel<span class="cg-ct">↗</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Country panel — slides in on region dot click -->
+  <div class="cg-country-panel" id="cg-country-panel" aria-hidden="true">
+    <div class="cg-cp-inner">
+      <div class="cg-cp-head">
+        <div>
+          <div class="cg-cp-name" id="cg-cp-name">—</div>
+          <div class="cg-cp-regs" id="cg-cp-regs"></div>
+        </div>
+        <button class="cg-cp-close" id="cg-cp-close" aria-label="Close">✕</button>
+      </div>
+      <div class="cg-cp-countries" id="cg-cp-countries"></div>
+    </div>
+  </div>
+
   <!-- ── Header ── -->
   <header class="site-header">
     <div class="logo-block">
@@ -244,6 +301,7 @@
       <button class="filter-btn" data-cat="exec">Exec</button>
       <button class="filter-btn" data-cat="phys">Physical</button>
       <button class="filter-btn" data-cat="grc">GRC</button>
+      <button class="filter-btn" data-cat="idr">IDR</button>
       <a href="/blacklist" class="filter-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px;background:rgba(239,68,68,0.1);color:#EF4444;border-color:rgba(239,68,68,0.3)">
         <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         Blacklist
@@ -718,6 +776,7 @@
   </div>
 </div>
 
+<script src="/assets/cg-globes.js?v=20261217d"></script>
 <script src="/assets/world-hub.js?v=20261217a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
 <script src="/assets/app.js?v=20261217c"></script>
