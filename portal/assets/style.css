@@ -165,10 +165,10 @@ body {
 .cg-dual-label {
   text-align: center;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: .68rem;
-  font-weight: 600;
+  font-size: .72rem;
+  font-weight: 700;
   letter-spacing: .18em;
-  color: rgba(62,189,250,0.60);
+  color: #ffffff;
   text-transform: uppercase;
   margin-bottom: 36px;
 }
@@ -258,11 +258,11 @@ body {
   gap: 8px;
   padding: 6px 11px 6px 9px;
   border-radius: 7px;
-  border: 1px solid rgba(62,189,250,0.18);
-  background: rgba(9,14,28,0.72);
+  border: 1px solid rgba(62,189,250,0.30);
+  background: rgba(9,14,28,0.80);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: rgba(226,232,240,0.88);
+  color: #ffffff;
   font-size: .70rem;
   font-weight: 600;
   font-family: 'IBM Plex Mono', monospace;
@@ -289,10 +289,10 @@ body {
 .cg-ct {
   margin-left: auto;
   font-size: .62rem;
-  color: rgba(148,163,184,0.7);
+  color: rgba(255,255,255,0.65);
   padding-left: 8px;
 }
-.cg-card-link .cg-ct { color: rgba(239,68,68,0.8); }
+.cg-card-link .cg-ct { color: rgba(255,120,120,0.9); }
 
 /* Country panel — absolute within .cg-dual-section */
 .cg-country-panel {
@@ -333,7 +333,7 @@ body {
 }
 .cg-cp-regs {
   font-size: .64rem;
-  color: rgba(148,163,184,0.75);
+  color: rgba(255,255,255,0.75);
   margin-top: 3px;
   font-family: 'IBM Plex Mono', monospace;
 }
