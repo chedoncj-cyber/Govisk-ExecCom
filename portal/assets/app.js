@@ -1986,7 +1986,7 @@ const AI_PROVIDER_META = {
 
 async function loadAIStatus() {
   try {
-    const res = await fetch('/api/status');
+    const res = await fetch('/api/status', { credentials: 'same-origin' });
     const data = await res.json();
     const connectors = data.ai_connectors || {};
     const chain = data.ai_fallback_chain || [];
@@ -2421,7 +2421,7 @@ function openModal(reportId) {
 
 async function _prefillFromProfile(form) {
   try {
-    const res = await fetch('/api/profile');
+    const res = await fetch('/api/profile', { credentials: 'same-origin' });
     if (!res.ok) return;
     const profile = await res.json();
     Object.entries(profile).forEach(([key, val]) => {
@@ -2744,7 +2744,7 @@ async function loadFCAUpdates() {
   const dutyRules = document.getElementById('duty-rules');
   if (!feed) return;
   try {
-    const res = await fetch('/api/fca-updates');
+    const res = await fetch('/api/fca-updates', { credentials: 'same-origin' });
     if (!res.ok) return;
     const data = await res.json();
     if (data.consumer_duty_obligations?.length) {
@@ -2785,7 +2785,7 @@ async function loadRegionalFeed(slug, feedId) {
   const feed = document.getElementById(feedId);
   if (!feed) return;
   try {
-    const res = await fetch(`/api/regional-updates/${slug}`);
+    const res = await fetch(`/api/regional-updates/${slug}`, { credentials: 'same-origin' });
     if (!res.ok) {
       feed.innerHTML = `<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">${slug} intelligence feed unavailable — refresh to retry</div></div></div>`;
       return;
@@ -2844,7 +2844,7 @@ async function loadRecentReports() {
   const tbody = document.getElementById('recent-tbody');
   if (!tbody) return;
   try {
-    const res = await fetch('/api/reports');
+    const res = await fetch('/api/reports', { credentials: 'same-origin' });
     const reports = await res.json();
     if (!reports.length) {
       tbody.innerHTML = '<tr><td colspan="4" class="no-reports">No reports generated yet</td></tr>';
@@ -2872,7 +2872,7 @@ async function loadRecentReports() {
 // -- Enforcement Fines Panel -------------------------------------------------
 async function loadEnforcement() {
   try {
-    const res = await fetch('/api/enforcement');
+    const res = await fetch('/api/enforcement', { credentials: 'same-origin' });
     if (!res.ok) return;
     const items = await res.json();
     if (!items || !items.length) return;
@@ -3197,7 +3197,7 @@ function _relativeTime(isoStr) {
 
 async function loadDailyBriefing() {
   try {
-    const res = await fetch('/api/daily-briefing');
+    const res = await fetch('/api/daily-briefing', { credentials: 'same-origin' });
     if (!res.ok) return;
     const data = await res.json();
     renderDailyBriefing(data);

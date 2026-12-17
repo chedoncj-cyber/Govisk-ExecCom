@@ -11,13 +11,50 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261217a" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261217b" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261214" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a3c6e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
-  <style>.rg-globe-xs{width:1.15em;height:1.15em;vertical-align:-0.2em;display:inline-block;clip-path:circle(50%)}</style>
+  <style>
+    .rg-globe-xs{width:1.15em;height:1.15em;vertical-align:-0.2em;display:inline-block;clip-path:circle(50%)}
+    /* ── Dark theme override — required so video backgrounds are visible ─────── */
+    :root {
+      --bg:          #090E1C;
+      --surface-1:   rgba(255,255,255,0.05);
+      --surface-2:   rgba(255,255,255,0.08);
+      --surface-3:   rgba(255,255,255,0.12);
+      --border-dim:  rgba(255,255,255,0.06);
+      --border:      rgba(62,189,250,0.14);
+      --border-hi:   rgba(62,189,250,0.40);
+      --text-1:      #F1F5F9;
+      --text-2:      #94A3B8;
+      --text-3:      rgba(148,163,184,0.70);
+      --gold:        #F59E0B;
+      --gold-dim:    rgba(245,158,11,0.14);
+      --data:        #3EBDFA;
+      --data-dim:    rgba(62,189,250,0.14);
+      --green:       #22C55E;
+      --green-dim:   rgba(34,197,94,0.14);
+      --amber:       #F59E0B;
+      --amber-dim:   rgba(245,158,11,0.14);
+      --red:         #EF4444;
+      --red-dim:     rgba(239,68,68,0.14);
+    }
+    /* Ensure hero gradient fades to dark, not light */
+    .portal-hero::after { background: linear-gradient(to bottom, transparent, #090E1C) !important; }
+    /* Stat cards on dark */
+    .stat-card { background: rgba(255,255,255,0.05); border-color: rgba(62,189,250,0.14); }
+    /* Cards on dark */
+    .report-card, .report-card-wrap { background: rgba(255,255,255,0.05) !important; border-color: rgba(62,189,250,0.12) !important; }
+    /* Alert ticker on dark */
+    .intel-ticker { background: rgba(9,14,28,0.90); border-color: rgba(62,189,250,0.18); }
+    /* Nav on dark */
+    .nav-bar, .nav-inner { background: rgba(9,14,28,0.92) !important; border-color: rgba(62,189,250,0.14) !important; }
+    /* Scroll anchor on dark */
+    .scroll-to-hub { background: rgba(62,189,250,0.08); border-color: rgba(62,189,250,0.25); }
+  </style>
 </head>
 <body class="has-nav">
 
@@ -565,7 +602,7 @@
       <span style="font-size:0.65rem;font-weight:600;padding:3px 10px;border-radius:12px;border:1px solid rgba(100,116,139,0.35);color:#94A3B8;font-family:'IBM Plex Mono',monospace;white-space:nowrap">🌏 MAS · HKMA · ASIC Notice Dec 2026</span>
       <span style="font-size:0.65rem;font-weight:600;padding:3px 10px;border-radius:12px;border:1px solid rgba(100,116,139,0.35);color:#94A3B8;font-family:'IBM Plex Mono',monospace;white-space:nowrap">🌍 FSCA · CBN · CBK Handbook Nov 2026</span>
     </div>
-    Govisk <span class="brand-execcom">ExecCom</span> Intelligence &nbsp;·&nbsp; <span>Perplexity · Cerebras · Groq · Mistral · LLM7.io · OpenRouter · Cohere · Gemini</span> &nbsp;·&nbsp; <span style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:#334155;opacity:0.6;letter-spacing:0.04em">BUILD v20261217a</span></footer>
+    Govisk <span class="brand-execcom">ExecCom</span> Intelligence &nbsp;·&nbsp; <span>Perplexity · Cerebras · Groq · Mistral · LLM7.io · OpenRouter · Cohere · Gemini</span> &nbsp;·&nbsp; <span style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:#334155;opacity:0.6;letter-spacing:0.04em">BUILD v20261217c</span></footer>
 
 </div><!-- /wrapper -->
 
@@ -683,7 +720,7 @@
 
 <script src="/assets/world-hub.js?v=20261217a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
-<script src="/assets/app.js?v=20261216f"></script>
+<script src="/assets/app.js?v=20261217c"></script>
 <script src="/assets/megamenu.js?v=20261214"></script>
 <script>
 // Data Caucus health indicator on the nav button
