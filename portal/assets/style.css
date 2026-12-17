@@ -473,7 +473,7 @@ body {
   padding: 8px 14px 7px;
   font-size: 0.62rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .07em;
-  color: rgba(148,163,184,0.7);
+  color: rgba(0,255,65,0.72);
   font-family: 'IBM Plex Mono', monospace;
   border-bottom: 1px solid rgba(56,189,248,0.08);
   background: rgba(6,13,26,0.7);
@@ -1177,7 +1177,7 @@ body {
   display: block;
   padding: 2px 14px 6px;
   font-size: 11px;
-  color: var(--text-muted, #8a8f99);
+  color: var(--text-3);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
