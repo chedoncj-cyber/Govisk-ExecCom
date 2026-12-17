@@ -2,7 +2,7 @@
    Strategy: network-first for GET requests, cache fallback.
    Cache shell: static pages and core assets are pre-cached on install. */
 
-const CACHE_NAME = 'govisk-v1';
+const CACHE_NAME = 'govisk-v3';
 const PRECACHE_URLS = [
   '/',
   '/home',

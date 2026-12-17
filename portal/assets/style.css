@@ -3071,9 +3071,9 @@ body.has-nav .wrapper { padding-top: 8px; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 25% 50%, rgba(2,8,22,0.55), transparent),
-    radial-gradient(ellipse 80% 60% at 75% 50%, rgba(2,8,22,0.45), transparent),
-    rgba(2, 8, 22, 0.70);
+    radial-gradient(ellipse 80% 60% at 25% 50%, rgba(2,8,22,0.25), transparent),
+    radial-gradient(ellipse 80% 60% at 75% 50%, rgba(2,8,22,0.20), transparent),
+    rgba(2, 8, 22, 0.35);
   z-index: -1;
   pointer-events: none;
 }
@@ -3101,7 +3101,7 @@ body.has-nav .wrapper { padding-top: 8px; }
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--text-1);
+  color: #E2E8F0;
   line-height: 1.2;
 }
 .world-hub-body {
@@ -3200,14 +3200,14 @@ body.has-nav .wrapper { padding-top: 8px; }
 .wh-rc-name {
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--text-1);
+  color: #E2E8F0;
   line-height: 1.25;
   margin-bottom: 5px;
   letter-spacing: -0.01em;
 }
 .wh-rc-sub {
   font-size: 0.68rem;
-  color: var(--text-3);
+  color: rgba(148, 163, 184, 0.90);
   line-height: 1.4;
   font-family: 'IBM Plex Mono', monospace;
 }
@@ -3221,6 +3221,39 @@ body.has-nav .wrapper { padding-top: 8px; }
   transition: opacity 0.18s;
 }
 .wh-report-card:hover .wh-rc-bar { opacity: 0.75; }
+
+/* ── Scroll-to-hub anchor ────────────────────────────────── */
+.scroll-to-hub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: rgba(2, 8, 22, 0.80);
+  border-top: 1px solid rgba(62,189,250,0.18);
+  border-bottom: 1px solid rgba(62,189,250,0.18);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s;
+}
+.scroll-to-hub:hover { background: rgba(62,189,250,0.08); }
+.scroll-hub-label {
+  font-size: 0.62rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3EBDFA;
+}
+.scroll-hub-arrow {
+  font-size: 1rem;
+  color: #3EBDFA;
+  animation: hub-bounce 1.5s ease-in-out infinite;
+}
+@keyframes hub-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
 
 /* ── RS Overlay ───────────────────────────────────────────── */
 .rs-overlay {
