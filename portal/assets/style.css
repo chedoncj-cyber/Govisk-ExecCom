@@ -103,6 +103,7 @@ body {
   margin: 0 -28px;
   padding: 0 28px 4px;
   overflow: hidden;
+  min-height: max(680px, 82vh);
 }
 .portal-hero::after {
   content: '';
@@ -149,13 +150,20 @@ body {
 /* All hero children sit above the canvas/video layers */
 .portal-hero > *:not(#hero-canvas):not(.hero-video):not(.hero-overlay):not(.cg-stage):not(.cg-country-panel) {
   position: relative;
-  z-index: 4;
+  z-index: 5;
 }
+/* Globe stage sits between background layers and hero UI elements */
+.cg-stage    { z-index: 3 !important; }
+/* Country panel floats above everything in the hero */
+.cg-country-panel { z-index: 15 !important; }
 
 /* ── Dual Cinematic Globe Stage ──────────────────────────────────────────── */
 .cg-stage {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 110px;    /* below the site header */
+  left: 0;
+  right: 0;
+  bottom: 110px; /* above the stats strip */
   display: flex;
   align-items: center;
   justify-content: space-between;
