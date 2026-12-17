@@ -127,63 +127,6 @@
   </video>
   <div class="hero-overlay"></div>
 
-  <!-- ── Dual Cinematic Globes ── -->
-  <div class="cg-stage" id="cg-stage" aria-hidden="true">
-
-    <!-- LEFT GLOBE — CASS & Regulatory -->
-    <div class="cg-unit cg-unit-left">
-      <nav class="cg-cards cg-cards-left" aria-label="CASS and Regulatory sections">
-        <button class="cg-card" data-filter="cass"><span class="cg-pip" style="--c:#3B82F6"></span>CASS<span class="cg-ct">5</span></button>
-        <button class="cg-card" data-filter="fca"><span class="cg-pip" style="--c:#EF4444"></span>FCA &amp; Regulatory<span class="cg-ct">2</span></button>
-        <button class="cg-card" data-filter="risk"><span class="cg-pip" style="--c:#F97316"></span>Country &amp; Due Diligence<span class="cg-ct">2</span></button>
-        <button class="cg-card" data-filter="exec"><span class="cg-pip" style="--c:#22C55E"></span>Executive (SM&amp;CR)<span class="cg-ct">1</span></button>
-        <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#F59E0B"></span>Gov &amp; Control<span class="cg-ct">6</span></button>
-        <button class="cg-card" data-filter="idr"><span class="cg-pip" style="--c:#A855F7"></span>Identity &amp; Data<span class="cg-ct">6</span></button>
-      </nav>
-      <div class="cg-globe-unit" id="cg-globe-left-unit">
-        <div class="cg-globe-wrap">
-          <video class="cg-vid" autoplay loop muted playsinline>
-            <source src="/assets/cinematic-globe.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="cg-region-ring" id="cg-ring-left" aria-label="Region selector — left globe"></div>
-      </div>
-    </div>
-
-    <!-- RIGHT GLOBE — Threat, GRC & Quantum -->
-    <div class="cg-unit cg-unit-right">
-      <div class="cg-globe-unit" id="cg-globe-right-unit">
-        <div class="cg-globe-wrap">
-          <video class="cg-vid cg-vid-mirror" autoplay loop muted playsinline>
-            <source src="/assets/cinematic-globe.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="cg-region-ring" id="cg-ring-right" aria-label="Region selector — right globe"></div>
-      </div>
-      <nav class="cg-cards cg-cards-right" aria-label="Threat, GRC and Quantum sections">
-        <button class="cg-card" data-filter="intel"><span class="cg-pip" style="--c:#14B8A6"></span>Threat Intelligence<span class="cg-ct">1</span></button>
-        <button class="cg-card" data-filter="cyber"><span class="cg-pip" style="--c:#06B6D4"></span>Cyber &amp; Quantum<span class="cg-ct">3</span></button>
-        <button class="cg-card" data-filter="phys"><span class="cg-pip" style="--c:#10B981"></span>Physical Security<span class="cg-ct">1</span></button>
-        <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#6366F1"></span>GRC<span class="cg-ct">12</span></button>
-        <button class="cg-card cg-card-link" data-href="/blacklist"><span class="cg-pip" style="--c:#EF4444"></span>Blacklist / Intel<span class="cg-ct">↗</span></button>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Country panel — slides in on region dot click -->
-  <div class="cg-country-panel" id="cg-country-panel" aria-hidden="true">
-    <div class="cg-cp-inner">
-      <div class="cg-cp-head">
-        <div>
-          <div class="cg-cp-name" id="cg-cp-name">—</div>
-          <div class="cg-cp-regs" id="cg-cp-regs"></div>
-        </div>
-        <button class="cg-cp-close" id="cg-cp-close" aria-label="Close">✕</button>
-      </div>
-      <div class="cg-cp-countries" id="cg-cp-countries"></div>
-    </div>
-  </div>
-
   <!-- ── Header ── -->
   <header class="site-header">
     <div class="logo-block">
@@ -255,6 +198,70 @@
     </div>
   </div>
   </div><!-- /portal-hero -->
+
+  <!-- ══════════════════════════════════════════════
+       DUAL CINEMATIC GLOBES — standalone section
+       (outside portal-hero so no z-index conflicts)
+       ══════════════════════════════════════════════ -->
+  <section class="cg-dual-section" id="cg-dual-section">
+    <div class="cg-dual-inner">
+
+      <!-- LEFT GLOBE — CASS &amp; Regulatory -->
+      <div class="cg-unit cg-unit-left">
+        <nav class="cg-cards cg-cards-left" aria-label="CASS and Regulatory sections">
+          <button class="cg-card" data-filter="cass"><span class="cg-pip" style="--c:#3B82F6"></span>CASS<span class="cg-ct">5</span></button>
+          <button class="cg-card" data-filter="fca"><span class="cg-pip" style="--c:#EF4444"></span>FCA &amp; Regulatory<span class="cg-ct">2</span></button>
+          <button class="cg-card" data-filter="risk"><span class="cg-pip" style="--c:#F97316"></span>Country &amp; Due Diligence<span class="cg-ct">2</span></button>
+          <button class="cg-card" data-filter="exec"><span class="cg-pip" style="--c:#22C55E"></span>Executive (SM&amp;CR)<span class="cg-ct">1</span></button>
+          <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#F59E0B"></span>Gov &amp; Control<span class="cg-ct">6</span></button>
+          <button class="cg-card" data-filter="idr"><span class="cg-pip" style="--c:#A855F7"></span>Identity &amp; Data<span class="cg-ct">6</span></button>
+        </nav>
+        <div class="cg-globe-unit" id="cg-globe-left-unit">
+          <div class="cg-globe-wrap">
+            <video class="cg-vid" autoplay loop muted playsinline>
+              <source src="/assets/cinematic-globe.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="cg-region-ring" id="cg-ring-left" aria-label="Region selector — left globe"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT GLOBE — Threat, GRC &amp; Quantum -->
+      <div class="cg-unit cg-unit-right">
+        <div class="cg-globe-unit" id="cg-globe-right-unit">
+          <div class="cg-globe-wrap">
+            <video class="cg-vid cg-vid-mirror" autoplay loop muted playsinline>
+              <source src="/assets/cinematic-globe.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="cg-region-ring" id="cg-ring-right" aria-label="Region selector — right globe"></div>
+        </div>
+        <nav class="cg-cards cg-cards-right" aria-label="Threat GRC and Quantum sections">
+          <button class="cg-card" data-filter="intel"><span class="cg-pip" style="--c:#14B8A6"></span>Threat Intelligence<span class="cg-ct">1</span></button>
+          <button class="cg-card" data-filter="cyber"><span class="cg-pip" style="--c:#06B6D4"></span>Cyber &amp; Quantum<span class="cg-ct">3</span></button>
+          <button class="cg-card" data-filter="phys"><span class="cg-pip" style="--c:#10B981"></span>Physical Security<span class="cg-ct">1</span></button>
+          <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#6366F1"></span>GRC<span class="cg-ct">12</span></button>
+          <button class="cg-card cg-card-link" data-href="/blacklist"><span class="cg-pip" style="--c:#EF4444"></span>Blacklist / Intel<span class="cg-ct">&#8599;</span></button>
+        </nav>
+      </div>
+
+    </div><!-- /cg-dual-inner -->
+
+    <!-- Country panel — slides in on region dot click -->
+    <div class="cg-country-panel" id="cg-country-panel" aria-hidden="true">
+      <div class="cg-cp-inner">
+        <div class="cg-cp-head">
+          <div>
+            <div class="cg-cp-name" id="cg-cp-name">&#8212;</div>
+            <div class="cg-cp-regs" id="cg-cp-regs"></div>
+          </div>
+          <button class="cg-cp-close" id="cg-cp-close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="cg-cp-countries" id="cg-cp-countries"></div>
+      </div>
+    </div>
+
+  </section><!-- /cg-dual-section -->
 
   <!-- ── Scroll anchor ── -->
   <div class="scroll-to-hub" onclick="document.getElementById('world-hub').scrollIntoView({behavior:'smooth'})">
