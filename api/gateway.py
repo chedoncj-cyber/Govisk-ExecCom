@@ -1836,9 +1836,38 @@ async def download_report(filename: str, user: str = Depends(_get_session_user))
         raise HTTPException(status_code=404, detail="Report not found")
     return FileResponse(
         path=str(path),
-        media_type="application/octet-stream",
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         filename=filename,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get("/api/download-pdf/{filename}")
+async def download_report_pdf(filename: str, user: str = Depends(_get_session_user)):
+    """Convert the stored .docx to PDF on-the-fly and stream it to the browser."""
+    if not re.match(r"^[\w\- ]+\.docx\Z", filename):
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    entry = _REPORT_REGISTRY.get(filename, {})
+    creator = entry.get("creator", "")
+    if creator and creator != user and _get_user_role(user) != "admin":
+        _audit.log("report.download.denied", user=user, filename=filename, owner=creator)
+        raise HTTPException(status_code=403, detail="Access denied — report belongs to another user")
+    path = TMP_DIR / filename
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Report not found — regenerate the report")
+    try:
+        sys.path.insert(0, str(BASE_DIR / "tools"))
+        from pdf_export import docx_to_pdf_bytes
+        pdf_bytes = await asyncio.get_event_loop().run_in_executor(
+            None, docx_to_pdf_bytes, path
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"PDF conversion failed: {exc}")
+    pdf_name = filename.replace(".docx", ".pdf")
+    return StreamingResponse(
+        iter([pdf_bytes]),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{pdf_name}"'},
     )
 
 

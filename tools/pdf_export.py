@@ -6,8 +6,170 @@ Requires: reportlab (already in requirements.txt)
 
 from __future__ import annotations
 
+import io
 from datetime import datetime
 from pathlib import Path
+
+
+def docx_to_pdf_bytes(docx_path: Path) -> bytes:
+    """Convert any Govisk .docx report to a clean, professional PDF.
+
+    Iterates the DOCX body in document order (paragraphs and tables), maps
+    Word heading styles to ReportLab styles, and renders tables with branded
+    header rows.  Returns the PDF as raw bytes so callers can stream it
+    directly without touching the filesystem.
+    """
+    from docx import Document as _Doc
+    from docx.oxml.ns import qn as _qn
+    from reportlab.lib import colors
+    from reportlab.lib.enums import TA_LEFT
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.units import cm
+    from reportlab.platypus import (
+        HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
+    )
+
+    NAVY   = colors.HexColor("#0a0f1e")
+    BLUE   = colors.HexColor("#1a3c6e")
+    ACCENT = colors.HexColor("#4a9eff")
+    TEXT   = colors.HexColor("#1a202c")
+    DIM    = colors.HexColor("#6b7fa8")
+    LIGHT_BG = colors.HexColor("#f0f4fa")
+    ROW_ALT  = colors.HexColor("#e8edf7")
+
+    buf = io.BytesIO()
+    doc_pdf = SimpleDocTemplate(
+        buf, pagesize=A4,
+        topMargin=2 * cm, bottomMargin=2 * cm,
+        leftMargin=2.54 * cm, rightMargin=2.54 * cm,
+        title="Govisk ExecCom Report",
+        author="Govisk ExecCom Intelligence Portal",
+    )
+
+    base = getSampleStyleSheet()
+    s_h1 = ParagraphStyle("gh1", parent=base["Normal"],
+                          fontName="Helvetica-Bold", fontSize=16,
+                          textColor=ACCENT, spaceAfter=10, spaceBefore=14)
+    s_h2 = ParagraphStyle("gh2", parent=base["Normal"],
+                          fontName="Helvetica-Bold", fontSize=13,
+                          textColor=ACCENT, spaceAfter=8, spaceBefore=12)
+    s_h3 = ParagraphStyle("gh3", parent=base["Normal"],
+                          fontName="Helvetica-Bold", fontSize=11,
+                          textColor=colors.HexColor("#0e7490"),
+                          spaceAfter=6, spaceBefore=8)
+    s_body = ParagraphStyle("gbody", parent=base["Normal"],
+                            fontName="Helvetica", fontSize=9.5,
+                            textColor=TEXT, leading=14, spaceAfter=5)
+    s_cell = ParagraphStyle("gcell", parent=base["Normal"],
+                            fontName="Helvetica", fontSize=8.5,
+                            textColor=TEXT, leading=12)
+    s_cell_hdr = ParagraphStyle("gcellhdr", parent=base["Normal"],
+                                fontName="Helvetica-Bold", fontSize=8.5,
+                                textColor=colors.white, leading=12)
+
+    def _style_for_para(para_style_name: str):
+        n = para_style_name or ""
+        if "Heading 1" in n or n == "Title":
+            return s_h1
+        if "Heading 2" in n:
+            return s_h2
+        if "Heading 3" in n:
+            return s_h3
+        return s_body
+
+    def _safe_text(raw: str) -> str:
+        return (raw or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+    def _para_html(para) -> str:
+        parts = []
+        for run in para.runs:
+            t = _safe_text(run.text)
+            if run.bold and run.italic:
+                t = f"<b><i>{t}</i></b>"
+            elif run.bold:
+                t = f"<b>{t}</b>"
+            elif run.italic:
+                t = f"<i>{t}</i>"
+            parts.append(t)
+        return "".join(parts)
+
+    story = []
+    doc_in = _Doc(str(docx_path))
+
+    # Iterate body elements in document order to preserve paragraph/table sequence
+    for child in doc_in.element.body:
+        tag = child.tag.split("}")[-1] if "}" in child.tag else child.tag
+
+        if tag == "p":
+            # Map to a python-docx Paragraph for style lookup
+            from docx.text.paragraph import Paragraph as _DPara
+            para = _DPara(child, doc_in)
+            text = _para_html(para)
+            if not text.strip():
+                story.append(Spacer(1, 4))
+                continue
+            sname = para.style.name if para.style else "Normal"
+            # Treat heading-style paragraphs that look like horizontal rules
+            if text.strip().startswith("---") or text.strip().startswith("___"):
+                story.append(HRFlowable(width="100%", thickness=0.5,
+                                        color=colors.HexColor("#cbd5e1"), spaceAfter=6))
+                continue
+            story.append(Paragraph(text, _style_for_para(sname)))
+
+        elif tag == "tbl":
+            from docx.table import Table as _DTable
+            tbl = _DTable(child, doc_in)
+            rows_data = []
+            for ri, row in enumerate(tbl.rows):
+                row_cells = []
+                for ci, cell in enumerate(row.cells):
+                    cell_text = _safe_text(cell.text.strip())
+                    style = s_cell_hdr if ri == 0 else s_cell
+                    row_cells.append(Paragraph(cell_text, style))
+                rows_data.append(row_cells)
+
+            if not rows_data:
+                continue
+
+            ncols = max(len(r) for r in rows_data)
+            col_w = (doc_pdf.width / ncols) if ncols else doc_pdf.width
+
+            t = Table(rows_data, colWidths=[col_w] * ncols, repeatRows=1,
+                      hAlign="LEFT")
+            ts_cmds = [
+                ("BACKGROUND",    (0, 0), (-1, 0),   BLUE),
+                ("GRID",          (0, 0), (-1, -1),  0.4, colors.HexColor("#cbd5e1")),
+                ("VALIGN",        (0, 0), (-1, -1),  "TOP"),
+                ("TOPPADDING",    (0, 0), (-1, -1),  5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1),  5),
+                ("LEFTPADDING",   (0, 0), (-1, -1),  7),
+                ("RIGHTPADDING",  (0, 0), (-1, -1),  7),
+            ]
+            for i in range(1, len(rows_data)):
+                bg = LIGHT_BG if i % 2 == 1 else ROW_ALT
+                ts_cmds.append(("BACKGROUND", (0, i), (-1, i), bg))
+            t.setStyle(TableStyle(ts_cmds))
+            story.append(t)
+            story.append(Spacer(1, 10))
+
+    if not story:
+        story.append(Paragraph("No content found in report.", s_body))
+
+    # Footer rule
+    story.append(Spacer(1, 0.6 * cm))
+    story.append(HRFlowable(width="100%", thickness=0.5,
+                            color=colors.HexColor("#cbd5e1"), spaceAfter=5))
+    story.append(Paragraph(
+        f"Govisk ExecCom Intelligence Portal · "
+        f"Generated {datetime.now().strftime('%d %b %Y %H:%M')} · "
+        "Confidential — authorised recipients only.",
+        ParagraphStyle("gfoot", parent=base["Normal"],
+                       fontName="Helvetica", fontSize=7.5, textColor=DIM),
+    ))
+
+    doc_pdf.build(story)
+    return buf.getvalue()
 
 
 def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:

@@ -2504,6 +2504,50 @@ body {
   color: var(--text-2);
 }
 
+/* ── Print / PDF export ─────────────────────────────────────────────────────
+   Hides all portal chrome and shows only the generated report content.
+   Used by window.print() on the cyber-world-report and world-report pages.
+── */
+@media print {
+  /* Hide everything by default */
+  body { background: #fff !important; color: #000 !important; }
+  .nav-bar, .nav-inner, .nav-wrap,
+  .portal-hero, .hero-video, .hero-overlay, #hero-canvas,
+  .intel-ticker, .ticker-wrap,
+  .cg-dual-section, .world-hub, .cg-dual-inner,
+  .qs-panel, .qs-overlay,
+  .modal, .modal-backdrop,
+  .scroll-to-hub, .stat-cards, .stat-card,
+  .btn-generate, .btn-download, .btn-pdf,
+  #wr-controls, .wr-controls, .wr-toolbar,
+  .wr-generate-bar, .wr-export-bar,
+  .wr-empty, #wr-loading,
+  .cwr-drill-overlay,
+  .page-cinematic-bg, .page-underground-bg, .page-godseye-bg,
+  #particle-canvas,
+  footer { display: none !important; }
+
+  /* Show only the report output */
+  #wr-report, .wr-report-body { display: block !important; }
+
+  /* Clean typography for print */
+  #wr-report h1, #wr-report h2, #wr-report h3 { color: #0d4a6e !important; }
+  #wr-report table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+  #wr-report th { background: #0d4a6e !important; color: #fff !important;
+                   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #wr-report td { border: 1pt solid #cbd5e1; padding: 4pt 7pt; }
+  #wr-report tr { page-break-inside: avoid; }
+  /* print-only: show all report sections regardless of active tab */
+  .wr-section { display: block !important; }
+}
+
+/* ── print-drill — only show drill modal when printing from drill export ── */
+body.print-drill #wr-report { display: none !important; }
+body.print-drill .cwr-drill-overlay { display: flex !important; }
+body.print-drill .cwr-drill-close,
+body.print-drill .cwr-drill-btn-word,
+body.print-drill .cwr-drill-btn-pdf { display: none !important; }
+
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   .report-card.entered,

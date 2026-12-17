@@ -2936,11 +2936,16 @@ function handleSSEEvent(event) {
       bar.classList.add('show');
       document.getElementById('result-msg').textContent = event.message;
       _lastGeneratedFile = event.filename;
-      // Keep href for accessibility fallback, but real download is via triggerDocxDownload
       const link = document.getElementById('download-link');
       link.dataset.dl = event.filename;
       link.href = `/api/download/${encodeURIComponent(event.filename)}`;
-      showToast(`${activeReport.title} ready — click Download .docx to save`, 'success');
+      // Update PDF button to point at the server-side PDF endpoint
+      const pdfBtn = document.getElementById('download-pdf-btn');
+      if (pdfBtn) pdfBtn.dataset.dl = event.filename;
+      // Auto-download the .docx immediately so it's saved to Downloads before the
+      // server can lose the file on a Render restart
+      triggerDocxDownload(event.filename);
+      showToast(`${activeReport.title} saved to your Downloads folder`, 'success');
       loadRecentReports();
       break;
     }
@@ -3775,10 +3780,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // PDF export button in result bar
+  // PDF export — calls server-side DOCX→PDF converter, saves to Downloads folder
   const pdfBtn = document.getElementById('download-pdf-btn');
   if (pdfBtn) {
-    pdfBtn.addEventListener('click', () => window.print());
+    pdfBtn.addEventListener('click', async () => {
+      const filename = pdfBtn.dataset.dl || _lastGeneratedFile;
+      if (!filename) { showToast('Generate a report first', 'error'); return; }
+      pdfBtn.disabled = true;
+      pdfBtn.textContent = 'Converting…';
+      try {
+        const res = await fetch(`/api/download-pdf/${encodeURIComponent(filename)}`, { credentials: 'same-origin' });
+        if (!res.ok) throw new Error(`Server error ${res.status}`);
+        const blob = await res.blob();
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.style.display = 'none';
+        a.href     = url;
+        a.download = filename.replace('.docx', '.pdf');
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 3000);
+        showToast('PDF saved to your Downloads folder', 'success');
+      } catch (err) {
+        showToast('PDF export failed — try downloading the Word file instead', 'error');
+      } finally {
+        pdfBtn.disabled = false;
+        pdfBtn.innerHTML = `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Export PDF`;
+      }
+    });
   }
 
   // Live ticker feed — fetches real-time intelligence from Perplexity and scrolls across the bar
