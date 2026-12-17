@@ -2776,7 +2776,7 @@ async function loadFCAUpdates() {
     const el = document.getElementById('stat-new-rules');
     if (el && data.new_rules?.length) animateStat(el, data.new_rules.length);
   } catch (e) {
-    feed.innerHTML = '<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">FCA intelligence offline -- start the API server</div></div></div>';
+    feed.innerHTML = '<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">FCA regulatory feed unavailable — check connection or refresh the page</div></div></div>';
   }
 }
 
@@ -2787,7 +2787,7 @@ async function loadRegionalFeed(slug, feedId) {
   try {
     const res = await fetch(`/api/regional-updates/${slug}`);
     if (!res.ok) {
-      feed.innerHTML = `<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">${slug} intelligence offline — start the API server</div></div></div>`;
+      feed.innerHTML = `<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">${slug} intelligence feed unavailable — refresh to retry</div></div></div>`;
       return;
     }
     const data = await res.json();
@@ -2812,7 +2812,7 @@ async function loadRegionalFeed(slug, feedId) {
         </div>
       </div>`).join('');
   } catch (e) {
-    feed.innerHTML = `<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">${slug} intelligence offline — start the API server</div></div></div>`;
+    feed.innerHTML = `<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">${slug} intelligence feed unavailable — refresh to retry</div></div></div>`;
   }
 }
 

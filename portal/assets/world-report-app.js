@@ -1046,7 +1046,7 @@ function _buildEnforcement(enf, cfg) {
   if (!cases.length) {
     return `<div style="margin-bottom:14px">
       <div style="font-size:0.75rem;font-weight:700;color:var(--text-1);margin-bottom:8px">${_esc(title)}</div>
-      <div class="wr-callout">No enforcement data available — start the API server to load live data.</div>
+      <div class="wr-callout">No enforcement actions recorded for this region in the current reporting period.</div>
     </div>`;
   }
   return `<div style="margin-bottom:20px">
@@ -1390,7 +1390,7 @@ function _buildWordRegions() {
         }).join('')}
       </table>`;
     } else {
-      html += '<p class="meta"><em>No intelligence data available — start the API server.</em></p>';
+      html += '<p class="meta"><em>No intelligence data available for this report type in the current period.</em></p>';
     }
 
     // Enforcement

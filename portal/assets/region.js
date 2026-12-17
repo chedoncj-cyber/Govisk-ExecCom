@@ -806,7 +806,7 @@ async function init() {
     } catch { /* render will stay at loading placeholder */ }
   } else {
     document.getElementById('rp-ref-feed').innerHTML =
-      '<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">Intelligence offline — start the API server</div></div></div>';
+      '<div class="reg-item"><div class="reg-dot"></div><div class="reg-body"><div class="reg-headline" style="color:var(--text-3)">Intelligence feed unavailable — refresh to retry</div></div></div>';
   }
 
   // Daily briefing

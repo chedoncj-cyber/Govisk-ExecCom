@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Caucus Health — Govisk ExecCom</title>
+  <link rel="stylesheet" href="/assets/style.css?v=20261216i" />
+  <style>
+    :root {
+      --bg:        #0A0F1E;
+      --surface:   #0F1729;
+      --surface-2: #141E36;
+      --surface-3: #1A2640;
+      --border:    rgba(255,255,255,0.07);
+      --border-2:  rgba(255,255,255,0.12);
+      --text-1:    #F1F5F9;
+      --text-2:    #94A3B8;
+      --text-3:    #64748B;
+      --teal:      #14B8A6;
+      --teal-dim:  rgba(20,184,166,0.15);
+      --blue:      #3B82F6;
+      --blue-dim:  rgba(59,130,246,0.15);
+      --amber:     #F59E0B;
+      --amber-dim: rgba(245,158,11,0.15);
+      --red:       #EF4444;
+      --red-dim:   rgba(239,68,68,0.15);
+      --green:     #22C55E;
+      --green-dim: rgba(34,197,94,0.15);
+      --purple:    #8B5CF6;
+      --purple-dim:rgba(139,92,246,0.15);
+      --dur:       200ms;
+      --radius:    10px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Top Bar ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,15,30,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: white; letter-spacing: -1px;
+    }
+    .brand-name { font-size: 14px; font-weight: 700; color: var(--text-1); }
+    .brand-sub  { font-size: 11px; color: var(--text-3); }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .back-portal-btn {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; color: var(--text-2); text-decoration: none;
+      padding: 6px 12px; border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: color var(--dur), border-color var(--dur);
+    }
+    .back-portal-btn:hover { color: var(--text-1); border-color: var(--border-2); }
+    .refresh-btn {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--teal); background: var(--teal-dim);
+      border: 1px solid rgba(20,184,166,0.3); border-radius: 6px;
+      padding: 6px 12px; cursor: pointer; transition: opacity var(--dur);
+    }
+    .refresh-btn:hover { opacity: 0.8; }
+    .refresh-btn.spinning svg { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Main layout ── */
+    main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 60px; position: relative; z-index: 1; }
+
+    /* ── Page header ── */
+    .page-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 28px; gap: 20px; flex-wrap: wrap;
+    }
+    .page-title { font-size: 22px; font-weight: 700; color: var(--text-1); }
+    .page-sub   { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+    .last-updated { font-size: 11px; color: var(--text-3); margin-top: 6px; }
+
+    /* ── Summary cards ── */
+    .summary-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+    .summary-card .sc-label { font-size: 11px; color: var(--text-3); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+    .summary-card .sc-val   { font-size: 28px; font-weight: 800; line-height: 1; }
+    .summary-card .sc-sub   { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+    .summary-card.ok    .sc-val { color: var(--green); }
+    .summary-card.warn  .sc-val { color: var(--amber); }
+    .summary-card.crit  .sc-val { color: var(--red); }
+    .summary-card.info  .sc-val { color: var(--teal); }
+
+    /* ── Provider grid ── */
+    .providers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Provider card ── */
+    .provider-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: border-color var(--dur), transform var(--dur);
+      position: relative;
+      overflow: hidden;
+    }
+    .provider-card:hover { border-color: var(--border-2); transform: translateY(-1px); }
+    .provider-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .provider-card.ok     { border-color: rgba(34,197,94,0.2); }
+    .provider-card.ok::before { background: var(--green); }
+    .provider-card.warn   { border-color: rgba(245,158,11,0.2); }
+    .provider-card.warn::before { background: var(--amber); }
+    .provider-card.crit   { border-color: rgba(239,68,68,0.3); }
+    .provider-card.crit::before { background: var(--red); }
+    .provider-card.unconfigured { opacity: 0.5; }
+    .provider-card.unconfigured::before { background: var(--text-3); }
+
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .card-name   { font-size: 15px; font-weight: 700; color: var(--text-1); }
+    .card-badges { display: flex; align-items: center; gap: 7px; }
+    .badge {
+      font-size: 10px; font-weight: 700; padding: 3px 8px;
+      border-radius: 4px; letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .badge.ok            { background: var(--green-dim); color: var(--green); }
+    .badge.deprecated    { background: var(--red-dim);   color: var(--red); }
+    .badge.auth-invalid  { background: var(--red-dim);   color: var(--red); }
+    .badge.quota         { background: var(--amber-dim); color: var(--amber); }
+    .badge.rate-limited  { background: var(--amber-dim); color: var(--amber); }
+    .badge.unreachable   { background: var(--purple-dim);color: var(--purple); }
+    .badge.unknown       { background: rgba(100,116,139,0.2); color: var(--text-3); }
+    .badge.unconfigured  { background: rgba(100,116,139,0.15); color: var(--text-3); }
+    .badge.region-uk     { background: rgba(59,130,246,0.15); color: var(--blue); }
+    .badge.region-eu     { background: rgba(139,92,246,0.15); color: var(--purple); }
+    .badge.region-us     { background: rgba(100,116,139,0.1); color: var(--text-3); }
+
+    /* Latency bar */
+    .latency-row { margin-bottom: 14px; }
+    .latency-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-3); margin-bottom: 5px;
+    }
+    .latency-val { font-size: 11px; font-weight: 600; color: var(--text-2); }
+    .latency-bar-track {
+      height: 4px; background: var(--surface-3); border-radius: 2px; overflow: hidden;
+    }
+    .latency-bar-fill {
+      height: 100%; border-radius: 2px;
+      transition: width 0.6s ease;
+    }
+    .latency-bar-fill.fast   { background: var(--green); }
+    .latency-bar-fill.medium { background: var(--amber); }
+    .latency-bar-fill.slow   { background: var(--red); }
+    .latency-samples { font-size: 10px; color: var(--text-3); margin-top: 3px; }
+
+    /* Model info */
+    .card-model {
+      font-size: 11px; color: var(--text-3); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .card-model code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 10.5px; color: var(--teal);
+      background: var(--teal-dim); padding: 1px 6px; border-radius: 3px;
+    }
+
+    /* Error detail */
+    .card-error {
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.15);
+      border-radius: 7px; padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .card-error .err-label { font-size: 10px; font-weight: 700; color: var(--red); letter-spacing: 0.4px; margin-bottom: 4px; }
+    .card-error .err-text  { font-size: 11px; color: var(--text-2); line-height: 1.5; word-break: break-word; }
+    .card-error .err-since { font-size: 10px; color: var(--text-3); margin-top: 5px; }
+
+    /* Action hint */
+    .card-action {
+      background: var(--amber-dim);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 7px; padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+    .card-action .act-label { font-size: 10px; font-weight: 700; color: var(--amber); letter-spacing: 0.4px; margin-bottom: 3px; }
+    .card-action .act-text  { font-size: 11px; color: var(--text-2); line-height: 1.45; }
+
+    /* Retry info */
+    .retry-row { font-size: 11px; color: var(--text-3); margin-bottom: 12px; }
+    .retry-row strong { color: var(--text-2); }
+
+    /* Card footer */
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-meta { font-size: 10px; color: var(--text-3); }
+    .card-meta span { margin-right: 10px; }
+
+    /* Reset button */
+    .reset-btn {
+      font-size: 11px; font-weight: 600; padding: 6px 14px;
+      border-radius: 6px; cursor: pointer; border: none;
+      background: var(--red-dim); color: var(--red);
+      border: 1px solid rgba(239,68,68,0.3);
+      transition: opacity var(--dur);
+    }
+    .reset-btn:hover { opacity: 0.75; }
+    .reset-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .reset-btn.auth { background: var(--amber-dim); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+
+    /* Section heading */
+    .section-heading {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--text-3); margin: 28px 0 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-heading::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: var(--surface-3); border: 1px solid var(--border-2);
+      border-radius: 10px; padding: 12px 18px;
+      font-size: 13px; color: var(--text-1);
+      transform: translateY(80px); opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast.success { border-color: rgba(34,197,94,0.4); color: var(--green); }
+    #toast.error   { border-color: rgba(239,68,68,0.4);  color: var(--red); }
+
+    /* Auto-refresh indicator */
+    .auto-refresh-row {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; color: var(--text-3); margin-top: 24px;
+    }
+    .pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--teal);
+      animation: pulse-anim 2s infinite;
+    }
+    .pulse.paused { background: var(--text-3); animation: none; }
+    @keyframes pulse-anim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* topbar elements */
+    .topbar, main, .summary-row, .providers-grid { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+
+<video class="page-underground-bg" autoplay loop muted playsinline>
+  <source src="/assets/underground-bg.mp4" type="video/mp4">
+</video>
+<video class="page-godseye-bg" autoplay loop muted playsinline>
+  <source src="/assets/topdown-bg.mp4" type="video/mp4">
+</video>
+
+<!-- ── Top Bar ── -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-logo">DC</div>
+    <div>
+      <div class="brand-name">Data Caucus Health Monitor</div>
+      <div class="brand-sub">AI Provider Intelligence Chain</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="refresh-btn" id="refreshBtn" onclick="loadHealth()">
+      <svg id="refreshIcon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24">
+        <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+      </svg>
+      Refresh
+    </button>
+    <a class="back-portal-btn" href="/portal">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to Portal
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Page header ── -->
+  <div class="page-header">
+    <div>
+      <div class="page-title">Data Caucus Provider Health</div>
+      <div class="page-sub">Real-time status of all AI providers in the regulatory intelligence chain</div>
+      <div class="last-updated" id="lastUpdated">Loading…</div>
+    </div>
+  </div>
+
+  <!-- ── Summary cards ── -->
+  <div class="summary-row" id="summaryRow">
+    <div class="summary-card info"><div class="sc-label">Configured</div><div class="sc-val" id="sc-configured">—</div><div class="sc-sub">API keys present</div></div>
+    <div class="summary-card ok">  <div class="sc-label">Healthy</div>  <div class="sc-val" id="sc-healthy">—</div>  <div class="sc-sub">Ready to serve</div></div>
+    <div class="summary-card warn"><div class="sc-label">Degraded</div> <div class="sc-val" id="sc-degraded">—</div> <div class="sc-sub">Quota / rate limit</div></div>
+    <div class="summary-card crit"><div class="sc-label">Broken</div>   <div class="sc-val" id="sc-broken">—</div>   <div class="sc-sub">Needs code fix</div></div>
+    <div class="summary-card info"><div class="sc-label">Fastest</div>  <div class="sc-val" id="sc-fastest" style="font-size:16px;padding-top:4px;">—</div><div class="sc-sub">Lowest avg latency</div></div>
+  </div>
+
+  <!-- ── Provider cards ── -->
+  <div id="providerSections"></div>
+
+  <div class="auto-refresh-row">
+    <div class="pulse" id="pulseIndicator"></div>
+    <span id="autoRefreshLabel">Auto-refreshing every 30s</span>
+    <span style="color:var(--border-2)">|</span>
+    <span style="cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="toggleAutoRefresh()" id="autoRefreshToggle">Pause</span>
+  </div>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+  let autoRefreshTimer = null;
+  let autoRefreshEnabled = true;
+  let allData = null;
+
+  // ── Status helpers ────────────────────────────────────────────────────────
+  const STATUS_CLASS = {
+    'OK':              'ok',
+    'DEPRECATED':      'crit',
+    'AUTH_INVALID':    'crit',
+    'QUOTA_EXHAUSTED': 'warn',
+    'RATE_LIMITED':    'warn',
+    'UNREACHABLE':     'warn',
+    'UNKNOWN':         'warn',
+  };
+
+  const STATUS_LABEL = {
+    'OK':              'Healthy',
+    'DEPRECATED':      'Deprecated',
+    'AUTH_INVALID':    'Auth Invalid',
+    'QUOTA_EXHAUSTED': 'Quota Exhausted',
+    'RATE_LIMITED':    'Rate Limited',
+    'UNREACHABLE':     'Unreachable',
+    'UNKNOWN':         'Unknown Error',
+  };
+
+  const STATUS_BADGE_CLASS = {
+    'OK':              'ok',
+    'DEPRECATED':      'deprecated',
+    'AUTH_INVALID':    'auth-invalid',
+    'QUOTA_EXHAUSTED': 'quota',
+    'RATE_LIMITED':    'rate-limited',
+    'UNREACHABLE':     'unreachable',
+    'UNKNOWN':         'unknown',
+  };
+
+  // ── Latency helpers ───────────────────────────────────────────────────────
+  function latencyClass(ms) {
+    if (ms === null) return 'fast';
+    if (ms < 1500)  return 'fast';
+    if (ms < 4000)  return 'medium';
+    return 'slow';
+  }
+
+  function latencyBarWidth(ms) {
+    if (ms === null) return 0;
+    // 0ms = 0%, 6000ms = 100%
+    return Math.min(100, (ms / 6000) * 100).toFixed(1);
+  }
+
+  function fmtMs(ms) {
+    if (ms === null) return '—';
+    return ms >= 1000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms) + 'ms';
+  }
+
+  // ── Relative time ─────────────────────────────────────────────────────────
+  function relTime(isoStr) {
+    if (!isoStr) return '—';
+    const diff = Date.now() - new Date(isoStr).getTime();
+    const m = Math.floor(diff / 60000);
+    if (m < 1)   return 'just now';
+    if (m < 60)  return `${m}m ago`;
+    const h = Math.floor(m / 60);
+    if (h < 24)  return `${h}h ago`;
+    return `${Math.floor(h / 24)}d ago`;
+  }
+
+  function fmtDate(isoStr) {
+    if (!isoStr) return '—';
+    return new Date(isoStr).toLocaleString();
+  }
+
+  // ── Build a single provider card ─────────────────────────────────────────
+  function buildCard(p) {
+    const status   = p.status || 'OK';
+    const cls      = !p.configured ? 'unconfigured' : (STATUS_CLASS[status] || 'ok');
+    const badgeCls = STATUS_BADGE_CLASS[status] || 'ok';
+    const lat      = p.latency || {};
+    const avgMs    = lat.avg_ms;
+    const regionCls = { UK: 'region-uk', EU: 'region-eu' }[p.region] || 'region-us';
+
+    let latencyHtml = '';
+    if (p.configured && lat.sample_count > 0) {
+      latencyHtml = `
+        <div class="latency-row">
+          <div class="latency-label">
+            <span>Avg Latency</span>
+            <span class="latency-val">${fmtMs(avgMs)} / p95 ${fmtMs(lat.p95_ms)}</span>
+          </div>
+          <div class="latency-bar-track">
+            <div class="latency-bar-fill ${latencyClass(avgMs)}" style="width:${latencyBarWidth(avgMs)}%"></div>
+          </div>
+          <div class="latency-samples">${lat.sample_count} sample${lat.sample_count !== 1 ? 's' : ''} · min ${fmtMs(lat.min_ms)} · max ${fmtMs(lat.max_ms)}</div>
+        </div>`;
+    } else if (p.configured && status === 'OK') {
+      latencyHtml = `<div class="latency-row"><div class="latency-label"><span>Avg Latency</span><span class="latency-val" style="color:var(--text-3)">No data yet</span></div><div class="latency-bar-track"><div class="latency-bar-fill fast" style="width:0%"></div></div></div>`;
+    }
+
+    let errorHtml = '';
+    if (p.last_error && status !== 'OK') {
+      errorHtml = `
+        <div class="card-error">
+          <div class="err-label">Last Error</div>
+          <div class="err-text">${escHtml(p.last_error)}</div>
+          <div class="err-since">First detected: ${fmtDate(p.first_failed)} (${relTime(p.first_failed)})</div>
+        </div>`;
+    }
+
+    let actionHtml = '';
+    if (p.action && status !== 'OK') {
+      actionHtml = `
+        <div class="card-action">
+          <div class="act-label">Required Action</div>
+          <div class="act-text">${escHtml(p.action)}</div>
+        </div>`;
+    }
+
+    let retryHtml = '';
+    if (p.retry_at && status !== 'OK') {
+      const isPermament = p.retry_at.includes('manual');
+      retryHtml = `<div class="retry-row">${isPermament ? '🔒 Permanent — requires manual fix + reset' : `⏱ Auto-retry: <strong>${escHtml(p.retry_at.substring(0,19).replace('T',' '))} UTC</strong>`}</div>`;
+    }
+
+    const isResettable = ['DEPRECATED', 'AUTH_INVALID', 'QUOTA_EXHAUSTED', 'RATE_LIMITED', 'UNREACHABLE', 'UNKNOWN'].includes(status);
+    const btnClass = status === 'AUTH_INVALID' ? 'reset-btn auth' : 'reset-btn';
+    const footerHtml = isResettable && p.configured ? `
+      <div class="card-footer">
+        <div class="card-meta">
+          ${p.failure_count > 0 ? `<span>${p.failure_count} failure${p.failure_count !== 1 ? 's' : ''}</span>` : ''}
+          ${p.last_success ? `<span>Last OK: ${relTime(p.last_success)}</span>` : ''}
+        </div>
+        <button class="${btnClass}" onclick="resetProvider('${escHtml(p.provider)}')" id="reset-${p.provider.replace(/\s/g,'-')}">
+          Reset Provider
+        </button>
+      </div>` : (p.last_success ? `<div class="card-meta"><span style="color:var(--text-3)">Last success: ${relTime(p.last_success)}</span></div>` : '');
+
+    const unconfiguredNote = !p.configured ? `<div style="font-size:11px;color:var(--text-3);margin-bottom:8px">No API key configured — provider skipped</div>` : '';
+
+    return `
+      <div class="provider-card ${cls}" data-provider="${p.provider}">
+        <div class="card-header">
+          <div class="card-name">${escHtml(p.provider)}</div>
+          <div class="card-badges">
+            <span class="badge ${regionCls}">${escHtml(p.region || 'US')}</span>
+            <span class="badge ${!p.configured ? 'unconfigured' : badgeCls}">
+              ${!p.configured ? 'Not Configured' : (STATUS_LABEL[status] || status)}
+            </span>
+          </div>
+        </div>
+        ${unconfiguredNote}
+        <div class="card-model">Model: <code>${escHtml(p.model || '—')}</code></div>
+        ${latencyHtml}
+        ${errorHtml}
+        ${actionHtml}
+        ${retryHtml}
+        ${footerHtml}
+      </div>`;
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── Render full page ──────────────────────────────────────────────────────
+  function render(data) {
+    allData = data;
+    const providers = data.providers || [];
+
+    // Summary
+    document.getElementById('sc-configured').textContent = data.total_configured || 0;
+    document.getElementById('sc-healthy').textContent    = data.total_healthy    || 0;
+
+    const degraded = providers.filter(p => p.configured && !p.healthy && !['DEPRECATED','AUTH_INVALID'].includes(p.status));
+    const broken   = providers.filter(p => p.configured && ['DEPRECATED','AUTH_INVALID'].includes(p.status));
+    document.getElementById('sc-degraded').textContent = degraded.length;
+    document.getElementById('sc-broken').textContent   = broken.length;
+
+    // Fastest healthy provider
+    const withLatency = providers
+      .filter(p => p.configured && p.healthy && p.latency && p.latency.avg_ms !== null)
+      .sort((a, b) => a.latency.avg_ms - b.latency.avg_ms);
+    document.getElementById('sc-fastest').textContent = withLatency.length
+      ? `${withLatency[0].provider} (${fmtMs(withLatency[0].latency.avg_ms)})`
+      : '—';
+
+    // Timestamp
+    document.getElementById('lastUpdated').textContent =
+      `Last updated: ${new Date(data.timestamp).toLocaleString()}`;
+
+    // Build sections
+    const sections = [
+      { label: 'Broken — Needs Fix',          filter: p => p.configured && ['DEPRECATED','AUTH_INVALID'].includes(p.status) },
+      { label: 'Degraded — Temporarily Down', filter: p => p.configured && !p.healthy && !['DEPRECATED','AUTH_INVALID'].includes(p.status) },
+      { label: 'Healthy',                      filter: p => p.configured && p.healthy },
+      { label: 'Not Configured',               filter: p => !p.configured },
+    ];
+
+    let html = '';
+    for (const sec of sections) {
+      const group = providers.filter(sec.filter);
+      if (group.length === 0) continue;
+      html += `<div class="section-heading">${sec.label} <span style="color:var(--text-2);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0">(${group.length})</span></div>`;
+      html += `<div class="providers-grid">`;
+      group.forEach(p => { html += buildCard(p); });
+      html += `</div>`;
+    }
+
+    document.getElementById('providerSections').innerHTML = html || '<p style="color:var(--text-3);font-size:13px">No provider data available yet.</p>';
+  }
+
+  // ── Fetch data ────────────────────────────────────────────────────────────
+  async function loadHealth() {
+    const btn  = document.getElementById('refreshBtn');
+    const icon = document.getElementById('refreshIcon');
+    btn.classList.add('spinning');
+
+    try {
+      const r = await fetch('/api/providers/health');
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data = await r.json();
+      render(data);
+    } catch (e) {
+      showToast('Failed to load health data: ' + e.message, 'error');
+    } finally {
+      btn.classList.remove('spinning');
+    }
+  }
+
+  // ── Reset a provider ──────────────────────────────────────────────────────
+  async function resetProvider(name) {
+    const btn = document.getElementById(`reset-${name.replace(/\s/g,'-')}`);
+    if (btn) { btn.disabled = true; btn.textContent = 'Resetting…'; }
+
+    try {
+      const r = await fetch(`/api/providers/reset/${encodeURIComponent(name)}`, { method: 'POST' });
+      const data = await r.json();
+      if (r.ok) {
+        showToast(`${name} reset — will be attempted on next call`, 'success');
+        setTimeout(loadHealth, 800);
+      } else {
+        throw new Error(data.detail || 'Reset failed');
+      }
+    } catch (e) {
+      showToast(`Reset failed: ${e.message}`, 'error');
+      if (btn) { btn.disabled = false; btn.textContent = 'Reset Provider'; }
+    }
+  }
+
+  // ── Auto-refresh ──────────────────────────────────────────────────────────
+  function scheduleRefresh() {
+    if (autoRefreshTimer) clearTimeout(autoRefreshTimer);
+    if (autoRefreshEnabled) {
+      autoRefreshTimer = setTimeout(() => { loadHealth(); scheduleRefresh(); }, 30000);
+    }
+  }
+
+  function toggleAutoRefresh() {
+    autoRefreshEnabled = !autoRefreshEnabled;
+    document.getElementById('autoRefreshToggle').textContent = autoRefreshEnabled ? 'Pause' : 'Resume';
+    document.getElementById('autoRefreshLabel').textContent  = autoRefreshEnabled ? 'Auto-refreshing every 30s' : 'Auto-refresh paused';
+    document.getElementById('pulseIndicator').classList.toggle('paused', !autoRefreshEnabled);
+    if (autoRefreshEnabled) scheduleRefresh();
+    else if (autoRefreshTimer) { clearTimeout(autoRefreshTimer); autoRefreshTimer = null; }
+  }
+
+  // ── Toast ─────────────────────────────────────────────────────────────────
+  let toastTimer = null;
+  function showToast(msg, type = '') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'show ' + type;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = ''; }, 3500);
+  }
+
+  // ── Init ──────────────────────────────────────────────────────────────────
+  loadHealth();
+  scheduleRefresh();
+</script>
+
+</body>
+</html>

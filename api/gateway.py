@@ -3428,7 +3428,8 @@ async def get_enforcement_by_region(slug: str, user: str = Depends(_get_session_
     from tools.regional_reference import REGIONAL_ENFORCEMENT
     data = REGIONAL_ENFORCEMENT.get(slug)
     if data is None:
-        raise HTTPException(status_code=404, detail=f"No enforcement data for region '{slug}'")
+        label = slug.replace("-", " ").title()
+        return {"title": f"{label} — Enforcement Actions", "regulator_label": "", "cases": []}
     return data
 
 
