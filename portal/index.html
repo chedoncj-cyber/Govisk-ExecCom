@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261217s" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261217u" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261214" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a3c6e">
@@ -641,6 +641,20 @@
   <div class="section-title" id="enforcement-section-title" style="display:none">FCA Enforcement Actions</div>
   <div class="enforcement-grid" id="enforcement-grid"></div>
 
+  <!-- ── Corpus Quick Links ── -->
+  <div class="corpus-quicklinks" id="corpus-quicklinks">
+    <a class="corpus-ql-card" href="#ac-section" onclick="document.getElementById('ac-section').scrollIntoView({behavior:'smooth'});return false;">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <div class="corpus-ql-label">Audit Intelligence Corpus</div>
+      <div class="corpus-ql-sub">Companies House · SEC EDGAR · FCA Notices · PCAOB</div>
+    </a>
+    <a class="corpus-ql-card" href="#ic-section" onclick="document.getElementById('ic-section').scrollIntoView({behavior:'smooth'});return false;">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <div class="corpus-ql-label">Intelligence Corpus</div>
+      <div class="corpus-ql-sub">Sanctions · CISA KEV · ICO · FCA Policy · Basel AML · 25+ Global Regulators</div>
+    </a>
+  </div>
+
   <!-- ── Audit Intelligence Corpus ── -->
   <div class="section-title">Audit Intelligence Corpus</div>
   <section class="ac-section" id="ac-section">
@@ -750,6 +764,7 @@
       <div class="ic-stat"><span class="ic-stat-val" id="ic-policy">—</span><span class="ic-stat-lbl">FCA Policies</span></div>
       <div class="ic-stat"><span class="ic-stat-val" id="ic-firms">—</span><span class="ic-stat-lbl">FCA Firms</span></div>
       <div class="ic-stat"><span class="ic-stat-val" id="ic-aml">—</span><span class="ic-stat-lbl">AML Countries</span></div>
+      <div class="ic-stat"><span class="ic-stat-val" id="ic-regulators">—</span><span class="ic-stat-lbl">Global Actions</span></div>
     </div>
 
     <!-- Tab bar -->
@@ -759,6 +774,7 @@
       <button class="ic-tab"                data-tab="regulatory"role="tab">Regulatory Radar</button>
       <button class="ic-tab"                data-tab="country"   role="tab">Country Risk</button>
       <button class="ic-tab"                data-tab="firms"     role="tab">FCA Firms</button>
+      <button class="ic-tab"                data-tab="global"    role="tab">🌐 Global Regulators</button>
     </div>
 
     <!-- Tab: Sanctions Screen -->
@@ -886,6 +902,78 @@
       </div>
     </div>
 
+    <!-- Tab: Global Regulators -->
+    <div class="ic-panel" id="ic-tab-global">
+      <div class="ic-filter-bar">
+        <input  class="ic-input"   id="ic-global-q"          placeholder="Entity name or keyword…" />
+        <select class="ic-select"  id="ic-global-regulator">
+          <option value="">All Regulators</option>
+          <optgroup label="North America">
+            <option value="SEC">SEC (US)</option>
+            <option value="FINCEN">FinCEN (US)</option>
+            <option value="FINTRAC">FINTRAC (CA)</option>
+          </optgroup>
+          <optgroup label="Europe">
+            <option value="EBA">EBA</option><option value="ESMA">ESMA</option>
+            <option value="BAFIN">BaFin (DE)</option><option value="AMF">AMF (FR)</option>
+            <option value="FI_SE">Finansinspektionen (SE)</option>
+          </optgroup>
+          <optgroup label="Asia-Pacific">
+            <option value="MAS">MAS (SG)</option><option value="ASIC">ASIC (AU)</option>
+            <option value="SFC_HK">SFC (HK)</option><option value="SEBI">SEBI (IN)</option>
+          </optgroup>
+          <optgroup label="Middle East">
+            <option value="DFSA">DFSA (UAE)</option><option value="FSRA">FSRA (UAE)</option>
+            <option value="CMA_SA">CMA (Saudi)</option><option value="CBB">CBB (Bahrain)</option>
+          </optgroup>
+          <optgroup label="Africa">
+            <option value="FSCA">FSCA (ZA)</option><option value="CBN">CBN (NG)</option>
+            <option value="CMA_KE">CMA (KE)</option>
+          </optgroup>
+          <optgroup label="Latin America">
+            <option value="CVM">CVM (BR)</option><option value="SFC_CO">SFC (CO)</option>
+            <option value="CMF_CL">CMF (CL)</option>
+          </optgroup>
+          <optgroup label="Offshore">
+            <option value="CIMA">CIMA (Cayman)</option><option value="BMA">BMA (Bermuda)</option>
+            <option value="FSC_BVI">FSC (BVI)</option>
+          </optgroup>
+        </select>
+        <select class="ic-select" id="ic-global-region">
+          <option value="">All Regions</option>
+          <option value="north-america">North America</option>
+          <option value="europe">Europe</option>
+          <option value="nordic-baltic">Nordic-Baltic</option>
+          <option value="asia-pacific">Asia-Pacific</option>
+          <option value="southeast-asia">SE Asia</option>
+          <option value="south-asia">South Asia</option>
+          <option value="middle-east">Middle East</option>
+          <option value="southern-africa">Southern Africa</option>
+          <option value="west-africa">West Africa</option>
+          <option value="east-africa">East Africa</option>
+          <option value="latin-america">Latin America</option>
+          <option value="caribbean">Caribbean</option>
+          <option value="oceania">Oceania</option>
+        </select>
+        <select class="ic-select" id="ic-global-type">
+          <option value="">All Types</option>
+          <option value="enforcement">Enforcement</option>
+          <option value="civil_money_penalty">CMP</option>
+          <option value="sanction">Sanction</option>
+          <option value="disciplinary">Disciplinary</option>
+          <option value="order">Order</option>
+          <option value="supervisory">Supervisory</option>
+        </select>
+        <button class="ic-btn-search" id="ic-global-btn">Search</button>
+      </div>
+      <div class="ic-table-wrap">
+        <table class="ic-table">
+          <thead><tr><th>Entity</th><th>Regulator</th><th>Region</th><th>Type</th><th>Amount</th><th>Date</th><th>Summary</th></tr></thead>
+          <tbody id="ic-global-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- Admin ingest bar -->
     <div class="ac-admin-bar" id="ic-admin-bar" style="display:none">
       <span class="ac-admin-label">Intel Corpus Admin</span>
@@ -899,6 +987,7 @@
         <option value="gleif">GLEIF Entities</option>
         <option value="basel">Basel AML Index</option>
         <option value="opencorporates">OpenCorporates</option>
+        <option value="regional">🌐 Global Regulators (all regions)</option>
       </select>
       <button class="ac-btn-ingest" id="ic-btn-ingest">Ingest Now</button>
       <span class="ac-ingest-status" id="ic-ingest-status"></span>
@@ -922,6 +1011,60 @@
         <tr><td colspan="4" class="no-reports">No reports yet</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- ── Admin Error Box (locked — admin only) ── -->
+  <div class="admin-error-box" id="admin-error-box" style="display:none">
+    <div class="aeb-header">
+      <div class="aeb-title">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Platform Diagnostics — Admin Only
+      </div>
+      <div class="aeb-badges">
+        <span class="aeb-badge aeb-badge--err" id="aeb-count-error">0 Errors</span>
+        <span class="aeb-badge aeb-badge--warn" id="aeb-count-warn">0 Warnings</span>
+      </div>
+      <button class="aeb-refresh" id="aeb-refresh-btn" title="Refresh error log">↺ Refresh</button>
+    </div>
+
+    <!-- Password gate (shown if not admin) -->
+    <div class="aeb-locked" id="aeb-locked">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <div class="aeb-locked-text">Admin access required</div>
+      <div class="aeb-locked-form">
+        <input class="aeb-pass-input" type="password" id="aeb-password" placeholder="Admin password" autocomplete="current-password" />
+        <button class="aeb-unlock-btn" id="aeb-unlock-btn">Unlock</button>
+        <span class="aeb-unlock-err" id="aeb-unlock-err"></span>
+      </div>
+    </div>
+
+    <!-- Error list (shown when unlocked) -->
+    <div class="aeb-content" id="aeb-content" style="display:none">
+      <div class="aeb-filter-bar">
+        <select class="aeb-select" id="aeb-filter-cat">
+          <option value="">All Categories</option>
+          <option value="api_key">API Key Errors</option>
+          <option value="token">Token Errors</option>
+          <option value="credits">Credits / Rate Limit</option>
+          <option value="scraper">Scraper Failures</option>
+          <option value="network">Network Errors</option>
+          <option value="auth">Auth Errors</option>
+          <option value="system">System Errors</option>
+        </select>
+        <select class="aeb-select" id="aeb-filter-sev">
+          <option value="">All Severities</option>
+          <option value="ERROR">Errors Only</option>
+          <option value="WARNING">Warnings Only</option>
+        </select>
+        <label class="aeb-resolved-label">
+          <input type="checkbox" id="aeb-show-resolved" /> Show resolved
+        </label>
+      </div>
+      <div class="aeb-snapshots-title">Recent Corpus Ingests</div>
+      <div class="aeb-snapshots" id="aeb-snapshots"></div>
+      <div class="aeb-errors-title">Platform Errors &amp; Warnings</div>
+      <div class="aeb-errors" id="aeb-errors"></div>
+    </div>
   </div>
 
   <footer class="site-footer">

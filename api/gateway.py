@@ -1308,6 +1308,71 @@ async def _daily_refresh_loop():
             await asyncio.sleep(backoff)
 
 
+async def _corpus_auto_refresh():
+    """Run all Intel Corpus scrapers + Regional scrapers twice daily (06:00 + 18:00 UTC).
+    Logs a snapshot record for each source and records any errors to the platform error log.
+    """
+    _log.info("corpus_auto_refresh_start")
+    start = datetime.now()
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from corpus.intel_scraper_runner import run_all as _run_all_intel
+        from corpus.regional.runner      import run_all_regions as _run_regional
+        from ingest_snapshot_store       import record_ingest, record_error
+
+        # Intelligence corpus (Sanctions, CISA, ICO, FCA, GLEIF, Basel)
+        try:
+            results = await _run_all_intel(limit=2000)
+            total = sum(v for v in results.values() if v >= 0)
+            for src, n in results.items():
+                record_ingest(src, n if n >= 0 else 0,
+                              status="success" if n >= 0 else "error",
+                              error="" if n >= 0 else f"{src} returned {n}")
+            _log.info(f"corpus_auto_refresh_intel total={total}")
+        except Exception as exc:
+            record_error("scraper", "INTEL_CORPUS", str(exc), severity="ERROR", auto=True)
+            _log.error(f"corpus_auto_refresh_intel_failed: {exc}")
+
+        # Regional regulatory scrapers
+        try:
+            n = await _run_regional(limit=500)
+            record_ingest("regional", n, status="success")
+            _log.info(f"corpus_auto_refresh_regional total={n}")
+        except Exception as exc:
+            record_error("scraper", "REGIONAL_CORPUS", str(exc), severity="ERROR", auto=True)
+            _log.error(f"corpus_auto_refresh_regional_failed: {exc}")
+
+    except ImportError as exc:
+        _log.warning(f"corpus_auto_refresh_import_failed: {exc}")
+
+    elapsed = (datetime.now() - start).total_seconds()
+    _log.info(f"corpus_auto_refresh_complete elapsed={elapsed:.0f}s")
+
+
+_CORPUS_REFRESH_HOURS = {6, 18}  # 06:00 and 18:00 UTC
+
+
+async def _corpus_refresh_loop():
+    """Background loop: auto-refresh Intel + Regional corpus twice daily."""
+    while True:
+        now = datetime.utcnow()
+        # Find next 06:00 or 18:00 UTC
+        candidates = []
+        for h in _CORPUS_REFRESH_HOURS:
+            cand = now.replace(hour=h, minute=5, second=0, microsecond=0)
+            if cand <= now:
+                cand += timedelta(days=1)
+            candidates.append(cand)
+        next_run = min(candidates)
+        wait = (next_run - now).total_seconds()
+        _log.info(f"corpus_refresh_loop next_run={next_run.strftime('%Y-%m-%d %H:%M')} sleeping={wait:.0f}s")
+        await asyncio.sleep(wait)
+        try:
+            await _corpus_auto_refresh()
+        except Exception as exc:
+            _log.error(f"corpus_refresh_loop_error: {exc}", exc_info=True)
+
+
 def _load_world_cache_from_disk():
     """Restore world live regulatory news from disk on startup."""
     if not _WORLD_LIVE_CACHE_PATH.exists():
@@ -1355,14 +1420,17 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
         _log.info("missed_run_recovery: daily briefing stale or missing — triggering immediate refresh")
         _safe_task(_daily_all_refresh(), name="missed_run_recovery")
 
-    refresh_task = asyncio.create_task(_daily_refresh_loop())
+    refresh_task  = asyncio.create_task(_daily_refresh_loop())
+    corpus_task   = asyncio.create_task(_corpus_refresh_loop())
     _log.info("feed_refresh_loop_started schedule=06:00_full,12:00_full,18:00_full")
+    _log.info("corpus_refresh_loop_started schedule=06:05_UTC,18:05_UTC")
     yield
-    refresh_task.cancel()
-    try:
-        await refresh_task
-    except asyncio.CancelledError:
-        pass
+    for task in (refresh_task, corpus_task):
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
 
 
 app = FastAPI(title="Govisk ExecCom", version="1.0.0", lifespan=_lifespan)
@@ -2075,6 +2143,159 @@ async def intel_corpus_ingest(
                 return
             total = sum(v for v in results.values() if v >= 0)
             yield f"data: {json.dumps({'done': True, 'total': total, 'by_source': results})}\n\n"
+        except Exception as exc:
+            yield f"data: {json.dumps({'error': str(exc)})}\n\n"
+
+    return StreamingResponse(_stream(), media_type="text/event-stream")
+
+
+# ── Ingest Snapshots — what was captured, from where, when ───────────────────
+@app.get("/api/admin/ingest-snapshots")
+async def admin_ingest_snapshots(limit: int = 50, user: str = Depends(_get_session_user)):
+    if _get_user_role(user) != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from ingest_snapshot_store import get_snapshots
+        return JSONResponse({"snapshots": get_snapshots(limit=limit)})
+    except Exception as exc:
+        return JSONResponse({"snapshots": [], "error": str(exc)})
+
+
+# ── Platform Error Log ─────────────────────────────────────────────────────────
+def _scan_log_for_errors(limit: int = 50) -> list[dict]:
+    """Scan .tmp/cass.log for recent ERROR/WARNING lines to surface as platform errors."""
+    log_path = TMP_DIR / "cass.log"
+    if not log_path.exists():
+        return []
+    errors = []
+    _api_patterns = [
+        ("api_key",   ["401", "Unauthorized", "Invalid API key", "API key"]),
+        ("token",     ["token", "expired", "invalid token"]),
+        ("credits",   ["quota", "insufficient_quota", "credits", "rate limit", "429", "RateLimitError"]),
+        ("scraper",   ["scraper", "FAILED", "scrape_error", "corpus"]),
+        ("network",   ["ConnectionError", "timeout", "ConnectTimeout", "httpx"]),
+    ]
+    cutoff = time.time() - 86400  # last 24 hours
+    try:
+        lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        for line in reversed(lines[-5000:]):
+            if len(errors) >= limit:
+                break
+            upper = line.upper()
+            if "ERROR" not in upper and "WARNING" not in upper and "FAILED" not in upper:
+                continue
+            category = "system"
+            for cat, kws in _api_patterns:
+                if any(kw.lower() in line.lower() for kw in kws):
+                    category = cat
+                    break
+            errors.append({
+                "ts":       line[:23] if line else "",
+                "category": category,
+                "service":  "GOVISK_GATEWAY",
+                "message":  line.strip()[:300],
+                "severity": "ERROR" if "ERROR" in upper else "WARNING",
+                "auto":     True,
+                "resolved": False,
+                "type":     "log_scan",
+            })
+    except Exception:
+        pass
+    return errors
+
+
+@app.get("/api/admin/errors")
+async def admin_errors(include_resolved: bool = False, user: str = Depends(_get_session_user)):
+    if _get_user_role(user) != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from ingest_snapshot_store import get_errors, get_error_summary
+        structured = get_errors(include_resolved=include_resolved, limit=100)
+        log_errors  = _scan_log_for_errors(limit=50)
+        all_errors  = structured + log_errors
+        summary = get_error_summary()
+        summary["log_errors"] = len(log_errors)
+        return JSONResponse({
+            "errors":  all_errors,
+            "summary": summary,
+        })
+    except Exception as exc:
+        log_errors = _scan_log_for_errors(limit=50)
+        return JSONResponse({"errors": log_errors, "summary": {"total_unresolved": len(log_errors)}, "error": str(exc)})
+
+
+@app.post("/api/admin/errors/resolve")
+async def admin_resolve_error(body: dict = Body(...), user: str = Depends(_get_session_user)):
+    if _get_user_role(user) != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    ts = str(body.get("ts", ""))[:40]
+    if not ts:
+        raise HTTPException(status_code=400, detail="ts required")
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from ingest_snapshot_store import resolve_error
+        ok = resolve_error(ts)
+        return JSONResponse({"ok": ok})
+    except Exception as exc:
+        return JSONResponse({"ok": False, "error": str(exc)})
+
+
+# ── Trigger corpus refresh manually (admin only) ───────────────────────────────
+@app.post("/api/admin/corpus-refresh")
+async def admin_corpus_refresh(user: str = Depends(_get_session_user)):
+    if _get_user_role(user) != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    _safe_task(_corpus_auto_refresh(), name="admin_corpus_refresh")
+    return JSONResponse({"queued": True, "message": "Corpus refresh queued — check /api/admin/ingest-snapshots"})
+
+
+@app.get("/api/intel-corpus/regulatory")
+async def intel_regulatory_search(
+    q: str = "", regulator: str = "", region: str = "",
+    action_type: str = "", year: str = "", limit: int = 100,
+    user: str = Depends(_get_session_user),
+):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search_regulatory_actions(q=q, regulator=regulator, region=region,
+                                           action_type=action_type, year=year, limit=limit)
+    return JSONResponse({"results": results, "total": len(results)})
+
+
+@app.get("/api/intel-corpus/regulatory/summary")
+async def intel_regulatory_summary(user: str = Depends(_get_session_user)):
+    db = _get_intel_db()
+    if not db:
+        return JSONResponse({"regulators": []})
+    return JSONResponse({"regulators": db.regulators_summary()})
+
+
+@app.post("/api/intel-corpus/ingest-regional")
+async def intel_corpus_ingest_regional(
+    request: Request,
+    user: str = Depends(_get_session_user),
+):
+    if _get_user_role(user) != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    body = await request.json()
+    region = str(body.get("region", "all"))[:32]
+    limit  = int(body.get("limit", 500))
+
+    async def _stream():
+        try:
+            sys.path.insert(0, str(TOOLS_DIR))
+            from corpus.regional.runner import run_all_regions, run_region, REGIONAL_RUNNERS
+            if region == "all":
+                n = await run_all_regions(limit=limit)
+                yield f"data: {json.dumps({'done': True, 'total': n})}\n\n"
+            elif region in REGIONAL_RUNNERS:
+                n = await run_region(region, limit=limit)
+                yield f"data: {json.dumps({'done': True, 'total': n, 'region': region})}\n\n"
+            else:
+                yield f"data: {json.dumps({'error': f'Unknown region: {region}'})}\n\n"
         except Exception as exc:
             yield f"data: {json.dumps({'error': str(exc)})}\n\n"
 

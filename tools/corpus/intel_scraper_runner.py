@@ -31,6 +31,7 @@ SOURCES: dict[str, str] = {
     "gleif":           "corpus.gleif_scraper",
     "basel":           "corpus.basel_scraper",
     "opencorporates":  "corpus.basel_scraper",
+    "regional":        "corpus.regional.runner",
 }
 
 RUN_FN: dict[str, str] = {
@@ -42,6 +43,7 @@ RUN_FN: dict[str, str] = {
     "gleif":          "run_gleif",
     "basel":          "run_basel",
     "opencorporates": "run_opencorporates",
+    "regional":       "run_all_regions",
 }
 
 

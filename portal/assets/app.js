@@ -3808,12 +3808,13 @@ const _IC = {
       if (!res.ok) return;
       const d = await res.json();
       const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = Number(val).toLocaleString(); };
-      set('ic-sanctions', (d.sanctions || 0));
-      set('ic-kev',       (d.cisa_kev  || 0));
-      set('ic-ico',       (d.ico_actions || 0));
-      set('ic-policy',    (d.fca_policies || 0));
-      set('ic-firms',     (d.fca_firms || 0));
-      set('ic-aml',       (d.aml_countries || 0));
+      set('ic-sanctions',  (d.sanctions || 0));
+      set('ic-kev',        (d.cisa_kev  || 0));
+      set('ic-ico',        (d.ico_actions || 0));
+      set('ic-policy',     (d.fca_policies || 0));
+      set('ic-firms',      (d.fca_firms || 0));
+      set('ic-aml',        (d.aml_countries || 0));
+      set('ic-regulators', (d.regulatory_actions || 0));
     } catch (_) {}
   },
 
@@ -3964,6 +3965,29 @@ const _IC = {
     } catch (e) { console.warn('[IC] FCA Register search error', e); }
   },
 
+  async searchRegulators() {
+    const q          = document.getElementById('ic-global-q')?.value.trim() || '';
+    const regulator  = document.getElementById('ic-global-regulator')?.value || '';
+    const region     = document.getElementById('ic-global-region')?.value || '';
+    const action_type = document.getElementById('ic-global-type')?.value || '';
+    const params = new URLSearchParams({ q, regulator, region, action_type, limit: '100' });
+    try {
+      const res = await fetch(`/api/intel-corpus/regulatory?${params}`, { credentials: 'same-origin' });
+      const d   = await res.json();
+      const fmt = (amt, ccy) => amt > 0 ? `${ccy} ${Number(amt).toLocaleString(undefined, {maximumFractionDigits:0})}` : '—';
+      document.getElementById('ic-global-tbody').innerHTML =
+        d.results.map(r => `<tr>
+          <td>${_IC._esc(r.entity || '—')}</td>
+          <td><span class="ic-badge ic-badge--medium">${_IC._esc(r.regulator || '—')}</span></td>
+          <td style="color:var(--text-3)">${_IC._esc(r.region || '—')}</td>
+          <td>${_IC._esc(r.action_type || '—')}</td>
+          <td style="color:#E0FF00;font-family:'IBM Plex Mono',monospace">${_IC._esc(fmt(r.amount, r.currency))}</td>
+          <td style="color:var(--text-3)">${_IC._esc(r.issued_date || '—')}</td>
+          <td style="color:var(--text-3);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_IC._esc((r.summary||'').slice(0,120))}</td>
+        </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:20px">No actions found</td></tr>';
+    } catch (e) { console.warn('[IC] Global regulators search error', e); }
+  },
+
   async ingest(source) {
     const statusEl = document.getElementById('ic-ingest-status');
     if (statusEl) statusEl.textContent = 'Ingesting…';
@@ -4012,10 +4036,11 @@ const _IC = {
     document.getElementById('ic-pol-btn')?.addEventListener('click',    () => this.searchPolicy());
     document.getElementById('ic-aml-btn')?.addEventListener('click',    () => this.searchAML());
     document.getElementById('ic-reg-btn')?.addEventListener('click',    () => this.searchFCARegister());
+    document.getElementById('ic-global-btn')?.addEventListener('click', () => this.searchRegulators());
 
     // Enter key on inputs
     document.querySelectorAll('#ic-section input').forEach(inp => {
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); this['search' + {screen:'Sanctions',cyber:'KEV',ico:'ICO',regulatory:'Policy','country':'AML',firms:'FCARegister'}[this._activeTab] || 'Sanctions']?.(); } });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ({screen:()=>this.searchSanctions(),cyber:()=>this.searchKEV(),ico:()=>this.searchICO(),regulatory:()=>this.searchPolicy(),country:()=>this.searchAML(),firms:()=>this.searchFCARegister(),global:()=>this.searchRegulators()})[this._activeTab]?.(); } });
     });
 
     // Ingest button (admin only)
@@ -4028,6 +4053,147 @@ const _IC = {
 
     // Load default view: AML table (useful immediately)
     this.searchAML();
+  },
+};
+
+// ── Admin Error Box ──────────────────────────────────────────────────────────
+const _AEB = {
+  _unlocked: false,
+
+  _esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); },
+
+  show() {
+    const box = document.getElementById('admin-error-box');
+    if (!box) return;
+    box.style.display = 'block';
+    if (window._USER_ROLE === 'admin') {
+      this._unlock(true);
+    }
+    this._wireButtons();
+  },
+
+  _wireButtons() {
+    document.getElementById('aeb-unlock-btn')?.addEventListener('click', () => this._attemptUnlock());
+    document.getElementById('aeb-password')?.addEventListener('keydown', e => { if (e.key === 'Enter') this._attemptUnlock(); });
+    document.getElementById('aeb-refresh-btn')?.addEventListener('click', () => this._load());
+    document.getElementById('aeb-filter-cat')?.addEventListener('change',  () => this._render(this._lastData));
+    document.getElementById('aeb-filter-sev')?.addEventListener('change',  () => this._render(this._lastData));
+    document.getElementById('aeb-show-resolved')?.addEventListener('change', () => this._load());
+  },
+
+  async _attemptUnlock() {
+    const pw  = document.getElementById('aeb-password')?.value || '';
+    const err = document.getElementById('aeb-unlock-err');
+    if (!pw) { if (err) err.textContent = 'Enter password'; return; }
+    // Try login to verify admin credential
+    try {
+      const r = await fetch('/api/login', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: pw }),
+      });
+      if (r.ok) {
+        const d = await r.json();
+        if (d.role === 'admin') {
+          window._USER_ROLE = 'admin';
+          this._unlock(true);
+          return;
+        }
+      }
+      if (err) err.textContent = 'Incorrect admin password';
+    } catch (e) {
+      if (err) err.textContent = 'Login error — try again';
+    }
+  },
+
+  _unlock(yes) {
+    this._unlocked = yes;
+    const locked  = document.getElementById('aeb-locked');
+    const content = document.getElementById('aeb-content');
+    if (locked)  locked.style.display  = yes ? 'none'  : 'flex';
+    if (content) content.style.display = yes ? 'block' : 'none';
+    if (yes) this._load();
+  },
+
+  _lastData: null,
+
+  async _load() {
+    if (!this._unlocked) return;
+    const showResolved = document.getElementById('aeb-show-resolved')?.checked || false;
+    try {
+      const [errRes, snapRes] = await Promise.all([
+        fetch(`/api/admin/errors?include_resolved=${showResolved}`, { credentials: 'same-origin' }),
+        fetch('/api/admin/ingest-snapshots?limit=12', { credentials: 'same-origin' }),
+      ]);
+      const errData  = errRes.ok  ? await errRes.json()  : { errors: [], summary: {} };
+      const snapData = snapRes.ok ? await snapRes.json() : { snapshots: [] };
+      this._lastData = errData;
+      this._renderSnapshots(snapData.snapshots || []);
+      this._render(errData);
+    } catch (e) {
+      console.warn('[AEB] load error', e);
+    }
+  },
+
+  _renderSnapshots(snaps) {
+    const el = document.getElementById('aeb-snapshots');
+    if (!el) return;
+    if (!snaps.length) { el.innerHTML = '<div class="aeb-empty">No ingest history yet — run Ingest Now from either corpus section.</div>'; return; }
+    el.innerHTML = snaps.slice(0, 12).map(s => `
+      <div class="aeb-snap-card ${s.status !== 'success' ? 'aeb-snap-err' : ''}">
+        <div class="aeb-snap-src">${this._esc(s.source)}</div>
+        <div class="aeb-snap-cnt">${Number(s.records||0).toLocaleString()} records</div>
+        <div class="aeb-snap-url">${this._esc((s.source_url||'').slice(0,80))}</div>
+        ${s.error ? `<div style="font-size:0.65rem;color:#FF8080;margin-top:3px">${this._esc(s.error.slice(0,120))}</div>` : ''}
+        <div class="aeb-snap-ts">${this._esc(s.ts||'')}</div>
+      </div>`).join('');
+  },
+
+  _render(data) {
+    if (!data) return;
+    const errors = data.errors || [];
+    const catFilter = document.getElementById('aeb-filter-cat')?.value || '';
+    const sevFilter = document.getElementById('aeb-filter-sev')?.value || '';
+
+    const filtered = errors.filter(e => {
+      if (catFilter && e.category !== catFilter) return false;
+      if (sevFilter && e.severity !== sevFilter) return false;
+      return true;
+    });
+
+    const errCount  = filtered.filter(e => e.severity === 'ERROR' && !e.resolved).length;
+    const warnCount = filtered.filter(e => e.severity === 'WARNING' && !e.resolved).length;
+    const countErr  = document.getElementById('aeb-count-error');
+    const countWarn = document.getElementById('aeb-count-warn');
+    if (countErr)  countErr.textContent  = `${errCount} Errors`;
+    if (countWarn) countWarn.textContent = `${warnCount} Warnings`;
+
+    const el = document.getElementById('aeb-errors');
+    if (!el) return;
+    if (!filtered.length) { el.innerHTML = '<div class="aeb-empty">No errors matching current filters.</div>'; return; }
+
+    el.innerHTML = filtered.map(e => `
+      <div class="aeb-error-row aeb-error-row--${e.severity?.toLowerCase()||'error'} ${e.resolved ? 'aeb-error-row--resolved' : ''}">
+        <span class="aeb-err-sev aeb-err-sev--${e.severity||'ERROR'}">${this._esc(e.severity||'ERR')}</span>
+        <div class="aeb-err-body">
+          <div class="aeb-err-cat">${this._esc(e.category||'')} · ${this._esc(e.service||'')}${e.auto ? ' · auto' : ''}</div>
+          <div class="aeb-err-msg">${this._esc(e.message||'')}</div>
+        </div>
+        <span class="aeb-err-ts">${this._esc((e.ts||'').slice(0,19))}</span>
+        ${!e.resolved && e.type !== 'log_scan' ? `<button class="aeb-resolve-btn" data-ts="${this._esc(e.ts||'')}">Resolve</button>` : ''}
+      </div>`).join('');
+
+    el.querySelectorAll('.aeb-resolve-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const ts = btn.dataset.ts;
+        await fetch('/api/admin/errors/resolve', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ts }),
+        });
+        this._load();
+      });
+    });
   },
 };
 
@@ -4071,6 +4237,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadRegionalFeed('pacific-islands','reg-feed-pacific-islands');
   loadEnforcement();
   loadDailyBriefing();
+  _AEB.show();
 
   const briefingBtn = document.getElementById('briefing-run-btn');
   if (briefingBtn) briefingBtn.addEventListener('click', runDailyUpdate);

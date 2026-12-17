@@ -1,13 +1,14 @@
 """
 Govisk ExecCom — Intelligence Corpus Database
 SQLite-backed store for multi-source regulatory intelligence:
-  - Sanctions     (OFSI UK + FATF Grey/Black Lists)
-  - Cyber         (CISA Known Exploited Vulnerabilities)
-  - Enforcement   (ICO Data Protection actions)
-  - FCA Policy    (Consultation Papers, Policy Statements, Market Watch)
-  - FCA Register  (Authorised firms + individuals)
-  - Entities      (GLEIF Legal Entity Identifiers)
-  - AML Index     (Basel AML Risk + OpenCorporates)
+  - Sanctions          (OFSI UK + FATF Grey/Black Lists)
+  - Cyber              (CISA Known Exploited Vulnerabilities)
+  - Enforcement        (ICO Data Protection actions)
+  - FCA Policy         (Consultation Papers, Policy Statements, Market Watch)
+  - FCA Register       (Authorised firms + individuals)
+  - Entities           (GLEIF Legal Entity Identifiers)
+  - AML Index          (Basel AML Risk + OpenCorporates)
+  - Regulatory Actions (23-region regulator enforcement actions)
 """
 from __future__ import annotations
 
@@ -126,6 +127,26 @@ CREATE TABLE IF NOT EXISTS aml_index (
 );
 CREATE INDEX IF NOT EXISTS idx_aml_region ON aml_index(region);
 CREATE INDEX IF NOT EXISTS idx_aml_year   ON aml_index(year);
+
+CREATE TABLE IF NOT EXISTS regulatory_actions (
+    id           TEXT PRIMARY KEY,
+    regulator    TEXT NOT NULL,
+    region       TEXT NOT NULL,
+    jurisdiction TEXT,
+    action_type  TEXT,
+    entity       TEXT NOT NULL,
+    amount       REAL DEFAULT 0,
+    currency     TEXT DEFAULT 'USD',
+    issued_date  TEXT,
+    summary      TEXT,
+    url          TEXT,
+    source       TEXT,
+    fetched_at   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ra_regulator  ON regulatory_actions(regulator);
+CREATE INDEX IF NOT EXISTS idx_ra_region     ON regulatory_actions(region);
+CREATE INDEX IF NOT EXISTS idx_ra_entity     ON regulatory_actions(entity COLLATE NOCASE);
+CREATE INDEX IF NOT EXISTS idx_ra_date       ON regulatory_actions(issued_date);
 """
 
 
@@ -225,17 +246,29 @@ class IntelCorpusDB:
                   (:id,:country,:iso2,:region,:year,:score,:rank,:fatf_status,:fetched_at)
             """, row)
 
+    def upsert_regulatory_action(self, row: dict) -> None:
+        with self._conn() as cx:
+            cx.execute("""
+                INSERT OR REPLACE INTO regulatory_actions
+                  (id,regulator,region,jurisdiction,action_type,entity,
+                   amount,currency,issued_date,summary,url,source,fetched_at)
+                VALUES
+                  (:id,:regulator,:region,:jurisdiction,:action_type,:entity,
+                   :amount,:currency,:issued_date,:summary,:url,:source,:fetched_at)
+            """, row)
+
     # ── Stats ─────────────────────────────────────────────────────────────────
 
     def stats(self) -> dict:
         tables = {
-            "sanctions":     "sanctions",
-            "cisa_kev":      "cisa_kev",
-            "ico_actions":   "ico_enforcement",
-            "fca_policies":  "fca_policy",
-            "fca_firms":     "fca_register",
-            "gleif_entities":"gleif_entity",
-            "aml_countries": "aml_index",
+            "sanctions":          "sanctions",
+            "cisa_kev":           "cisa_kev",
+            "ico_actions":        "ico_enforcement",
+            "fca_policies":       "fca_policy",
+            "fca_firms":          "fca_register",
+            "gleif_entities":     "gleif_entity",
+            "aml_countries":      "aml_index",
+            "regulatory_actions": "regulatory_actions",
         }
         with self._conn() as cx:
             counts = {}
@@ -335,6 +368,43 @@ class IntelCorpusDB:
         params.append(min(limit, 500))
         with self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
+
+    def search_regulatory_actions(
+        self, regulator: str = "", region: str = "", entity: str = "",
+        action_type: str = "", year: str = "", limit: int = 100
+    ) -> list[dict]:
+        sql = "SELECT * FROM regulatory_actions WHERE 1=1"
+        params: list = []
+        if regulator:
+            sql += " AND regulator = ?"
+            params.append(regulator.upper())
+        if region:
+            sql += " AND region = ?"
+            params.append(region)
+        if entity:
+            sql += " AND entity LIKE ?"
+            params.append(f"%{entity}%")
+        if action_type:
+            sql += " AND action_type LIKE ?"
+            params.append(f"%{action_type}%")
+        if year:
+            sql += " AND issued_date LIKE ?"
+            params.append(f"{year}%")
+        sql += " ORDER BY issued_date DESC LIMIT ?"
+        params.append(min(limit, 500))
+        with self._conn() as cx:
+            return [dict(r) for r in cx.execute(sql, params).fetchall()]
+
+    def regulators_summary(self) -> list[dict]:
+        sql = """
+            SELECT regulator, region, COUNT(*) as count,
+                   MAX(issued_date) as latest
+            FROM regulatory_actions
+            GROUP BY regulator, region
+            ORDER BY count DESC
+        """
+        with self._conn() as cx:
+            return [dict(r) for r in cx.execute(sql).fetchall()]
 
     def search_aml(self, region: str = "", year: int = 0, limit: int = 100) -> list[dict]:
         sql = "SELECT * FROM aml_index WHERE 1=1"
