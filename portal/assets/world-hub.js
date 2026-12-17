@@ -256,7 +256,11 @@
     `).join('');
 
     wrap.querySelectorAll('.wh-report-card').forEach(card => {
-      const open = () => openRSOverlay(card.dataset.cat, card.dataset.key);
+      const open = () => {
+        wrap.querySelectorAll('.wh-report-card.nk-active').forEach(c => c.classList.remove('nk-active'));
+        card.classList.add('nk-active');
+        openRSOverlay(card.dataset.cat, card.dataset.key);
+      };
       card.addEventListener('click',   open);
       card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') open(); });
     });

@@ -2217,7 +2217,7 @@ async function loadAIStatus() {
       const meta = AI_PROVIDER_META[cKey] || AI_PROVIDER_META[key] || { label: key, badge: '', cls: '', tip: key };
       if (online) onlineCount++;
       const chip = document.createElement('div');
-      chip.className = `ai-chip ${online ? 'online' : 'offline'}`;
+      chip.className = `ai-chip ${online ? 'online nk-active' : 'offline'}`;
       chip.title = meta.tip + (online ? ' — configured' : ' — add key to .env');
       chip.dataset.label = meta.label;
       chip.dataset.online = online ? '1' : '0';
@@ -2235,6 +2235,9 @@ async function loadAIStatus() {
     if (countEl) countEl.textContent = `${onlineCount} online`;
 
     initBounce();
+
+    const aiWrap = document.getElementById('ai-bounce-wrap');
+    if (aiWrap) aiWrap.classList.add('nk-active');
 
     if (data.uk_hosted_available) {
       showToast('UK-hosted AI (LLM7.io) active — optimised for FCA workloads', 'success');
@@ -2576,7 +2579,11 @@ function renderCards() {
         <span class="card-regs">${r.regs}</span>
         <span class="card-arrow">${ICONS.arrow}</span>
       </div>`;
-    card.addEventListener('click', () => r.href ? (window.location.href = r.href) : openModal(r.id));
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.report-card.nk-active').forEach(c => c.classList.remove('nk-active'));
+      card.classList.add('nk-active');
+      if (r.href) window.location.href = r.href; else openModal(r.id);
+    });
     if (r.href) card.style.cursor = 'pointer';
     grid.appendChild(card);
 
@@ -3088,6 +3095,158 @@ async function loadRecentReports() {
     tbody.innerHTML = '<tr><td colspan="4" class="no-reports">Error loading reports</td></tr>';
   }
 }
+
+// ── Audit Intelligence Corpus ─────────────────────────────────────────────────
+
+const _AC = {
+  _OPINION_CLASS: {
+    unqualified: 'ac-opinion-unqualified',
+    qualified:   'ac-opinion-qualified',
+    adverse:     'ac-opinion-adverse',
+    disclaimer:  'ac-opinion-disclaimer',
+    unknown:     'ac-opinion-unknown',
+    enforcement: 'ac-opinion-adverse',
+    registration:'ac-opinion-unknown',
+  },
+  _SOURCE_LABEL: {
+    sec_edgar:       'SEC EDGAR',
+    companies_house: 'Companies House',
+    pcaob:           'PCAOB',
+    fca_notices:     'FCA Notices',
+    eurosai:         'EUROSAI',
+  },
+
+  async loadStats() {
+    try {
+      const res = await fetch('/api/audit-corpus/stats', { credentials: 'same-origin' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('ac-total',     (data.total || 0).toLocaleString());
+      set('ac-countries', (data.countries_covered || 0).toLocaleString());
+      set('ac-firms',     Object.keys(data.by_firm || {}).length);
+      set('ac-sources',   Object.keys(data.by_source || {}).length);
+      this._renderFirmBreakdown(data.by_firm || {});
+      // Show admin bar if role allows — check via presence of ingest button
+    } catch (_) {}
+  },
+
+  _renderFirmBreakdown(byFirm) {
+    const wrap = document.getElementById('ac-firm-breakdown');
+    if (!wrap) return;
+    wrap.innerHTML = Object.entries(byFirm)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(([firm, cnt]) =>
+        `<div class="ac-firm-pill"><span>${firm}</span><span class="ac-fp-count">${cnt.toLocaleString()}</span></div>`
+      ).join('');
+  },
+
+  async search() {
+    const tbody = document.getElementById('ac-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="8" class="ac-empty">Searching…</td></tr>';
+
+    const params = new URLSearchParams({
+      entity:  document.getElementById('ac-q-entity')?.value  || '',
+      region:  document.getElementById('ac-q-region')?.value  || '',
+      firm:    document.getElementById('ac-q-firm')?.value    || '',
+      opinion: document.getElementById('ac-q-opinion')?.value || '',
+      year:    document.getElementById('ac-q-year')?.value    || '',
+      limit: 50,
+    });
+
+    try {
+      const res = await fetch(`/api/audit-corpus/search?${params}`, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      const rows = data.results || [];
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="ac-empty">No records found — try broader filters or ingest data first.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const opClass = this._OPINION_CLASS[r.opinion_type] || 'ac-opinion-unknown';
+        const srcLabel = this._SOURCE_LABEL[r.source] || r.source;
+        const srcClass = `ac-src-${r.source}`;
+        const link = r.audit_url
+          ? `<a href="${r.audit_url}" target="_blank" rel="noopener" style="color:var(--text-2)">↗</a>`
+          : '—';
+        const entity = (r.entity_name || '').slice(0, 40) + ((r.entity_name || '').length > 40 ? '…' : '');
+        return `<tr>
+          <td title="${r.entity_name}">${entity}</td>
+          <td>${r.region || '—'}</td>
+          <td>${r.country || '—'}</td>
+          <td>${r.firm || '—'}</td>
+          <td><span class="ac-opinion ${opClass}">${r.opinion_type || '—'}</span></td>
+          <td>${(r.period_end || '').slice(0, 7) || '—'}</td>
+          <td><span class="ac-source-chip ${srcClass}">${srcLabel}</span></td>
+          <td>${link}</td>
+        </tr>`;
+      }).join('');
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="8" class="ac-empty">Error loading corpus — ${err.message}</td></tr>`;
+    }
+  },
+
+  async ingest(source) {
+    const status = document.getElementById('ac-ingest-status');
+    const btn    = document.getElementById('ac-btn-ingest');
+    if (!btn) return;
+    btn.disabled = true;
+    if (status) status.textContent = 'Ingesting… (this may take several minutes)';
+    try {
+      const res = await fetch('/api/audit-corpus/ingest', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source, limit: 2000 }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      const reader = res.body.getReader();
+      let done = false;
+      while (!done) {
+        const { value, done: d } = await reader.read();
+        done = d;
+        if (value) {
+          const txt = new TextDecoder().decode(value);
+          const match = txt.match(/data: (.+)/);
+          if (match) {
+            try {
+              const ev = JSON.parse(match[1]);
+              if (ev.done) {
+                if (status) status.textContent = `✓ ${ev.total} records ingested`;
+                await this.loadStats();
+                await this.search();
+              } else if (ev.error) {
+                if (status) status.textContent = `Error: ${ev.error}`;
+              }
+            } catch (_) {}
+          }
+        }
+      }
+    } catch (err) {
+      if (status) status.textContent = `Ingest failed: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  },
+
+  init() {
+    document.getElementById('ac-btn-search')?.addEventListener('click', () => this.search());
+    document.getElementById('ac-q-entity')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') this.search();
+    });
+    document.getElementById('ac-btn-ingest')?.addEventListener('click', () => {
+      const src = document.getElementById('ac-ingest-source')?.value || 'all';
+      this.ingest(src);
+    });
+    // Load stats + initial empty search on portal open
+    this.loadStats().then(() => this.search());
+  },
+};
 
 // -- Enforcement Fines Panel -------------------------------------------------
 async function loadEnforcement() {
@@ -3652,6 +3811,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateFilterBadges();
   loadAIStatus();
   loadRecentReports();
+  _AC.init();
   loadFCAUpdates();
   loadRegionalFeed('north-america',  'reg-feed-north-america');
   loadRegionalFeed('latin-america',  'reg-feed-latin-america');

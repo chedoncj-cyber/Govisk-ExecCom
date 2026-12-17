@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261217p" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261217r" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261214" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1a3c6e">
@@ -640,6 +640,103 @@
   <!-- ── Enforcement Fines ── -->
   <div class="section-title" id="enforcement-section-title" style="display:none">FCA Enforcement Actions</div>
   <div class="enforcement-grid" id="enforcement-grid"></div>
+
+  <!-- ── Audit Intelligence Corpus ── -->
+  <div class="section-title">Audit Intelligence Corpus</div>
+  <section class="ac-section" id="ac-section">
+
+    <!-- Stat bar -->
+    <div class="ac-stats-bar" id="ac-stats-bar">
+      <div class="ac-stat"><span class="ac-stat-val" id="ac-total">—</span><span class="ac-stat-lbl">Total Records</span></div>
+      <div class="ac-stat"><span class="ac-stat-val" id="ac-countries">—</span><span class="ac-stat-lbl">Countries</span></div>
+      <div class="ac-stat"><span class="ac-stat-val" id="ac-firms">—</span><span class="ac-stat-lbl">Audit Firms</span></div>
+      <div class="ac-stat"><span class="ac-stat-val" id="ac-sources">—</span><span class="ac-stat-lbl">Sources</span></div>
+    </div>
+
+    <!-- Search / filter bar -->
+    <div class="ac-filter-bar">
+      <input  class="ac-input" id="ac-q-entity"  type="text"   placeholder="Company / entity name…">
+      <select class="ac-input" id="ac-q-region">
+        <option value="">All Regions</option>
+        <option value="uk">UK</option>
+        <option value="north-america">North America</option>
+        <option value="europe">Europe</option>
+        <option value="asia-pacific">Asia-Pacific</option>
+        <option value="middle-east">Middle East</option>
+        <option value="south-asia">South Asia</option>
+        <option value="southeast-asia">SE Asia</option>
+        <option value="oceania">Oceania</option>
+        <option value="west-africa">West Africa</option>
+        <option value="east-africa">East Africa</option>
+        <option value="southern-africa">Southern Africa</option>
+        <option value="north-africa">North Africa</option>
+        <option value="latin-america">Latin America</option>
+        <option value="nordic-baltic">Nordic &amp; Baltic</option>
+        <option value="eastern-europe">Eastern Europe</option>
+        <option value="caribbean">Caribbean</option>
+        <option value="central-america">Central America</option>
+        <option value="central-africa">Central Africa</option>
+        <option value="central-asia">Central Asia</option>
+        <option value="caucasus">Caucasus</option>
+        <option value="indian-ocean">Indian Ocean</option>
+        <option value="pacific-islands">Pacific Islands</option>
+      </select>
+      <select class="ac-input" id="ac-q-firm">
+        <option value="">All Firms</option>
+        <option value="Deloitte">Deloitte</option>
+        <option value="PwC">PwC</option>
+        <option value="EY">EY</option>
+        <option value="KPMG">KPMG</option>
+        <option value="BDO">BDO</option>
+        <option value="Grant Thornton">Grant Thornton</option>
+        <option value="RSM">RSM</option>
+        <option value="Mazars">Mazars</option>
+      </select>
+      <select class="ac-input" id="ac-q-opinion">
+        <option value="">All Opinions</option>
+        <option value="unqualified">Unqualified ✓</option>
+        <option value="qualified">Qualified ⚠</option>
+        <option value="adverse">Adverse ✗</option>
+        <option value="disclaimer">Disclaimer</option>
+      </select>
+      <input  class="ac-input" id="ac-q-year"   type="text" placeholder="Year e.g. 2024" maxlength="4">
+      <button class="ac-btn-search" id="ac-btn-search">Search</button>
+    </div>
+
+    <!-- Results table -->
+    <div class="ac-table-wrap">
+      <table class="ac-table">
+        <thead>
+          <tr>
+            <th>Entity</th><th>Region</th><th>Country</th>
+            <th>Firm</th><th>Opinion</th><th>Period</th>
+            <th>Source</th><th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="ac-tbody">
+          <tr><td colspan="8" class="ac-empty">Loading audit corpus…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Firm breakdown -->
+    <div class="ac-breakdown" id="ac-firm-breakdown"></div>
+
+    <!-- Ingest trigger (admin only, hidden until needed) -->
+    <div class="ac-admin-bar" id="ac-admin-bar" style="display:none">
+      <span class="ac-admin-lbl">Admin: Refresh corpus from live sources</span>
+      <select class="ac-input" id="ac-ingest-source">
+        <option value="all">All Sources</option>
+        <option value="sec_edgar">SEC EDGAR</option>
+        <option value="companies_house">UK Companies House</option>
+        <option value="pcaob">PCAOB</option>
+        <option value="fca_notices">FCA Final Notices</option>
+      </select>
+      <button class="ac-btn-ingest" id="ac-btn-ingest">Ingest Now</button>
+      <span class="ac-ingest-status" id="ac-ingest-status"></span>
+    </div>
+
+  </section>
 
   <!-- ── Recent Reports ── -->
   <div class="section-title">Generated Reports</div>

@@ -1871,6 +1871,89 @@ async def download_report_pdf(filename: str, user: str = Depends(_get_session_us
     )
 
 
+# ── Audit Corpus API ─────────────────────────────────────────────────────────
+# Lazy-load so the scraper is never imported unless the endpoint is called.
+def _get_audit_db():
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from audit_corpus_db import AuditCorpusDB
+        return AuditCorpusDB()
+    except Exception:
+        return None
+
+
+@app.get("/api/audit-corpus/stats")
+async def audit_corpus_stats(user: str = Depends(_get_session_user)):
+    db = _get_audit_db()
+    if not db:
+        return JSONResponse({"error": "Audit corpus not available"}, status_code=503)
+    return JSONResponse(db.stats())
+
+
+@app.get("/api/audit-corpus/search")
+async def audit_corpus_search(
+    region: str = "",
+    firm: str = "",
+    opinion: str = "",
+    year: str = "",
+    entity: str = "",
+    source: str = "",
+    limit: int = 50,
+    offset: int = 0,
+    user: str = Depends(_get_session_user),
+):
+    if limit > 200:
+        limit = 200
+    db = _get_audit_db()
+    if not db:
+        return JSONResponse({"results": [], "total": 0})
+    results = db.search(
+        region=region, firm=firm, opinion=opinion,
+        year=year, entity=entity, source=source,
+        limit=limit, offset=offset,
+    )
+    return JSONResponse({"results": results, "total": len(results), "offset": offset})
+
+
+@app.get("/api/audit-corpus/region/{slug}")
+async def audit_corpus_region(slug: str, user: str = Depends(_get_session_user)):
+    db = _get_audit_db()
+    if not db:
+        return JSONResponse({"error": "Audit corpus not available"}, status_code=503)
+    return JSONResponse(db.region_summary(slug))
+
+
+@app.post("/api/audit-corpus/ingest")
+async def audit_corpus_ingest(
+    request: Request,
+    user: str = Depends(_get_session_user),
+):
+    if _get_user_role(user) != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    body = await request.json()
+    source = str(body.get("source", "all"))[:32]
+    limit = int(body.get("limit", 1000))
+
+    async def _stream():
+        try:
+            sys.path.insert(0, str(TOOLS_DIR))
+            from corpus.audit_scraper import run_source, run_all, SOURCES
+            if source == "all":
+                results = await run_all(limit=limit)
+            elif source in SOURCES:
+                n = await run_source(source, limit=limit)
+                results = {source: n}
+            else:
+                yield f"data: {json.dumps({'error': f'Unknown source: {source}'})}\n\n"
+                return
+            total = sum(results.values())
+            yield f"data: {json.dumps({'done': True, 'total': total, 'by_source': results})}\n\n"
+        except Exception as exc:
+            yield f"data: {json.dumps({'error': str(exc)})}\n\n"
+
+    return StreamingResponse(_stream(), media_type="text/event-stream")
+
+
 async def _bounded_generate_stream(
     report_type: str, client_name: str, data: dict, no_scan: bool,
     timeout_secs: float = 360.0,
