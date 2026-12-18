@@ -3975,16 +3975,31 @@ const _IC = {
       const res = await fetch(`/api/intel-corpus/regulatory?${params}`, { credentials: 'same-origin' });
       const d   = await res.json();
       const fmt = (amt, ccy) => amt > 0 ? `${ccy} ${Number(amt).toLocaleString(undefined, {maximumFractionDigits:0})}` : '—';
-      document.getElementById('ic-global-tbody').innerHTML =
-        d.results.map(r => `<tr>
+      const tbody = document.getElementById('ic-global-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = d.results.map((r, idx) => {
+        const hasProof = r.url || r.source_snippet;
+        const proofId  = `ic-proof-${idx}`;
+        const sourceLink = r.url
+          ? `<a href="${_IC._esc(r.url)}" target="_blank" rel="noopener" class="ic-src-link" title="${_IC._esc(r.source_title||r.url)}">View Source ↗</a>`
+          : '';
+        const snippet = r.source_snippet
+          ? `<div class="ic-src-snippet">${_IC._esc(r.source_snippet)}</div>`
+          : '';
+        const proofRow = hasProof
+          ? `<tr id="${proofId}" class="ic-proof-row" style="display:none"><td colspan="8"><div class="ic-proof-panel">${sourceLink}${snippet}</div></td></tr>`
+          : '';
+        return `<tr class="ic-data-row${hasProof ? ' ic-data-row--expandable' : ''}" ${hasProof ? `onclick="document.getElementById('${proofId}').style.display=document.getElementById('${proofId}').style.display==='none'?'table-row':'none'"` : ''}>
           <td>${_IC._esc(r.entity || '—')}</td>
           <td><span class="ic-badge ic-badge--medium">${_IC._esc(r.regulator || '—')}</span></td>
           <td style="color:var(--text-3)">${_IC._esc(r.region || '—')}</td>
           <td>${_IC._esc(r.action_type || '—')}</td>
           <td style="color:#E0FF00;font-family:'IBM Plex Mono',monospace">${_IC._esc(fmt(r.amount, r.currency))}</td>
           <td style="color:var(--text-3)">${_IC._esc(r.issued_date || '—')}</td>
-          <td style="color:var(--text-3);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_IC._esc((r.summary||'').slice(0,120))}</td>
-        </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:20px">No actions found</td></tr>';
+          <td style="color:var(--text-3);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_IC._esc((r.summary||'').slice(0,100))}</td>
+          <td class="ic-proof-toggle">${hasProof ? '<span title="Click row to view source evidence">📄</span>' : ''}</td>
+        </tr>${proofRow}`;
+      }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--text-3);padding:20px">No actions found</td></tr>';
     } catch (e) { console.warn('[IC] Global regulators search error', e); }
   },
 
@@ -4149,14 +4164,24 @@ const _AEB = {
     const el = document.getElementById('aeb-snapshots');
     if (!el) return;
     if (!snaps.length) { el.innerHTML = '<div class="aeb-empty">No ingest history yet — run Ingest Now from either corpus section.</div>'; return; }
-    el.innerHTML = snaps.slice(0, 12).map(s => `
+    el.innerHTML = snaps.slice(0, 12).map(s => {
+      const proof = s.source_proof || {};
+      const proofLink = s.source_url && s.source_url.startsWith('http')
+        ? `<a href="${this._esc(s.source_url)}" target="_blank" rel="noopener" class="aeb-snap-src-link">View Source ↗</a>`
+        : '';
+      const proofTitle   = proof.title   ? `<div class="aeb-snap-proof-title">${this._esc(proof.title)}</div>` : '';
+      const proofSnippet = proof.snippet ? `<div class="aeb-snap-proof-snippet">"${this._esc(proof.snippet)}"</div>` : '';
+      const proofBlock   = (proofLink || proofTitle || proofSnippet)
+        ? `<div class="aeb-snap-proof">${proofLink}${proofTitle}${proofSnippet}</div>` : '';
+      return `
       <div class="aeb-snap-card ${s.status !== 'success' ? 'aeb-snap-err' : ''}">
         <div class="aeb-snap-src">${this._esc(s.source)}</div>
         <div class="aeb-snap-cnt">${Number(s.records||0).toLocaleString()} records</div>
-        <div class="aeb-snap-url">${this._esc((s.source_url||'').slice(0,80))}</div>
+        ${proofBlock}
         ${s.error ? `<div style="font-size:0.65rem;color:#FF8080;margin-top:3px">${this._esc(s.error.slice(0,120))}</div>` : ''}
         <div class="aeb-snap-ts">${this._esc(s.ts||'')}</div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   },
 
   _render(data) {

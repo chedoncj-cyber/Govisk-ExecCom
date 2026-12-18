@@ -57,15 +57,26 @@ _SOURCE_URLS: dict[str, str] = {
 
 def record_ingest(source: str, records: int, sample: list[dict] | None = None,
                   status: str = "success", error: str = "") -> None:
+    source_url = _SOURCE_URLS.get(source, "")
+    # Fetch a live snippet from the source URL as proof-of-data
+    source_proof: dict = {}
+    if source_url and "Multiple" not in source_url and source_url.startswith("http"):
+        try:
+            sys.path.insert(0, str(Path(__file__).parent))
+            from source_snippet import fetch_snippet
+            source_proof = fetch_snippet(source_url, max_chars=400, timeout=10)
+        except Exception:
+            pass
     entry = {
-        "ts":          datetime.utcnow().isoformat() + "Z",
-        "source":      source,
-        "source_url":  _SOURCE_URLS.get(source, ""),
-        "records":     records,
-        "sample":      (sample or [])[:3],
-        "status":      status,
-        "error":       error,
-        "type":        "ingest_snapshot",
+        "ts":           datetime.utcnow().isoformat() + "Z",
+        "source":       source,
+        "source_url":   source_url,
+        "source_proof": source_proof,  # {title, snippet, fetched_at, error}
+        "records":      records,
+        "sample":       (sample or [])[:3],
+        "status":       status,
+        "error":        error,
+        "type":         "ingest_snapshot",
     }
     with _lock:
         with _SNAPSHOT_FILE.open("a", encoding="utf-8") as f:

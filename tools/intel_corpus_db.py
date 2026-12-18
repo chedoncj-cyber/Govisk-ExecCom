@@ -27,76 +27,89 @@ DB_PATH_DEFAULT = (
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS sanctions (
-    id          TEXT PRIMARY KEY,
-    source      TEXT NOT NULL,
-    type        TEXT,
-    name        TEXT NOT NULL,
-    aliases     TEXT,
-    country     TEXT,
-    region      TEXT,
-    regime      TEXT,
-    reference   TEXT,
-    listed_date TEXT,
-    status      TEXT DEFAULT 'active',
-    raw_text    TEXT,
-    fetched_at  TEXT NOT NULL
+    id              TEXT PRIMARY KEY,
+    source          TEXT NOT NULL,
+    type            TEXT,
+    name            TEXT NOT NULL,
+    aliases         TEXT,
+    country         TEXT,
+    region          TEXT,
+    regime          TEXT,
+    reference       TEXT,
+    listed_date     TEXT,
+    status          TEXT DEFAULT 'active',
+    raw_text        TEXT,
+    fetched_at      TEXT NOT NULL,
+    source_url      TEXT DEFAULT '',
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_sanctions_country ON sanctions(country);
 CREATE INDEX IF NOT EXISTS idx_sanctions_source  ON sanctions(source);
 CREATE INDEX IF NOT EXISTS idx_sanctions_name    ON sanctions(name COLLATE NOCASE);
 
 CREATE TABLE IF NOT EXISTS cisa_kev (
-    cve_id      TEXT PRIMARY KEY,
-    vendor      TEXT,
-    product     TEXT,
-    vuln_name   TEXT,
-    date_added  TEXT,
-    description TEXT,
-    action      TEXT,
-    due_date    TEXT,
-    ransomware  TEXT,
-    fetched_at  TEXT NOT NULL
+    cve_id          TEXT PRIMARY KEY,
+    vendor          TEXT,
+    product         TEXT,
+    vuln_name       TEXT,
+    date_added      TEXT,
+    description     TEXT,
+    action          TEXT,
+    due_date        TEXT,
+    ransomware      TEXT,
+    fetched_at      TEXT NOT NULL,
+    source_url      TEXT DEFAULT '',
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_kev_vendor ON cisa_kev(vendor);
 CREATE INDEX IF NOT EXISTS idx_kev_added  ON cisa_kev(date_added);
 
 CREATE TABLE IF NOT EXISTS ico_enforcement (
-    id          TEXT PRIMARY KEY,
-    entity      TEXT NOT NULL,
-    sector      TEXT,
-    action_type TEXT,
-    amount      REAL,
-    issued_date TEXT,
-    summary     TEXT,
-    url         TEXT,
-    fetched_at  TEXT NOT NULL
+    id              TEXT PRIMARY KEY,
+    entity          TEXT NOT NULL,
+    sector          TEXT,
+    action_type     TEXT,
+    amount          REAL,
+    issued_date     TEXT,
+    summary         TEXT,
+    url             TEXT,
+    fetched_at      TEXT NOT NULL,
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_ico_date   ON ico_enforcement(issued_date);
 CREATE INDEX IF NOT EXISTS idx_ico_entity ON ico_enforcement(entity COLLATE NOCASE);
 
 CREATE TABLE IF NOT EXISTS fca_policy (
-    id          TEXT PRIMARY KEY,
-    ref         TEXT,
-    type        TEXT,
-    title       TEXT NOT NULL,
-    issued_date TEXT,
-    description TEXT,
-    url         TEXT,
-    topics      TEXT,
-    fetched_at  TEXT NOT NULL
+    id              TEXT PRIMARY KEY,
+    ref             TEXT,
+    type            TEXT,
+    title           TEXT NOT NULL,
+    issued_date     TEXT,
+    description     TEXT,
+    url             TEXT,
+    topics          TEXT,
+    fetched_at      TEXT NOT NULL,
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_pol_type ON fca_policy(type);
 CREATE INDEX IF NOT EXISTS idx_pol_date ON fca_policy(issued_date);
 
 CREATE TABLE IF NOT EXISTS fca_register (
-    firm_ref    TEXT PRIMARY KEY,
-    firm_name   TEXT NOT NULL,
-    status      TEXT,
-    permissions TEXT,
-    country     TEXT,
-    region      TEXT,
-    authorised  TEXT,
-    fetched_at  TEXT NOT NULL
+    firm_ref        TEXT PRIMARY KEY,
+    firm_name       TEXT NOT NULL,
+    status          TEXT,
+    permissions     TEXT,
+    country         TEXT,
+    region          TEXT,
+    authorised      TEXT,
+    fetched_at      TEXT NOT NULL,
+    source_url      TEXT DEFAULT '',
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_reg_name   ON fca_register(firm_name COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS idx_reg_status ON fca_register(status);
@@ -109,39 +122,47 @@ CREATE TABLE IF NOT EXISTS gleif_entity (
     region          TEXT,
     legal_form      TEXT,
     registration_dt TEXT,
-    fetched_at      TEXT NOT NULL
+    fetched_at      TEXT NOT NULL,
+    source_url      TEXT DEFAULT '',
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_gleif_country ON gleif_entity(country);
 CREATE INDEX IF NOT EXISTS idx_gleif_name    ON gleif_entity(entity_name COLLATE NOCASE);
 
 CREATE TABLE IF NOT EXISTS aml_index (
-    id          TEXT PRIMARY KEY,
-    country     TEXT NOT NULL,
-    iso2        TEXT,
-    region      TEXT,
-    year        INTEGER,
-    score       REAL,
-    rank        INTEGER,
-    fatf_status TEXT DEFAULT 'standard',
-    fetched_at  TEXT NOT NULL
+    id              TEXT PRIMARY KEY,
+    country         TEXT NOT NULL,
+    iso2            TEXT,
+    region          TEXT,
+    year            INTEGER,
+    score           REAL,
+    rank            INTEGER,
+    fatf_status     TEXT DEFAULT 'standard',
+    fetched_at      TEXT NOT NULL,
+    source_url      TEXT DEFAULT '',
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_aml_region ON aml_index(region);
 CREATE INDEX IF NOT EXISTS idx_aml_year   ON aml_index(year);
 
 CREATE TABLE IF NOT EXISTS regulatory_actions (
-    id           TEXT PRIMARY KEY,
-    regulator    TEXT NOT NULL,
-    region       TEXT NOT NULL,
-    jurisdiction TEXT,
-    action_type  TEXT,
-    entity       TEXT NOT NULL,
-    amount       REAL DEFAULT 0,
-    currency     TEXT DEFAULT 'USD',
-    issued_date  TEXT,
-    summary      TEXT,
-    url          TEXT,
-    source       TEXT,
-    fetched_at   TEXT NOT NULL
+    id              TEXT PRIMARY KEY,
+    regulator       TEXT NOT NULL,
+    region          TEXT NOT NULL,
+    jurisdiction    TEXT,
+    action_type     TEXT,
+    entity          TEXT NOT NULL,
+    amount          REAL DEFAULT 0,
+    currency        TEXT DEFAULT 'USD',
+    issued_date     TEXT,
+    summary         TEXT,
+    url             TEXT,
+    source          TEXT,
+    fetched_at      TEXT NOT NULL,
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_ra_regulator  ON regulatory_actions(regulator);
 CREATE INDEX IF NOT EXISTS idx_ra_region     ON regulatory_actions(region);
@@ -166,6 +187,19 @@ class IntelCorpusDB:
         self._path = db_path
         with self._conn() as cx:
             cx.executescript(SCHEMA_SQL)
+            # Live migration: add proof-of-data columns to all tables (safe no-op if already present)
+            _proof_cols = [
+                ("source_snippet", "TEXT DEFAULT ''"),
+                ("source_title",   "TEXT DEFAULT ''"),
+                ("source_url",     "TEXT DEFAULT ''"),
+            ]
+            for table in ("sanctions", "cisa_kev", "ico_enforcement", "fca_policy",
+                          "fca_register", "gleif_entity", "aml_index", "regulatory_actions"):
+                for col, defn in _proof_cols:
+                    try:
+                        cx.execute(f"ALTER TABLE {table} ADD COLUMN {col} {defn}")
+                    except Exception:
+                        pass  # column already present — safe to ignore
 
     def _conn(self) -> sqlite3.Connection:
         cx = sqlite3.connect(self._path)
@@ -251,10 +285,12 @@ class IntelCorpusDB:
             cx.execute("""
                 INSERT OR REPLACE INTO regulatory_actions
                   (id,regulator,region,jurisdiction,action_type,entity,
-                   amount,currency,issued_date,summary,url,source,fetched_at)
+                   amount,currency,issued_date,summary,url,source,fetched_at,
+                   source_snippet,source_title)
                 VALUES
                   (:id,:regulator,:region,:jurisdiction,:action_type,:entity,
-                   :amount,:currency,:issued_date,:summary,:url,:source,:fetched_at)
+                   :amount,:currency,:issued_date,:summary,:url,:source,:fetched_at,
+                   :source_snippet,:source_title)
             """, row)
 
     # ── Stats ─────────────────────────────────────────────────────────────────

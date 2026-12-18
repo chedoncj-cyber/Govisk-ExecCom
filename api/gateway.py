@@ -3722,7 +3722,24 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
         except Exception as _mp_exc:
             _log.warning(f"report_multi_provider_augment_failed type={report_type}: {_mp_exc}")
 
-    # ── 4. Only update cache with real data ───────────────────────────────────
+    # ── 4. Fetch source snippets for all items with a URL (proof-of-data) ────────
+    if items:
+        import sys as _sys
+        _sys.path.insert(0, str(TOOLS_DIR))
+        try:
+            from source_snippet import fetch_snippets_batch
+            urls = [item.get("url", "") for item in items if item.get("url", "").startswith("http")]
+            snippets = fetch_snippets_batch(urls, max_chars=400, timeout=10, max_workers=6)
+            for item in items:
+                u = item.get("url", "")
+                proof = snippets.get(u, {})
+                item["source_snippet"] = proof.get("snippet", "")
+                item["source_title"]   = proof.get("title", "")
+                item["snippet_fetched_at"] = proof.get("fetched_at", "")
+        except Exception as _snip_exc:
+            _log.warning(f"source_snippet_fetch_failed type={report_type}: {_snip_exc}")
+
+    # ── 5. Only update cache with real data ───────────────────────────────────
     if items:
         _REPORT_LIVE_CACHE[report_type] = {"expires": _time.time() + 90000, "items": items}
     return _REPORT_LIVE_CACHE.get(report_type, {}).get("items", [])
