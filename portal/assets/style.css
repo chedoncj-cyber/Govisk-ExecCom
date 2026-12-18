@@ -877,8 +877,9 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 18, 0.82);
-  backdrop-filter: blur(6px);
+  background: rgba(2, 8, 22, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   z-index: 100;
   display: flex;
   align-items: center;
@@ -895,17 +896,17 @@ body {
 }
 
 .modal {
-  background: var(--surface-1);
-  border: 1px solid var(--border);
+  background: rgba(4, 14, 36, 0.96);
+  border: 1px solid rgba(62, 189, 250, 0.22);
   border-radius: var(--r-lg);
   width: 100%;
   max-width: 660px;
   max-height: 90vh;
   overflow-y: auto;
   box-shadow:
-    0 0 0 1px rgba(0,0,0,0.08),
-    0 24px 60px rgba(0,0,0,0.10),
-    0 4px 16px rgba(0, 0, 0, 0.4);
+    0 0 80px rgba(62, 189, 250, 0.10),
+    0 32px 80px rgba(0, 0, 0, 0.55),
+    0 4px 16px rgba(0, 0, 0, 0.5);
   transform: translateY(16px) scale(0.97);
   transition: transform 0.28s var(--ease-spring);
 }
@@ -916,13 +917,13 @@ body {
 
 .modal-header {
   padding: 22px 24px 16px;
-  border-bottom: 1px solid var(--border-dim);
+  border-bottom: 1px solid rgba(62, 189, 250, 0.15);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   position: sticky; top: 0;
-  background: var(--surface-1);
+  background: rgba(4, 14, 36, 0.98);
   z-index: 1;
 }
 
