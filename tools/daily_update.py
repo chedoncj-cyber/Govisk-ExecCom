@@ -1177,6 +1177,216 @@ TOPICS = [
     },
 
     # ═════════════════════════════════════════════════════════════════════════
+    # FATF — Global AML/CFT watchlist & plenary intelligence
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "fatf_watchlist",
+        "title": "FATF — Grey List, Black List & Plenary Updates",
+        "icon": "🚩",
+        "category": "sanctions",
+        "region": "Global",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "From fatf-gafi.org: what are the latest FATF plenary outcomes, grey list (Jurisdictions "
+            "Under Increased Monitoring) additions/removals, and black list (High-Risk Jurisdictions) "
+            "changes? Cover the most recent FATF plenary session outcomes, which countries were added "
+            "to or removed from the grey list, any new FATF mutual evaluation report findings, "
+            "FATF's latest recommendations on virtual assets (Recommendation 15 / Travel Rule), "
+            "and the practical compliance implications for UK-regulated firms with correspondent "
+            "banking relationships or exposure to watchlisted jurisdictions. "
+            "Include FATF grey list countries as of latest plenary and correspondent banking "
+            "de-risking obligations. "
+            "Cite: fatf-gafi.org, reuters.com, ft.com, bloomberg.com, wolterskluwer.com, "
+            "acams.org, globalfinancialintegrity.org."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # UK PSR — Payment Systems Regulator (separate from FCA)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "uk_psr",
+        "title": "UK PSR — Payment Systems & Open Banking",
+        "icon": "💳",
+        "category": "rules",
+        "region": "UK",
+        "preferred_providers": ["LLM7", "Perplexity", "Mistral"],
+        "query": (
+            "From psr.org.uk and openbanking.org.uk: what are the latest PSR (Payment Systems "
+            "Regulator) regulatory directions, enforcement actions, and policy updates? "
+            "The PSR is entirely separate from the FCA and regulates payment systems including "
+            "Faster Payments, CHAPS, BACS, Mastercard, and Visa in the UK. "
+            "Cover PSR's authorised push payment (APP) fraud reimbursement mandate (effective "
+            "October 2024), PSR market reviews on card acquiring and cross-border interchange, "
+            "PSR enforcement actions and directions to payment system participants, "
+            "Open Banking Implementation Entity (OBIE) compliance requirements, "
+            "FCA/PSR joint action on payment firm safeguarding failures, "
+            "and what firms processing UK payments must do to comply with PSR directions. "
+            "Cite: psr.org.uk, fca.org.uk, openbanking.org.uk, ft.com, reuters.com, "
+            "computerweekly.com, finextra.com, paymentseye.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # UK PRA — Prudential Regulation Authority / Bank of England
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "uk_pra",
+        "title": "UK PRA — Prudential Supervision & Basel III",
+        "icon": "🏦",
+        "category": "rules",
+        "region": "UK",
+        "preferred_providers": ["LLM7", "Perplexity", "Mistral"],
+        "query": (
+            "From bankofengland.co.uk and prarulebook.co.uk: what are the latest PRA "
+            "(Prudential Regulation Authority) supervisory statements, policy statements, "
+            "and enforcement decisions for UK banks, building societies, and investment firms? "
+            "Cover PRA's implementation of Basel 3.1 (UK version of Basel III finalisation) "
+            "timeline and capital requirement changes, PRA annual cyclical scenario (ACS) stress "
+            "test results and implications, PRA supervisory priorities for model risk, "
+            "liquidity risk, and credit risk management, PRA rules on ring-fencing and "
+            "structural reform compliance, PRA enforcement actions and skilled person reviews, "
+            "and what banks must do to meet PRA expectations under SS1/23 and PS17/23. "
+            "Cite: bankofengland.co.uk, prarulebook.co.uk, ft.com, reuters.com, bloomberg.com, "
+            "cityam.com, risk.net."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # UK OFSI / Sanctions — Live intelligence (separate from corpus scraper)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "uk_sanctions_ofsi",
+        "title": "UK Sanctions — OFSI, HMT & UN Designations",
+        "icon": "🛑",
+        "category": "sanctions",
+        "region": "UK",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "From gov.uk/ofsi and assets.publishing.service.gov.uk: what are the most recent "
+            "UK financial sanctions designations, licence decisions, and OFSI enforcement actions? "
+            "Cover: new asset freeze designations issued by HM Treasury (Russia, Iran, Belarus, "
+            "Myanmar, Sudan, and other regimes), OFSI monetary penalties imposed for sanctions "
+            "breaches and the firms penalised, UN Security Council sanctions regime updates "
+            "implemented into UK law, any changes to the Russia (Sanctions) (EU Exit) Regulations, "
+            "UK derogation and licensing decisions, and what compliance obligations apply to UK "
+            "financial institutions for sanctions screening under the Policing and Crime Act 2017. "
+            "Also cover EU sanctions package updates (sanctions.ec.europa.eu) and OFAC SDN "
+            "designations with UK nexus. "
+            "Cite: gov.uk, ft.com, reuters.com, bloomberg.com, lawfaremedia.org, "
+            "sanctionsnews.com, globalwitness.org, fcpablog.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # GLOBAL CRYPTO / DIGITAL ASSETS — unified regulatory view
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "crypto_global",
+        "title": "Global Crypto & Digital Asset Regulation",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Global",
+        "preferred_providers": ["Perplexity", "LLM7", "Groq"],
+        "query": (
+            "What are the most significant global regulatory developments for crypto-assets, "
+            "digital assets, and virtual asset service providers (VASPs) in 2026? "
+            "Cover: UK FCA crypto registration and PS24/13 financial promotions enforcement "
+            "(site:fca.org.uk), EU MiCA (Markets in Crypto-Assets Regulation) implementation "
+            "status and ESMA regulatory technical standards, SEC crypto enforcement actions "
+            "(spot Bitcoin ETF implications, custody rule for investment advisers), "
+            "MAS Digital Payment Token licensing and Travel Rule enforcement, HKMA/SFC VASP "
+            "licensing regime, BIS Project mBridge and central bank digital currency (CBDC) "
+            "developments, FATF Recommendation 15 Travel Rule compliance gaps globally, "
+            "and stablecoin regulation under UK HMT proposals. "
+            "Include specific enforcement actions with penalty amounts. "
+            "Cite: fca.org.uk, esma.europa.eu, sec.gov, mas.gov.sg, bis.org, "
+            "ft.com, reuters.com, bloomberg.com, coindesk.com, theblock.co."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # ESG / SUSTAINABLE FINANCE — UK SDR · EU SFDR · ISSB · SEC climate
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "esg_sustainable_finance",
+        "title": "ESG & Sustainable Finance Regulation",
+        "icon": "🌱",
+        "category": "esg",
+        "region": "Global",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant regulatory developments for ESG, sustainable finance, "
+            "and climate-related disclosure obligations for financial services firms in 2026? "
+            "Cover: UK FCA Sustainability Disclosure Requirements (SDR) and investment labels "
+            "implementation — anti-greenwashing rule (PS23/16) enforcement and FCA review findings, "
+            "UK TCFD (Task Force on Climate-related Financial Disclosures) mandatory reporting "
+            "requirements for financial institutions, EU SFDR (Sustainable Finance Disclosure "
+            "Regulation) Level 2 application and ESMA greenwashing investigation outcomes, "
+            "ISSB IFRS S1/S2 climate and sustainability reporting standards adoption timeline, "
+            "SEC climate disclosure rule status (after litigation), "
+            "PRA/FCA climate scenario analysis (CBES) expectations for banks and insurers, "
+            "and EU Green Bond Standard and Taxonomy Regulation updates. "
+            "Cite: fca.org.uk, bankofengland.co.uk, esma.europa.eu, sec.gov, "
+            "ifrs.org, ft.com, reuters.com, bloomberg.com, esgtoday.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # NYDFS — New York Department of Financial Services (most powerful US state regulator)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "nydfs",
+        "title": "USA — NYDFS Cybersecurity, Crypto & Enforcement",
+        "icon": "🗽",
+        "category": "north_america",
+        "region": "North America",
+        "preferred_providers": ["Perplexity", "Groq", "Cerebras"],
+        "query": (
+            "From dfs.ny.gov: what are the latest enforcement actions, regulatory guidance, and "
+            "compliance requirements from the New York Department of Financial Services (NYDFS)? "
+            "NYDFS is the most aggressive US state financial regulator with authority over all "
+            "firms operating in New York — including international banks' NY branches. "
+            "Cover: NYDFS Part 500 Cybersecurity Regulation compliance deadlines and recent "
+            "enforcement actions (amended Part 500 took effect December 2023 — Class A company "
+            "requirements, annual penetration testing, 72-hour ransomware notification), "
+            "NYDFS Virtual Currency (BitLicense) enforcement and new crypto guidance, "
+            "NYDFS consent orders and civil monetary penalties against banks and insurers, "
+            "NYDFS anti-money laundering transaction monitoring programme (ATMOP) violations, "
+            "and what international banks with NY branches must do to meet NYDFS expectations. "
+            "Cite: dfs.ny.gov, reuters.com, bloomberg.com, wsj.com, lawfaremedia.org, "
+            "darkreading.com, therecord.media, securityweek.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # MARKET ABUSE — UK MAR · EU MAR · insider trading enforcement
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "market_abuse",
+        "title": "Market Abuse — UK/EU MAR & Insider Trading",
+        "icon": "📉",
+        "category": "enforcement",
+        "region": "UK",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "From fca.org.uk and esma.europa.eu: what are the most recent market abuse and "
+            "insider trading enforcement actions under UK MAR (UK Market Abuse Regulation) "
+            "and EU MAR, and what are the key compliance obligations for financial firms? "
+            "Cover: FCA market abuse enforcement — Final Notices and criminal prosecutions for "
+            "insider dealing, market manipulation, and unlawful disclosure of inside information, "
+            "FCA suspicious transaction and order reports (STORs) regime — reporting obligations "
+            "and common deficiencies, ESMA market surveillance and MAR Q&As, "
+            "UK MAR Article 17 disclosure requirements for listed companies and adviser obligations, "
+            "FCA's use of data analytics and AI in market surveillance, "
+            "and what investment firms must do to meet their MAR surveillance and reporting "
+            "obligations including wall-crossing procedures and MNPI controls. "
+            "Cite: fca.org.uk, esma.europa.eu, ft.com, reuters.com, bloomberg.com, "
+            "cityam.com, legalweek.com, law360.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
     # PACIFIC ISLANDS — RBF · BPNG · APG
     # ═════════════════════════════════════════════════════════════════════════
     {
@@ -1286,6 +1496,7 @@ def _scan_topic(topic: dict, no_scan: bool) -> dict:
             "Europe":        "UK",      # EU regulatory tone closest to UK system prompt
             "Asia":          "Asia",
             "Africa":        "Africa",
+            "Global":        "UK",      # Global topics default to UK-tone system prompt
         }
         ai_region = _REGION_MAP.get(region, "UK")
         # Append expanded news channel list: cover all regions via AI data layer
@@ -1319,6 +1530,11 @@ def _scan_topic(topic: dict, no_scan: bool) -> dict:
                 "reuters.com, bloomberg.com, bbc.com, aljazeera.com, ft.com, "
                 "businessday.ng, dailymaverick.co.za, theafricareport.com, africanews.com, "
                 "techcabal.com, darkreading.com, securityweek.com, therecord.media"
+            ),
+            "Global": (
+                "reuters.com, bloomberg.com, ft.com, bbc.com, wsj.com, "
+                "fatf-gafi.org, bis.org, fsb.org, coindesk.com, theblock.co, "
+                "acams.org, darkreading.com, therecord.media, securityweek.com"
             ),
         }
         region_news = _REGION_NEWS.get(region, _REGION_NEWS["UK"])
