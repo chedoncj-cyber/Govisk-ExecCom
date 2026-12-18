@@ -26,8 +26,15 @@ TMP_DIR = BASE_DIR / ".tmp"
 TMP_DIR.mkdir(exist_ok=True)
 
 PERPLEXITY_BASE_URL = "https://api.perplexity.ai"
-PERPLEXITY_MODEL = "sonar-pro"  # Agent API — sonar-pro gives richer citations and better accuracy
-PERPLEXITY_RESPONSES_URL = "https://api.perplexity.ai/responses"  # Agent API (replaces deprecated /chat/completions)
+PERPLEXITY_MODEL = "sonar-pro"
+# Endpoint preference order — tried in sequence until one succeeds:
+#   1. Agent API (new, Dec 2026+)
+#   2. Chat Completions (OpenAI-compatible, legacy fallback)
+_PERPLEXITY_ENDPOINTS = [
+    "https://api.perplexity.ai/v1/responses",   # Agent API (preferred)
+    "https://api.perplexity.ai/chat/completions", # OpenAI-compat fallback
+]
+PERPLEXITY_RESPONSES_URL = _PERPLEXITY_ENDPOINTS[0]  # kept for backwards compat
 
 # ── Official regulatory handbook & source material URLs per region ─────────────
 # These are fed into scan queries so Perplexity fetches content directly from
@@ -646,6 +653,9 @@ REPORT_SCAN_TOPICS = {
 }
 
 
+_perplexity_working_endpoint: str | None = None  # cached after first successful call
+
+
 def _call_perplexity_agent(
     system_prompt: str,
     user_message: str,
@@ -653,61 +663,87 @@ def _call_perplexity_agent(
     max_tokens: int = 600,
 ) -> dict:
     """
-    Call Perplexity Agent API (/responses endpoint).
-    Migrated from deprecated /chat/completions — Sonar returns 403 since Dec 2026.
-    Migration guide: https://docs.perplexity.ai/docs/agent-api
+    Call Perplexity with automatic endpoint detection and fallback.
+    Tries _PERPLEXITY_ENDPOINTS in order, caches the working endpoint in memory
+    so subsequent calls skip the probe entirely.
+    - /v1/responses  → Agent API format  (preferred, Dec 2026+)
+    - /chat/completions → OpenAI-compat  (fallback if Agent API unavailable)
     """
+    global _perplexity_working_endpoint
     import httpx
 
     api_key = os.getenv("PERPLEXITY_API_KEY", "")
-    input_messages = []
+    messages = []
     if system_prompt:
-        input_messages.append({"role": "system", "content": system_prompt})
-    input_messages.append({"role": "user", "content": user_message})
+        messages.append({"role": "system", "content": system_prompt})
+    messages.append({"role": "user", "content": user_message})
 
-    with httpx.Client(timeout=90.0) as client:
-        resp = client.post(
-            PERPLEXITY_RESPONSES_URL,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "model": model,
-                "input": input_messages,
-                "max_output_tokens": max_tokens,
-            },
+    endpoints_to_try = (
+        [_perplexity_working_endpoint] if _perplexity_working_endpoint
+        else _PERPLEXITY_ENDPOINTS
+    )
+    last_exc: Exception | None = None
+
+    for endpoint in endpoints_to_try:
+        is_agent_api = "/v1/responses" in endpoint
+        body = (
+            {"model": model, "input": messages, "max_output_tokens": max_tokens}
+            if is_agent_api
+            else {"model": model, "messages": messages, "max_tokens": max_tokens}
         )
-        resp.raise_for_status()
-        data = resp.json()
+        try:
+            with httpx.Client(timeout=90.0) as client:
+                resp = client.post(
+                    endpoint,
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json=body,
+                )
+                # 4xx that signal deprecation/endpoint-not-found → try next
+                if resp.status_code in (403, 404, 410):
+                    last_exc = Exception(f"HTTP {resp.status_code} on {endpoint}: {resp.text[:200]}")
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                _perplexity_working_endpoint = endpoint  # remember for next call
 
-    # Parse Agent API response — output items are messages or web_search_calls
-    content = ""
-    citations = []
-    for item in data.get("output", []):
-        if item.get("type") == "message":
-            for c in item.get("content", []):
-                if c.get("type") in ("output_text", "text"):
-                    content += c.get("text", "")
-                for ann in c.get("annotations", []):
-                    url = ann.get("url", "")
-                    if isinstance(url, str) and url.startswith("http"):
-                        citations.append(url)
-        elif item.get("type") == "web_search_call":
-            for r in item.get("results", []):
-                url = r.get("url", "") if isinstance(r, dict) else ""
-                if url.startswith("http"):
-                    citations.append(url)
-    # Fallback: top-level citations field (earlier API versions)
-    if not citations:
-        citations = [c for c in data.get("citations", []) if isinstance(c, str) and c.startswith("http")]
+            # Parse response — both formats
+            content = ""
+            citations: list[str] = []
+            if is_agent_api:
+                for item in data.get("output", []):
+                    if item.get("type") == "message":
+                        for c in item.get("content", []):
+                            if c.get("type") in ("output_text", "text"):
+                                content += c.get("text", "")
+                            for ann in c.get("annotations", []):
+                                url = ann.get("url", "")
+                                if isinstance(url, str) and url.startswith("http"):
+                                    citations.append(url)
+                    elif item.get("type") == "web_search_call":
+                        for r in item.get("results", []):
+                            url = r.get("url", "") if isinstance(r, dict) else ""
+                            if url.startswith("http"):
+                                citations.append(url)
+            else:
+                content = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+            # Top-level citations field present in both API versions
+            if not citations:
+                citations = [c for c in data.get("citations", []) if isinstance(c, str) and c.startswith("http")]
 
-    return {
-        "content": content,
-        "citations": list(dict.fromkeys(citations)),  # deduplicate, preserve order
-        "model": model,
-        "provider": "Perplexity",
-    }
+            return {
+                "content": content,
+                "citations": list(dict.fromkeys(citations)),
+                "model": model,
+                "provider": "Perplexity",
+            }
+        except Exception as exc:
+            last_exc = exc
+            continue
+
+    raise last_exc or RuntimeError("All Perplexity endpoints failed")
 
 
 # ── Backward-compatible OpenAI-style client wrapper ───────────────────────────

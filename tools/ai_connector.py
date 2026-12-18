@@ -28,6 +28,7 @@ default order presets — UK GDPR Art.44 international transfer restriction appl
 """
 
 import os
+import time
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -43,6 +44,18 @@ from dotenv import load_dotenv
 # Explicit path so load_dotenv works regardless of CWD (subprocess safety)
 load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 
+# Health monitor — import early so the startup banner fires before first call
+from provider_health import (  # noqa: E402
+    classify_error as _classify_error,
+    get_healthy_providers as _get_healthy_providers,
+    print_health_summary as _print_health_summary,
+    record_failure as _record_failure,
+    record_latency as _record_latency,
+    record_success as _record_success,
+    sort_by_latency as _sort_by_latency,
+)
+_print_health_summary()  # show degraded providers once at startup
+
 
 @dataclass
 class Provider:
@@ -55,6 +68,10 @@ class Provider:
     rpm: int = 0
     rpd: int = 0
     notes: str = ""
+    model_fallbacks: list[str] = field(default_factory=list)
+    # model_fallbacks: tried in order if primary model returns DEPRECATED/QUOTA_EXHAUSTED.
+    # Allows the chain to stay on the same provider (same latency profile, same auth)
+    # before falling through to the next provider entirely.
 
 
 PROVIDERS: list[Provider] = [
@@ -62,11 +79,12 @@ PROVIDERS: list[Provider] = [
         name="Perplexity",
         env_var="PERPLEXITY_API_KEY",
         base_url="https://api.perplexity.ai",
-        model="sonar",
+        model="sonar-pro",
         region="US",
         supports_web_search=True,
         rpm=20,
         notes="Live web search via Agent API — requires paid credits at console.perplexity.ai",
+        model_fallbacks=["sonar-reasoning", "sonar"],
     ),
     Provider(
         name="Tavily",
@@ -103,11 +121,12 @@ PROVIDERS: list[Provider] = [
         name="Groq",
         env_var="GROQ_API_KEY",
         base_url="https://api.groq.com/openai/v1",
-        model="qwen/qwen3.8-27b",
+        model="llama-3.3-70b-versatile",
         region="US",
         rpm=30,
         rpd=1000,
-        notes="Fast inference — Qwen 3.8 27B",
+        notes="Fast inference — Llama 3.3 70B",
+        model_fallbacks=["llama3-70b-8192", "mixtral-8x7b-32768", "gemma2-9b-it"],
     ),
     Provider(
         name="Mistral",
@@ -117,6 +136,7 @@ PROVIDERS: list[Provider] = [
         region="EU",
         rpm=60,
         notes="EU-hosted (France) — 1B tokens/month free",
+        model_fallbacks=["mistral-medium", "open-mistral-7b"],
     ),
     Provider(
         name="LLM7",
@@ -145,6 +165,7 @@ PROVIDERS: list[Provider] = [
         region="US",
         rpm=20,
         notes="1,000 req/month free — Command-A",
+        model_fallbacks=["command-r-plus", "command-r"],
     ),
     Provider(
         name="Gemini",
@@ -164,6 +185,7 @@ PROVIDERS: list[Provider] = [
         region="US",
         rpm=50,
         notes="Claude Haiku 4.5 via Anthropic OpenAI-compatible endpoint",
+        model_fallbacks=["claude-haiku-4-5", "claude-3-5-haiku-latest", "claude-3-haiku-20240307"],
     ),
     Provider(
         name="Exa",
@@ -183,6 +205,7 @@ PROVIDERS: list[Provider] = [
         region="US",
         rpm=25,
         notes="Grok-2 — strong reasoning, 25 RPM free; sign up at console.x.ai",
+        model_fallbacks=["grok-2", "grok-beta"],
     ),
     Provider(
         name="SambaNova",
@@ -286,30 +309,59 @@ def _make_client(provider: Provider) -> OpenAI:
 
 def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) -> dict:
     """
-    Call Perplexity via OpenAI-compatible /chat/completions endpoint.
-    Uses sonar model (live web search). Free tier: 5 req/min.
-    Sign up at perplexity.ai — API key at perplexity.ai/settings/api.
+    Call Perplexity Agent API (/responses endpoint).
+    Migrated from deprecated /chat/completions — Sonar returns 403 since Dec 2026.
+    Uses sonar-pro for richer citations and better accuracy. 5 req/min free tier.
     """
+    import httpx
+
     api_key = os.environ.get("PERPLEXITY_API_KEY", "")
-    client = OpenAI(api_key=api_key, base_url="https://api.perplexity.ai", timeout=90.0)
-
-    full_messages = messages
+    input_messages = []
     if system_prompt:
-        full_messages = [{"role": "system", "content": system_prompt}] + messages
+        input_messages.append({"role": "system", "content": system_prompt})
+    input_messages.extend(messages)
 
-    response = client.chat.completions.create(
-        model="sonar",
-        messages=full_messages,
-        max_tokens=max_tokens,
-    )
-    content = response.choices[0].message.content or ""
-    citations: list[str] = list(getattr(response, "citations", []) or [])
+    with httpx.Client(timeout=90.0) as client:
+        resp = client.post(
+            "https://api.perplexity.ai/responses",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": "sonar-pro",
+                "input": input_messages,
+                "max_output_tokens": max_tokens,
+            },
+        )
+        resp.raise_for_status()
+        data = resp.json()
+
+    # Parse Agent API response format
+    content = ""
+    citations: list[str] = []
+    for item in data.get("output", []):
+        if item.get("type") == "message":
+            for c in item.get("content", []):
+                if c.get("type") in ("output_text", "text"):
+                    content += c.get("text", "")
+                for ann in c.get("annotations", []):
+                    url = ann.get("url", "")
+                    if isinstance(url, str) and url.startswith("http"):
+                        citations.append(url)
+        elif item.get("type") == "web_search_call":
+            for r in item.get("results", []):
+                url = r.get("url", "") if isinstance(r, dict) else ""
+                if url.startswith("http"):
+                    citations.append(url)
+    if not citations:
+        citations = [c for c in data.get("citations", []) if isinstance(c, str) and c.startswith("http")]
 
     return {
         "content": content,
         "provider": "Perplexity",
-        "model": "sonar",
-        "citations": citations,
+        "model": "sonar-pro",
+        "citations": list(dict.fromkeys(citations)),
         "error": None,
     }
 
@@ -335,7 +387,14 @@ def _call_tavily(query: str, max_results: int = 5) -> dict:
                 "max_results": max_results,
             },
         )
-        resp.raise_for_status()
+        try:
+            resp.raise_for_status()
+        except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code
+            if status in (429, 432):
+                # 432 = Tavily monthly quota exhausted; treat same as rate limit
+                raise RuntimeError(f"Tavily quota exhausted (HTTP {status}) — falling through to next provider")
+            raise
         data = resp.json()
 
     answer = data.get("answer", "")
@@ -453,43 +512,79 @@ def chat_regulatory(
             "error": "no_provider",
         }
 
+    # Filter out providers known to be broken (deprecated, quota exhausted, etc.)
+    healthy_names = set(_get_healthy_providers([p.name for p in configured]))
+    configured = [p for p in configured if p.name in healthy_names]
+    if not configured:
+        return {
+            "content": "All configured providers are currently unavailable (see DataCaucus health log).",
+            "provider": None,
+            "model": None,
+            "citations": [],
+            "error": "all_degraded",
+        }
+
     full_messages = messages
     if system_prompt:
         full_messages = [{"role": "system", "content": system_prompt}] + messages
 
     for provider in configured:
-        try:
-            # Web-search providers use dedicated handlers
-            if provider.name == "Perplexity":
-                return _call_perplexity(messages, system_prompt, max_tokens)
-            if provider.name == "Exa":
-                query = messages[-1].get("content", "") if messages else ""
-                return _call_exa(query)
-            if provider.name == "Tavily":
-                query = messages[-1].get("content", "") if messages else ""
-                return _call_tavily(query)
+        # Build model trial list: primary model first, then fallbacks
+        models_to_try = [provider.model] + (provider.model_fallbacks or [])
 
-            client = _make_client(provider)
-            response = client.chat.completions.create(
-                model=provider.model,
-                messages=full_messages,
-                max_tokens=max_tokens,
-            )
-            content = response.choices[0].message.content or ""
-            citations = list(getattr(response, "citations", []) or [])
-            return {
-                "content": content,
-                "provider": provider.name,
-                "model": provider.model,
-                "citations": citations,
-                "error": None,
-            }
-        except (RateLimitError, AuthenticationError) as e:
-            print(f"[ai_connector] {provider.name} unavailable ({type(e).__name__}) — trying next")
-            continue
-        except Exception as e:
-            print(f"[ai_connector] {provider.name} error: {e} — trying next")
-            continue
+        for model_attempt in models_to_try:
+            try:
+                t0 = time.monotonic()
+
+                # Web-search providers use dedicated handlers (model arg not applicable)
+                if provider.name == "Perplexity":
+                    result = _call_perplexity(messages, system_prompt, max_tokens)
+                elif provider.name == "Exa":
+                    query = messages[-1].get("content", "") if messages else ""
+                    result = _call_exa(query)
+                elif provider.name == "Tavily":
+                    query = messages[-1].get("content", "") if messages else ""
+                    result = _call_tavily(query)
+                else:
+                    client = _make_client(provider)
+                    response = client.chat.completions.create(
+                        model=model_attempt,
+                        messages=full_messages,
+                        max_tokens=max_tokens,
+                    )
+                    content = response.choices[0].message.content or ""
+                    citations = list(getattr(response, "citations", []) or [])
+                    result = {
+                        "content":  content,
+                        "provider": provider.name,
+                        "model":    model_attempt,
+                        "citations": citations,
+                        "error":    None,
+                    }
+
+                latency_ms = (time.monotonic() - t0) * 1000
+                _record_success(provider.name)
+                _record_latency(provider.name, latency_ms)
+                return result
+
+            except (RateLimitError, AuthenticationError) as e:
+                error_class = _classify_error(e)
+                _record_failure(provider.name, error_class, str(e))
+                # Auth/rate errors affect the whole provider — skip remaining models
+                break
+
+            except Exception as e:
+                error_class = _classify_error(e)
+                if error_class in ("DEPRECATED", "QUOTA_EXHAUSTED") and model_attempt != models_to_try[-1]:
+                    # Model-level failure — try next model in fallback list
+                    print(
+                        f"[ai_connector] {provider.name}/{model_attempt} → {error_class}, "
+                        f"trying fallback model...",
+                    )
+                    continue
+                # Last model failed or non-model error — record and move to next provider
+                _record_failure(provider.name, error_class, str(e))
+                break
 
     return {
         "content": "All configured AI providers failed or are rate-limited. Try again later.",

@@ -1785,8 +1785,16 @@ async def providers_health(user: str = Depends(_get_session_user)):
     """
     import sys as _sys
     _sys.path.insert(0, str(TOOLS_DIR))
-    from provider_health import get_health_report, is_healthy
-    from ai_connector import PROVIDERS, get_configured_providers, UK_PREFERRED_ORDER
+    try:
+        from provider_health import get_health_report, is_healthy
+    except ImportError as _e:
+        _log.error(f"provider_health_module_missing: {_e} — deploy tools/provider_health.py")
+        raise HTTPException(status_code=503, detail="Provider health module not deployed — run DEPLOY_GOVISK.bat")
+    try:
+        from ai_connector import PROVIDERS, get_configured_providers, UK_PREFERRED_ORDER
+    except ImportError as _e:
+        _log.error(f"ai_connector_module_missing: {_e} — deploy tools/ai_connector.py")
+        raise HTTPException(status_code=503, detail="AI connector module not deployed — run DEPLOY_GOVISK.bat")
 
     report = get_health_report()
     configured_names = {p.name for p in get_configured_providers(UK_PREFERRED_ORDER)}
@@ -1830,7 +1838,11 @@ async def reset_provider_health(provider_name: str, user: str = Depends(_get_ses
     """
     import sys as _sys
     _sys.path.insert(0, str(TOOLS_DIR))
-    from provider_health import reset_provider
+    try:
+        from provider_health import reset_provider
+    except ImportError as _e:
+        _log.error(f"provider_health_module_missing: {_e} — deploy tools/provider_health.py")
+        raise HTTPException(status_code=503, detail="Provider health module not deployed — run DEPLOY_GOVISK.bat")
     msg = reset_provider(provider_name)
     return JSONResponse({"status": "ok", "message": msg})
 
