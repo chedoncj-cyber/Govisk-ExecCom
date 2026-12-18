@@ -26,8 +26,9 @@ else:
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 BASE_DIR = Path(__file__).parent.parent
-TMP_DIR = BASE_DIR / ".tmp"
-TMP_DIR.mkdir(exist_ok=True)
+_data_root = os.getenv("DATA_DIR")
+TMP_DIR = Path(_data_root) if _data_root else BASE_DIR / ".tmp"
+TMP_DIR.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(Path(__file__).parent))
 from dotenv import load_dotenv

@@ -2,10 +2,16 @@ services:
   - type: web
     name: govisk-execcom-portal
     runtime: python
-    plan: free
+    plan: starter
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn api.gateway:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /health
+    disk:
+      name: govisk-data
+      mountPath: /data
+      sizeGB: 1
     envVars:
       - key: ALLOWED_ORIGINS
         value: "https://govisk-execom-portal.onrender.com,https://govisk-execcom-portal.onrender.com"
+      - key: DATA_DIR
+        value: /data

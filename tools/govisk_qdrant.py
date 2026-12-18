@@ -25,7 +25,7 @@ COLLECTION = os.getenv("QDRANT_COLLECTION", "govisk-regulatory")
 # Set QDRANT_VECTOR_SIZE in .env to match your embedder. Auto-detected at index time.
 VECTOR_SIZE = int(os.getenv("QDRANT_VECTOR_SIZE", "0"))  # 0 = auto-detect from first batch
 
-_LOCAL_PATH = Path(__file__).parent.parent / ".qdrant"
+_LOCAL_PATH = Path(os.getenv("DATA_DIR")) / "qdrant" if os.getenv("DATA_DIR") else Path(__file__).parent.parent / ".qdrant"
 _cached_client: "QdrantClient | None" = None
 
 

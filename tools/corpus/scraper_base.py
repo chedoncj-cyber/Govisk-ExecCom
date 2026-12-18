@@ -17,9 +17,11 @@ from typing import AsyncIterator
 import httpx
 from bs4 import BeautifulSoup
 
+import os as _os
 BASE_DIR = Path(__file__).parent.parent.parent
-CORPUS_DIR = BASE_DIR / ".corpus"
-CORPUS_DIR.mkdir(exist_ok=True)
+_data_root = _os.getenv("DATA_DIR")
+CORPUS_DIR = Path(_data_root) / "corpus" if _data_root else BASE_DIR / ".corpus"
+CORPUS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 class CorpusChunk:
@@ -30,6 +32,8 @@ class CorpusChunk:
         "rule_type", "jurisdiction", "region", "effective_date",
         "last_amended", "text", "title", "url", "tags",
         "category", "severity_signal",
+        # Data provenance — text excerpt captured from source URL at ingest time
+        "source_snippet", "source_title", "snippet_fetched_at",
     )
 
     def __init__(self, **kwargs):
@@ -136,6 +140,19 @@ class CorpusScraper(ABC):
             json.dumps(chunk.to_dict(), ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+
+    async def _fetch_proof(self, url: str, max_chars: int = 400) -> dict:
+        """
+        Fetch a source snippet from url as proof-of-data.
+        Called per-record during scrape(); result stored on the CorpusChunk.
+        """
+        import sys as _sys
+        _sys.path.insert(0, str(BASE_DIR))
+        try:
+            from tools.source_snippet import fetch_snippet_async
+            return await fetch_snippet_async(url, max_chars=max_chars)
+        except Exception:
+            return {"url": url, "title": "", "snippet": "", "fetched_at": "", "error": "import failed"}
 
     def save_all(self, chunks: list[CorpusChunk]) -> int:
         for c in chunks:
