@@ -4337,17 +4337,18 @@ async def country_list(region: str, user: str = Depends(_get_session_user)):
     async def _rate_country(c: dict) -> dict:
         try:
             intel = await get_country_intel(c["name"], region_slug, categories=["politics", "investment", "crime"])
+            _rag = intel.get("rag") or {}
             return {
-                "code":    c["code"],
-                "name":    c["name"],
-                "flag":    c["flag"],
-                "rag":     intel["rag"],
-                "top_news": intel["news"][:3],
+                "code":        c["code"],
+                "name":        c["name"],
+                "flag":        c["flag"],
+                "overall_rag": _rag.get("rating", "PENDING") if isinstance(_rag, dict) else "PENDING",
+                "top_news":    intel["news"][:3],
             }
         except Exception as exc:
             _logger.warning(f"country_rag_failed country={c['name']}: {exc}")
             return {"code": c["code"], "name": c["name"], "flag": c["flag"],
-                    "rag": {"rating": "AMBER", "confidence": 0.0, "flag_for_review": True}, "top_news": []}
+                    "overall_rag": "PENDING", "top_news": []}
 
     tasks = [_rate_country(c) for c in countries]
     results = await asyncio.gather(*tasks, return_exceptions=True)
@@ -4373,15 +4374,17 @@ async def country_detail(
         raise HTTPException(status_code=404, detail=f"Country not found: {code} in {region_slug}")
 
     intel = await get_country_intel(country["name"], region_slug)
+    _rag = intel.get("rag") or {}
+    _overall_rag = _rag.get("rating", "PENDING") if isinstance(_rag, dict) else "PENDING"
+    _cat_sum = intel.get("category_summaries") or {}
     return {
-        "code":               country["code"],
-        "name":               country["name"],
-        "flag":               country["flag"],
-        "region":             region_slug,
-        "rag":                intel["rag"],
-        "news":               intel["news"],
-        "category_summaries": intel["category_summaries"],
-        "categories":         INTEL_CATEGORIES,
+        "code":        country["code"],
+        "name":        country["name"],
+        "flag":        country["flag"],
+        "region":      region_slug,
+        "overall_rag": _overall_rag,
+        "categories":  {cat: {"rag": "PENDING", "summary": text} for cat, text in _cat_sum.items()},
+        "news":        intel["news"],
     }
 
 
