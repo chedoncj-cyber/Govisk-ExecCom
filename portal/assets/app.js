@@ -2555,6 +2555,8 @@ function updateFilterBadges() {
 }
 
 // -- Render cards ------------------------------------------------------------
+const _CAT_COL = { cass:'#7BA8FF', cyber:'#C4ADFF', fca:'#6EE4A2', intel:'#FCD34D', risk:'#A5B4FC', exec:'#F9A8D4', phys:'#94A3B8', grc:'#5EEAD4', idr:'#FBA94C' };
+
 function renderCards() {
   const grid = document.getElementById('reports-grid');
   if (!grid) return;
@@ -2562,29 +2564,27 @@ function renderCards() {
 
   REPORTS.forEach((r, i) => {
     const cat = r.iconClass.replace('cat-', '');
+    const col = _CAT_COL[cat] || '#00E676';
     const card = document.createElement('div');
     card.className = 'report-card';
     card.id = 'card-' + r.id;
     card.dataset.cat = cat;
+    card.style.setProperty('--wh-col', col);
     const cardTitle = (_CASS_TITLES[r.id] && _CASS_TITLES[r.id][selectedRegion]) || r.title;
     const cardTag   = (_CASS_TAGS[r.id]   && _CASS_TAGS[r.id][selectedRegion])   || r.tag;
     card.innerHTML = `
-      <div class="card-header">
-        <div class="card-icon ${r.iconClass}">${ICONS[r.icon] || ''}</div>
-        <div class="card-tag ${r.tagClass}">${cardTag}</div>
+      <div class="wh-rc-top">
+        <span class="card-tag ${r.tagClass} wh-rc-cat">${cardTag}</span>
+        <span class="wh-rc-arr">↗</span>
       </div>
-      <div class="card-title">${cardTitle}</div>
-      <div class="card-desc">${r.desc}</div>
-      <div class="card-footer">
-        <span class="card-regs">${r.regs}</span>
-        <span class="card-arrow">${ICONS.arrow}</span>
-      </div>`;
+      <div class="wh-rc-name">${cardTitle}</div>
+      <div class="wh-rc-sub">${r.regs}</div>
+      <div class="wh-rc-bar" style="background:linear-gradient(90deg,${col},transparent)"></div>`;
     card.addEventListener('click', () => {
       document.querySelectorAll('.report-card.nk-active').forEach(c => c.classList.remove('nk-active'));
       card.classList.add('nk-active');
       if (r.href) window.location.href = r.href; else openModal(r.id);
     });
-    if (r.href) card.style.cursor = 'pointer';
     grid.appendChild(card);
 
     // Staggered entrance
