@@ -4062,18 +4062,25 @@ const _AEB = {
 
   _esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); },
 
-  show() {
+  async show() {
     const box = document.getElementById('admin-error-box');
     if (!box) return;
     box.style.display = 'block';
-    if (window._USER_ROLE === 'admin') {
-      this._unlock(true);
-    }
     this._wireButtons();
+    // If already logged in as admin, probe the admin endpoint — auto-unlock on 200
+    if (window._USER_ROLE === 'admin') { this._unlock(true); return; }
+    try {
+      const r = await fetch('/api/admin/errors?limit=1', { credentials: 'same-origin' });
+      if (r.ok) { this._unlock(true); return; }
+    } catch (_) { /* not logged in */ }
+    // Show lock screen
+    const locked = document.getElementById('aeb-locked');
+    if (locked) locked.style.display = 'flex';
   },
 
   _wireButtons() {
     document.getElementById('aeb-unlock-btn')?.addEventListener('click', () => this._attemptUnlock());
+    document.getElementById('aeb-username')?.addEventListener('keydown', e => { if (e.key === 'Enter') this._attemptUnlock(); });
     document.getElementById('aeb-password')?.addEventListener('keydown', e => { if (e.key === 'Enter') this._attemptUnlock(); });
     document.getElementById('aeb-refresh-btn')?.addEventListener('click', () => this._load());
     document.getElementById('aeb-filter-cat')?.addEventListener('change',  () => this._render(this._lastData));
@@ -4082,15 +4089,16 @@ const _AEB = {
   },
 
   async _attemptUnlock() {
-    const pw  = document.getElementById('aeb-password')?.value || '';
-    const err = document.getElementById('aeb-unlock-err');
-    if (!pw) { if (err) err.textContent = 'Enter password'; return; }
-    // Try login to verify admin credential
+    const username = (document.getElementById('aeb-username')?.value || '').trim();
+    const pw       = document.getElementById('aeb-password')?.value || '';
+    const err      = document.getElementById('aeb-unlock-err');
+    if (!username) { if (err) err.textContent = 'Enter username'; return; }
+    if (!pw)       { if (err) err.textContent = 'Enter password'; return; }
     try {
-      const r = await fetch('/api/login', {
+      const r = await fetch('/api/auth/login', {
         method: 'POST', credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: 'admin', password: pw }),
+        body: JSON.stringify({ username, password: pw }),
       });
       if (r.ok) {
         const d = await r.json();
@@ -4099,8 +4107,10 @@ const _AEB = {
           this._unlock(true);
           return;
         }
+        if (err) err.textContent = 'Not an admin account';
+        return;
       }
-      if (err) err.textContent = 'Incorrect admin password';
+      if (err) err.textContent = r.status === 429 ? 'Too many attempts — wait 15 min' : 'Incorrect username or password';
     } catch (e) {
       if (err) err.textContent = 'Login error — try again';
     }
