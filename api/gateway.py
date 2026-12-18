@@ -4309,6 +4309,18 @@ try:
 except ImportError:
     _COUNTRY_INTEL = False
 
+# Map JS display names → REGION_COUNTRIES slugs.
+# JS sends 'North America', 'Latin America', 'Asia' (not the hyphenated slugs).
+_REGION_DISPLAY_ALIASES: dict[str, str] = {
+    "asia":          "asia-pacific",
+    "asia pacific":  "asia-pacific",
+}
+
+def _normalise_region_slug(raw: str) -> str:
+    """Convert JS display name → hyphenated slug, e.g. 'North America' → 'north-america'."""
+    slug = raw.lower().strip().replace(" ", "-")
+    return _REGION_DISPLAY_ALIASES.get(slug, slug)
+
 
 @app.get("/api/country-intel/{region}")
 async def country_list(region: str, user: str = Depends(_get_session_user)):
@@ -4317,7 +4329,7 @@ async def country_list(region: str, user: str = Depends(_get_session_user)):
     if not _COUNTRY_INTEL or not _MULTI_PROVIDER:
         raise HTTPException(status_code=503, detail="Country intelligence not available")
 
-    region_slug = region.lower().strip()
+    region_slug = _normalise_region_slug(region)
     countries = get_countries_for_region(region_slug)
     if not countries:
         raise HTTPException(status_code=404, detail=f"Region not found: {region_slug}")
@@ -4353,7 +4365,7 @@ async def country_detail(
     if not _COUNTRY_INTEL or not _MULTI_PROVIDER:
         raise HTTPException(status_code=503, detail="Country intelligence not available")
 
-    region_slug = region.lower().strip()
+    region_slug = _normalise_region_slug(region)
     code = country_code.upper()
     countries = get_countries_for_region(region_slug)
     country = next((c for c in countries if c["code"] == code), None)
