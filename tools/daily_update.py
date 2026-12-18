@@ -1405,6 +1405,913 @@ TOPICS = [
             "vanuatudaily.com, apgml.org, rbf.gov.fj."
         ),
     },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # NORTH AMERICA — ESG · Fintech (gap topics beyond existing 5)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "na_esg_climate",
+        "title": "North America — ESG, Climate Risk & Disclosure",
+        "icon": "🌱",
+        "category": "esg",
+        "region": "North America",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the latest ESG, climate risk, and sustainable finance regulatory developments "
+            "in North America in 2026? Cover: SEC climate disclosure rule status after litigation "
+            "(site:sec.gov), US banking regulators' climate-related financial risk guidance "
+            "(Fed, OCC, FDIC principles for climate risk management), OSFI Guideline B-15 "
+            "climate risk management for Canadian financial institutions and implementation status, "
+            "NGFS scenario analysis adoption by US/Canadian banks, State-level ESG rules "
+            "(California SB 253/261 climate disclosure laws), "
+            "and what US/Canadian financial firms must do to meet climate disclosure obligations. "
+            "Cite: sec.gov, federalreserve.gov, occ.gov, osfi-bsif.gc.ca, ft.com, reuters.com, "
+            "bloomberg.com, esgtoday.com, wsj.com."
+        ),
+    },
+    {
+        "id": "na_fintech",
+        "title": "North America — Fintech, Open Banking & CFPB",
+        "icon": "📱",
+        "category": "fintech",
+        "region": "North America",
+        "preferred_providers": ["Perplexity", "Groq", "Cerebras"],
+        "query": (
+            "What are the latest fintech, open banking, and digital payments regulatory developments "
+            "in the US and Canada in 2026? Cover: CFPB Section 1033 Personal Financial Data Rights "
+            "rule — open banking implementation and industry compliance timeline, "
+            "OCC fintech charter litigation status and special purpose national bank charters, "
+            "CFPB enforcement actions against fintechs, buy-now-pay-later (BNPL) regulation, "
+            "Federal Reserve FedNow service adoption by banks and payment fintechs, "
+            "Canada open banking framework (Department of Finance consultation outcomes), "
+            "OSFI guidance for federally regulated financial institutions adopting AI/ML, "
+            "and US state money transmitter licensing for fintechs. "
+            "Cite: consumerfinance.gov, occ.gov, federalreserve.gov, ft.com, reuters.com, "
+            "bloomberg.com, americanbanker.com, finextra.com, tearsheet.co."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # EUROPE — Insurance · Crypto/MiCA deep (gap topics beyond existing 4)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "eu_insurance_solvency",
+        "title": "Europe — Insurance, Solvency II & EIOPA",
+        "icon": "🏛",
+        "category": "insurance",
+        "region": "Europe",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "From eiopa.europa.eu: what are the latest EIOPA regulatory guidance, supervisory "
+            "statements, and enforcement actions for EU insurance and reinsurance firms? "
+            "Cover: Solvency II review — Omnibus II Directive changes and national implementation "
+            "timeline, EIOPA Insurance Stress Test 2025/26 results, EIOPA supervisory convergence "
+            "priorities on internal models and ORSA, EIOPA guidance on cyber underwriting risk, "
+            "IORP II (pensions) compliance for occupational pension schemes, "
+            "and IAIS global insurance capital standards (ICS) interaction with Solvency II. "
+            "Cite: eiopa.europa.eu, ft.com, reuters.com, bloomberg.com, risk.net, "
+            "insurancejournal.com, artemis.bm."
+        ),
+    },
+    {
+        "id": "eu_crypto_mica",
+        "title": "Europe — MiCA Implementation & Crypto Enforcement",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Europe",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What is the current implementation status of EU MiCA (Markets in Crypto-Assets "
+            "Regulation) and what enforcement actions have EU national competent authorities "
+            "taken against crypto-asset service providers in 2026? "
+            "Cover: MiCA full application from December 2024 — ESMA regulatory technical "
+            "standards (RTS) and implementing technical standards (ITS) finalization, "
+            "major CASPs that have obtained or been denied EU MiCA authorisation, "
+            "ESMA and national authority enforcement against unregistered crypto services, "
+            "stablecoin (e-money token) issuer compliance under MiCA Title III, "
+            "MiCA Travel Rule (Transfer of Funds Regulation) implementation across EU, "
+            "and cross-border crypto service provider passport usage. "
+            "Cite: esma.europa.eu, eba.europa.eu, bafin.de, ft.com, reuters.com, "
+            "coindesk.com, theblock.co, cointelegraph.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # LATIN AMERICA — Crypto/CBDC · Fintech (gap topics beyond existing 4)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "latam_crypto_cbdc",
+        "title": "Latin America — Crypto, CBDCs & Digital Assets",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Latin America",
+        "preferred_providers": ["Perplexity", "Groq", "Cerebras"],
+        "query": (
+            "What are the latest crypto-asset and central bank digital currency (CBDC) regulatory "
+            "developments in Latin America in 2026? Cover: Brazil DREX (digital real) CBDC pilot — "
+            "BCB's wholesale CBDC rollout and participant bank obligations, "
+            "CVM and BCB crypto-asset regulation under the Brazilian Virtual Assets Act, "
+            "Mexico's crypto regulation under the Fintech Law and Banxico CBDC research, "
+            "El Salvador Bitcoin adoption status — IMF loan conditions and BTC legal tender review, "
+            "Argentina VASP registration under CNV and crypto capital controls, "
+            "FATF Travel Rule compliance for LatAm VASPs, "
+            "GAFILAT AML recommendations for virtual asset service providers, "
+            "and regional crypto exchange enforcement actions. "
+            "Cite: bcb.gov.br, cvm.gov.br, banxico.org.mx, bcr.gob.sv, reuters.com, "
+            "bloomberg.com, coindesk.com, theblock.co, infobae.com."
+        ),
+    },
+    {
+        "id": "latam_fintech",
+        "title": "Latin America — Fintech, Open Banking & Digital Payments",
+        "icon": "📱",
+        "category": "fintech",
+        "region": "Latin America",
+        "preferred_providers": ["Perplexity", "Groq", "Cohere"],
+        "query": (
+            "What are the latest fintech and digital payments regulatory developments in Latin "
+            "America in 2026? Cover: Brazil PIX open payments network — BCB updates, fraud "
+            "prevention rules, and international expansion, Brazil Open Finance (BACEN Open "
+            "Banking) Phase 4 implementation and API standards, Mexico SPEI/DiMo instant payment "
+            "systems and CNBV fintech licensing enforcement, Colombia TransUnion/Fintech Law "
+            "implementation, Chile CMF fintech regulation framework, "
+            "regional super-app competition (Nubank, MercadoPago, Rappi) regulatory responses, "
+            "and GAFILAT anti-money laundering obligations for LatAm fintechs. "
+            "Cite: bcb.gov.br, banxico.org.mx, superfinanciera.gov.co, cmfchile.cl, "
+            "reuters.com, bloomberg.com, ft.com, finextra.com, iupana.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # ASIA-PACIFIC — Crypto · ESG (gap topics beyond existing 7)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "apac_crypto",
+        "title": "Asia-Pacific — Crypto, Digital Assets & Travel Rule",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Asia",
+        "preferred_providers": ["Perplexity", "OpenRouter", "Groq"],
+        "query": (
+            "What are the latest crypto-asset and virtual asset service provider (VASP) regulatory "
+            "developments across Asia-Pacific (beyond Singapore and Hong Kong) in 2026? "
+            "Cover: South Korea FSC/FSSI virtual asset framework — VASP licensing, travel rule, "
+            "and enforcement under the Virtual Asset User Protection Act, "
+            "Indonesia OJK crypto regulation transition from Bappebti and exchange licensing, "
+            "Thailand SEC crypto licensing and enforcement actions, "
+            "AUSTRAC VASP reporting obligations and Australian CASP licensing regime, "
+            "Philippines BSP virtual asset service provider registration framework, "
+            "Vietnam SBV crypto regulation status, Japan FSA VASP Travel Rule implementation, "
+            "and APG (Asia/Pacific AML Group) recommendations for regional VASPs. "
+            "Cite: fsc.go.kr, ojk.go.id, sec.or.th, austrac.gov.au, bsp.gov.ph, "
+            "fsa.go.jp, reuters.com, bloomberg.com, coindesk.com, theblock.co."
+        ),
+    },
+    {
+        "id": "apac_esg",
+        "title": "Asia-Pacific — ESG, Green Finance & Climate Disclosure",
+        "icon": "🌱",
+        "category": "esg",
+        "region": "Asia",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the latest ESG, sustainable finance, and climate-related disclosure "
+            "regulatory developments across Asia-Pacific in 2026? Cover: MAS Singapore green "
+            "and sustainability-linked loan/bond taxonomy and verification requirements, "
+            "HKMA climate risk management (CRMS) supervisory expectations and TCFD reporting, "
+            "SEBI India ESG disclosure requirements for listed companies and ESG rating providers, "
+            "APRA CPS 229 climate vulnerability assessment requirements for Australian banks, "
+            "JFSA Japan sustainable finance roadmap and transition finance framework, "
+            "China green bond taxonomy alignment with EU taxonomy and PBOC green loan statistics, "
+            "and ASEAN Taxonomy for Sustainable Finance implementation. "
+            "Cite: mas.gov.sg, hkma.gov.hk, sebi.gov.in, apra.gov.au, fsa.go.jp, "
+            "reuters.com, bloomberg.com, ft.com, esgtoday.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # AFRICA — Crypto/Fintech · ESG (gap topics beyond existing 5)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "africa_crypto_fintech",
+        "title": "Africa — Crypto, Mobile Money & Fintech Regulation",
+        "icon": "📱",
+        "category": "crypto",
+        "region": "Africa",
+        "preferred_providers": ["Perplexity", "Groq", "OpenRouter"],
+        "query": (
+            "What are the latest crypto-asset, mobile money, and fintech regulatory developments "
+            "across Africa in 2026? Cover: Nigeria SEC digital assets framework under the "
+            "Investments and Securities Act 2025 — VASP licensing and exchange regulation, "
+            "CBN eNaira CBDC adoption and new use cases, Ghana Bank of Ghana eCedi pilot status, "
+            "South Africa CASP (Crypto Asset Service Provider) licensing under FSCA — "
+            "which firms are registered and enforcement against unregistered providers, "
+            "Kenya Capital Markets Authority sandbox and crypto guidance, "
+            "MTN Mobile Money (MoMo) and Airtel Money regulatory compliance across Africa, "
+            "GIABA and ESAAMLG AML recommendations for African VASPs, "
+            "and pan-African financial inclusion vs. crypto risk balance. "
+            "Cite: sec.gov.ng, cbn.gov.ng, fsca.co.za, bog.gov.gh, cma.or.ke, "
+            "reuters.com, ft.com, techcabal.com, disruptafrica.com, theafricareport.com."
+        ),
+    },
+    {
+        "id": "africa_esg",
+        "title": "Africa — ESG, Green Finance & Sustainable Banking",
+        "icon": "🌱",
+        "category": "esg",
+        "region": "Africa",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the latest ESG, green finance, and sustainable banking regulatory "
+            "developments across Africa in 2026? Cover: South Africa SARB/PA climate risk "
+            "management guidance for banks and insurers, FSCA sustainable finance disclosure "
+            "requirements, Johannesburg Stock Exchange (JSE) sustainability reporting standards, "
+            "Nigeria SEC green bond framework and CBN sustainable banking principles enforcement, "
+            "Kenya NSE green bonds and green finance taxonomy development, "
+            "AfDB (African Development Bank) green bond issuance and climate finance flows, "
+            "NGFS scenario analysis adoption by African central banks, "
+            "and African countries' climate commitments under COP and Paris Agreement implementation. "
+            "Cite: sarb.co.za, fsca.co.za, sec.gov.ng, cbn.gov.ng, nse.co.ke, "
+            "reuters.com, bloomberg.com, ft.com, theafricareport.com, esgtoday.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # MIDDLE EAST — Crypto/VARA · Fintech/Open Finance (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "me_crypto_vara",
+        "title": "Middle East — Crypto, VARA & Digital Asset Regulation",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Middle East",
+        "preferred_providers": ["Perplexity", "LLM7", "Groq"],
+        "query": (
+            "What are the latest crypto-asset and virtual asset regulatory developments in the "
+            "Middle East in 2026? Cover: UAE VARA (Virtual Assets Regulatory Authority) — "
+            "VASP licensing, enforcement actions, and market-maker/broker regulation in Dubai, "
+            "ADGM FSRA virtual asset framework and licensed exchanges in Abu Dhabi, "
+            "Saudi Arabia VDA (Virtual Digital Assets) regulatory framework under CMA, "
+            "Qatar QFC crypto-asset framework and QFCRA virtual asset guidance, "
+            "Bahrain CBB virtual asset rules and licensed exchanges, "
+            "FATF Travel Rule compliance for Middle East VASPs and MENAFATF recommendations, "
+            "and cross-border crypto sanctions evasion risks. "
+            "Cite: vara.ae, fsra.ae, cma.org.sa, qfcra.com, cbb.gov.bh, reuters.com, "
+            "bloomberg.com, arabnews.com, zawya.com, coindesk.com."
+        ),
+    },
+    {
+        "id": "me_fintech_openfinance",
+        "title": "Middle East — Fintech, Open Finance & Digital Banking",
+        "icon": "📱",
+        "category": "fintech",
+        "region": "Middle East",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest fintech, open finance, and digital banking regulatory developments "
+            "in the Middle East in 2026? Cover: CBUAE Open Finance Framework — API standards and "
+            "third-party provider licensing for UAE banks, DFSA Innovation Testing Licence (ITL) "
+            "regime and Digital Lab outcomes, SAMA fintech regulatory sandbox and open banking "
+            "strategy in Saudi Arabia, QCB Qatar fintech framework, "
+            "regional neo-bank licensing (Zand Bank, Wio Bank, Rize) and digital banking charter "
+            "requirements, DIFC FinTech Hive regulatory outcomes, "
+            "and GCC cross-border fintech passporting initiatives. "
+            "Cite: cbuae.gov.ae, dfsa.ae, sama.gov.sa, qcb.gov.qa, ft.com, reuters.com, "
+            "bloomberg.com, arabnews.com, zawya.com, finextra.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # EASTERN EUROPE — Crypto · Sanctions evasion (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "ee_crypto",
+        "title": "Eastern Europe — Crypto, MiCA Rollout & VASP Licensing",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Eastern Europe",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset and MiCA implementation developments in Eastern "
+            "Europe in 2026? Cover: Poland KNF VASP registration — enforcement against "
+            "unregistered exchanges and licensed operators, Czech Republic CNB MiCA supervision "
+            "approach, Romania BNR and ASF crypto framework, "
+            "Baltic states VASP licensing (Estonia FIU, Lithuania LB, Latvia FKTK) — "
+            "post-FATF grey list watch cleanup and crypto platform deregistrations, "
+            "Hungary MNB crypto supervision, Bulgaria FSC CASP oversight, "
+            "MiCA Travel Rule (TFR) enforcement across EU member states, "
+            "and sanctions evasion via crypto for Russia/Belarus circumvention risks flagged by EBA. "
+            "Cite: knf.gov.pl, cnb.cz, bnr.ro, fi.ee, lb.lt, fktk.lv, reuters.com, "
+            "ft.com, coindesk.com, therecord.media."
+        ),
+    },
+    {
+        "id": "ee_sanctions_evasion",
+        "title": "Eastern Europe — Russia/Belarus Sanctions Evasion Risk",
+        "icon": "🛑",
+        "category": "sanctions",
+        "region": "Eastern Europe",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant Russia and Belarus sanctions evasion risks and "
+            "enforcement actions involving Eastern European financial systems in 2026? "
+            "Cover: third-country routing of sanctioned goods/funds through Poland, Romania, "
+            "Hungary, and Baltic states, OFAC and OFSI secondary sanctions risks for CEE banks "
+            "with Russia/Belarus exposure, ECB SSM supervisory expectations for EU banks "
+            "on Russia-linked exposures, MONEYVAL findings on sanctions compliance in CEE, "
+            "debanking of Russian-connected clients and correspondent banking de-risking, "
+            "and enforcement actions against CEE banks for sanctions violations. "
+            "Cite: reuters.com, ft.com, bloomberg.com, euractiv.com, occrp.org, "
+            "sanctionsnews.com, globalwitness.org, knf.gov.pl, ecb.europa.eu."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # NORDIC & BALTIC — Crypto · ESG (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "nb_crypto",
+        "title": "Nordic & Baltic — Crypto, MiCA & VASP Licensing",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Nordic & Baltic",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset and MiCA regulatory developments in the Nordic "
+            "and Baltic states in 2026? Cover: Sweden FI VASP supervision and enforcement against "
+            "unlicensed exchanges, Denmark Finanstilsynet crypto licensing and MiCA readiness, "
+            "Finland Fin-FSA crypto provider registration and consumer warnings, "
+            "Norway Finanstilsynet crypto regulation (Norway is EEA but not EU — specific MiCA "
+            "implementation timeline), Nordea/SEB/DNB and other major Nordic banks' crypto "
+            "custody services and regulatory treatment, Estonia FIU historic VASP cleanups and "
+            "current licensed operator list, Latvian and Lithuanian crypto hubs post-cleanup, "
+            "and Nordic crypto fraud and investment scam statistics. "
+            "Cite: fi.se, finanstilsynet.dk, finanstilsynet.no, finanssivalvonta.fi, "
+            "fi.ee, fktk.lv, lb.lt, reuters.com, coindesk.com, dn.se."
+        ),
+    },
+    {
+        "id": "nb_esg",
+        "title": "Nordic & Baltic — ESG, Green Finance & Sustainable Bonds",
+        "icon": "🌱",
+        "category": "esg",
+        "region": "Nordic & Baltic",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest ESG, sustainable finance, and green bond regulatory developments "
+            "in the Nordic and Baltic states in 2026? The Nordics are global leaders in sustainable "
+            "finance — this is a critical intelligence area for Nordic-exposed firms. "
+            "Cover: Sweden FI ESG supervision and greenwashing enforcement under SFDR, "
+            "Norway's Government Pension Fund Global (GPFG/Oil Fund) ESG exclusion decisions, "
+            "Denmark FSA SFDR Level 2 implementation and SFDR PAI reporting enforcement, "
+            "Nordic green bond issuance statistics and EU Green Bond Standard compliance, "
+            "Baltic states' SFDR application as EU members, "
+            "and UNPRI Nordic signatory compliance monitoring. "
+            "Cite: fi.se, finanstilsynet.dk, finanstilsynet.no, finanssivalvonta.fi, "
+            "unpri.org, reuters.com, ft.com, bloomberg.com, esgtoday.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # SOUTH ASIA — Crypto/CBDC · Fintech (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "sa_crypto_cbdc",
+        "title": "South Asia — Crypto, e-Rupee CBDC & Digital Assets",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "South Asia",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset and central bank digital currency (CBDC) regulatory "
+            "developments in South Asia in 2026? Cover: India RBI Digital Rupee (e-Rupee) wholesale "
+            "and retail pilot — adoption by banks and RBI rollout timeline, "
+            "India crypto taxation under section 115BBH (30% tax) and 194S TDS — compliance "
+            "burden and exchange reporting, SEBI crypto custody framework for listed firms, "
+            "IFSCA GIFT City VASP and crypto framework as India's offshore fintech hub, "
+            "Pakistan SBP crypto ban status and potential regulatory reversal, "
+            "Bangladesh Bank crypto restrictions, Sri Lanka CBSL digital currency research, "
+            "and APG recommendations for South Asian VASP Travel Rule compliance. "
+            "Cite: rbi.org.in, sebi.gov.in, ifsca.gov.in, sbp.org.pk, reuters.com, "
+            "ft.com, economictimes.indiatimes.com, livemint.com, coindesk.com."
+        ),
+    },
+    {
+        "id": "sa_fintech",
+        "title": "South Asia — Fintech, UPI & Digital Banking Regulation",
+        "icon": "📱",
+        "category": "fintech",
+        "region": "South Asia",
+        "preferred_providers": ["Perplexity", "Groq", "Cerebras"],
+        "query": (
+            "What are the latest fintech and digital banking regulatory developments in South "
+            "Asia in 2026? Cover: India UPI (Unified Payments Interface) — NPCI regulatory "
+            "updates, international UPI expansion (Singapore, France, UAE, Mauritius), "
+            "RBI digital lending guidelines — compliance for BNPL and lending apps, "
+            "RBI Account Aggregator framework — open banking for data sharing, "
+            "SEBI investor protection in digital/algo trading platforms, "
+            "Bangladesh Bank mobile financial services (bKash, Nagad) regulatory framework, "
+            "Pakistan RAAST instant payment system and SBP fintech licensing, "
+            "Sri Lanka digital banking licences and mobile money regulation. "
+            "Cite: rbi.org.in, npci.org.in, sebi.gov.in, sbp.org.pk, reuters.com, "
+            "ft.com, economictimes.indiatimes.com, ft.com, finextra.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # SOUTHEAST ASIA — Crypto · Fintech/Super Apps (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "sea_crypto",
+        "title": "Southeast Asia — Crypto, DPT Licensing & Travel Rule",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Southeast Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Groq"],
+        "query": (
+            "What are the latest crypto-asset regulatory developments across Southeast Asia in 2026? "
+            "Cover: MAS Singapore Digital Payment Token (DPT) licensed service providers — "
+            "approvals, refusals, and enforcement against unlicensed operators, MAS Travel Rule "
+            "enforcement for crypto transfers, Malaysia SC digital asset exchange (DAX) licensing "
+            "and investor protection, Thailand SEC crypto exchange supervision and enforcement, "
+            "Philippines BSP virtual asset service provider (VASP) registration and AML compliance, "
+            "Indonesia OJK crypto asset trading regulation (transition from Bappebti), "
+            "Vietnam SBV crypto restrictions and sandbox proposals, "
+            "and regional pig-butchering scam operations using crypto. "
+            "Cite: mas.gov.sg, sc.com.my, sec.or.th, bsp.gov.ph, ojk.go.id, reuters.com, "
+            "bloomberg.com, straitstimes.com, coindesk.com, therecord.media."
+        ),
+    },
+    {
+        "id": "sea_fintech_superapps",
+        "title": "Southeast Asia — Fintech, Super Apps & Digital Banking",
+        "icon": "📱",
+        "category": "fintech",
+        "region": "Southeast Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest fintech, digital banking, and super app regulatory developments "
+            "across Southeast Asia in 2026? Cover: Singapore MAS digital banking licences — "
+            "GXS Bank, MariBank, Trust Bank performance and regulatory compliance, "
+            "Malaysia BNM digital banking licences — Boost Bank, GXBank, agrobank digital, "
+            "Indonesia OJK digital bank regulation (POJK 12/2021) and neobank supervision, "
+            "Philippines BSP open finance framework implementation, "
+            "Thailand BOT payment regulatory framework and PromptPay developments, "
+            "regional super-app regulatory treatment (Grab Financial, Sea/SeaMoney, Gojek), "
+            "and cross-border QR payment linkages (SG-TH-MY-ID-PH). "
+            "Cite: mas.gov.sg, bnm.gov.my, ojk.go.id, bsp.gov.ph, bot.or.th, reuters.com, "
+            "straitstimes.com, channelnewsasia.com, finextra.com, techinasia.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CARIBBEAN & OFFSHORE — Crypto · Tax Transparency (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cb_crypto",
+        "title": "Caribbean & Offshore — Crypto, Offshore Funds & VASPs",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Caribbean",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset regulatory developments in Caribbean offshore "
+            "financial centres in 2026? Cover: Cayman Islands CIMA virtual asset service "
+            "provider (VASP) registration and enforcement — Cayman is a leading crypto fund "
+            "domicile globally, BVI FSC VASP regulatory sandbox and licensed operators, "
+            "Bermuda BMA digital asset business licence regime and enforcement, "
+            "Bahamas SCB digital asset business licensing, "
+            "CFATF AML recommendations for Caribbean VASPs and Travel Rule compliance, "
+            "correspondent bank de-risking impact on Caribbean crypto firms, "
+            "and offshore crypto fund structures and regulatory risk. "
+            "Cite: cima.ky, bvifsc.vg, bma.bm, scb.gov.bs, cfatf-gafic.org, reuters.com, "
+            "ft.com, bloomberg.com, coindesk.com, law360.com."
+        ),
+    },
+    {
+        "id": "cb_tax_transparency",
+        "title": "Caribbean & Offshore — Tax Transparency, CRS & FATCA",
+        "icon": "🔍",
+        "category": "enforcement",
+        "region": "Caribbean",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant tax transparency and automatic exchange of information "
+            "regulatory developments for Caribbean offshore financial centres in 2026? "
+            "Cover: OECD Common Reporting Standard (CRS) compliance and exchange statistics for "
+            "Cayman, BVI, Bermuda, and Bahamas, FATCA (US Foreign Account Tax Compliance Act) "
+            "enforcement — IRS reporting by Caribbean financial institutions, "
+            "OECD BEPS Pillar Two global minimum tax 15% implementation in offshore centres, "
+            "EU blacklist and greylist status for Caribbean territories, "
+            "Pandora Papers and offshore disclosure fallout — enforcement actions, "
+            "OECD Global Forum on Transparency peer review ratings, "
+            "and UK overseas territories beneficial ownership register implementation. "
+            "Cite: oecd.org, irs.gov, ft.com, reuters.com, bloomberg.com, "
+            "taxjustice.net, globalfinancialintegrity.org, occrp.org."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # WEST AFRICA — Crypto/Mobile Money (gap topic)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "wa_crypto_mobile",
+        "title": "West Africa — Crypto, eNaira & Mobile Money Regulation",
+        "icon": "📱",
+        "category": "crypto",
+        "region": "West Africa",
+        "preferred_providers": ["Perplexity", "Groq", "OpenRouter"],
+        "query": (
+            "What are the latest crypto-asset and mobile money regulatory developments in West "
+            "Africa in 2026? Cover: Nigeria SEC digital assets regulatory framework under the "
+            "Investments and Securities Act 2025 — VASPs licensed in Nigeria and enforcement "
+            "against Binance and unlicensed exchanges, CBN eNaira CBDC — adoption metrics, "
+            "new use cases, and agent network expansion, Ghana Bank of Ghana eCedi wholesale "
+            "CBDC pilot progress and retail digital currency plans, "
+            "MTN Mobile Money (MoMo) regulatory compliance in Nigeria, Ghana, and WAEMU zone, "
+            "Orange Money and Airtel Money AML/CFT compliance, "
+            "GIABA AML recommendations for West African VASP Travel Rule compliance, "
+            "and Senegal/Côte d'Ivoire BCEAO digital franc developments. "
+            "Cite: sec.gov.ng, cbn.gov.ng, bog.gov.gh, bceao.int, giaba.org, reuters.com, "
+            "ft.com, techcabal.com, disruptafrica.com, businessday.ng."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # EAST AFRICA — Crypto/Digital Payments (gap topic)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "ea_crypto_digital",
+        "title": "East Africa — Crypto, M-Pesa Ecosystem & Fintech",
+        "icon": "📱",
+        "category": "crypto",
+        "region": "East Africa",
+        "preferred_providers": ["Perplexity", "Groq", "OpenRouter"],
+        "query": (
+            "What are the latest crypto-asset and digital payments regulatory developments in "
+            "East Africa in 2026? Cover: Kenya CMA and CBK crypto regulation — CMA's invitation "
+            "for public input on virtual assets and licensing framework development, "
+            "M-Pesa (Safaricom) regulatory compliance, AML obligations, and regional expansion "
+            "(Ethiopia, Mozambique, DRC), Safaricom M-Pesa super-app evolution and CBK oversight, "
+            "Rwanda BNR digital finance strategy and crypto guidance, "
+            "Tanzania BoT mobile money regulation and digital banking licences, "
+            "Uganda BoU mobile money supervision, Ethiopia NBE fintech licensing, "
+            "East African Community (EAC) cross-border payment integration, "
+            "and ESAAMLG AML recommendations for East African VASPs. "
+            "Cite: centralbank.go.ke, cma.or.ke, bnr.rw, bot.go.tz, bou.or.ug, "
+            "reuters.com, businessdailyafrica.com, techcabal.com, esaamlg.org."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # NORTH AFRICA — Crypto/Fintech (gap topic)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "naf_crypto_fintech",
+        "title": "North Africa — Crypto, Fintech & Digital Banking",
+        "icon": "📱",
+        "category": "crypto",
+        "region": "North Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset and fintech regulatory developments in North Africa "
+            "in 2026? Cover: Egypt CBE digital banking licences and open banking strategy, "
+            "Egypt FRA crypto regulation status — currently in draft and investment authority "
+            "sandbox, Morocco BAM open banking framework and crypto regulation (Morocco lifted "
+            "its crypto ban in 2024 — current AMMC licensing status), "
+            "Morocco Casablanca Finance City as a fintech hub and regulatory sandbox, "
+            "Tunisia BCT digital finance strategy and BIAT/ATB digital banking, "
+            "Algeria payments reform and EasyPay/Algérie Poste digital expansion, "
+            "MENAFATF AML recommendations for North African VASPs, "
+            "and regional mobile money penetration and regulatory treatment. "
+            "Cite: cbe.org.eg, bkam.ma, ammc.ma, bct.gov.tn, menafatf.org, reuters.com, "
+            "ft.com, ahram.org.eg, moroccoworldnews.com, finextra.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # SOUTHERN AFRICA — Crypto/ESG (gap topic)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "saf_crypto_esg",
+        "title": "Southern Africa — Crypto Licensing & Green Finance",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Southern Africa",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset and ESG/green finance regulatory developments in "
+            "Southern Africa in 2026? Cover: South Africa FSCA Crypto Asset Service Provider "
+            "(CASP) licensing — approved providers, enforcement against unlicensed exchanges, "
+            "and mandatory reporting requirements effective 2024, "
+            "SARB Project Khokha wholesale CBDC research and Project mBridge participation, "
+            "Namibia NAMFISA crypto and fintech regulatory sandbox, "
+            "Botswana BoB virtual asset regulatory framework, "
+            "Zimbabwe RBZ Zimbabwe Gold (ZiG) digital currency and payment system, "
+            "SARB climate-related financial risk guidance for South African banks and insurers, "
+            "JSE green bonds and sustainability disclosure obligations, "
+            "and ESAAMLG AML compliance for Southern African VASPs. "
+            "Cite: fsca.co.za, resbank.co.za, namfisa.com.na, rbz.co.zw, reuters.com, "
+            "ft.com, dailymaverick.co.za, businesslive.co.za, itweb.co.za."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CENTRAL AFRICA — Cyber Threats + Crypto/Fintech (BOTH missing)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "caf_cyber_threats",
+        "title": "Central Africa — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Central Africa",
+        "preferred_providers": ["Perplexity", "Groq", "OpenRouter"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial fraud threats "
+            "targeting banks, mobile money platforms, and financial institutions in Central Africa "
+            "(DRC, Cameroon, Gabon, Congo-Brazzaville, CAR, Chad, Equatorial Guinea) in 2026? "
+            "Include ransomware against government financial systems, mobile money fraud, "
+            "BEC fraud targeting state enterprises, national CERT advisories, "
+            "and BEAC cybersecurity framework developments. "
+            "Cite: reuters.com, ft.com, africanews.com, rfi.fr, theafricareport.com, "
+            "jeuneafrique.com, businessincameroon.com, darkreading.com, therecord.media."
+        ),
+    },
+    {
+        "id": "caf_crypto_mobile",
+        "title": "Central Africa — Mobile Money, Crypto & Fintech",
+        "icon": "📱",
+        "category": "fintech",
+        "region": "Central Africa",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest mobile money, crypto-asset, and fintech regulatory developments "
+            "in Central Africa in 2026? Cover: BEAC CEMAC zone digital payments reform — "
+            "mobile money regulation across Cameroon, DRC, Gabon, CAR, and Congo-Brazzaville, "
+            "Orange Money and MTN MoMo regulatory compliance in CEMAC zone, "
+            "DRC BCC (Banque Centrale du Congo) digital finance and mobile banking strategy, "
+            "COBAC cross-border payment integration and AML compliance, "
+            "GABAC AML recommendations for Central African VASPs, "
+            "and fintech startup licensing in Cameroon and Gabon. "
+            "Cite: beac.int, bcc.cd, cosumaf.org, gabac.org, reuters.com, "
+            "ft.com, africanews.com, theafricareport.com, jeuneafrique.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CENTRAL AMERICA — Crypto/Remittances (gap topic)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "ca_crypto_remittances",
+        "title": "Central America — Crypto, Remittances & Digital Finance",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Central America",
+        "preferred_providers": ["Perplexity", "Groq", "OpenRouter"],
+        "query": (
+            "What are the latest crypto-asset and remittance regulatory developments in Central "
+            "America in 2026? Cover: El Salvador Bitcoin adoption — IMF standby arrangement "
+            "conditions, BTC legal tender review, Chivo wallet operational status, "
+            "and Banco Central de Reserva (BCR) crypto regulatory updates, "
+            "Panama crypto regulation — National Assembly bill status and SBP guidance, "
+            "Guatemala SIB crypto regulatory sandbox and digital payments, "
+            "GAFILAT VASP Travel Rule compliance for Central American states, "
+            "remittance corridors (US-Mexico-Central America) and crypto-remittance services "
+            "(Strike, Bitso, AirTM) regulatory treatment, "
+            "and correspondent banking de-risking impact on Central American banks. "
+            "Cite: bcr.gob.sv, superbancos.gob.pa, sib.gob.gt, gafilat.org, reuters.com, "
+            "ft.com, bloomberg.com, prensa.com, nacion.com, coindesk.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # OCEANIA — Crypto · ESG/Climate (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "oc_crypto",
+        "title": "Oceania — Crypto, CASP Licensing & Digital Assets",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Oceania",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset regulatory developments in Australia and New Zealand "
+            "in 2026? Cover: Australia Treasury consultation on crypto-asset regulation — "
+            "proposed CASP (Crypto Asset Secondary Service Provider) licensing framework and "
+            "timeline, ASIC enforcement actions against unlicensed crypto platforms, "
+            "AUSTRAC registered digital currency exchange (DCE) compliance and AML enforcement, "
+            "Australian Senate crypto inquiry recommendations and government response, "
+            "RBA wholesale CBDC (eAUD) Project Acacia status and use cases, "
+            "New Zealand FMA crypto service provider licensing consultation, "
+            "and APG (Asia/Pacific AML Group) recommendations for Australian/NZ VASPs. "
+            "Cite: treasury.gov.au, asic.gov.au, austrac.gov.au, rba.gov.au, fma.govt.nz, "
+            "reuters.com, afr.com, smh.com.au, coindesk.com, theblock.co."
+        ),
+    },
+    {
+        "id": "oc_esg_climate",
+        "title": "Oceania — ESG, Climate Finance & Mandatory Disclosure",
+        "icon": "🌱",
+        "category": "esg",
+        "region": "Oceania",
+        "preferred_providers": ["Perplexity", "Groq", "Mistral"],
+        "query": (
+            "What are the latest ESG, climate finance, and mandatory climate disclosure regulatory "
+            "developments in Australia and New Zealand in 2026? Cover: Australia Treasury Laws "
+            "Amendment (Financial Market Infrastructure and Other Measures) Act — mandatory "
+            "climate-related disclosure obligations for large entities (phased from 2025-2027), "
+            "ASIC enforcement approach for climate disclosure and greenwashing, "
+            "APRA CPG 229 climate vulnerability assessment — bank and insurer implementation, "
+            "RBA climate stress scenario analysis for financial stability, "
+            "New Zealand mandatory climate reporting under the Financial Sector (Climate-related "
+            "Disclosures and Other Matters) Amendment Act, "
+            "and ISSB IFRS S2 adoption timeline in Australia and NZ. "
+            "Cite: treasury.gov.au, asic.gov.au, apra.gov.au, rba.gov.au, xrb.govt.nz, "
+            "reuters.com, afr.com, smh.com.au, ft.com, esgtoday.com."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CENTRAL ASIA — Crypto/Digital Assets · Sanctions Evasion (gap topics)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cas_crypto",
+        "title": "Central Asia — Crypto, AIFC Hub & Digital Assets",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Central Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset regulatory developments in Central Asia in 2026? "
+            "Cover: Kazakhstan AFSA (Astana Financial Services Authority) digital asset "
+            "regulation — VASP licensing, Binance Kazakhstan operations, and crypto mining "
+            "regulation by the government (Kazakhstan is a top global Bitcoin mining country), "
+            "Kazakhstan AIFC (Astana International Financial Centre) as a fintech/crypto hub, "
+            "Uzbekistan CBU virtual assets regulation and licensed exchanges, "
+            "Kyrgyzstan NBKR crypto payment pilot, "
+            "EAG (Eurasian AML Group) recommendations for Central Asian VASPs, "
+            "and Russia-linked crypto sanctions evasion via Central Asian exchanges. "
+            "Cite: nationalbank.kz, afsa.kz, cbu.uz, nbkr.kg, eurasiangroup.org, reuters.com, "
+            "ft.com, bloomberg.com, astana.kz, coindesk.com."
+        ),
+    },
+    {
+        "id": "cas_sanctions_evasion",
+        "title": "Central Asia — Russia Sanctions Evasion & AML Risk",
+        "icon": "🛑",
+        "category": "sanctions",
+        "region": "Central Asia",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant Russia sanctions evasion risks involving Central Asian "
+            "financial systems in 2026? Central Asia is a key vector for Russia/Belarus sanctions "
+            "circumvention — this is a major compliance risk for correspondent banks. "
+            "Cover: OFAC and OFSI alerts on Russia-linked transactions routed via Kazakhstan, "
+            "Kyrgyzstan, Uzbekistan, and Armenia, secondary sanctions risk for Central Asian "
+            "banks maintaining Russia correspondent relationships, "
+            "IMF and World Bank warnings on Central Asian banks' Russia exposure, "
+            "SWIFT messaging data on Central Asia-Russia transaction volumes, "
+            "US Treasury SDN designations of Central Asian entities for sanctions evasion, "
+            "and EAG (Eurasian AML Group) effectiveness in detecting sanctions circumvention. "
+            "Cite: reuters.com, ft.com, bloomberg.com, occrp.org, sanctionsnews.com, "
+            "globalwitness.org, treasury.gov, eurasiangroup.org."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # CAUCASUS — Cyber Threats + Crypto/Sanctions (BOTH missing)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "cau_cyber_threats",
+        "title": "Caucasus — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Caucasus",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity incidents and financial threats targeting "
+            "banks and financial institutions in Georgia, Armenia, and Azerbaijan in 2026? "
+            "Include state-sponsored intrusions (Russia-linked, Iran-linked threat actors), "
+            "ransomware against Georgian and Armenian banking infrastructure, "
+            "CERT-Georgia and CERT-AM advisories, "
+            "cyber incidents related to the ongoing Armenia-Azerbaijan political tensions, "
+            "and NBG/CBA/CBAR cybersecurity requirements for financial institutions. "
+            "Cite: reuters.com, ft.com, civil.ge, armradio.am, azernews.az, "
+            "therecord.media, darkreading.com, securityweek.com, occrp.org."
+        ),
+    },
+    {
+        "id": "cau_crypto_sanctions",
+        "title": "Caucasus — Crypto, Fintech & Sanctions Circumvention Risk",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Caucasus",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset and sanctions circumvention risks involving the "
+            "Caucasus region (Georgia, Armenia, Azerbaijan) in 2026? "
+            "Cover: Georgia ISS VASP regulation and Tbilisi as a crypto hub for Russian "
+            "nationals relocating post-2022 sanctions, Armenia CBA crypto regulatory framework "
+            "and Armenian banking sector Russia exposure, Azerbaijan CBAR/FIMSA crypto guidance, "
+            "MONEYVAL findings on Caucasus AML/CFT compliance, "
+            "OFAC SDN designations of Caucasus entities for Russia sanctions evasion, "
+            "and Georgia's EU accession financial sector alignment obligations. "
+            "Cite: nbg.gov.ge, cba.am, cbar.az, fimsa.gov.az, moneyval.coe.int, reuters.com, "
+            "ft.com, civil.ge, armradio.am, occrp.org."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # INDIAN OCEAN — Cyber Threats + Crypto/Fintech (BOTH missing)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "io_cyber_threats",
+        "title": "Indian Ocean Islands — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Indian Ocean",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity threats and financial fraud incidents "
+            "targeting banks and financial institutions in Mauritius, Seychelles, Maldives, "
+            "Comoros, and other Indian Ocean islands in 2026? "
+            "Include ransomware against offshore banking infrastructure, digital banking fraud, "
+            "phishing campaigns targeting offshore wealth management clients, "
+            "CERT-MU (Mauritius) and national CERT advisories, "
+            "BOM and FSC Mauritius cybersecurity requirements for financial institutions, "
+            "and cross-border financial crime exploiting Indian Ocean offshore centres. "
+            "Cite: reuters.com, ft.com, lexpress.mu, seychellesnewsagency.com, "
+            "darkreading.com, therecord.media, securityweek.com, bom.intnet.mu."
+        ),
+    },
+    {
+        "id": "io_crypto_fintech",
+        "title": "Indian Ocean — Crypto, Fintech Hub & Tax Transparency",
+        "icon": "₿",
+        "category": "crypto",
+        "region": "Indian Ocean",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset, fintech, and tax transparency regulatory "
+            "developments in Indian Ocean financial centres in 2026? "
+            "Cover: Mauritius FSC virtual asset and initial token offering licence regime — "
+            "licensed VASPs and enforcement, Mauritius FATF grey list exit (removed 2024) — "
+            "ongoing enhanced monitoring obligations, BOM Mauritius digital currency strategy, "
+            "Seychelles FSA virtual asset service provider regulation and enforcement, "
+            "Maldives MMA fintech strategy, ESAAMLG compliance for Indian Ocean VASPs, "
+            "OECD CRS/FATCA automatic exchange compliance for Mauritius and Seychelles, "
+            "and Indian Ocean offshore centre EU blacklist status. "
+            "Cite: fscmauritius.org, bom.intnet.mu, fsaseychelles.sc, mma.gov.mv, "
+            "esaamlg.org, reuters.com, ft.com, lexpress.mu, oecd.org."
+        ),
+    },
+
+    # ═════════════════════════════════════════════════════════════════════════
+    # PACIFIC ISLANDS — Cyber Threats + Crypto/Remittances (BOTH missing)
+    # ═════════════════════════════════════════════════════════════════════════
+    {
+        "id": "pi_cyber_threats",
+        "title": "Pacific Islands — Cyber Threats & Financial Security",
+        "icon": "🛡",
+        "category": "cyber",
+        "region": "Pacific Islands",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the most significant cybersecurity threats and financial fraud incidents "
+            "targeting banks, government agencies, and financial institutions in the Pacific "
+            "Islands (Fiji, Papua New Guinea, Vanuatu, Solomon Islands, Samoa, Tonga) in 2026? "
+            "Include ransomware attacks against Pacific government financial systems, "
+            "digital banking fraud targeting remittance recipients, "
+            "China-linked cyber operations against Pacific Island nations (a growing concern "
+            "given China's Pacific infrastructure investment), CERT-PG and national advisories, "
+            "and RBF/BPNG cybersecurity requirements for financial institutions. "
+            "Cite: reuters.com, ft.com, fijitimes.com, postcourier.com.pg, therecord.media, "
+            "darkreading.com, securityweek.com, rnz.co.nz, abc.net.au."
+        ),
+    },
+    {
+        "id": "pi_crypto_remittances",
+        "title": "Pacific Islands — Crypto, Remittances & De-Risking",
+        "icon": "📱",
+        "category": "fintech",
+        "region": "Pacific Islands",
+        "preferred_providers": ["Perplexity", "LLM7", "Mistral"],
+        "query": (
+            "What are the latest crypto-asset, remittance, and financial inclusion regulatory "
+            "developments in the Pacific Islands in 2026? "
+            "Remittances are the largest source of foreign exchange for many Pacific states, "
+            "and correspondent banking de-risking has severely impacted Pacific financial access. "
+            "Cover: correspondent bank de-risking — which Pacific banks have lost correspondent "
+            "relationships and regulatory responses, World Bank/ADB remittance cost reduction "
+            "initiatives, crypto-remittance services (Strike, Bitso, Coins.ph) regulatory "
+            "treatment in Fiji, PNG, and Solomon Islands, "
+            "RBF Fiji digital payments strategy, BPNG PNG fintech regulatory sandbox, "
+            "Vanuatu VFSC VASP regulation and offshore financial centre status, "
+            "and APG recommendations for Pacific Islands financial inclusion vs AML compliance. "
+            "Cite: rbf.gov.fj, bankpng.gov.pg, vfsc.vu, apgml.org, worldbank.org, "
+            "reuters.com, rnz.co.nz, abc.net.au, fijitimes.com."
+        ),
+    },
 ]
 
 PLACEHOLDER = (
