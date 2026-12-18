@@ -14,9 +14,9 @@ Usage (imported by other tools):
 import argparse
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
-from openai import OpenAI
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).parent.parent
@@ -26,7 +26,8 @@ TMP_DIR = BASE_DIR / ".tmp"
 TMP_DIR.mkdir(exist_ok=True)
 
 PERPLEXITY_BASE_URL = "https://api.perplexity.ai"
-PERPLEXITY_MODEL = "sonar"  # live web search model
+PERPLEXITY_MODEL = "sonar-pro"  # Agent API — sonar-pro gives richer citations and better accuracy
+PERPLEXITY_RESPONSES_URL = "https://api.perplexity.ai/responses"  # Agent API (replaces deprecated /chat/completions)
 
 # ── Official regulatory handbook & source material URLs per region ─────────────
 # These are fed into scan queries so Perplexity fetches content directly from
@@ -645,14 +646,123 @@ REPORT_SCAN_TOPICS = {
 }
 
 
-def get_client() -> OpenAI:
+def _call_perplexity_agent(
+    system_prompt: str,
+    user_message: str,
+    model: str = PERPLEXITY_MODEL,
+    max_tokens: int = 600,
+) -> dict:
+    """
+    Call Perplexity Agent API (/responses endpoint).
+    Migrated from deprecated /chat/completions — Sonar returns 403 since Dec 2026.
+    Migration guide: https://docs.perplexity.ai/docs/agent-api
+    """
+    import httpx
+
+    api_key = os.getenv("PERPLEXITY_API_KEY", "")
+    input_messages = []
+    if system_prompt:
+        input_messages.append({"role": "system", "content": system_prompt})
+    input_messages.append({"role": "user", "content": user_message})
+
+    with httpx.Client(timeout=90.0) as client:
+        resp = client.post(
+            PERPLEXITY_RESPONSES_URL,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": model,
+                "input": input_messages,
+                "max_output_tokens": max_tokens,
+            },
+        )
+        resp.raise_for_status()
+        data = resp.json()
+
+    # Parse Agent API response — output items are messages or web_search_calls
+    content = ""
+    citations = []
+    for item in data.get("output", []):
+        if item.get("type") == "message":
+            for c in item.get("content", []):
+                if c.get("type") in ("output_text", "text"):
+                    content += c.get("text", "")
+                for ann in c.get("annotations", []):
+                    url = ann.get("url", "")
+                    if isinstance(url, str) and url.startswith("http"):
+                        citations.append(url)
+        elif item.get("type") == "web_search_call":
+            for r in item.get("results", []):
+                url = r.get("url", "") if isinstance(r, dict) else ""
+                if url.startswith("http"):
+                    citations.append(url)
+    # Fallback: top-level citations field (earlier API versions)
+    if not citations:
+        citations = [c for c in data.get("citations", []) if isinstance(c, str) and c.startswith("http")]
+
+    return {
+        "content": content,
+        "citations": list(dict.fromkeys(citations)),  # deduplicate, preserve order
+        "model": model,
+        "provider": "Perplexity",
+    }
+
+
+# ── Backward-compatible OpenAI-style client wrapper ───────────────────────────
+# gateway.py imports get_client() and calls client.chat.completions.create(...)
+# This wrapper routes those calls to the new Agent API without changing gateway.py.
+
+class _PerplexityMessage:
+    def __init__(self, content: str):
+        self.content = content
+
+
+class _PerplexityChoice:
+    def __init__(self, content: str):
+        self.message = _PerplexityMessage(content)
+
+
+class _PerplexityCompletionResponse:
+    def __init__(self, content: str, citations: list):
+        self.choices = [_PerplexityChoice(content)]
+        self.citations = citations
+
+
+class _PerplexityAgentCompletions:
+    def create(self, model: str, messages: list, max_tokens: int = 600, **_kwargs):
+        system = next((m["content"] for m in messages if m.get("role") == "system"), "")
+        user_msgs = [m for m in messages if m.get("role") != "system"]
+        user_text = user_msgs[-1]["content"] if user_msgs else ""
+        result = _call_perplexity_agent(system, user_text, model=PERPLEXITY_MODEL, max_tokens=max_tokens)
+        return _PerplexityCompletionResponse(result["content"], result["citations"])
+
+
+class _PerplexityAgentChat:
+    def __init__(self):
+        self.completions = _PerplexityAgentCompletions()
+
+
+class _PerplexityAgentClient:
+    """
+    Drop-in replacement for the OpenAI client targeting Perplexity.
+    Routes client.chat.completions.create() calls to the Agent API (/responses).
+    gateway.py uses this without any code changes required.
+    """
+    def __init__(self):
+        self.chat = _PerplexityAgentChat()
+
+
+def get_client() -> "_PerplexityAgentClient":
+    """Return an Agent-API-backed client compatible with OpenAI's chat.completions interface."""
     api_key = os.getenv("PERPLEXITY_API_KEY")
     if not api_key:
         raise EnvironmentError(
             "PERPLEXITY_API_KEY not set in .env\n"
             "Get your key at: https://www.perplexity.ai/settings/api"
         )
-    return OpenAI(api_key=api_key, base_url=PERPLEXITY_BASE_URL)
+    return _PerplexityAgentClient()
 
 
 def _build_system_prompt(region: str = None, country: str = None) -> str:
@@ -693,28 +803,20 @@ def scan_regulatory_topic(topic: str, context: str = "", region: str = None, cou
 
     system_prompt = _build_system_prompt(region, country)
 
-    # Try Perplexity first (has live web search)
+    # Try Perplexity first (live web search via Agent API)
     if os.getenv("PERPLEXITY_API_KEY"):
         try:
-            client = get_client()
-            response = client.chat.completions.create(
-                model=PERPLEXITY_MODEL,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                max_tokens=600,
-            )
+            result = _call_perplexity_agent(system_prompt, user_prompt, max_tokens=600)
             return {
                 "topic": user_prompt,
-                "summary": response.choices[0].message.content,
-                "citations": list(getattr(response, "citations", []) or []),
-                "model": PERPLEXITY_MODEL,
-                "provider": "Perplexity",
+                "summary": result["content"],
+                "citations": result["citations"],
+                "model": result["model"],
+                "provider": result["provider"],
                 "scanned_date": date.today().isoformat(),
             }
         except Exception as e:
-            print(f"Perplexity failed ({e}), falling back to free provider chain...")
+            print(f"Perplexity Agent API failed ({e}), falling back to free provider chain...")
 
     # Fallback: use multi-provider chain
     try:
@@ -789,12 +891,14 @@ def build_regulatory_context(
     extra_topics: list[str] = None,
     region: str = None,
     country: str = None,
+    max_workers: int = 4,
 ) -> dict:
     """
-    Run all pre-built scan topics for a report type, augmented with regional
-    and country-specific live-web topics when region/country are provided.
+    Run all pre-built scan topics for a report type in parallel, augmented with
+    regional and country-specific live-web topics when region/country are provided.
 
     Returns a dict of {topic: result} and saves to .tmp/<report_type>_intel.json.
+    max_workers controls parallelism — 4 is safe for Perplexity's rate limits.
     """
     topics = list(REPORT_SCAN_TOPICS.get(report_type, []))
 
@@ -818,17 +922,26 @@ def build_regulatory_context(
         return {}
 
     region_label = f" [{country or region}]" if (country or region) else ""
-    print(f"Scanning {len(topics)} regulatory topics via Perplexity{region_label}...")
-    results = {}
-    for i, topic in enumerate(topics, 1):
+    print(f"Scanning {len(topics)} regulatory topics via Perplexity (parallel ×{max_workers}){region_label}...")
+
+    def _scan_one(topic: str) -> tuple[str, dict]:
         year = date.today().year
         label = topic.format(year=year)
-        print(f"  [{i}/{len(topics)}] {label}")
         try:
-            results[label] = scan_regulatory_topic(topic, region=region, country=country)
+            return label, scan_regulatory_topic(topic, region=region, country=country)
         except Exception as e:
-            print(f"    WARNING: scan failed — {e}")
-            results[label] = {"topic": label, "summary": f"Scan failed: {e}", "citations": []}
+            print(f"    WARNING: scan failed for [{label}] — {e}")
+            return label, {"topic": label, "summary": f"Scan failed: {e}", "citations": []}
+
+    results: dict = {}
+    completed = 0
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = {pool.submit(_scan_one, t): t for t in topics}
+        for future in as_completed(futures):
+            completed += 1
+            label, result = future.result()
+            results[label] = result
+            print(f"  [{completed}/{len(topics)}] {label} — {result.get('provider', 'fallback')}")
 
     output_path = TMP_DIR / f"{report_type}_intel.json"
     with open(output_path, "w") as f:

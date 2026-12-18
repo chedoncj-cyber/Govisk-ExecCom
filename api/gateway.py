@@ -2802,7 +2802,7 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
         from perplexity_scan import get_client
         client = get_client()
         resp = client.chat.completions.create(
-            model="sonar",
+            model="sonar-pro",
             messages=[
                 {"role": "system", "content": _ENFORCEMENT_LIVE_SYSTEM},
                 {"role": "user", "content": combined_prompt},
@@ -3032,7 +3032,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         from perplexity_scan import get_client
         client = get_client()
         resp = client.chat.completions.create(
-            model="sonar",
+            model="sonar-pro",
             messages=[
                 {"role": "system", "content": _cyber_live_system()},
                 {"role": "user", "content": combined_prompt},
@@ -3342,7 +3342,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
         from perplexity_scan import get_client
         client = get_client()
         resp = client.chat.completions.create(
-            model="sonar",
+            model="sonar-pro",
             messages=[
                 {"role": "system", "content": _WORLD_LIVE_SYSTEM},
                 {"role": "user",   "content": combined_prompt},
@@ -3637,7 +3637,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
         from perplexity_scan import get_client
         client = get_client()
         resp = client.chat.completions.create(
-            model="sonar",
+            model="sonar-pro",
             messages=[
                 {"role": "system", "content": _REPORT_LIVE_SYSTEM},
                 {"role": "user",   "content": combined_prompt},
