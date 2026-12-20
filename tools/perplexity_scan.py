@@ -826,10 +826,173 @@ def _build_system_prompt(region: str = None, country: str = None) -> str:
     return base
 
 
+def _query_corpus_for_topic(topic_raw: str, region: str = None) -> dict | None:
+    """
+    Query the intel corpus DB for data relevant to a topic string.
+    Returns a formatted scan result dict, or None if the corpus has no data.
+
+    Priority:
+      1. fca_policy  — FCA Consultation Papers, Policy Statements, Thematic Reviews
+      2. fca_enforcement — FCA enforcement notices (CASS-flagged or by topic)
+      3. regulatory_actions — regional enforcement from 23-body scraper
+      4. fca_handbook (if table exists) — actual CASS/FCA rule text
+    """
+    try:
+        import sqlite3
+        import sys
+        from pathlib import Path as _Path
+        sys.path.insert(0, str(_Path(__file__).parent))
+        from intel_corpus_db import get_intel_db
+        db = get_intel_db()
+
+        t = topic_raw.lower()
+        rows: list[dict] = []
+        citations: list[str] = []
+        source_label = "Govisk Intel Corpus"
+
+        with db._conn() as cx:
+            # ── 1. FCA Policy (CPs, PSs, DPs, TRs) ──────────────────────────
+            is_cass = any(k in t for k in ["cass", "custody", "client money", "segregation", "client asset"])
+            is_enforcement = any(k in t for k in ["enforcement", "breach", "fine", "penalty", "action"])
+            is_handbook = any(k in t for k in ["handbook", "rule", "update", "amend", "change", "schedule"])
+
+            if is_cass or is_handbook:
+                r = cx.execute("""
+                    SELECT title, ref, type, issued_date, description, url
+                    FROM fca_policy
+                    WHERE (
+                        LOWER(title) LIKE '%cass%' OR LOWER(description) LIKE '%cass%'
+                        OR LOWER(title) LIKE '%client asset%' OR LOWER(title) LIKE '%client money%'
+                        OR LOWER(title) LIKE '%custody%' OR LOWER(topics) LIKE '%cass%'
+                    )
+                    ORDER BY issued_date DESC
+                    LIMIT 6
+                """).fetchall()
+                for row in r:
+                    rows.append(dict(row))
+                    if row["url"]:
+                        citations.append(row["url"])
+                source_label = "FCA Policy Publications (fca.org.uk)"
+
+            # ── 2. FCA Enforcement (CASS-related) ───────────────────────────
+            if is_enforcement or is_cass:
+                try:
+                    enf = cx.execute("""
+                        SELECT entity, notice_type, issued_date, summary, url, rules_breached, amount
+                        FROM fca_enforcement
+                        WHERE cass_related = 1 OR LOWER(summary) LIKE '%cass%'
+                        ORDER BY issued_date DESC
+                        LIMIT 4
+                    """).fetchall()
+                    for row in enf:
+                        rows.append(dict(row))
+                        if row["url"]:
+                            citations.append(row["url"])
+                except Exception:
+                    pass  # table may not exist yet
+
+            # ── 3. FCA Handbook rule text (if populated) ─────────────────────
+            try:
+                hb = cx.execute("""
+                    SELECT title, chapter, section, rule_text, url, issued_date
+                    FROM fca_handbook
+                    WHERE (
+                        LOWER(title) LIKE '%cass%'
+                        OR LOWER(chapter) LIKE '%cass%'
+                        OR LOWER(rule_text) LIKE '%cass%'
+                    )
+                    ORDER BY issued_date DESC
+                    LIMIT 4
+                """).fetchall()
+                for row in hb:
+                    rows.append(dict(row))
+                    if row["url"]:
+                        citations.append(row["url"])
+                if hb:
+                    source_label = "FCA Handbook (handbook.fca.org.uk)"
+            except Exception:
+                pass  # table not yet populated
+
+            # ── 4. Regional enforcement actions ─────────────────────────────
+            if region and region not in ("uk", "UK", ""):
+                reg_key = region.lower().replace(" ", "-")
+                ra = cx.execute("""
+                    SELECT regulator, action_type, entity, issued_date, summary, url, currency, amount
+                    FROM regulatory_actions
+                    WHERE LOWER(region) = ?
+                    ORDER BY issued_date DESC
+                    LIMIT 6
+                """, (reg_key,)).fetchall()
+                for row in ra:
+                    rows.append(dict(row))
+                    if row["url"]:
+                        citations.append(row["url"])
+                if ra:
+                    source_label = f"Regional Regulatory Corpus ({region})"
+            elif not rows:
+                # Generic regulatory_actions search
+                ra = cx.execute("""
+                    SELECT regulator, action_type, entity, issued_date, summary, url
+                    FROM regulatory_actions
+                    WHERE regulator = 'FCA'
+                    ORDER BY issued_date DESC
+                    LIMIT 4
+                """).fetchall()
+                for row in ra:
+                    rows.append(dict(row))
+                    if row["url"]:
+                        citations.append(row["url"])
+
+        if not rows:
+            return None  # corpus empty — caller will fall through to AI
+
+        # Format corpus rows into a readable summary
+        lines = []
+        for r in rows[:6]:
+            if "title" in r and "ref" in r:
+                # FCA Policy
+                ref = r.get("ref") or ""
+                title = r.get("title", "")
+                dt = r.get("issued_date", "")
+                desc = (r.get("description") or "")[:200]
+                lines.append(f"• [{ref}] {title} ({dt}): {desc}")
+            elif "chapter" in r:
+                # FCA Handbook
+                lines.append(f"• {r.get('title','')} {r.get('chapter','')} {r.get('section','')}: {str(r.get('rule_text',''))[:200]}")
+            elif "notice_type" in r:
+                # FCA Enforcement
+                amt = f" — £{r.get('amount',0):,.0f}" if r.get("amount") else ""
+                lines.append(f"• FCA {r.get('notice_type','').replace('_',' ').title()}: {r.get('entity','')} ({r.get('issued_date','')}){amt}. {str(r.get('summary',''))[:180]}")
+            else:
+                # Regional enforcement
+                amt = f" — {r.get('currency','')}{r.get('amount',0):,.0f}" if r.get("amount") else ""
+                lines.append(f"• {r.get('regulator','')}: {r.get('entity','')} ({r.get('issued_date','')}){amt}. {str(r.get('summary',''))[:180]}")
+
+        fetch_dates = [r.get("fetched_at", "") for r in rows if r.get("fetched_at")]
+        last_fetch = max(fetch_dates)[:10] if fetch_dates else "unknown"
+
+        summary = (
+            f"Source: {source_label} (corpus last updated: {last_fetch}). "
+            f"{len(rows)} relevant records found:\n\n" + "\n".join(lines)
+        )
+
+        return {
+            "topic": topic_raw,
+            "summary": summary,
+            "citations": list(dict.fromkeys(c for c in citations if c)),
+            "model": "corpus",
+            "provider": "Govisk Intel Corpus",
+            "scanned_date": date.today().isoformat(),
+        }
+
+    except Exception as e:
+        return None  # corpus unavailable — fall through
+
+
 def scan_regulatory_topic(topic: str, context: str = "", region: str = None, country: str = None) -> dict:
     """
     Query the best available provider for a single regulatory topic.
-    Prefers Perplexity (live web search) but falls back to free providers.
+    Priority: Perplexity (live web) → Corpus DB → AI fallback.
     Returns dict with summary and citations.
     """
     year = date.today().year
@@ -839,7 +1002,7 @@ def scan_regulatory_topic(topic: str, context: str = "", region: str = None, cou
 
     system_prompt = _build_system_prompt(region, country)
 
-    # Try Perplexity first (live web search via Agent API)
+    # ── 1. Perplexity (live web search — most up-to-date) ────────────────────
     if os.getenv("PERPLEXITY_API_KEY"):
         try:
             result = _call_perplexity_agent(system_prompt, user_prompt, max_tokens=600)
@@ -852,9 +1015,16 @@ def scan_regulatory_topic(topic: str, context: str = "", region: str = None, cou
                 "scanned_date": date.today().isoformat(),
             }
         except Exception as e:
-            print(f"Perplexity Agent API failed ({e}), falling back to free provider chain...")
+            print(f"Perplexity Agent API failed ({e}), falling back to corpus...")
 
-    # Fallback: use multi-provider chain
+    # ── 2. Corpus DB (scraped FCA/regional data — no LLM cutoff) ─────────────
+    corpus_result = _query_corpus_for_topic(user_prompt, region=region)
+    if corpus_result:
+        return corpus_result
+
+    # ── 3. AI fallback (last resort — may have training cutoff) ──────────────
+    # Only reached if BOTH Perplexity is unavailable AND corpus is empty.
+    # To populate corpus: run RUN_ENFORCEMENT_SCRAPERS.bat on your Desktop.
     try:
         from ai_connector import scan_topic_with_fallback
         result = scan_topic_with_fallback(topic)
@@ -862,7 +1032,13 @@ def scan_regulatory_topic(topic: str, context: str = "", region: str = None, cou
     except Exception as e:
         return {
             "topic": user_prompt,
-            "summary": f"Intelligence scan unavailable — no AI provider configured or all failed. ({e})",
+            "summary": (
+                "Live intelligence unavailable. To enable live data: "
+                "(1) Set PERPLEXITY_API_KEY in .env for live web search, OR "
+                "(2) Run RUN_ENFORCEMENT_SCRAPERS.bat to populate the local corpus with "
+                "FCA enforcement notices, FCA policy publications, and 23-region regulatory data. "
+                f"({e})"
+            ),
             "citations": [],
             "model": None,
             "provider": None,

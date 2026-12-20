@@ -1,0 +1,71 @@
+# azure.yaml — Azure Developer CLI (azd) configuration
+# Govisk ExecCom — FCA/CASS/SM&CR intelligence portal
+# v20261220a
+#
+# Install azd:   winget install microsoft.azuredeveloperclI
+# First deploy:  azd up
+# Re-deploy:     azd deploy
+# Set a secret:  azd env set KEY value  (encrypted, never committed)
+#
+# ── Required secrets (set all before first deploy) ───────────────────────────
+# Core auth
+#   azd env set PORTAL_USERS '{"admin":{"password":"<bcrypt>","role":"admin"}}'
+#   azd env set PORTAL_URL   https://govisk-execcom-portal.azurewebsites.net
+#
+# AI providers (add the ones you have keys for — others fall back gracefully)
+#   azd env set ANTHROPIC_API_KEY       sk-ant-...
+#   azd env set OPENAI_API_KEY          sk-...
+#   azd env set PERPLEXITY_API_KEY      pplx-...
+#   azd env set BRAVE_API_KEY           BSA...
+#   azd env set GNEWS_API_KEY           ...
+#   azd env set NEWSDATA_API_KEY        pub_...
+#   azd env set GEMINI_API_KEY          AIza...
+#   azd env set MISTRAL_API_KEY         ...
+#   azd env set COHERE_API_KEY          ...
+#   azd env set LLM7_API_KEY            ...
+#   azd env set GROQ_API_KEY            gsk_...
+#   azd env set CEREBRAS_API_KEY        ...
+#   azd env set OPENROUTER_API_KEY      sk-or-...
+#
+# Email alerts (optional — skipped silently if not set)
+#   azd env set RESEND_API_KEY          re_...
+#   azd env set REPORT_EMAIL_TO         cj@example.com
+#   azd env set REPORT_EMAIL_FROM       no-reply@govisk.com
+#
+# Redis session store (optional — falls back to in-memory)
+#   azd env set REDIS_URL               rediss://:<password>@<host>:6380/0
+#
+# SMTP login-alert (optional)
+#   azd env set SMTP_HOST               smtp.gmail.com
+#   azd env set SMTP_PORT               587
+#   azd env set SMTP_USER               ...
+#   azd env set SMTP_PASS               ...
+#   azd env set ALERT_EMAIL             cj@example.com
+#
+# GitHub Actions secrets (repo → Settings → Secrets → Actions)
+#   AZURE_CREDENTIALS    — az ad sp create-for-rbac --sdk-auth JSON
+#   ACR_LOGIN_SERVER     — goviskacr.azurecr.io
+#   ACR_USERNAME         — from: az acr credential show --name goviskacr
+#   ACR_PASSWORD         — from: az acr credential show --name goviskacr
+
+name: govisk-execcom-portal
+
+metadata:
+  template: govisk-execcom-portal@20261220a
+
+services:
+  web:
+    project: .
+    language: python
+    host: appservice
+    # Docker deployment — GitHub Actions builds the image, App Service pulls from ACR
+    docker:
+      path: ./Dockerfile
+      context: .
+
+infra:
+  provider: sh               # uses .azure/deploy-azure.sh for provisioning
+  path: .azure
+
+pipeline:
+  provider: github           # azd pipeline config generates GitHub Actions workflow

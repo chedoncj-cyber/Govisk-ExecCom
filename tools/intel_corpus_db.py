@@ -168,11 +168,37 @@ CREATE INDEX IF NOT EXISTS idx_ra_regulator  ON regulatory_actions(regulator);
 CREATE INDEX IF NOT EXISTS idx_ra_region     ON regulatory_actions(region);
 CREATE INDEX IF NOT EXISTS idx_ra_entity     ON regulatory_actions(entity COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS idx_ra_date       ON regulatory_actions(issued_date);
+
+CREATE TABLE IF NOT EXISTS fca_enforcement (
+    id              TEXT PRIMARY KEY,
+    notice_type     TEXT NOT NULL,
+    entity          TEXT NOT NULL,
+    entity_type     TEXT DEFAULT 'firm',
+    action_type     TEXT,
+    amount          REAL DEFAULT 0,
+    currency        TEXT DEFAULT 'GBP',
+    issued_date     TEXT,
+    summary         TEXT,
+    cass_related    INTEGER DEFAULT 0,
+    topics          TEXT,
+    rules_breached  TEXT,
+    url             TEXT,
+    fetched_at      TEXT NOT NULL,
+    source_snippet  TEXT DEFAULT '',
+    source_title    TEXT DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_fca_enf_date   ON fca_enforcement(issued_date);
+CREATE INDEX IF NOT EXISTS idx_fca_enf_entity ON fca_enforcement(entity COLLATE NOCASE);
+CREATE INDEX IF NOT EXISTS idx_fca_enf_cass   ON fca_enforcement(cass_related);
+CREATE INDEX IF NOT EXISTS idx_fca_enf_type   ON fca_enforcement(notice_type);
 """
 
 
 # ── Region mapping (re-used across all scrapers) ──────────────────────────────
-from tools.audit_corpus_db import COUNTRY_TO_REGION  # noqa: E402
+try:
+    from tools.audit_corpus_db import COUNTRY_TO_REGION  # noqa: E402
+except ImportError:
+    from audit_corpus_db import COUNTRY_TO_REGION  # noqa: E402
 
 
 def country_to_region(iso2: str) -> str:
@@ -194,7 +220,8 @@ class IntelCorpusDB:
                 ("source_url",     "TEXT DEFAULT ''"),
             ]
             for table in ("sanctions", "cisa_kev", "ico_enforcement", "fca_policy",
-                          "fca_register", "gleif_entity", "aml_index", "regulatory_actions"):
+                          "fca_register", "gleif_entity", "aml_index", "regulatory_actions",
+                          "fca_enforcement"):
                 for col, defn in _proof_cols:
                     try:
                         cx.execute(f"ALTER TABLE {table} ADD COLUMN {col} {defn}")
@@ -280,6 +307,19 @@ class IntelCorpusDB:
                   (:id,:country,:iso2,:region,:year,:score,:rank,:fatf_status,:fetched_at)
             """, row)
 
+    def upsert_fca_enforcement(self, row: dict) -> None:
+        with self._conn() as cx:
+            cx.execute("""
+                INSERT OR REPLACE INTO fca_enforcement
+                  (id,notice_type,entity,entity_type,action_type,amount,currency,
+                   issued_date,summary,cass_related,topics,rules_breached,url,fetched_at,
+                   source_snippet,source_title)
+                VALUES
+                  (:id,:notice_type,:entity,:entity_type,:action_type,:amount,:currency,
+                   :issued_date,:summary,:cass_related,:topics,:rules_breached,:url,:fetched_at,
+                   :source_snippet,:source_title)
+            """, row)
+
     def upsert_regulatory_action(self, row: dict) -> None:
         with self._conn() as cx:
             cx.execute("""
@@ -301,6 +341,7 @@ class IntelCorpusDB:
             "cisa_kev":           "cisa_kev",
             "ico_actions":        "ico_enforcement",
             "fca_policies":       "fca_policy",
+            "fca_enforcement":    "fca_enforcement",
             "fca_firms":          "fca_register",
             "gleif_entities":     "gleif_entity",
             "aml_countries":      "aml_index",

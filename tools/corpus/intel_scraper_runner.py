@@ -23,27 +23,33 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 SOURCES: dict[str, str] = {
-    "sanctions":       "corpus.sanctions_scraper",
-    "cisa":            "corpus.cisa_scraper",
-    "ico":             "corpus.ico_scraper",
-    "fca_policy":      "corpus.fca_policy_scraper",
-    "fca_register":    "corpus.fca_register_scraper",
-    "gleif":           "corpus.gleif_scraper",
-    "basel":           "corpus.basel_scraper",
-    "opencorporates":  "corpus.basel_scraper",
-    "regional":        "corpus.regional.runner",
+    "sanctions":              "corpus.sanctions_scraper",
+    "cisa":                   "corpus.cisa_scraper",
+    "ico":                    "corpus.ico_scraper",
+    "fca_policy":             "corpus.fca_policy_scraper",
+    "fca_handbook":           "corpus.fca_handbook_scraper",
+    "fca_register":           "corpus.fca_register_scraper",
+    "fca_enforcement":        "corpus.fca_enforcement_scraper",
+    "regional_enforcement":   "corpus.regional_enforcement_scraper",
+    "gleif":                  "corpus.gleif_scraper",
+    "basel":                  "corpus.basel_scraper",
+    "opencorporates":         "corpus.basel_scraper",
+    "regional":               "corpus.regional.runner",
 }
 
 RUN_FN: dict[str, str] = {
-    "sanctions":      "run_sanctions",
-    "cisa":           "run_cisa",
-    "ico":            "run_ico",
-    "fca_policy":     "run_fca_policy",
-    "fca_register":   "run_fca_register",
-    "gleif":          "run_gleif",
-    "basel":          "run_basel",
-    "opencorporates": "run_opencorporates",
-    "regional":       "run_all_regions",
+    "sanctions":              "run_sanctions",
+    "cisa":                   "run_cisa",
+    "ico":                    "run_ico",
+    "fca_policy":             "run_fca_policy",
+    "fca_handbook":           "run_fca_handbook",
+    "fca_register":           "run_fca_register",
+    "fca_enforcement":        "run_fca_enforcement",
+    "regional_enforcement":   "run_regional_enforcement",
+    "gleif":                  "run_gleif",
+    "basel":                  "run_basel",
+    "opencorporates":         "run_opencorporates",
+    "regional":               "run_all_regions",
 }
 
 

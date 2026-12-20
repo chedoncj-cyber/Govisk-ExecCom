@@ -281,31 +281,128 @@ def add_remediation_table(doc: Document, findings: list, section_num: int):
 
 
 def add_enforcement_section(doc: Document, report_type: str, section_num: int):
-    """Add a section showing relevant FCA enforcement cases for this report type."""
+    """Add live FCA enforcement actions from corpus DB, filtered by report type."""
+    from datetime import datetime as _dt
+
+    # Determine topic filter from report type
+    _CASS_TYPES = {"cass_health_check", "cass_resolution_pack", "client_money_segregation",
+                   "cass_breach_log", "cass_oversight", "cass_report"}
+    _SMCR_TYPES = {"executive_protection", "smcr_report"}
+    _CYBER_TYPES = {"cyber_threat_assessment", "physical_security_audit"}
+
+    cass_only   = report_type in _CASS_TYPES
+    topic_filter = ""
+    if report_type in _SMCR_TYPES:
+        topic_filter = "smcr"
+    elif report_type in _CYBER_TYPES:
+        topic_filter = "cyber"
+
+    cases: list[dict] = []
+
+    # ── 1. Query live fca_enforcement corpus ─────────────────────────────────
     try:
-        from fca_reference import ENFORCEMENT_CASES
-        cases = ENFORCEMENT_CASES.get(report_type, [])
-    except ImportError:
-        return
+        from intel_corpus_db import get_intel_db
+        db = get_intel_db()
+        sql = "SELECT * FROM fca_enforcement WHERE 1=1"
+        params: list = []
+        if cass_only:
+            sql += " AND cass_related = 1"
+        elif topic_filter:
+            sql += " AND topics LIKE ?"
+            params.append(f"%{topic_filter}%")
+        sql += " ORDER BY issued_date DESC LIMIT 15"
+        import sqlite3 as _sq
+        with db._conn() as cx:
+            rows = [dict(r) for r in cx.execute(sql, params).fetchall()]
+        for r in rows:
+            amount_str = ""
+            if r.get("amount") and r["amount"] > 0:
+                amount_str = f"£{r['amount']:,.0f}"
+            cases.append({
+                "firm":    r.get("entity", ""),
+                "fine":    amount_str or "N/A",
+                "rules":   r.get("rules_breached", ""),
+                "summary": (r.get("summary") or "")[:200],
+                "date":    r.get("issued_date", ""),
+                "url":     r.get("url", ""),
+                "source":  "live",
+            })
+    except Exception:
+        pass
+
+    # ── 2. Fall back to regulatory_actions (all regions) if no FCA data yet ──
     if not cases:
+        try:
+            from intel_corpus_db import get_intel_db
+            db = get_intel_db()
+            sql = ("SELECT * FROM regulatory_actions WHERE regulator='FCA' "
+                   "ORDER BY issued_date DESC LIMIT 10")
+            with db._conn() as cx:
+                rows = [dict(r) for r in cx.execute(sql).fetchall()]
+            for r in rows:
+                cases.append({
+                    "firm":    r.get("entity", ""),
+                    "fine":    f"£{r['amount']:,.0f}" if r.get("amount") else "N/A",
+                    "rules":   "",
+                    "summary": (r.get("summary") or "")[:200],
+                    "date":    r.get("issued_date", ""),
+                    "url":     r.get("url", ""),
+                    "source":  "live",
+                })
+        except Exception:
+            pass
+
+    # ── 3. Fall back to static reference data ─────────────────────────────────
+    if not cases:
+        try:
+            from fca_reference import ENFORCEMENT_CASES
+            for c in ENFORCEMENT_CASES.get(report_type, []):
+                cases.append({
+                    "firm":    c.get("firm", ""),
+                    "fine":    c.get("fine", "N/A"),
+                    "rules":   ", ".join(c.get("rules", [])),
+                    "summary": c.get("summary", ""),
+                    "date":    "",
+                    "url":     "",
+                    "source":  "static",
+                })
+        except ImportError:
+            pass
+
+    if not cases:
+        # No data at all — prompt user to run the scraper
+        doc.add_heading(f"{section_num}. FCA Enforcement Actions", level=1)
+        p = doc.add_paragraph(
+            "No live enforcement data in corpus. Run the FCA enforcement scraper to populate: "
+            "python tools/corpus/intel_scraper_runner.py --source fca_enforcement"
+        )
+        p.runs[0].font.italic = True
         return
-    doc.add_heading(f"{section_num}. FCA Enforcement Context", level=1)
-    doc.add_paragraph(
-        "The following enforcement actions are directly relevant to the subject matter of this report. "
-        "They illustrate the FCA's enforcement priorities and the financial consequences of non-compliance."
-    ).runs[0].font.italic = True
-    tbl = doc.add_table(rows=1 + len(cases), cols=4)
+
+    is_live = any(c.get("source") == "live" for c in cases)
+    fetched = _dt.utcnow().strftime("%d %B %Y")
+
+    doc.add_heading(f"{section_num}. FCA Enforcement Actions", level=1)
+    source_note = (
+        f"Live data from FCA enforcement corpus — fetched {fetched}."
+        if is_live else
+        "Source: FCA Enforcement Notices (static reference — run fca_enforcement scraper for live data)."
+    )
+    doc.add_paragraph(source_note).runs[0].font.italic = True
+
+    tbl = doc.add_table(rows=1 + len(cases), cols=5)
     tbl.style = "Table Grid"
-    for j, h in enumerate(["Firm", "Penalty", "Rules Breached", "Summary"]):
+    for j, h in enumerate(["Firm / Entity", "Date", "Penalty", "Rules Breached", "Summary"]):
         header_cell(tbl.rows[0].cells[j], h)
     for i, c in enumerate(cases):
         row = tbl.rows[i + 1]
         row.cells[0].text = c.get("firm", "")
-        row.cells[1].text = c.get("fine", "N/A")
-        row.cells[2].text = ", ".join(c.get("rules", []))
-        row.cells[3].text = c.get("summary", "")
-        if row.cells[1].paragraphs[0].runs:
-            row.cells[1].paragraphs[0].runs[0].font.bold = True
+        row.cells[1].text = c.get("date", "")
+        row.cells[2].text = c.get("fine", "N/A")
+        row.cells[3].text = c.get("rules", "") or "—"
+        row.cells[4].text = c.get("summary", "")
+        if row.cells[2].paragraphs[0].runs:
+            row.cells[2].paragraphs[0].runs[0].font.bold = True
 
 
 def add_regulatory_updates_section(doc: Document, report_type: str, section_num: int):

@@ -421,25 +421,132 @@ def build():
     _add_table(doc,
         ["File", "Purpose"],
         [
-            ["Dockerfile",                   "Container image for Fly.io and any Docker host"],
-            ["fly.toml",                     "Fly.io app config — region lhr, persistent volume, health check"],
-            [".azure/deploy-azure.sh",       "Azure CLI script — provisions all Azure resources in one run"],
-            ["docs/generate_infrastructure_report.py", "This report generator — run to regenerate Word doc"],
+            ["Dockerfile",                            "Container image — Python 3.11-slim, non-root user, health check, uvicorn CMD"],
+            ["fly.toml",                              "Fly.io app config — region lhr, persistent volume, rolling deploy, auto_stop disabled"],
+            ["azure.yaml",                            "Azure Developer CLI config — azd up provisions + deploys everything in one command"],
+            [".azure/deploy-azure.sh",                "Azure CLI provisioner — creates all Azure resources in one run (UK South)"],
+            [".github/workflows/azure-deploy.yml",    "GitHub Actions — builds Dockerfile → pushes to ACR → deploys to App Service on git push main"],
+            ["docs/generate_infrastructure_report.py","This report generator — run to regenerate this Word doc"],
         ],
         col_widths=[2.8, 3.8])
 
-    _body(doc, "\nAll files are committed to the govisk-execcom-portal repository in the main branch.", italic=True)
+    _body(doc, "\nAll files are staged in DEPLOY_GOVISK.bat and committed on the next deploy run.", italic=True)
+
+    _heading(doc, "6.1  GitHub Actions — One-Time Setup", 2)
+    _body(doc, "Add four secrets in GitHub → repo → Settings → Secrets and variables → Actions:")
+    _add_table(doc,
+        ["Secret", "Where to get it"],
+        [
+            ["AZURE_CREDENTIALS",   "az ad sp create-for-rbac --name govisk-deploy --role contributor --scopes /subscriptions/<id>/resourceGroups/govisk-rg --sdk-auth"],
+            ["ACR_LOGIN_SERVER",    "Azure Portal → Container Registry → e.g. goviskacr.azurecr.io"],
+            ["ACR_USERNAME",        "az acr credential show --name goviskacr --query username"],
+            ["ACR_PASSWORD",        "az acr credential show --name goviskacr --query passwords[0].value"],
+        ],
+        col_widths=[2.0, 4.6])
+
     _divider(doc)
 
-    # ── 7. Recommended Next Steps ─────────────────────────────────────────────
-    _heading(doc, "7. Recommended Next Steps", 1, NAVY)
-    _bullet(doc, "Immediate: Run DEPLOY_GOVISK.bat to push BUILD v20261219a to current Render service")
+    # ── 7. Azure + Cloudflare Setup ───────────────────────────────────────────
+    _heading(doc, "7. Step-by-Step: Azure + Cloudflare Domain Setup", 1, NAVY)
+
+    _heading(doc, "Part 1 — Azure Account & App Provisioning", 2)
+    steps_az_setup = [
+        ("Step 1", "Create Azure account",        "Go to portal.azure.com → Create a free account"),
+        ("Step 2", "Install Azure CLI",           "winget install microsoft.azurecli"),
+        ("Step 3", "Log in",                      "az login"),
+        ("Step 4", "Run provisioning script",     "bash .azure/deploy-azure.sh\n   Creates resource group, App Service Plan, Web App, Azure Files, enforces HTTPS + TLS 1.2"),
+        ("Step 5", "App is live",                 "https://govisk-execcom-portal.azurewebsites.net"),
+    ]
+    for step, title, cmd in steps_az_setup:
+        p = doc.add_paragraph()
+        r1 = p.add_run(f"{step}: {title}  —  ")
+        r1.font.bold = True
+        r1.font.size = Pt(10)
+        r2 = p.add_run(cmd)
+        r2.font.size = Pt(9)
+        r2.font.name = "Courier New"
+        r2.font.color.rgb = RGBColor(0x0E, 0x74, 0x90)
+        p.paragraph_format.space_after = Pt(4)
+
+    _heading(doc, "Part 2 — Buy Domain on Cloudflare", 2)
+    steps_cf = [
+        ("Step 1", "Create Cloudflare account",   "cloudflare.com → Sign up (free)"),
+        ("Step 2", "Buy domain",                  "Domain Registration → Register Domains → search govisk.com → buy (~£9/year)"),
+        ("Step 3", "Cloudflare is now your DNS",  "Cloudflare manages both domain registration and DNS in one dashboard"),
+    ]
+    for step, title, cmd in steps_cf:
+        p = doc.add_paragraph()
+        r1 = p.add_run(f"{step}: {title}  —  ")
+        r1.font.bold = True
+        r1.font.size = Pt(10)
+        r2 = p.add_run(cmd)
+        r2.font.size = Pt(9)
+        r2.font.name = "Courier New"
+        r2.font.color.rgb = RGBColor(0x0E, 0x74, 0x90)
+        p.paragraph_format.space_after = Pt(4)
+
+    _heading(doc, "Part 3 — Add DNS Records in Cloudflare", 2)
+    _body(doc, "Cloudflare dashboard → click your domain → DNS → Records → Add record:")
+    _add_table(doc,
+        ["Type", "Name", "Target", "Proxy"],
+        [
+            ["CNAME", "portal", "govisk-execcom-portal.azurewebsites.net", "DNS only (grey cloud)"],
+            ["TXT",   "asuid.portal", "<paste value from Azure — Step 4 below>", "—"],
+            ["CNAME", "erp",    "erp-implementation-specialist.azurewebsites.net", "DNS only"],
+            ["TXT",   "asuid.erp", "<paste value from Azure>", "—"],
+            ["CNAME", "pan",    "pan-sorfix.azurewebsites.net", "DNS only"],
+            ["TXT",   "asuid.pan", "<paste value from Azure>", "—"],
+            ["CNAME", "world",  "world-sorfix.azurewebsites.net", "DNS only"],
+            ["TXT",   "asuid.world", "<paste value from Azure>", "—"],
+        ],
+        col_widths=[0.7, 1.3, 2.9, 1.4])
+    _body(doc, "IMPORTANT: Set proxy to DNS only (grey cloud, NOT orange) — Azure needs direct connection for SSL.", bold=True, color=RED_C)
+
+    _heading(doc, "Part 4 — Add Custom Domain in Azure (per app)", 2)
+    steps_custom = [
+        ("Step 1", "Open App Service",         "Azure Portal → App Services → govisk-execcom-portal"),
+        ("Step 2", "Add custom domain",        "Left menu → Custom domains → Add custom domain"),
+        ("Step 3", "Enter domain",             "Type: portal.govisk.com → click Validate"),
+        ("Step 4", "Get TXT record value",     "Azure shows a TXT verification value → copy it → paste into Cloudflare asuid.portal TXT record"),
+        ("Step 5", "Complete validation",      "Back in Azure → click Add custom domain (passes in ~2 minutes)"),
+        ("Step 6", "Issue SSL certificate",    "Click Add binding → Managed certificate → Azure issues free SSL automatically"),
+    ]
+    for step, title, cmd in steps_custom:
+        p = doc.add_paragraph()
+        r1 = p.add_run(f"{step}: {title}  —  ")
+        r1.font.bold = True
+        r1.font.size = Pt(10)
+        r2 = p.add_run(cmd)
+        r2.font.size = Pt(9)
+        r2.font.name = "Courier New"
+        r2.font.color.rgb = RGBColor(0x0E, 0x74, 0x90)
+        p.paragraph_format.space_after = Pt(4)
+
+    _heading(doc, "Part 5 — Final Domain Map", 2)
+    _add_table(doc,
+        ["App", "Custom Domain", "Azure URL"],
+        [
+            ["Govisk ExecCom portal",    "portal.govisk.com",  "govisk-execcom-portal.azurewebsites.net"],
+            ["ERP Specialist",           "erp.govisk.com",     "erp-implementation-specialist.azurewebsites.net"],
+            ["Pan SORFIX",               "pan.sorfix.com",     "pan-sorfix.azurewebsites.net"],
+            ["World SORFIX",             "world.sorfix.com",   "world-sorfix.azurewebsites.net"],
+        ],
+        col_widths=[1.8, 2.0, 2.8])
+    _body(doc, "Repeat Parts 3 & 4 for each app — takes ~5 minutes per app once the domain is set up.", italic=True)
+
+    _divider(doc)
+
+    # ── 8. Recommended Next Steps ─────────────────────────────────────────────
+    _heading(doc, "8. Recommended Next Steps", 1, NAVY)
+
+    _bullet(doc, "Immediate: Run DEPLOY_GOVISK.bat to push BUILD v20261219a (country intel fixes + all infra files) to Render")
     _bullet(doc, "This week: Create Fly.io account → fly auth signup")
     _bullet(doc, "This week: Run fly launch + fly volumes create govisk_data --region lhr --size 1")
     _bullet(doc, "This week: Migrate secrets from Render → Fly Secrets (fly secrets set ...)")
     _bullet(doc, "This week: fly deploy → verify at https://govisk-execcom-portal.fly.dev/health")
     _bullet(doc, "This week: Decommission Render after 48h verification window")
-    _bullet(doc, "Future: Azure App Service UK South when first FCA-regulated client signs up (compliance story)")
+    _bullet(doc, "Future (first FCA client): Provision Azure App Service UK South via .azure/deploy-azure.sh")
+    _bullet(doc, "Future (first FCA client): Add GitHub secrets → auto-deploy activates via GitHub Actions + Docker")
     _divider(doc)
 
     # ── Footer note ───────────────────────────────────────────────────────────
