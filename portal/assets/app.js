@@ -3205,26 +3205,23 @@ const _AC = {
         body: JSON.stringify({ source, limit: 2000 }),
       });
       if (!res.ok) throw new Error(res.status);
-      const reader = res.body.getReader();
-      let done = false;
-      while (!done) {
-        const { value, done: d } = await reader.read();
-        done = d;
-        if (value) {
-          const txt = new TextDecoder().decode(value);
-          const match = txt.match(/data: (.+)/);
-          if (match) {
-            try {
-              const ev = JSON.parse(match[1]);
-              if (ev.done) {
-                if (status) status.textContent = `✓ ${ev.total} records ingested`;
-                await this.loadStats();
-                await this.search();
-              } else if (ev.error) {
-                if (status) status.textContent = `Error: ${ev.error}`;
-              }
-            } catch (_) {}
-          }
+      const { job_id } = await res.json();
+      let elapsed = 0;
+      while (true) {
+        await new Promise(r => setTimeout(r, 4000));
+        elapsed += 4;
+        if (status) status.textContent = `Ingesting… ${elapsed}s elapsed`;
+        const poll = await fetch(`/api/ingest-job/${job_id}`, { credentials: 'same-origin' });
+        if (!poll.ok) throw new Error(poll.status);
+        const job = await poll.json();
+        if (job.status === 'done') {
+          if (status) status.textContent = `✓ ${job.total} records ingested`;
+          await this.loadStats();
+          await this.search();
+          break;
+        } else if (job.status === 'error') {
+          if (status) status.textContent = `Error: ${job.error}`;
+          break;
         }
       }
     } catch (err) {
@@ -4005,34 +4002,38 @@ const _IC = {
 
   async ingest(source) {
     const statusEl = document.getElementById('ic-ingest-status');
+    const btn = document.getElementById('ic-btn-ingest');
     if (statusEl) statusEl.textContent = 'Ingesting…';
+    if (btn) btn.disabled = true;
     try {
       const res = await fetch('/api/intel-corpus/ingest', {
         method: 'POST', credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ source, limit: 2000 }),
       });
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
+      if (!res.ok) throw new Error(res.status);
+      const { job_id } = await res.json();
+      let elapsed = 0;
       while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const text = decoder.decode(value);
-        const match = text.match(/data: (.+)/);
-        if (match) {
-          try {
-            const d = JSON.parse(match[1]);
-            if (d.done) {
-              if (statusEl) statusEl.textContent = `Done — ${d.total} records`;
-              this.loadStats();
-            } else if (d.error) {
-              if (statusEl) statusEl.textContent = `Error: ${d.error}`;
-            }
-          } catch (_) {}
+        await new Promise(r => setTimeout(r, 4000));
+        elapsed += 4;
+        if (statusEl) statusEl.textContent = `Ingesting… ${elapsed}s elapsed`;
+        const poll = await fetch(`/api/ingest-job/${job_id}`, { credentials: 'same-origin' });
+        if (!poll.ok) throw new Error(poll.status);
+        const job = await poll.json();
+        if (job.status === 'done') {
+          if (statusEl) statusEl.textContent = `Done — ${job.total} records`;
+          this.loadStats();
+          break;
+        } else if (job.status === 'error') {
+          if (statusEl) statusEl.textContent = `Error: ${job.error}`;
+          break;
         }
       }
     } catch (e) {
       if (statusEl) statusEl.textContent = `Failed: ${e.message}`;
+    } finally {
+      if (btn) btn.disabled = false;
     }
   },
 

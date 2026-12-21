@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import AsyncGenerator
 
 import httpx
-from fastapi import Body, Cookie, Depends, FastAPI, HTTPException, Request, Response
+from fastapi import BackgroundTasks, Body, Cookie, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -255,6 +255,7 @@ _SEC_HEADERS = {
 #   '{"admin": {"password": "...", "role": "admin"}, "analyst": {"password": "...", "role": "analyst"}}'
 # Legacy single-user fallback: PORTAL_USERNAME / PORTAL_PASSWORD env vars.
 _SESSIONS: dict[str, dict] = {}  # token → {username, ip, created, role}
+_INGEST_JOBS: dict[str, dict] = {}  # job_id → {status, total, by_source, error, started}
 _SESSION_COOKIE = "govisk_session"
 _SESSION_MAX_AGE = 8 * 3600  # 8-hour absolute expiry (SOC 2 CC6.1)
 
@@ -2003,9 +2004,28 @@ async def audit_corpus_region(slug: str, user: str = Depends(_get_session_user))
     return JSONResponse(db.region_summary(slug))
 
 
+async def _run_audit_ingest(job_id: str, source: str, limit: int) -> None:
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from corpus.audit_scraper import run_source, run_all, SOURCES  # noqa: PLC0415
+        if source == "all":
+            results = await run_all(limit=limit)
+        elif source in SOURCES:
+            n = await run_source(source, limit=limit)
+            results = {source: n}
+        else:
+            _INGEST_JOBS[job_id] = {"status": "error", "error": f"Unknown source: {source}"}
+            return
+        total = sum(results.values())
+        _INGEST_JOBS[job_id] = {"status": "done", "total": total, "by_source": results}
+    except Exception as exc:
+        _INGEST_JOBS[job_id] = {"status": "error", "error": str(exc)}
+
+
 @app.post("/api/audit-corpus/ingest")
 async def audit_corpus_ingest(
     request: Request,
+    background_tasks: BackgroundTasks,
     user: str = Depends(_get_session_user),
 ):
     if _get_user_role(user) != "admin":
@@ -2013,25 +2033,10 @@ async def audit_corpus_ingest(
     body = await request.json()
     source = str(body.get("source", "all"))[:32]
     limit = int(body.get("limit", 1000))
-
-    async def _stream():
-        try:
-            sys.path.insert(0, str(TOOLS_DIR))
-            from corpus.audit_scraper import run_source, run_all, SOURCES
-            if source == "all":
-                results = await run_all(limit=limit)
-            elif source in SOURCES:
-                n = await run_source(source, limit=limit)
-                results = {source: n}
-            else:
-                yield f"data: {json.dumps({'error': f'Unknown source: {source}'})}\n\n"
-                return
-            total = sum(results.values())
-            yield f"data: {json.dumps({'done': True, 'total': total, 'by_source': results})}\n\n"
-        except Exception as exc:
-            yield f"data: {json.dumps({'error': str(exc)})}\n\n"
-
-    return StreamingResponse(_stream(), media_type="text/event-stream")
+    job_id = secrets.token_hex(8)
+    _INGEST_JOBS[job_id] = {"status": "running", "started": time.time()}
+    background_tasks.add_task(_run_audit_ingest, job_id, source, limit)
+    return JSONResponse({"job_id": job_id, "status": "running"})
 
 
 # ── Intelligence Corpus API ───────────────────────────────────────────────────
@@ -2130,9 +2135,28 @@ async def intel_aml_search(
     return JSONResponse({"results": results, "total": len(results)})
 
 
+async def _run_intel_ingest(job_id: str, source: str, limit: int) -> None:
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from corpus.intel_scraper_runner import run_source, run_all, SOURCES  # noqa: PLC0415
+        if source == "all":
+            results = await run_all(limit=limit)
+        elif source in SOURCES:
+            n = await run_source(source, limit=limit)
+            results = {source: n}
+        else:
+            _INGEST_JOBS[job_id] = {"status": "error", "error": f"Unknown source: {source}"}
+            return
+        total = sum(v for v in results.values() if v >= 0)
+        _INGEST_JOBS[job_id] = {"status": "done", "total": total, "by_source": results}
+    except Exception as exc:
+        _INGEST_JOBS[job_id] = {"status": "error", "error": str(exc)}
+
+
 @app.post("/api/intel-corpus/ingest")
 async def intel_corpus_ingest(
     request: Request,
+    background_tasks: BackgroundTasks,
     user: str = Depends(_get_session_user),
 ):
     if _get_user_role(user) != "admin":
@@ -2140,25 +2164,19 @@ async def intel_corpus_ingest(
     body = await request.json()
     source = str(body.get("source", "all"))[:32]
     limit  = int(body.get("limit", 1000))
+    job_id = secrets.token_hex(8)
+    _INGEST_JOBS[job_id] = {"status": "running", "started": time.time()}
+    background_tasks.add_task(_run_intel_ingest, job_id, source, limit)
+    return JSONResponse({"job_id": job_id, "status": "running"})
 
-    async def _stream():
-        try:
-            sys.path.insert(0, str(TOOLS_DIR))
-            from corpus.intel_scraper_runner import run_source, run_all, SOURCES
-            if source == "all":
-                results = await run_all(limit=limit)
-            elif source in SOURCES:
-                n = await run_source(source, limit=limit)
-                results = {source: n}
-            else:
-                yield f"data: {json.dumps({'error': f'Unknown source: {source}'})}\n\n"
-                return
-            total = sum(v for v in results.values() if v >= 0)
-            yield f"data: {json.dumps({'done': True, 'total': total, 'by_source': results})}\n\n"
-        except Exception as exc:
-            yield f"data: {json.dumps({'error': str(exc)})}\n\n"
 
-    return StreamingResponse(_stream(), media_type="text/event-stream")
+# ── Ingest job status (polling endpoint replaces SSE streaming) ───────────────
+@app.get("/api/ingest-job/{job_id}")
+async def ingest_job_status(job_id: str, user: str = Depends(_get_session_user)):
+    job = _INGEST_JOBS.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return JSONResponse(job)
 
 
 # ── Ingest Snapshots — what was captured, from where, when ───────────────────
