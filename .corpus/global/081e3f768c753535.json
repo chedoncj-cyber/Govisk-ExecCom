@@ -1,0 +1,18 @@
+{
+  "id": "081e3f768c753535",
+  "source": "ISO 37301 (AI-sourced)",
+  "regulator": "ISO",
+  "sourcebook": "ISO 37301",
+  "rule_ref": "ISO 37301",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reference:** ISO 37301:2021 – Compliance management systems — Requirements with guidance for use.\n\n**What it Requires:** ISO 37301 sets out the requirements for establishing, implementing, maintaining, and continually improving a compliance management system (CMS) within an organization. It provides a framework to help organizations demonstrate their commitment to compliance with legal and regulatory requirements, industry standards, and internal policies. Key elements include:  \n- **Leadership Commitment:** Top management must demonstrate leadership and commitment to the CMS.  \n- **Compliance Policy:** A documented compliance policy must be established and communicated.  \n- **Risk Assessment:** Compliance obligations must be identified, and risks assessed.  \n- **Operational Controls:** Processes must be implemented to ensure compliance.  \n- **Monitoring and Measurement:** Regular monitoring, auditing, and reporting of compliance performance.  \n- **Continuous Improvement:** Nonconformities must be addressed, and the CMS continually improved.  \n\n**Who it Applies to:** ISO 37301 applies to all types of organizations, including financial services firms, regardless of size, industry, or nature. It is particularly relevant for financial institutions due to the highly regulated nature of the sector.  \n\n**Compliance Obligations for Financial Services:**  \n- **Regulatory Alignment:** Financial firms must ensure their CMS aligns with sector-specific regulations (e.g., GDPR, MiFID II, AML/CFT laws).  \n- **Risk-Based Approach:** Implement a risk-based approach to identify and mitigate compliance risks, especially in areas like anti-money laundering (AML), data protection, and market conduct.  \n- **Training and Awareness:** Provide regular compliance training to employees, particularly in high-risk areas such as trading, customer onboarding, and transaction monitoring.  \n- **Third-Party Management:** Ensure compliance extends to third-party vendors and partners.  \n- **Reporting and Transparency:** Establish robust reporting mechanisms to regulators and stakeholders, ensuring transparency and accountability.  \n\nISO 37301 serves as a globally recognized standard to enhance compliance culture, reduce legal and reputational risks, and build trust with regulators and clients in the financial services industry.",
+  "title": "ISO 37301 — ISO 37301 compliance management system requirements financia",
+  "url": "",
+  "tags": "grc_report,grc_compliance_mgmt",
+  "category": "compliance",
+  "severity_signal": "HIGH"
+}

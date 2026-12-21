@@ -1,0 +1,18 @@
+{
+  "id": "3b844a4b52c764b5",
+  "source": "OSFI Handbook (AI-sourced)",
+  "regulator": "OSFI",
+  "sourcebook": "OSFI B-10",
+  "rule_ref": "OSFI B-10",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Canada",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**OSFI Guideline B-10: Third Party Risk Management**\n\nOSFI (Office of the Superintendent of Financial Institutions) Guideline B-10 establishes requirements for Canadian financial institutions to manage risks arising from third-party relationships and outsourcing arrangements. The guideline applies to all federally regulated financial institutions, including banks, insurance companies, and cooperative credit associations.\n\n**Key Requirements:**\n\nThe guideline mandates that institutions establish a comprehensive third-party risk management framework covering the entire lifecycle of third-party relationships—from selection and due diligence through ongoing monitoring and exit management. Institutions must conduct appropriate due diligence proportionate to the criticality and risk profile of third-party services before engagement.\n\n**Critical Obligations:**\n\nInstitutions must clearly define roles, responsibilities, and service levels in contracts with appropriate oversight mechanisms. For critical or important third-party services, institutions must implement ongoing monitoring, periodic audits, and contingency planning. Senior management and boards must oversee third-party risk management policies and ensure adequate resources for monitoring.\n\nThe guideline specifically addresses outsourcing arrangements, requiring institutions to maintain accountability for outsourced functions despite delegation. Institutions must ensure third parties comply with applicable laws and regulations, particularly regarding data privacy (PIPEDA), anti-money laundering (FINTRAC), and cybersecurity.\n\n**Geographic and Regulatory Considerations:**\n\nInstitutions must assess concentration risk where multiple critical services are outsourced to single providers. For offshore outsourcing, enhanced due diligence, regulatory compliance verification in foreign jurisdictions, and security protocols are mandatory.\n\nThe framework emphasizes maintaining institutional independence and control while managing third-party dependencies, with particular scrutiny on vendors providing critical information technology, payment processing, or custodial services. Regular reassessment of third-party arrangements ensures ongoing compliance and risk mitigation.",
+  "title": "OSFI B-10 — OSFI Guideline B-10 third party risk management outsourcing ",
+  "url": "",
+  "tags": "grc_third_party_oversight,due_diligence",
+  "category": "outsourcing",
+  "severity_signal": "HIGH"
+}

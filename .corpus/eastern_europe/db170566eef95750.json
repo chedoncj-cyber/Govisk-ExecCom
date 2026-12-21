@@ -1,0 +1,18 @@
+{
+  "id": "db170566eef95750",
+  "source": "CNB Handbook (AI-sourced)",
+  "regulator": "CNB",
+  "sourcebook": "CNB Czech AML",
+  "rule_ref": "CNB Czech AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Czech Republic",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CNB AML/CFT Supervision under AMLD6\n\n**Regulatory Framework & Authority**\n\nThe Czech National Bank (CNB) supervises AML/CFT compliance under the AML Act (Act No. 253/2008 Coll., as amended by Act No. 365/2017 Coll. implementing AMLD4) and subsequent amendments implementing AMLD6 (Directive 2015/849/EU as amended by Directive 2018/843/EU). The CNB's supervisory mandate derives from Section 42 of the AML Act and applies to credit institutions, financial institutions, and designated non-financial businesses and professions (DNFBPs).\n\n**Key CNB Supervisory Obligations**\n\nThe CNB conducts on-site and off-site supervision to ensure compliance with: (1) Customer Due Diligence (CDD) requirements including beneficial ownership identification (BO Register integration); (2) Enhanced Due Diligence (EDD) for high-risk jurisdictions and customers; (3) Suspicious Transaction Reporting (STR) to the Financial Analytical Office (FAU); (4) Record-keeping for minimum five years; (5) AML/CFT governance including compliance officer appointment and staff training; (6) Correspondent banking controls; (7) Cryptoasset service provider monitoring (AMLD6 expansion).\n\n**Risk-Based Approach**\n\nThe CNB applies risk-based supervision proportionate to institution size, complexity, and ML/TF risk exposure. AMLD6 expanded the CNB's scope to virtual asset service providers (VASPs), including cryptocurrency exchanges and custodians, requiring registration and supervision.\n\n**Enforcement & Sanctions**\n\nNon-compliance results in administrative fines up to CZK 50 million or 10% of annual turnover (Section 76 AML Act). The CNB coordinates with FAU (financial intelligence unit) for reporting and the Czech Police for criminal investigations.\n\n**EU Applicability**\n\nAMLD6 directly applies as implemented Czech law. The CNB participates in the EBA/ESBA supervisory networks and follows FATF standards.",
+  "title": "CNB Czech AML — CNB Czech National Bank AML CFT supervision obligations fina",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "90ac4b8cc4f6804c",
+  "source": "FCA FCA Cyber Resilience",
+  "regulator": "FCA",
+  "sourcebook": "FCA Cyber Resilience",
+  "rule_ref": "SYSC",
+  "rule_type": "FCA Publication",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "27/03/2026",
+  "last_amended": "",
+  "text": "Make sure your firm is continuing to comply with our operational resilience rules . Use our observations from firms’ self-assessments to help review and evolve your firm’s approach to being resilient. Introduction We’re now almost a year on from the end of the operational resilience transition period on 31 March 2025. By that date, firms were required to have completed mapping and testing so they can remain within impact tolerances for each important business service. We reviewed firms’ annual operational resilience self-assessments and have set out our observations and insights on how firms are continuing to strengthen their operational resilience under our rules and guidance since the transition period ended. We’ve seen examples of good practice as well as areas where further improvement is needed, and we’re engaging directly with firms in scope of our rules on these findings.",
+  "title": "Operational resilience: insights and observations one year on",
+  "url": "https://www.fca.org.uk/publications/good-and-poor-practice/operational-resilience-insights-observations-one-year",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

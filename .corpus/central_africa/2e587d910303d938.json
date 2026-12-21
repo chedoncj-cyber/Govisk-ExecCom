@@ -1,0 +1,18 @@
+{
+  "id": "2e587d910303d938",
+  "source": "BCC Handbook (AI-sourced)",
+  "regulator": "BCC",
+  "sourcebook": "BCC DRC AML",
+  "rule_ref": "BCC DRC AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "DRC",
+  "region": "central-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BCC AML/CFT Regulatory Framework\n\nThe Banque Centrale du Congo (BCC), as the Central Bank of the Democratic Republic of Congo, implements AML/CFT requirements primarily through directives aligned with CEMAC standards and DRC national legislation, particularly Law No. 004/2002 on money laundering and financing of terrorism.\n\n**Regulatory Authority & Jurisdiction**\nThe BCC issues directives binding all financial institutions operating in DRC. COSUMAF (Comité de Supervision Monétaire de l'Afrique Centrale) provides coordinated oversight across CEMAC member states, with GABAC as the FATF-equivalent regional body.\n\n**Suspicious Transaction Reporting Requirements**\nFinancial institutions must report suspicious transactions to the Cellule de Renseignement Financier (CRF—Financial Intelligence Unit) within specific timeframes. Transactions triggering suspicion include those involving known or suspected terrorists, money laundering typologies, structuring (smurfing), unusual trade-based flows, and transactions inconsistent with customer risk profiles.\n\n**Key Compliance Obligations**\nInstitutions must implement Customer Due Diligence (CDD) and Know Your Customer (KYC) procedures, establish Compliance Officer positions, conduct transaction monitoring, maintain 10-year record retention, and perform periodic risk assessments. Enhanced Due Diligence applies to Politically Exposed Persons (PEPs) and high-risk jurisdictions.\n\n**Enforcement**\nThe BCC conducts on-site and off-site inspections. Non-compliance results in administrative sanctions, fines up to 50 million CDF, suspension of operations, or criminal prosecution.\n\nInstitutions must ensure reporting systems prevent tipping off (alerting customers to suspicions) and maintain confidentiality of CRF communications.",
+  "title": "BCC DRC AML — BCC Banque Centrale Congo AML CFT regulations financial inst",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

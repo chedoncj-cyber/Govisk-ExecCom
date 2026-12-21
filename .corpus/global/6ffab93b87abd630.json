@@ -1,0 +1,18 @@
+{
+  "id": "6ffab93b87abd630",
+  "source": "EDD PEP (AI-sourced)",
+  "regulator": "EDD",
+  "sourcebook": "EDD PEP",
+  "rule_ref": "EDD PEP",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Financial Conduct Authority (FCA) in the UK mandates enhanced due diligence (EDD) for Politically Exposed Persons (PEPs) under the **Senior Management Arrangements, Systems and Controls (SYSC)** sourcebook, specifically **SYSC 3.2.23R**, as part of its financial crime requirements. This aligns with the Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017, which transpose the EU’s 4th Anti-Money Laundering Directive (4AMLD) into UK law.\n\n**What it requires**: Firms must apply EDD measures to PEPs, their family members, and close associates. PEPs are individuals entrusted with prominent public functions domestically or internationally. EDD includes obtaining senior management approval for establishing or continuing a business relationship, conducting additional verification of the PEP’s source of wealth and funds, and ongoing monitoring of the relationship.\n\n**Who it applies to**: All FCA-regulated firms, including banks, investment firms, and other financial institutions, must comply with these requirements.\n\n**Compliance obligations**: Firms must implement robust systems and controls to identify PEPs through screening tools and databases. They must also maintain detailed records of EDD measures taken and ensure ongoing monitoring to detect any suspicious activity. Failure to comply can result in regulatory penalties, including fines and restrictions on business operations. Firms should also ensure staff are trained to recognize and manage PEP-related risks.\n\nReference: **SYSC 3.2.23R** of the FCA Handbook.",
+  "title": "EDD PEP — FCA enhanced due diligence politically exposed persons PEP r",
+  "url": "",
+  "tags": "due_diligence,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

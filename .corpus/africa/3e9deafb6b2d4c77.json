@@ -1,0 +1,18 @@
+{
+  "id": "3e9deafb6b2d4c77",
+  "source": "FSCA Handbook (AI-sourced)",
+  "regulator": "FSCA",
+  "sourcebook": "FSCA FAIS",
+  "rule_ref": "FSCA FAIS",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "South Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# FAIS Fit and Proper Requirements (South Africa)\n\n**Regulatory Reference:** Financial Advisory and Intermediary Services Act 37 of 2002 (FAIS), as amended; FSCA Board Notice 109/2010 and related guidance documents.\n\n**Regulatory Body & Jurisdiction:** Financial Sector Conduct Authority (FSCA), South Africa.\n\n**Core Requirements:**\n\nThe FAIS Act mandates that all financial services providers (FSPs) and their representatives meet \"fit and proper\" criteria. The FSCA assesses fitness and propriety across character, competence, and financial soundness dimensions.\n\n**Key Compliance Obligations:**\n\n**Character Assessment:** Applicants must demonstrate honesty, integrity, and reputation. Disqualifying factors include criminal convictions (particularly financial crimes), fraud, dishonesty, or contravention of financial services laws. The FSCA conducts background checks and considers regulatory history across jurisdictions.\n\n**Competence Requirements:** FSPs must possess appropriate knowledge, skills, and experience relevant to services provided. The FAIS Competency Framework specifies minimum qualifications (typically tertiary education plus financial services certifications). Representatives must complete accredited training aligned to their category classification.\n\n**Financial Soundness:** FSPs must maintain adequate capital, cash flow, and financial stability to operate effectively and meet client obligations. This includes professional indemnity insurance and fidelity coverage.\n\n**Ongoing Obligations:** Fitness and propriety is continuous. FSPs must notify the FSCA of material changes affecting these requirements, maintain professional development through continuing education, and comply with all FAIS conduct standards.\n\nNon-compliance risks include license refusal, suspension, or cancellation. The FSCA's enforcement approach increasingly emphasizes reputational fitness within South Africa's financial services ecosystem.",
+  "title": "FSCA FAIS — FSCA Financial Advisory and Intermediary Services Act FAIS S",
+  "url": "",
+  "tags": "due_diligence,executive_protection",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

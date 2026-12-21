@@ -1,0 +1,18 @@
+{
+  "id": "4f12c93ba63c37ce",
+  "source": "CBN AML Nigeria (AI-sourced)",
+  "regulator": "CBN",
+  "sourcebook": "CBN AML Nigeria",
+  "rule_ref": "CBN AML Nigeria",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Central Bank of Nigeria (CBN) mandates compliance with Anti-Money Laundering (AML) and Combating the Financing of Terrorism (CFT) regulations, as outlined in the **Central Bank of Nigeria Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) Regulations, 2013 (as amended)**. These regulations are further reinforced by the **Bank Verification Number (BVN) policy**, introduced in 2014.\n\n**Requirements**:  \nThe BVN is a unique identification number for bank customers in Nigeria, designed to curb identity fraud, money laundering, and terrorist financing. It requires all bank customers to enroll by providing biometric data (fingerprint and facial image) and personal details. Banks must ensure all accounts are linked to a valid BVN, and unverified accounts may face restrictions or closure.\n\n**Applicability**:  \nThese regulations apply to all **financial institutions** operating in Nigeria, including banks, non-bank financial institutions, and other designated non-financial businesses and professions (DNFBPs). Customers of these institutions are obligated to enroll in the BVN system.\n\n**Compliance Obligations**:  \nFinancial institutions must:  \n1. Ensure all customers have a valid BVN.  \n2. Conduct ongoing customer due diligence (CDD) and enhanced due diligence (EDD) where necessary.  \n3. Report suspicious transactions to the **Nigerian Financial Intelligence Unit (NFIU)**.  \n4. Maintain records of customer identification and transactions for at least five years.  \n5. Train staff on AML/CFT and BVN compliance.  \n\nNon-compliance may result in penalties, including fines, sanctions, or revocation of operating licenses. The BVN policy is a critical component of Nigeria’s AML/CFT framework, enhancing the integrity of the financial system.",
+  "title": "CBN AML Nigeria — CBN Nigeria anti-money laundering CFT regulations bank verif",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

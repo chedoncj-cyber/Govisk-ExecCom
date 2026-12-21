@@ -1,0 +1,18 @@
+{
+  "id": "4d1b19244a10f060",
+  "source": "CBN Handbook (AI-sourced)",
+  "regulator": "CBN",
+  "sourcebook": "CBN AML CFT WA",
+  "rule_ref": "CBN AML CFT WA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Nigeria",
+  "region": "west-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CBN AML/CFT Regulations 2022 – CDD Requirements**\n\nThe Central Bank of Nigeria (CBN) Anti-Money Laundering and Combating the Financing of Terrorism Regulations 2022 establish mandatory Customer Due Diligence (CDD) requirements for all financial institutions operating in Nigeria.\n\n**Regulatory Reference & Scope**\nThe regulations apply to banks, non-bank financial institutions, money services businesses, and designated non-financial businesses and professions (DNFBPs) under CBN supervision. These align with FATF Recommendation 10 and supersede earlier 2013 guidelines.\n\n**Core CDD Obligations**\nFinancial institutions must obtain, verify, and record accurate customer identification information before establishing business relationships or conducting transactions. This includes: (1) customer's full legal name; (2) date and place of birth; (3) permanent address; (4) occupation or business activity; (5) source of funds; (6) beneficial ownership details where applicable; and (7) purpose and nature of the relationship.\n\n**Key Requirements**\nInstitutions must conduct CDD at account opening and perform ongoing monitoring throughout the relationship. Enhanced Due Diligence (EDD) applies to Politically Exposed Persons (PEPs), high-risk jurisdictions, and high-risk customer categories. Simplified Due Diligence may apply only to low-risk customers under prescribed circumstances.\n\n**Beneficial Ownership**\nFor corporate customers, institutions must identify and verify the ultimate beneficial owners holding 25% or more ownership or control. Documentation must be retained for minimum five years post-transaction.\n\n**Compliance Obligations**\nFailure to implement robust CDD exposes institutions to CBN sanctions, including fines up to ₦10 million, license suspension, or revocation. Institutions must designate compliance officers and establish automated AML systems for transaction screening and monitoring against sanctions lists.",
+  "title": "CBN AML CFT WA — CBN Anti-Money Laundering Combating Financing Terrorism Regu",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

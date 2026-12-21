@@ -1,0 +1,18 @@
+{
+  "id": "9d8b6e16960aa8e6",
+  "source": "CNBV Mexico",
+  "regulator": "CNBV",
+  "sourcebook": "CNBV Mexico",
+  "rule_ref": "CNBV Mexico",
+  "rule_type": "Reference",
+  "jurisdiction": "Latin America",
+  "region": "latin_america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "CNBV (Mexico) regulatory framework. Category: banking regulation. Official source: https://www.gob.mx/cnbv/en/actions-and-programs/regulations. Content to be populated via manual corpus ingestion or future scrape run.",
+  "title": "CNBV Mexico",
+  "url": "https://www.gob.mx/cnbv/en/actions-and-programs/regulations",
+  "tags": "grc_report",
+  "category": "banking regulation",
+  "severity_signal": "MEDIUM"
+}

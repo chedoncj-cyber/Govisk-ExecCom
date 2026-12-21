@@ -1,0 +1,18 @@
+{
+  "id": "7f5a123967d5288b",
+  "source": "EBA Guidelines",
+  "regulator": "EBA",
+  "sourcebook": "EBA Guidelines",
+  "rule_ref": "Guidelines on internal governance under CRD",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines on internal governance under CRD Status: Final and awaiting translation into the EU official languages The Guidelines consolidate and update former guidelines on Internal Governance and incorporate new chapters on the transparency of the corporate structure, the role, tasks and responsibilities of the supervisory function and on IT-systems and business continuity management. Their aim is to enhance and consolidate supervisory expectations and ultimately to improve the sound implementation of internal governance arrangements.",
+  "title": "Guidelines on internal governance under CRD",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/guidelines-internal-governance-under-crd",
+  "tags": "grc_report,executive_protection",
+  "category": "governance",
+  "severity_signal": "MEDIUM"
+}

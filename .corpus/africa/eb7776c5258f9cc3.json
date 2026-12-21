@@ -1,0 +1,18 @@
+{
+  "id": "eb7776c5258f9cc3",
+  "source": "FSCA South Africa",
+  "regulator": "FSCA",
+  "sourcebook": "FSCA South Africa",
+  "rule_ref": "FSCA South Africa",
+  "rule_type": "Reference",
+  "jurisdiction": "Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "FSCA (South Africa) regulatory framework. Category: securities regulation. Official source: https://www.fsca.co.za/Regulatory%20Frameworks/Pages/Acts-and-Regulations.aspx. Content to be populated via manual corpus ingestion or future scrape run.",
+  "title": "FSCA South Africa",
+  "url": "https://www.fsca.co.za/Regulatory%20Frameworks/Pages/Acts-and-Regulations.aspx",
+  "tags": "grc_report",
+  "category": "securities regulation",
+  "severity_signal": "MEDIUM"
+}

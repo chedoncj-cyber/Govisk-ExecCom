@@ -1,0 +1,18 @@
+{
+  "id": "be4eb17325bd87cb",
+  "source": "FCA FCA SM&CR Firms",
+  "regulator": "FCA",
+  "sourcebook": "FCA SM&CR Firms",
+  "rule_ref": "FCA SM&CR Firms",
+  "rule_type": "FCA Publication",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Evaluation of the Senior Managers and Certification Regime (SM&CR) This report sets out the findings of a PRA evaluation that reviewed the implementation of the SM&CR, to assess how it is delivering against its original objectives. Related links Related links Senior Managers Regime: approvals Strengthening accountability Published on 16 December 2020 Update 5 February 2021: Please note the email address published within the Evaluation of the Senior Managers and Certification Regime Report on 16 December 2020 was incorrect. We have now updated the PDF below to reflect this amendment. Please direct any responses to the following email address: PRASMCREvaluation2020@bankofengland.co.uk .",
+  "title": "Evaluation of the Senior Managers and Certification Regime (SM&CR)",
+  "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2020/evaluation-of-the-senior-managers-and-certification-regime",
+  "tags": "executive_protection,grc_report",
+  "category": "SM&CR",
+  "severity_signal": "MEDIUM"
+}

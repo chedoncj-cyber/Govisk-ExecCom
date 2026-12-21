@@ -1,0 +1,18 @@
+{
+  "id": "60d4c4a2b1dbde99",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 10.2",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** CASS 10.2.1R to CASS 10.2.8R of the FCA Handbook.\n\n**What it Requires:**  \nCASS 10.2 mandates that firms maintain a **CASS Resolution Pack** to facilitate an orderly wind-down or resolution in the event of financial distress or failure. The pack must contain up-to-date, accurate, and accessible information to enable the FCA, resolution authorities, or administrators to understand the firm’s CASS activities, client assets, and operational processes.\n\n**Who it Applies To:**  \nAll firms subject to the CASS sourcebook, particularly those holding or controlling client money or custody assets, must comply with these record-keeping requirements.\n\n**Key Compliance Obligations:**  \n1. **Content Requirements (CASS 10.2.1R):** The pack must include details of client money and custody assets, systems and controls, key personnel, and recovery and resolution plans.  \n2. **Accessibility (CASS 10.2.2R):** The pack must be readily accessible to the FCA and resolution authorities within a short timeframe (typically 24 hours).  \n3. **Regular Updates (CASS 10.2.3R):** The pack must be reviewed and updated at least quarterly, or more frequently if there are material changes.  \n4. **Documentation Standards (CASS 10.2.4R):** Information must be clear, concise, and in a format specified by the FCA.  \n5. **Third-Party Arrangements (CASS 10.2.5R):** If third parties are involved in CASS activities, the pack must include details of these arrangements.  \n6. **Testing and Validation (CASS 10.2.6R):** Firms must ensure the pack is tested periodically to confirm its effectiveness and completeness.  \n7. **Senior Management Responsibility (CASS 10.2.7R):** A senior manager must take responsibility for the pack’s maintenance and accuracy.  \n8. **Notification of Changes (CASS 10.2.8R):** Firms must notify the FCA of any material changes to the pack or its contents.  \n\nFailure to comply may result in regulatory action, including fines or restrictions on the firm’s activities.",
+  "title": "CASS 10.2 — CASS 10.2 FCA CASS resolution pack contents record keeping r",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/10/2/",
+  "tags": "cass_resolution_pack",
+  "category": "CASS 10",
+  "severity_signal": "HIGH"
+}

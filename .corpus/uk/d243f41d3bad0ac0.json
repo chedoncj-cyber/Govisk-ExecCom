@@ -1,0 +1,18 @@
+{
+  "id": "d243f41d3bad0ac0",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "DEPP",
+  "rule_ref": "DEPP 6",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FCA DEPP 6.3 (Enforcement Policy)** outlines the FCA's approach to using its enforcement powers, including financial penalties, disgorgement, and public censure.  \n\n**Financial Penalties (DEPP 6.3.10 to 6.3.22):**  \nThe FCA may impose financial penalties on firms and individuals for breaches of regulatory requirements. Penalties are calculated based on a five-step process:  \n1. **Seriousness of the breach** (DEPP 6.3.14).  \n2. **Starting point for the penalty** (DEPP 6.3.15).  \n3. **Adjustments for aggravating/mitigating factors** (DEPP 6.3.16).  \n4. **Application of statutory maximums** (DEPP 6.3.17).  \n5. **Ability to pay** (DEPP 6.3.18).  \n\n**Disgorgement (DEPP 6.3.23 to 6.3.26):**  \nThe FCA can require firms or individuals to disgorge financial benefits obtained from non-compliance. This is not a penalty but a remedy to prevent unjust enrichment. Disgorgement is calculated based on the net benefit received, and the FCA considers whether it is fair and proportionate.  \n\n**Public Censure (DEPP 6.3.27):**  \nThe FCA may issue a public censure if it would have imposed a financial penalty but for the firm’s or individual’s inability to pay. A public censure is a formal statement of wrongdoing and is used to deter others.  \n\n**Applicability:**  \nThese measures apply to firms and individuals subject to FCA regulation, including those under the Senior Managers & Certification Regime (SM&CR) and CASS sourcebook requirements.  \n\n**Key Compliance Obligations:**  \n- Ensure adherence to FCA rules to avoid enforcement actions.  \n- Cooperate with FCA investigations to benefit from mitigation (e.g., discount for early settlement under DEPP 6.3.20).  \n- Maintain robust systems and controls to prevent breaches.  \n- Assess financial resources to address potential penalties or disgorgement orders.  \n\nThese measures aim to promote market integrity, protect consumers, and ensure fair outcomes.",
+  "title": "DEPP 6 — FCA DEPP 6 enforcement policy financial penalty disgorgement",
+  "url": "https://www.handbook.fca.org.uk/handbook/DEPP/6/",
+  "tags": "cass_breach_log,fca_incident_response",
+  "category": "enforcement",
+  "severity_signal": "HIGH"
+}

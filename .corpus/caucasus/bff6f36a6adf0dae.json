@@ -1,0 +1,18 @@
+{
+  "id": "bff6f36a6adf0dae",
+  "source": "FIMSA Handbook (AI-sourced)",
+  "regulator": "FIMSA",
+  "sourcebook": "FIMSA Azerbaijan",
+  "rule_ref": "FIMSA Azerbaijan",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Azerbaijan",
+  "region": "caucasus",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "FIMSA (Finansal Bazarları Nəzarət Autoritetinin – Financial Market Supervisory Authority) exercises consolidated supervision over Azerbaijan's capital markets and insurance sector under Law on Securities Market (2000) and Law on Insurance (2006), amended through 2020.\n\n**Regulatory Framework**: FIMSA operates under the Central Bank of Azerbaijan's umbrella authority. Capital markets supervision derives from the Securities Market Law, while insurance supervision follows the Insurance Law and relevant normative acts. The framework increasingly approximates EU Directive 2014/65/EU (MiFID II) and Solvency II principles, though full transposition remains incomplete.\n\n**Insurance Supervision Requirements**: FIMSA mandates minimum solvency capital requirements (SCR) for insurance undertakings, following a Solvency II-influenced approach. Insurers must maintain technical reserves, comply with governance standards including risk management systems, and submit quarterly supervisory reports. Insurance intermediaries require registration and must meet professional competence standards per FIMSA Resolution 2.\n\n**Capital Markets Obligations**: Licensed investment firms must comply with capital adequacy ratios (minimum 8% under FIMSA rules), maintain organizational safeguards, implement conflicts of interest procedures, and provide investor protection through segregation of client assets. Market participants face MiFID II-approximating conduct of business rules covering best execution, transparency, and product governance.\n\n**Key Compliance**: Both sectors require prior licensing, ongoing compliance reporting, and adherence to anti-money laundering standards (AML/CFT per FATF mutual evaluation). FIMSA conducts on-site inspections, issues administrative sanctions for violations, and maintains a public registry of authorized entities.\n\nAzerbaijan's regulatory framework remains moderately developed, with FIMSA enforcement capacity strengthening gradually toward international standards.",
+  "title": "FIMSA Azerbaijan — FIMSA Financial Market Supervisory Authority Azerbaijan capi",
+  "url": "",
+  "tags": "grc_report",
+  "category": "prudential",
+  "severity_signal": "HIGH"
+}

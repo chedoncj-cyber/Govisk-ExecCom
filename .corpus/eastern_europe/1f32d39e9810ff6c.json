@@ -1,0 +1,18 @@
+{
+  "id": "1f32d39e9810ff6c",
+  "source": "EBA/ESMA/EIOPA Handbook (AI-sourced)",
+  "regulator": "EBA/ESMA/EIOPA",
+  "sourcebook": "DORA ICT Risk EE",
+  "rule_ref": "DORA ICT Risk EE",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "DORA Article 5 establishes mandatory ICT risk management framework requirements for all EU financial entities, including those regulated by KNF (Poland), CNB (Czech Republic), and BNR (Romania).\n\n**Regulatory Framework:**\nArticle 5 applies directly across all EU jurisdictions as DORA is an EU regulation (2022/2554). It mandates that financial entities implement comprehensive ICT risk management frameworks as a binding prudential requirement.\n\n**Core Obligations:**\n\nFinancial entities must establish governance structures designating an ICT risk management function with appropriate independence and resources. This function reports directly to senior management and board level, with documented policies covering ICT security, incident management, and third-party risk.\n\nThe framework requires entities to identify, measure, monitor, and report ICT risks. Risk assessments must cover internal systems, cloud services, and critical third-party dependencies. Entities must maintain incident logs, define severity thresholds, and establish escalation procedures.\n\n**Key Compliance Elements:**\n\n1. **ICT Risk Policies** documenting strategies for risk identification, assessment, and mitigation\n2. **Business Continuity and Disaster Recovery** plans with defined Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO)\n3. **Third-Party Risk Management** protocols for critical ICT service providers\n4. **Incident Management** procedures with reporting obligations to competent authorities\n5. **Testing Requirements** including penetration testing and scenario analysis\n\n**National Implementation:**\nKNF (Poland), CNB (Czech Republic), and BNR (Romania) enforce DORA directly without additional transposition requirements, as regulations apply immediately across EU member states. These supervisors issue guidance documents and conduct supervisory reviews ensuring compliance.\n\nThe framework applies to credit institutions, investment firms, payment institutions, e-money institutions, and other regulated financial entities within their respective jurisdictions, with proportionality adjustments for smaller entities.",
+  "title": "DORA ICT Risk EE — DORA Digital Operational Resilience Act Article 5 ICT risk m",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

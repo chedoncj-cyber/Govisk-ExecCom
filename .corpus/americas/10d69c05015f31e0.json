@@ -1,0 +1,18 @@
+{
+  "id": "10d69c05015f31e0",
+  "source": "SEC Handbook (AI-sourced)",
+  "regulator": "SEC",
+  "sourcebook": "SEC 17a-5",
+  "rule_ref": "SEC 17a-5",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SEC Rule 17a-5: Broker-Dealer Financial Reporting Requirements**\n\n**Regulatory Reference:** SEC Rule 17a-5 under the Securities Exchange Act of 1934; 17 CFR 240.17a-5\n\n**Regulatory Body:** Securities and Exchange Commission (SEC)\n\n**Core Requirements:** Rule 17a-5 mandates that broker-dealers file annual audited financial reports and quarterly unaudited financial reports with the SEC and their self-regulatory organization (SRO, typically FINRA). These filings must include Form X-17A-5 (annual) and Form X-17A-5 (quarterly) submissions containing balance sheets, income statements, and supplementary schedules detailing financial condition and regulatory compliance metrics.\n\n**FOCUS Report Integration:** The Financial and Operational Combined Uniform Single (FOCUS) report is the primary instrument for Rule 17a-5 compliance. Part IIA (annual, audited) and Part IIB (quarterly, unaudited) of the FOCUS report provide standardized financial and operational data. The report captures net capital calculations, reserve requirements, and segregated fund balances critical for regulatory oversight.\n\n**Net Capital Rule Application:** Rule 17a-5 operates in conjunction with SEC Rule 15c3-1 (the net capital rule), which establishes minimum net capital requirements for broker-dealers. Net capital—calculated as net worth minus deductions for illiquid or risky assets—must maintain specific ratios to aggregate debit items. Rule 17a-5 requires detailed disclosure of these calculations in FOCUS filings.\n\n**Applicability:** All SEC-registered broker-dealers must comply, except those exclusively dealing in municipal securities (subject to separate rules).\n\n**Key Compliance Obligations:** Timely filing (annual within 90 days of fiscal year-end; quarterly within 45 days); retention of audited financial statements for six years; auditor independence certification; detailed reconciliation of regulatory capital; and prompt notification of capital deficiency events to the SEC and SRO.",
+  "title": "SEC 17a-5 — SEC Rule 17a-5 broker-dealer financial reporting requirement",
+  "url": "",
+  "tags": "grc_report",
+  "category": "reporting",
+  "severity_signal": "HIGH"
+}

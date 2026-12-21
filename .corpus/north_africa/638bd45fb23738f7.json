@@ -1,0 +1,18 @@
+{
+  "id": "638bd45fb23738f7",
+  "source": "CBE Handbook (AI-sourced)",
+  "regulator": "CBE",
+  "sourcebook": "CBE Cyber Egypt",
+  "rule_ref": "CBE Cyber Egypt",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Egypt",
+  "region": "north-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBE Cyber Security Framework - Digital Banking Requirements (2023)\n\n**Regulatory Reference & Authority**\nCentral Bank of Egypt (CBE) Supervisory Circular 2023 on Cyber Security Requirements for Banks' Digital Banking Operations. This framework establishes mandatory cyber security standards for all licensed banks operating digital banking services in Egypt.\n\n**Jurisdiction & Applicability**\nApplies to all commercial banks, development banks, and specialized credit institutions licensed by the CBE offering digital banking channels (internet banking, mobile banking, payment systems).\n\n**Core Requirements**\n\nThe framework mandates comprehensive cyber security governance structures including board-level oversight and dedicated security committees. Banks must implement multi-factor authentication (MFA) for all digital banking access, end-to-end encryption for data transmission, and advanced fraud detection systems.\n\nTechnical controls require network segmentation, real-time transaction monitoring, and intrusion detection/prevention systems (IDS/IPS). Banks must conduct annual penetration testing and vulnerability assessments by third parties, with remediation of critical findings within defined timeframes.\n\n**Incident Management & Reporting**\nBanks must establish 24/7 cyber incident response teams with documented procedures. Critical incidents (breaches affecting customer data, service disruption exceeding defined thresholds) require notification to CBE within 24 hours, with detailed incident reports submitted within 72 hours.\n\n**Customer Asset Protection & AML Implications**\nThe framework integrates with AML/CFT obligations by requiring secure customer identification data handling, encrypted storage of Know Your Customer (KYC) records, and audit trails for all account access. Transaction monitoring systems must flag suspicious patterns while maintaining data integrity.\n\n**Compliance Deadline & Supervision**\nBanks face enhanced CBE supervisory inspections assessing cyber maturity levels. Non-compliance results in administrative penalties, mandatory remediation plans, and potential license restrictions.",
+  "title": "CBE Cyber Egypt — Central Bank of Egypt CBE cyber security framework banks dig",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

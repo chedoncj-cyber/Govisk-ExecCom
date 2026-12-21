@@ -1,0 +1,18 @@
+{
+  "id": "68dfbb4279da44f8",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7.16",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** CASS 7.16.10R (Client Money Sourcebook, FCA Handbook)\n\n**What it Requires:**  \nCASS 7.16.10R mandates that firms must promptly investigate and resolve any discrepancies identified during the client money outstanding items reconciliation. This reconciliation is part of the daily client money processes outlined in CASS 7.14R and CASS 7.15R, which require firms to reconcile client money records with bank statements and internal accounting records.\n\n**Who it Applies To:**  \nThis rule applies to all firms authorised by the FCA that hold or control client money under the Client Assets Sourcebook (CASS). This includes banks, investment firms, and other financial institutions subject to CASS requirements.\n\n**Key Compliance Obligations:**  \n1. **Prompt Investigation:** Firms must immediately investigate any discrepancies in the outstanding items reconciliation.  \n2. **Resolution:** Discrepancies must be resolved without delay to ensure client money records are accurate and complete.  \n3. **Documentation:** Firms must maintain detailed records of the investigation and resolution process, including the steps taken and outcomes.  \n4. **Reporting:** If discrepancies cannot be resolved promptly, firms may need to report the issue to the FCA in accordance with CASS 10 (Notifications to the FCA).  \n5. **Senior Management Oversight:** Senior management must be informed of significant discrepancies and ensure appropriate action is taken.  \n\nFailure to comply with this rule may result in regulatory action, including financial penalties or restrictions on the firm’s activities.",
+  "title": "CASS 7.16 — CASS 7.16 FCA client money outstanding items reconciliation ",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/16/",
+  "tags": "cass_health_check",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

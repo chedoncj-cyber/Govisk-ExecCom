@@ -1,0 +1,18 @@
+{
+  "id": "18a8f9f52e70ca1e",
+  "source": "HKMA Handbook (AI-sourced)",
+  "regulator": "HKMA",
+  "sourcebook": "HKMA SPM BI-1",
+  "rule_ref": "HKMA SPM BI-1",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Hong Kong",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**HKMA SPM BI-1: Customer Due Diligence (CDD) AML/CFT Requirements**\n\n**Regulatory Body:** Hong Kong Monetary Authority (HKMA)\n\n**Rule Reference:** Supervisory Policy Manual (SPM) BI-1, aligned with the Anti-Money Laundering and Counter-Terrorist Financing Ordinance (AMLO) and Guidelines on AML/CFT\n\n**Applicable Entities:** All Authorized Institutions (AIs) licensed by HKMA, including banks, restricted license banks, and deposit-taking companies\n\n**Core CDD Requirements:**\n\nAIs must conduct CDD when establishing customer relationships or conducting occasional transactions. CDD includes: (1) identifying the customer using reliable, independent source documents, data, or information; (2) verifying the customer's identity; (3) obtaining information on the purpose and intended nature of the business relationship; (4) conducting ongoing due diligence during the relationship's lifetime.\n\n**Enhanced Due Diligence (EDD):** Applies to Politically Exposed Persons (PEPs), high-risk jurisdictions, complex ownership structures, and high-risk customers. EDD requires senior management approval for account opening and enhanced monitoring.\n\n**Beneficial Ownership Identification:** AIs must identify ultimate beneficial owners and understand ownership structures, particularly for corporate and trust customers. BI-1 mandates verification of beneficial owners' identities.\n\n**Ongoing Monitoring:** Continuous scrutiny of transactions to detect suspicious activity patterns, with particular attention during relationship lifecycle changes.\n\n**Documentation:** Comprehensive record-keeping of all CDD information, supporting documents, and decisions must be maintained for minimum five years.\n\n**Key Compliance Obligations:** Establish written CDD policies and procedures, provide staff training, maintain audit trails, and report suspicious transactions to the Financial Intelligence Unit (FIU) within prescribed timeframes. Non-compliance risks regulatory sanctions, fines, and reputational damage.",
+  "title": "HKMA SPM BI-1 — HKMA Supervisory Policy Manual BI-1 customer due diligence A",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

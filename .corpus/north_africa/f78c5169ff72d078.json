@@ -1,0 +1,18 @@
+{
+  "id": "f78c5169ff72d078",
+  "source": "BAM Handbook (AI-sourced)",
+  "regulator": "BAM",
+  "sourcebook": "BAM Crypto Morocco",
+  "rule_ref": "BAM Crypto Morocco",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Morocco",
+  "region": "north-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BAM Crypto-Asset Framework (Draft 2024) - Morocco\n\n**Regulatory Body & Jurisdiction:** Bank Al-Maghrib (BAM), Morocco's central bank, under authority of Law 76-1-1963 (Banking Law) and emerging fintech regulatory mandate.\n\n**Current Status:** As of late 2024, BAM has not yet issued a finalized comprehensive crypto-asset framework. Morocco remains in an exploratory regulatory phase with BAM conducting consultations on digital asset governance. No binding crypto-specific directive is currently operational.\n\n**Anticipated Requirements (Based on BAM Signals):**\n\nBAM's approach mirrors international FATF standards and aims to establish:\n\n- **Licensing requirements** for crypto service providers (exchanges, custodians, wallet providers)\n- **Customer Due Diligence (CDD)** for all crypto transactions above thresholds (likely USD 15,000 equivalent, aligned with MENAFATF standards)\n- **Beneficial ownership identification** for wallet holders and crypto asset transfers\n- **Transaction monitoring and reporting** to Morocco's FIU (Cellule de Renseignement Financier)\n- **Stablecoin reserve requirements** and issuer authorization\n- **Custody and cold-storage standards** for institutional holdings\n\n**Key Compliance Obligations (Expected):**\n\nFinancial institutions engaging in crypto services must implement AML/CFT controls equivalent to traditional banking, maintain transaction records for five years, and report suspicious activities. Prohibition on anonymous wallets and requirement for comprehensive record-keeping of beneficial owners.\n\n**Current Practical Application:** Moroccan banks typically decline direct crypto services pending final regulation. Institutional crypto participation remains extremely limited. BAM guidance is expected mid-to-late 2025.\n\nConsult BAM's official website for final directive publication.",
+  "title": "BAM Crypto Morocco — Bank Al-Maghrib BAM crypto-asset framework Morocco draft 202",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "a98150a79daff152",
+  "source": "HKMA Handbook (AI-sourced)",
+  "regulator": "HKMA",
+  "sourcebook": "HKMA SPM RE-1",
+  "rule_ref": "HKMA SPM RE-1",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Hong Kong",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**HKMA RE-1: Recovery and Resolution Planning**\n\nThe HKMA's Supervisory Policy Manual section RE-1 establishes recovery and resolution planning requirements for financial institutions operating in Hong Kong, aligning with Financial Stability Board standards and Basel Committee guidance.\n\n**Regulatory Body:** Hong Kong Monetary Authority (HKMA)\n\n**Scope:** Applies to all authorized institutions (banks, deposit-taking companies, and licensed money lenders) classified as systemically important or of significant systemic importance, with enhanced requirements for larger institutions and those with cross-border operations.\n\n**Key Requirements:**\n\nRecovery Plans mandate institutions develop comprehensive strategies detailing measures to restore financial viability during stress scenarios, including capital restoration, asset disposals, funding alternatives, and operational restructuring. Institutions must identify recovery triggers and define governance structures for plan activation.\n\nResolution Plans require authorities to develop frameworks for orderly wind-down or restructuring of failing institutions to minimize systemic risk and depositor losses. These plans identify critical functions, essential service providers, and legal/operational impediments to resolution.\n\n**Compliance Obligations:**\n\nInstitutions must:\n- Document detailed recovery plans with realistic, quantifiable scenarios\n- Provide HKMA with resolution information supporting regulatory resolution strategies\n- Conduct annual plan reviews and updates reflecting material changes\n- Establish governance frameworks with clear roles and responsibilities\n- Test plan operability through simulations and stress testing\n- Maintain data systems enabling rapid plan execution\n- Coordinate recovery/resolution arrangements with cross-border authorities where applicable\n\n**Timeline:** Initial submissions aligned with HKMA directives; ongoing annual updates required.\n\nNon-compliance may trigger supervisory actions, enforcement measures, or restrictions on business activities. RE-1 operates complementary to HKMA's regulatory capital and liquidity frameworks.",
+  "title": "HKMA SPM RE-1 — HKMA Supervisory Policy Manual RE-1 recovery planning resolu",
+  "url": "",
+  "tags": "grc_report,cass_resolution_pack",
+  "category": "resolution",
+  "severity_signal": "HIGH"
+}

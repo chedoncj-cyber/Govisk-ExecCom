@@ -1,0 +1,18 @@
+{
+  "id": "c6d1e5a634490167",
+  "source": "CFTC Regulations",
+  "regulator": "CFTC",
+  "sourcebook": "CFTC Regulations",
+  "rule_ref": "CFTC Regulations",
+  "rule_type": "US/Canada Regulation",
+  "jurisdiction": "North America",
+  "region": "north_america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Commodity Exchange Act (CEA) regulates the trading of commodity futures in the United States. Passed in 1936, it has been amended several times since then. The CEA establishes the statutory framework under which the CFTC operates. Under this Act, the CFTC has authority to establish regulations that are published in title 17 of the Code of Federal Regulations. For convenience, we provide the following links to the CEA and related documents: Access the Commodity Exchange Act on the Cornell University Law School Website Commodity Exchange Act Conversion Chart CEA Cases are a list of cases from the CFTC’s predecessor agencies with the U.S. Department of Agriculture. CFTC Regulations CFTC regulations are found at Title 17 Chapter I of the Code of Federal Regulations (CFR) and are available at the U.S. GPO Access website.",
+  "title": "Commodity Exchange Act & Regulations",
+  "url": "https://www.cftc.gov/LawRegulation/CommodityExchangeAct/index.htm",
+  "tags": "grc_report",
+  "category": "derivatives",
+  "severity_signal": "MEDIUM"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "ed646dcc31ec433d",
+  "source": "CBUAE Handbook (AI-sourced)",
+  "regulator": "CBUAE",
+  "sourcebook": "CBUAE AML",
+  "rule_ref": "CBUAE AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United Arab Emirates",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Central Bank of UAE AML/CFT Guidance for Financial Institutions**\n\nThe Central Bank of the UAE (CBUAE) issues guidance on Anti-Money Laundering (AML) and Combating the Financing of Terrorism (CFT) primarily through its **Guidelines on AML/CFT Compliance** and circulars implementing requirements under **UAE Federal Law No. 20 of 2018** (the AML/CFT Law) and subsequent amendments.\n\n**Regulatory Authority:** CBUAE, as the prudential regulator of UAE banks and financial institutions.\n\n**Applies To:** Licensed banks, finance houses, money changers, remittance service providers, and other financial institutions operating under CBUAE supervision.\n\n**Key Requirements:**\n\nFinancial institutions must establish robust compliance frameworks including: (1) Know Your Customer (KYC) and Enhanced Due Diligence (EDD) procedures with documented customer identification; (2) Beneficial ownership identification for corporate customers; (3) Ongoing transaction monitoring and suspicious activity reporting to the Financial Investigation Unit (FIU); (4) Sanctions screening against UNSC lists, national lists, and international watchlists; (5) AML/CFT policies, procedures, and independent audit functions; (6) AML/CFT training for all staff; (7) Appointment of a Compliance Officer; (8) Record-keeping for minimum five years; (9) Risk-based approaches calibrating controls to customer and transaction risk profiles.\n\n**Specific Obligations:** Institutions must submit suspicious transaction reports (STRs) to the FIU within two working days of detection. Currency transaction reporting applies to cash transactions exceeding AED 55,000. Sanctions violations carry severe penalties including fines and license suspension.\n\nThe CBUAE regularly updates guidance through circulars addressing emerging risks, correspondent banking controls, and virtual asset service provider (VASP) requirements effective 2023.",
+  "title": "CBUAE AML — CBUAE Central Bank UAE Anti-Money Laundering Combating Finan",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

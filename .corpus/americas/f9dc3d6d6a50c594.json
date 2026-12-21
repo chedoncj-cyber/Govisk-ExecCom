@@ -1,0 +1,18 @@
+{
+  "id": "f9dc3d6d6a50c594",
+  "source": "SEC Handbook (AI-sourced)",
+  "regulator": "SEC",
+  "sourcebook": "SEC 15c3-3",
+  "rule_ref": "SEC 15c3-3",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SEC Rule 15c3-3: Customer Protection Rule – Possession and Control**\n\n**Regulatory Authority:** Securities and Exchange Commission (SEC) under the Securities Exchange Act of 1934\n\n**Exact Reference:** 17 CFR § 240.15c3-3\n\n**Core Requirement:**\nRule 15c3-3 mandates that broker-dealers must maintain possession or control of all customer securities and cash balances. The rule establishes strict segregation protocols requiring broker-dealers to physically possess or have documented control over customer securities and maintain customer reserve accounts containing cash or qualified securities equal to customer cash balances.\n\n**Key Compliance Obligations:**\n\nThe rule requires broker-dealers to: (1) maintain possession or control of all customer securities through direct holding, qualified custodians, or designated depositories; (2) establish and maintain a customer reserve account segregating customer cash funds from firm capital; (3) make daily accounting of customer securities and cash; (4) file monthly Form 17a-5 reports documenting possession/control status; and (5) conduct quarterly independent verifications.\n\n**Applicability:**\nApplies to all registered broker-dealers carrying customer accounts, with limited exceptions for certain introducing brokers under Rule 15c3-1(c)(1).\n\n**Key Protections:**\nThe rule operationalizes Securities Investor Protection Act (SIPA) protections by ensuring customer assets remain segregated and recoverable. It prevents commingling of customer and firm assets, reducing counterparty risk and insolvency exposure. Violations subject firms to enforcement action, fines, and potential suspension or revocation of registration.\n\n**Notable Exception:**\nSmall introducing brokers may use alternative arrangements if approved by regulators, subject to heightened custody and clearing requirements through fully-disclosed clearing firms.",
+  "title": "SEC 15c3-3 — SEC Rule 15c3-3 customer protection rule possession and cont",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

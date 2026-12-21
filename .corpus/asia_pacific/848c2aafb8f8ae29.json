@@ -1,0 +1,18 @@
+{
+  "id": "848c2aafb8f8ae29",
+  "source": "MAS Handbook (AI-sourced)",
+  "regulator": "MAS",
+  "sourcebook": "MAS SFR custody",
+  "rule_ref": "MAS SFR custody",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Singapore",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MAS Securities and Futures (Deposit of Client Securities) Regulations**\n\nThe Monetary Authority of Singapore (MAS) mandates client asset segregation requirements under the Securities and Futures Act (Chapter 289) and related regulations, specifically the Securities and Futures (Deposit of Client Securities) Regulations and the Code of Conduct for Persons Licensed under the Securities and Futures Act.\n\n**Key Requirements:**\n\nLicensed Capital Markets Services (CMS) licensees holding client securities must deposit them with an approved custodian or approved depository. Client securities cannot be held in the licensee's own name or commingled with the firm's assets. MAS prescribes that custodians must be independent entities approved by MAS or recognised by foreign regulators.\n\n**Applicability:**\n\nThe rules apply to all Singapore-licensed securities dealers, futures brokers, clearing members, and other CMS licensees that hold client cash or securities. This includes both locally-incorporated and foreign financial institutions operating in Singapore.\n\n**Compliance Obligations:**\n\nLicensees must segregate client cash and securities from proprietary assets. Cash must be held in designated client accounts with banks approved by MAS. Securities must be recorded in a depository account under the client's beneficial ownership. Licensees must maintain comprehensive records identifying all client assets and their locations. Daily reconciliation is required between client holdings and deposited securities.\n\nAdditionally, licensees must establish internal controls ensuring proper authorization, independent verification, and incident reporting to MAS of any discrepancies. MAS conducts regular inspections to verify compliance. Violations attract administrative penalties and potential licence revocation under section 101 of the Securities and Futures Act.",
+  "title": "MAS SFR custody — MAS Securities and Futures Regulations SFR client assets seg",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

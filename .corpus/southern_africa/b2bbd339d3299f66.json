@@ -1,0 +1,18 @@
+{
+  "id": "b2bbd339d3299f66",
+  "source": "ESAAMLG Handbook (AI-sourced)",
+  "regulator": "ESAAMLG",
+  "sourcebook": "ESAAMLG Southern Africa",
+  "rule_ref": "ESAAMLG Southern Africa",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Southern Africa",
+  "region": "southern-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# ESAAMLG Mutual Evaluation Follow-Up Framework\n\nThe Eastern and Southern Africa Anti-Money Laundering Group (ESAAMLG) conducts mutual evaluations under the Financial Action Task Force (FATF) 40+9 Recommendations framework to assess compliance with anti-money laundering and counter-terrorism financing standards across member jurisdictions, primarily South Africa, Botswana, Namibia, Zambia, Zimbabwe, and Angola.\n\n**Regulatory Authority & Process**\n\nESAAMLG, established in 1997, operates as a FATF-style regional body. Mutual evaluations assess each member's AML/CFT regime against FATF standards, producing detailed reports with technical compliance ratings and effectiveness assessments. Follow-up procedures monitor implementation of recommended remedial actions.\n\n**Key Compliance Obligations**\n\nMember states must demonstrate: (1) criminalization of money laundering and terrorism financing; (2) effective financial intelligence units (FIUs); (3) robust customer due diligence (CDD) and know-your-customer (KYC) procedures; (4) transaction reporting thresholds and suspicious activity reporting (SAR); (5) beneficial ownership transparency; (6) AML/CFT training for financial institutions and designated non-financial businesses; (7) international cooperation mechanisms; and (8) adequate regulatory supervision and enforcement.\n\n**Follow-Up Requirements**\n\nPost-evaluation, member jurisdictions must submit progress reports addressing identified deficiencies. ESAAMLG conducts on-site review visits typically 12-18 months post-evaluation, evaluating implementation efforts against priority recommendations. Non-compliance risks gray-listing or FATF mutual evaluation.\n\n**Current Focus Areas**\n\nRecent ESAAMLG follow-ups emphasize beneficial ownership registries, real estate sector AML/CFT controls, correspondent banking compliance, and sanctions implementation aligned with UN Security Council resolutions. Member states face intensified scrutiny on predicate offence investigations and asset forfeiture effectiveness, particularly regarding corruption and organised crime proceeds.",
+  "title": "ESAAMLG Southern Africa — ESAAMLG Eastern Southern Africa AML CFT mutual evaluation fo",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "eaa19373581349ed",
+  "source": "DORA (AI-sourced)",
+  "regulator": "DORA",
+  "sourcebook": "DORA",
+  "rule_ref": "DORA",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **Digital Operational Resilience Act (DORA)** (Regulation (EU) 2022/2554) is a key piece of EU legislation aimed at strengthening the operational resilience of the financial sector against information and communication technology (ICT) risks. It applies to **financial entities** operating in the EU, including banks, investment firms, insurance companies, pension funds, and market infrastructure providers, as well as their **ICT third-party service providers**.\n\nDORA requires financial entities to implement a robust **ICT risk management framework** to identify, assess, manage, and report ICT-related risks. Key requirements include:\n\n1. **Risk Management**: Entities must establish and maintain a comprehensive risk management framework tailored to their size, complexity, and risk profile. This includes regular risk assessments, incident management, and business continuity plans.\n   \n2. **Third-Party Risk**: Entities must ensure that ICT services provided by third parties meet the same resilience standards. Contracts with third-party providers must include clear provisions for risk management and oversight.\n\n3. **Incident Reporting**: Financial entities are obligated to report significant ICT-related incidents to competent authorities within specified timelines. This includes breaches, operational disruptions, and cybersecurity incidents.\n\n4. **Supervision and Enforcement**: DORA establishes a supervisory framework with competent authorities responsible for monitoring compliance and enforcing penalties for non-compliance.\n\n5. **Common Rules**: DORA harmonizes ICT risk management rules across the EU, replacing fragmented national regulations to ensure a level playing field.\n\nCompliance obligations include regular updates to risk management policies, staff training, and documentation of ICT risk management processes. Entities must also cooperate with supervisory authorities during inspections and investigations. DORA entered into force on **January 16, 2023**, with a **transition period** until **January 17, 2025**, for full compliance.",
+  "title": "DORA — EU DORA Digital Operational Resilience Act requirements fina",
+  "url": "",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "HIGH"
+}

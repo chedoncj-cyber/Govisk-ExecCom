@@ -1,0 +1,18 @@
+{
+  "id": "66f522f91f6c7f69",
+  "source": "CBN AML/CFT",
+  "regulator": "CBN",
+  "sourcebook": "CBN AML/CFT",
+  "rule_ref": "CBN AML/CFT",
+  "rule_type": "Reference",
+  "jurisdiction": "Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "CBN (Nigeria) regulatory framework. Category: AML. Official source: https://www.cbn.gov.ng/supervision/amlcft.asp. Content to be populated via manual corpus ingestion or future scrape run.",
+  "title": "CBN AML/CFT",
+  "url": "https://www.cbn.gov.ng/supervision/amlcft.asp",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "MEDIUM"
+}

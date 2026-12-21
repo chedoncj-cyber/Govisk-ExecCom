@@ -1,0 +1,18 @@
+{
+  "id": "5b36479b2fd38ad0",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "PS21/3",
+  "rule_ref": "PS21/3",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The FCA's Policy Statement PS21/3 introduces operational resilience requirements, including the setting of **impact tolerances for important business services (IBS)**. This is outlined in the **FCA Handbook, SYSC 20: Operational Resilience** (specifically, **SYSC 20/3**).\n\n**What it requires**:  \nFirms must identify their IBS and set **impact tolerances** for each, defining the maximum tolerable disruption (in terms of time and scale) before causing unacceptable harm to clients, markets, or the firm itself. Impact tolerances must be measurable, specific, and aligned with the firm’s risk appetite.\n\n**Who it applies to**:  \nThe rules apply to **enhanced scope firms** (large banks, building societies, and investment firms) and **core firms** (smaller banks, building societies, and PRA-designated investment firms). Non-solo regulated firms (e.g., asset managers, insurers) must also comply, though with proportionate application.\n\n**Key compliance obligations**:  \n1. **Identify Important Business Services (IBS)**: Determine which services, if disrupted, could cause harm to clients or markets.  \n2. **Set Impact Tolerances**: Define the maximum acceptable disruption for each IBS.  \n3. **Map and Test**: Understand the people, processes, technology, and data supporting IBS and regularly test resilience against severe but plausible scenarios.  \n4. **Document and Report**: Maintain records of IBS, impact tolerances, and testing outcomes. Report material disruptions to the FCA.  \n5. **Third-Party Risk**: Ensure third-party service providers meet the firm’s impact tolerances.  \n\nFirms must implement these requirements by **March 2025**, with ongoing monitoring and review to ensure continued compliance.",
+  "title": "PS21/3 — FCA PS21/3 operational resilience policy statement impact to",
+  "url": "https://www.handbook.fca.org.uk/handbook/PS21/3/",
+  "tags": "physical_security_audit,cyber_threat_assessment",
+  "category": "operational resilience",
+  "severity_signal": "HIGH"
+}

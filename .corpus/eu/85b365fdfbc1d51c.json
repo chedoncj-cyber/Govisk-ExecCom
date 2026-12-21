@@ -1,0 +1,18 @@
+{
+  "id": "85b365fdfbc1d51c",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Reporting Time Traveller",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Menu Reporting Time Traveller The time traveller feature lets you peek into the past, present and future, and see the entire framework as it will be on a specific date. Simply select a date to see the framework in the applicable version.",
+  "title": "Reporting Time Traveller",
+  "url": "https://www.eba.europa.eu/reporting-time-traveller",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

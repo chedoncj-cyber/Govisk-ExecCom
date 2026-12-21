@@ -1,0 +1,18 @@
+{
+  "id": "a76938b101ce00e6",
+  "source": "FinCEN Handbook (AI-sourced)",
+  "regulator": "FinCEN",
+  "sourcebook": "FinCEN BSA AML",
+  "rule_ref": "FinCEN BSA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FinCEN Bank Secrecy Act AML Program and CDD Requirements**\n\n**Regulatory Reference:** 31 U.S.C. § 5318(h) (BSA); 31 CFR § 1020.210 (Banks); 31 CFR § 1010.210 (General)\n\n**Regulatory Body:** Financial Crimes Enforcement Network (FinCEN), U.S. Department of Treasury\n\n**Core Requirements:**\n\nFinancial institutions must establish, maintain, and enforce written AML compliance programs reasonably designed to prevent money laundering and terrorist financing violations. The program must include four pillars: (1) designated compliance officer; (2) staff training; (3) independent audit; and (4) policies, procedures, and controls.\n\n**Customer Due Diligence (CDD) Rule (31 CFR § 1020.210):**\n\nCovered institutions must implement CDD procedures for all new customers before establishing accounts or conducting transactions. CDD requires:\n\n- Identifying and verifying customer identity using documents, records, and information from reliable sources\n- Understanding the nature and purpose of customer relationships\n- Conducting ongoing monitoring to detect suspicious activity\n- Obtaining beneficial ownership information for legal entity customers (Corporate Transparency Act compliance)\n\n**Applicability:**\n\nThis applies broadly to banks, thrift institutions, credit unions, broker-dealers, money services businesses, casinos, insurance companies, and other designated financial institutions.\n\n**Key Compliance Obligations:**\n\nInstitutions must maintain customer identification records for five years; file Suspicious Activity Reports (SARs) for transactions exceeding $5,000 involving known/suspected criminal activity; file Currency Transaction Reports (CTRs) for cash transactions exceeding $10,000; and conduct enhanced due diligence for higher-risk customers. Failure to comply results in civil penalties up to $100,000 per violation and potential criminal prosecution. The rule emphasizes risk-based approaches, requiring enhanced procedures for higher-risk customer profiles.",
+  "title": "FinCEN BSA AML — FinCEN Bank Secrecy Act anti-money laundering program requir",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "4ed1b04a0e549cd4",
+  "source": "KNF Handbook (AI-sourced)",
+  "regulator": "KNF",
+  "sourcebook": "KNF AML Poland",
+  "rule_ref": "KNF AML Poland",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Poland",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**KNF AML/CFT Supervision Framework – Poland 2024**\n\nThe Polish Financial Supervision Authority (KNF – Komisja Nadzoru Finansowego) exercises AML/CFT oversight under the Act on Counteracting Money Laundering and Terrorism Financing (USTAAWA) of 1 March 2018, as amended, and EU Directive 2015/849 (4AMLD) transposed into Polish law. The KNF's 2024 supervisory approach integrates FATF Recommendations and the upcoming EU's 5AMLD (Directive 2024/1143), which became effective 11 June 2024.\n\n**Key Regulatory Obligations:**\n\nKNF requires financial institutions (banks, payment institutions, e-money institutions) to implement risk-based AML/CFT controls: customer due diligence (CDD), enhanced due diligence (EDD) for high-risk clients, beneficial ownership verification, and ongoing transaction monitoring. Institutions must file Suspicious Activity Reports (SAR) to the Financial Intelligence Unit (FIU-PIW) within specific timeframes. Compliance officers must be appointed with direct board access.\n\n**Current Supervisory Priorities:**\n\nThe KNF's 2024 guidelines emphasise digital onboarding risks, crypto-asset service provider (CASP) oversight under MiCA (Regulation 2023/1114), sanctions screening, and cross-border payment transparency. Enhanced scrutiny applies to PEPs, shell entities, and jurisdictions subject to FATF grey-listing. KNF conducts risk-based on-site inspections and off-site desk reviews.\n\n**Enforcement:**\n\nNon-compliance incurs administrative fines up to PLN 1 million for individuals and PLN 10 million for institutions. KNF publishes supervisory handbooks and Q&A guidance on its website (knf.gov.pl).",
+  "title": "KNF AML Poland — KNF Komisja Nadzoru Finansowego AML CFT supervision guidelin",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

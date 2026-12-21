@@ -1,0 +1,18 @@
+{
+  "id": "d38e64e82d98f92c",
+  "source": "ASIC Handbook (AI-sourced)",
+  "regulator": "ASIC",
+  "sourcebook": "ASIC RG 212 OC",
+  "rule_ref": "ASIC RG 212 OC",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "oceania",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# ASIC RG 212: Client Money Reporting and Breach Reconciliation\n\n**Regulatory Body & Reference:** ASIC Regulatory Guide 212 (RG 212), \"Client Money\", Australia\n\n**Jurisdiction:** Australia (applies to Australian Financial Services Licensees)\n\n**Core Requirement:**\nRG 212 mandates that Australian Financial Services Licensees (AFSLs) holding client money must reconcile client accounts and held funds regularly to verify accuracy and detect breaches. The guide establishes the framework for client money management under the Corporations Act 2001 (Cth).\n\n**Key Reconciliation Obligations:**\nLicensees must reconcile client money accounts at least daily or as frequently as the nature of their business requires. Reconciliation must compare records of client money held against actual bank balances and identify discrepancies. Any breach of section 912A(2)(g) of the Corporations Act (safe custody requirements) must be detected and reported.\n\n**Breach Reporting Requirements:**\nWhen a breach is identified, licensees must report it to ASIC within 10 business days if the breach is significant. Breach significance typically includes situations where client money is not held in accordance with prescribed conditions—for example, funds held in non-compliant accounts or missing reconciliation records.\n\n**Compliance Obligations:**\n- Establish written procedures for client money handling and reconciliation\n- Maintain detailed records of all client money transactions\n- Notify ASIC of material breaches within prescribed timeframes\n- Implement remediation immediately upon breach discovery\n- Document investigation and corrective actions taken\n\n**Practical Application:**\nLicensees must implement robust banking arrangements, maintain segregated trust accounts, and conduct systematic reconciliation processes to ensure full compliance with client protection requirements under RG 212.",
+  "title": "ASIC RG 212 OC — ASIC Regulatory Guide 212 client money reporting rules breac",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

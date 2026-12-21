@@ -1,0 +1,18 @@
+{
+  "id": "e02ae45636880793",
+  "source": "CBUAE Handbook (AI-sourced)",
+  "regulator": "CBUAE",
+  "sourcebook": "CBUAE consumer protection",
+  "rule_ref": "CBUAE consumer protection",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United Arab Emirates",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CBUAE Consumer Protection Regulation – Complaint Handling**\n\n**Regulatory Reference:** Central Bank of the UAE (CBUAE) Board Resolution No. (14) of 2014 Concerning Consumer Protection Regulation, as amended by Board Resolution No. (16) of 2018, specifically Articles 12-19 addressing complaint handling procedures.\n\n**Regulatory Body:** Central Bank of the United Arab Emirates (CBUAE)\n\n**Scope and Applicability:** This regulation applies to all licensed financial institutions operating in the UAE, including banks, finance companies, money chaners, and other CBUAE-regulated entities providing financial services to consumers.\n\n**Key Requirements:**\n\nFinancial institutions must establish independent complaint handling mechanisms accessible to all consumers. Institutions must acknowledge receipt of complaints in writing within two business days and provide a unique reference number. A substantive response must be delivered within 30 days of complaint receipt, extendable to 60 days for complex cases with consumer notification.\n\nInstitutions must maintain detailed complaint records including date received, nature of complaint, actions taken, and resolution. Complaints must be categorized and reported to CBUAE as part of regulatory reporting requirements. Financial institutions cannot charge fees for lodging or investigating complaints.\n\n**Compliance Obligations:**\n\nInstitutions must designate a senior management official responsible for complaint oversight. Complaint policies must be published and readily available to consumers in Arabic and English. Unresolved disputes must be referred to CBUAE's Consumer Protection Department. Institutions must implement corrective measures based on complaint patterns to prevent recurring issues.\n\n**Enforcement:** Non-compliance may result in administrative penalties, fines up to AED 500,000, and mandatory corrective action orders issued by CBUAE.",
+  "title": "CBUAE consumer protection — CBUAE Central Bank UAE Consumer Protection Regulation financ",
+  "url": "",
+  "tags": "grc_report",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

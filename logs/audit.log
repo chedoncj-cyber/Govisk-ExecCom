@@ -1,0 +1,63 @@
+{"t": "2026-12-01T06:05:21.184770Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T06:05:21.228827Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:05:21.265092Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:05:21.300138Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T06:05:21.338621Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T06:05:21.365218Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T06:05:21.373694Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:05:47.872631Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T06:05:47.909974Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:05:47.939639Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:05:47.967656Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T06:05:48.001505Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T06:05:48.028108Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T06:05:48.032717Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:08:27.272872Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T06:08:27.307199Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:08:27.346408Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T06:08:27.389493Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T06:08:27.418680Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T06:08:27.445592Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T06:08:27.452017Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T10:20:40.357876Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T10:20:40.382256Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T10:20:40.410388Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T10:20:40.431001Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T10:20:40.449339Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T10:20:40.465750Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T10:20:40.467607Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T10:30:56.968966Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T10:30:56.989625Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T10:30:57.009681Z", "event": "login.success", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T10:30:57.031497Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T10:30:57.047538Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T10:30:57.064907Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T10:30:57.069715Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T10:51:31.257634Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T10:51:31.314241Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-01T10:51:31.371296Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-01T10:51:31.408329Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T10:51:31.452498Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T10:51:31.488975Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T10:51:31.498200Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T13:05:06.474022Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T13:05:06.483504Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-01T13:05:06.510149Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-01T13:05:06.523083Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T13:05:06.532523Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T13:05:06.543323Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T13:05:06.545965Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-01T16:35:17.803694Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-01T16:35:17.884212Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-01T16:35:17.960737Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-01T16:35:18.013812Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-01T16:35:18.076352Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-01T16:35:18.126513Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-01T16:35:18.135765Z", "event": "logout", "ip": "testclient", "username": "admin"}
+{"t": "2026-12-03T20:00:27.371293Z", "event": "login.failed", "ip": "testclient", "username": "admin", "attempts": 1, "max": 5}
+{"t": "2026-12-03T20:00:27.386010Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-03T20:00:27.396248Z", "event": "login.success", "ip": "testclient", "username": "admin", "role": "admin"}
+{"t": "2026-12-03T20:00:27.403565Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 1, "max": 5}
+{"t": "2026-12-03T20:00:27.411849Z", "event": "login.failed", "ip": "testclient", "username": "", "attempts": 2, "max": 5}
+{"t": "2026-12-03T20:00:27.420253Z", "event": "data.access", "ip": "testclient", "user": "admin", "path": "/api/auth/logout", "method": "POST"}
+{"t": "2026-12-03T20:00:27.422055Z", "event": "logout", "ip": "testclient", "username": "admin"}

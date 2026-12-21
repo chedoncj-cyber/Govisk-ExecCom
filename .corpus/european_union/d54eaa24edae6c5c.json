@@ -1,0 +1,18 @@
+{
+  "id": "d54eaa24edae6c5c",
+  "source": "ESMA Handbook (AI-sourced)",
+  "regulator": "ESMA",
+  "sourcebook": "EMIR reporting",
+  "rule_ref": "EMIR reporting",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**EMIR Trade Repository Reporting Requirements**\n\nEMIR (Regulation EU No 648/2012) mandates that all derivative contracts must be reported to authorized trade repositories. This applies to both financial and non-financial counterparties meeting specific thresholds, with reporting obligations differing by entity classification.\n\n**Scope and Applicability**\n\nFinancial counterparties (banks, investment firms, insurance companies, pension funds) must report all derivative trades to a trade repository within one business day of execution. Non-financial counterparties must report only when they breach the clearing threshold, calculated based on average notional amounts of outstanding derivatives. The thresholds are set per counterparty and asset class (interest rates, foreign exchange, credit, equity, commodities).\n\n**Key Reporting Obligations**\n\nCounterparties must report: counterparty identities, trade details (notional, prices, maturity), valuation, collateral arrangements, and lifecycle events (modifications, terminations). Data must be reported in standardized format using LEI (Legal Entity Identifier) and ISIN codes. Reports must include complete trade information within prescribed timeframes.\n\n**Trade Repository Registration**\n\nTrade repositories must be authorized by ESMA and comply with specific operational, governance, and data protection standards. They must maintain complete data records for minimum five years and provide ESMA, the ECB, and national competent authorities with real-time access to reported data.\n\n**Enforcement and Penalties**\n\nESMA supervises compliance alongside national financial regulators. Breaches can result in administrative fines up to €10 million or 10% of annual turnover for firms, plus substantial director penalties. Non-reporting or misreporting exposes counterparties to enforcement actions.\n\nThe regulation aims to enhance transparency and mitigate systemic risk in derivatives markets through centralized data collection and regulatory surveillance.",
+  "title": "EMIR reporting — EMIR European Market Infrastructure Regulation trade reposit",
+  "url": "",
+  "tags": "grc_report",
+  "category": "reporting",
+  "severity_signal": "HIGH"
+}

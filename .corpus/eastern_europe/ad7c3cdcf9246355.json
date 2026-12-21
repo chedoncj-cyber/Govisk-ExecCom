@@ -1,0 +1,18 @@
+{
+  "id": "ad7c3cdcf9246355",
+  "source": "NBU Handbook (AI-sourced)",
+  "regulator": "NBU",
+  "sourcebook": "NBU Ukraine Cyber",
+  "rule_ref": "NBU Ukraine Cyber",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Ukraine",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**NBU Regulation 65 of 2021: Information Security and Cybersecurity Risk Management**\n\n**Regulatory Authority & Jurisdiction:** National Bank of Ukraine (NBU), applicable to all banks licensed in Ukraine.\n\n**Regulatory Framework:** This regulation establishes mandatory cybersecurity and information security requirements for Ukrainian banks. While Ukraine is not an EU member state, NBU regulations increasingly align with international standards and EU directives, particularly DORA (Digital Operational Resilience Act) principles, though DORA does not formally apply to Ukrainian institutions.\n\n**Key Compliance Obligations:**\n\nThe regulation mandates banks establish comprehensive information security management systems with defined governance structures. Banks must designate a Chief Information Security Officer (CISO) or equivalent responsible officer. Requirements include conducting regular risk assessments, implementing multi-layered security controls, and maintaining incident response procedures.\n\nCritical obligations encompass: encryption of sensitive data, access control mechanisms, regular security audits and penetration testing, staff training programs, and vendor/third-party risk management protocols. Banks must maintain detailed cybersecurity incident logs and report significant incidents to NBU within defined timeframes (typically 24 hours for critical incidents).\n\n**Specific Requirements:** Disaster recovery and business continuity plans with recovery time objectives (RTO) and recovery point objectives (RPO) are mandatory. Banks must implement endpoint protection, network segmentation, and intrusion detection systems. Backup procedures and secure data retention protocols are essential components.\n\n**Compliance Deadline:** Staggered implementation based on bank classification (systemically important banks faced earlier compliance deadlines).\n\n**Enforcement:** Non-compliance triggers administrative penalties, ranging from fines to operational restrictions. NBU conducts regular inspections and cybersecurity assessments to verify compliance.\n\nThis regulation represents Ukraine's commitment to strengthening financial sector resilience amid geopolitical cybersecurity threats.",
+  "title": "NBU Ukraine Cyber — NBU National Bank Ukraine Regulation 65/2021 information sec",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

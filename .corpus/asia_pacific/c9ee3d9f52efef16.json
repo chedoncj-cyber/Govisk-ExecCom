@@ -1,0 +1,18 @@
+{
+  "id": "c9ee3d9f52efef16",
+  "source": "MAS Handbook (AI-sourced)",
+  "regulator": "MAS",
+  "sourcebook": "MAS Notice AML",
+  "rule_ref": "MAS Notice AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Singapore",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MAS Notice 626: Anti-Money Laundering/Countering the Financing of Terrorism**\n\nMAS Notice 626, issued by the Monetary Authority of Singapore, establishes comprehensive AML/CFT requirements for banks operating in Singapore. This notice implements Singapore's obligations under the Financial Action Task Force (FATF) recommendations and the UN Convention for the Suppression of the Financing of Terrorism.\n\n**Regulatory Body:** Monetary Authority of Singapore (MAS)\n\n**Applicability:** All banks licensed or approved by MAS, including local and foreign banks operating in Singapore.\n\n**Key Requirements:**\n\nBanks must establish robust customer due diligence (CDD) procedures, including verifying customer identity using reliable documents and understanding the nature and purpose of customer relationships. Enhanced due diligence (EDD) applies to politically exposed persons (PEPs), high-risk jurisdictions, and high-risk customers.\n\nBanks must implement ongoing transaction monitoring to detect suspicious activities and file Suspicious Transaction Reports (STRs) with the Financial Intelligence Unit (FIU) within specific timeframes when transactions exhibit indicators of money laundering or terrorism financing.\n\n**Specific Obligations:**\n\nMaintenance of beneficial ownership records for corporate customers; sanctions screening against international lists; employee training on AML/CFT obligations; appointment of a Money Laundering Reporting Officer (MLRO) responsible for oversight and STR submission; and audit and compliance functions.\n\nBanks must retain customer and transaction records for minimum periods (typically five years) and establish clear policies documenting their AML/CFT programmes.\n\n**Sanctions:** Non-compliance attracts regulatory enforcement including warnings, fines, licence restrictions, or cancellation under the Banking Act.\n\nNotice 626 operates alongside other MAS guidance documents and regulatory notices, requiring continuous compliance monitoring and periodic policy updates.",
+  "title": "MAS Notice AML — MAS Notice 626 Anti-Money Laundering Countering Financing Te",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

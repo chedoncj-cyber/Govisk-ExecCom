@@ -1,0 +1,18 @@
+{
+  "id": "ccd732cf7cc2e303",
+  "source": "FSC Handbook (AI-sourced)",
+  "regulator": "FSC",
+  "sourcebook": "FSC Mauritius VAITOS",
+  "rule_ref": "FSC Mauritius VAITOS",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Mauritius",
+  "region": "indian-ocean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FSC Mauritius - Virtual Asset Services Act 2021: AML Licensing Framework**\n\nThe Financial Services Commission (FSC) Mauritius regulates virtual asset service providers (VASPs) and initial token offering (ITO) services under the Virtual Asset and Initial Token Offering Services (Regulation) Act 2021. This framework establishes licensing requirements with embedded Anti-Money Laundering (AML) obligations.\n\n**Regulatory Authority & Jurisdiction:** FSC Mauritius operates under Mauritian law, with regulatory oversight and powers to license, supervise, and enforce compliance.\n\n**Licensing Requirements:** VASPs providing services including custody, exchange, transfer, or administration of virtual assets must obtain FSC licensure. ITOs involving token sales equally require licensing. Applicants must demonstrate fit-and-proper status, adequate capital, robust governance structures, and comprehensive AML/CFT programmes.\n\n**Key AML Compliance Obligations:**\n\n- **Customer Due Diligence (CDD):** VASPs must implement robust identity verification, beneficial ownership identification, and source-of-funds assessment aligned with FATF recommendations and ESAAMLG standards.\n\n- **Transaction Monitoring:** Continuous monitoring systems detecting suspicious patterns, with threshold reporting to the Financial Intelligence Unit (FIU) for transactions exceeding prescribed limits or exhibiting suspicious characteristics.\n\n- **Recordkeeping:** Maintaining transaction records, customer information, and AML documentation for minimum five years.\n\n- **Sanctions Screening:** Screening customers and counterparties against international sanctions lists (UN, EU, national designations).\n\n- **Suspicious Transaction Reporting (STR):** Mandatory reporting to Mauritius FIU within prescribed timeframes.\n\n- **AML Governance:** Appointing AML compliance officers, implementing staff training, and conducting regular independent audits.\n\n**Compliance Standard:** VASPs must adhere to the FATF's Virtual Assets Recommendations and Interpretative Guidance, ensuring Mauritius meets international AML/CFT standards under mutual evaluation frameworks.",
+  "title": "FSC Mauritius VAITOS — FSC Mauritius Virtual Asset and Initial Token Offering Servi",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

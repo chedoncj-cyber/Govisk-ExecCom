@@ -1,0 +1,18 @@
+{
+  "id": "b8f2aad2ba77c28f",
+  "source": "CBE Handbook (AI-sourced)",
+  "regulator": "CBE",
+  "sourcebook": "CBE Egypt regulations",
+  "rule_ref": "CBE Egypt regulations",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Egypt",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBE AML/CFT Banking Supervision Requirements\n\n**Regulatory Framework**\n\nThe Central Bank of Egypt (CBE) enforces AML/CFT requirements primarily through CBE Decision No. 2156/2019 (amended 2021) and CBE Guidance Notes aligned with FATF standards. Egypt's Legal Framework includes Law No. 80/2002 on Money Laundering (amended 2018) and Law No. 139/2021 on Counter-Terrorism Financing.\n\n**Key Compliance Obligations for Financial Institutions**\n\nBanking institutions must implement Customer Due Diligence (CDD) procedures including beneficial ownership identification and enhanced KYC documentation. Institutions must establish ongoing transaction monitoring systems and file Suspicious Activity Reports (SARs) with the Financial Regulatory Authority (FRA) within 48 hours of detection.\n\n**Specific Requirements**\n\nRisk-based AML/CFT policies must be formally documented and approved by boards of directors. Banks must appoint compliance officers with direct board reporting lines. Enhanced Due Diligence (EDD) applies to Politically Exposed Persons (PEPs), high-risk jurisdictions, and cash-intensive businesses. Sanctions screening against international lists is mandatory before account opening and during customer lifecycle.\n\n**Supervision and Sanctions**\n\nThe CBE conducts on-site and off-site examinations assessing AML/CFT control effectiveness. Institutions must maintain transaction records for minimum five years. Non-compliance penalties range from EGP 100,000 to EGP 1,000,000 or account suspension. The CBE coordinates with the FRA on reporting frameworks and international intelligence sharing through Egypt's FATF membership obligations.\n\n**Staff Training**\n\nMandatory annual AML/CFT training for all employees with documented records required for CBE examination purposes.",
+  "title": "CBE Egypt regulations — Central Bank of Egypt CBE AML CFT regulations banking superv",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

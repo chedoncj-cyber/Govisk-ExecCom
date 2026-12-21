@@ -1,0 +1,18 @@
+{
+  "id": "837035d18809d776",
+  "source": "BPNG Handbook (AI-sourced)",
+  "regulator": "BPNG",
+  "sourcebook": "BPNG PNG AML",
+  "rule_ref": "BPNG PNG AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Papua New Guinea",
+  "region": "pacific-islands",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BPNG AML Act 2015 - Core Requirements\n\n**Regulatory Authority & Jurisdiction:** Bank of Papua New Guinea (BPNG), regulatory oversight body under the Anti-Money Laundering Act 2015 (PNG).\n\n**Primary Legislative Framework:** The AML Act 2015 establishes mandatory compliance obligations for financial institutions operating in PNG, enforced through BPNG directives and guidance notes.\n\n**Key AML Requirements for Financial Institutions:**\n\nCustomer Due Diligence (CDD): Institutions must verify customer identity using reliable, independent documents. Enhanced Due Diligence (EDD) applies to high-risk customers, politically exposed persons (PEPs), and beneficial ownership verification. Ongoing customer monitoring is mandatory throughout the business relationship.\n\nSuspicious Transaction Reporting (STR): Financial institutions must report transactions suspected of involving money laundering or terrorist financing to the Financial Intelligence Unit (FIU) within prescribed timeframes. Threshold reporting triggers apply, though suspicious activity reporting is transaction-value-independent.\n\nKnow Your Customer (KYC): Comprehensive customer identification and verification, source of funds documentation, and understanding customer business activities. Record-keeping requirements mandate retention of customer information for minimum five years post-transaction or relationship termination.\n\nCompliance Infrastructure: Institutions must designate AML Compliance Officers, implement internal policies and procedures, conduct staff training, and maintain audit trails. BPNG conducts regular compliance examinations and has enforcement authority.\n\n**Client Assets Obligations:** While the AML Act 2015 primarily focuses on transaction-based compliance, institutions managing client funds must segregate assets and maintain transparent accounting to prevent misappropriation linked to illicit financial flows.\n\n**Regulatory Penalties:** Non-compliance attracts substantial fines, license suspension/cancellation, and potential criminal prosecution of responsible officers.",
+  "title": "BPNG PNG AML — BPNG Bank Papua New Guinea AML Act 2015 Anti-Money Launderin",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

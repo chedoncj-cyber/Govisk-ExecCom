@@ -1,0 +1,18 @@
+{
+  "id": "9b999bf206e6cf22",
+  "source": "Superfinanciera Colombia",
+  "regulator": "Superfinanciera",
+  "sourcebook": "Superfinanciera Colombia",
+  "rule_ref": "Superfinanciera Colombia",
+  "rule_type": "Regulation",
+  "jurisdiction": "Latin America",
+  "region": "latin_america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Configuración por defecto Alto contraste Solo texto Tamaño de fuente menor Tamaño de fuente predeterminado Tamaño de fuente mayor",
+  "title": "Superintendencia Financiera de Colombia",
+  "url": "https://www.superfinanciera.gov.co/jsp/index.jsf",
+  "tags": "grc_report",
+  "category": "banking regulation",
+  "severity_signal": "MEDIUM"
+}

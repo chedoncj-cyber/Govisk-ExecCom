@@ -1,0 +1,18 @@
+{
+  "id": "49f144916c195e47",
+  "source": "BOM/FSC Handbook (AI-sourced)",
+  "regulator": "BOM/FSC",
+  "sourcebook": "Mauritius AML 2024",
+  "rule_ref": "Mauritius AML 2024",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Mauritius",
+  "region": "indian-ocean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Mauritius Financial Services AML/CFT Act 2024 - Post-FATF Grey List Requirements\n\nThe Financial Services Act (AML/CFT) 2024, enforced by the Bank of Mauritius (BOM) and Financial Services Commission (FSC) Mauritius, establishes enhanced compliance obligations following Mauritius's exit from the FATF grey list in October 2024.\n\n**Key Regulatory Requirements:**\n\nThe legislation mandates that all Mauritian financial institutions maintain heightened due diligence standards consistent with FATF Mutual Evaluation Report (MER) recommendations. Institutions must implement enhanced Know Your Customer (KYC) procedures, including beneficial ownership verification, source of funds documentation, and risk-based customer segmentation aligned with FATF's 2012 Recommendations and interpretive notes.\n\n**Specific Compliance Obligations:**\n\nFinancial institutions must establish dedicated AML/CFT governance frameworks with board-level oversight and independent compliance monitoring. Suspicious Transaction Report (STR) filing obligations remain strict, with reporting to the Financial Intelligence Unit (FIU) for transactions showing money laundering or terrorist financing indicators. Institutions must maintain transaction records for minimum five-year periods and conduct regular Politically Exposed Person (PEP) screening using updated watchlists.\n\nEnhanced scrutiny applies to correspondent banking relationships and cross-border transactions. Institutions must document wire transfer information meeting FATF travel rule standards and conduct periodic AML/CFT risk assessments, with documentation maintained for regulator inspection.\n\n**Enforcement Authority:**\n\nBOM supervises banks and non-bank deposit-taking institutions; FSC Mauritius oversees investment firms, insurance entities, and fund managers. Non-compliance triggers administrative penalties, licence suspension, or revocation under Section 73 provisions.\n\nThe 2024 Act consolidates previous circular guidance, establishing permanent institutional frameworks sustaining Mauritius's post-grey list compliance status through ongoing FATF mutual evaluation monitoring.",
+  "title": "Mauritius AML 2024 — Mauritius Financial Services Act AML CFT Act 2024 post-FATF ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

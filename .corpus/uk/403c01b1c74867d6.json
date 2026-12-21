@@ -1,0 +1,18 @@
+{
+  "id": "403c01b1c74867d6",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7.3",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 7.3: Client Money Trust and Statutory Trust Segregation**  \n\n**Rule Reference**: CASS 7.3 of the FCA Client Assets Sourcebook (CASS) outlines the requirements for firms holding client money in trust and the statutory trust segregation obligations.  \n\n**What it Requires**: CASS 7.3 mandates that firms holding client money must do so under a statutory trust, as per the Client Money Rules. This ensures client money is legally segregated from the firm’s own assets, protecting it in the event of the firm’s insolvency. The rule requires firms to maintain accurate records, promptly pay client money into designated client bank accounts, and ensure that client money is only used for the client’s benefit.  \n\n**Who it Applies To**: This rule applies to all FCA-authorised firms that hold or control client money, as defined under CASS 7.2. This includes firms in sectors such as investment business, retail banking, and other regulated activities where client money is handled.  \n\n**Key Compliance Obligations**:  \n1. **Statutory Trust**: Firms must hold client money in trust under the terms of the Client Money Rules (CASS 7.3.1R).  \n2. **Segregation**: Client money must be segregated from the firm’s own funds and held in designated client bank accounts (CASS 7.3.2R).  \n3. **Record-Keeping**: Firms must maintain accurate records of client money, including receipts, transfers, and balances (CASS 7.3.3R).  \n4. **Prompt Payment**: Client money must be paid into a client bank account no later than the close of the next business day after receipt (CASS 7.3.4R).  \n5. **Client Money Distribution**: In the event of insolvency, client money must be distributed to clients in accordance with the statutory trust requirements (CASS 7.3.5R).  \n\nCompliance with CASS 7.3 is critical to ensure client money protection and avoid regulatory breaches, which can result in significant penalties, including fines and loss of authorisation.",
+  "title": "CASS 7.3 — CASS 7.3 FCA client money trust statutory trust segregation",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/3/",
+  "tags": "client_money_segregation",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

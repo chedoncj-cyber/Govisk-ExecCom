@@ -1,0 +1,18 @@
+{
+  "id": "ea1fef188e9b258d",
+  "source": "ESMA Handbook (AI-sourced)",
+  "regulator": "ESMA",
+  "sourcebook": "MiFIR reporting",
+  "rule_ref": "MiFIR reporting",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MiFIR Transaction Reporting - RTS 22 Overview**\n\nMiFIR (Markets in Financial Instruments Regulation (EU) 2014/600) Article 26 mandates transaction reporting, with detailed technical standards established in ESMA Regulatory Technical Standard 22 (RTS 22, Commission Delegated Regulation (EU) 2017/590).\n\n**Scope and Applicability:**\nRTS 22 applies to investment firms authorized under MiFID II, as well as certain third-country firms providing services into the EU. It covers all financial instruments including equities, bonds, derivatives, and structured products traded on regulated markets, multilateral trading facilities (MTFs), organized trading facilities (OTFs), and over-the-counter (OTC) markets.\n\n**Core Obligations:**\nInvestment firms must report details of transactions executed to competent authorities within prescribed timeframes: T+0 for real-time public dissemination where applicable, and T+1 for complete regulatory reporting. Reports must include transaction time, parties involved, instrument identification (ISIN), price, volume, trading capacity, and client identification (LEI or other identifiers). Transactions must be reported to the relevant national competent authority, with ESMA maintaining a centralized repository accessible via FIRDS.\n\n**Key Compliance Requirements:**\nFirms must implement robust transaction reporting systems with accurate timestamps and complete data fields. Where transactions occur through brokers or third parties, the reporting obligation remains with the executing firm, though data-sharing arrangements are permitted. Firms must maintain records of all transaction reports for five years minimum.\n\n**Exemptions:**\nLimited exemptions exist for certain waived instruments and specific market conditions, though these are narrow and subject to regulatory approval.\n\n**Enforcement:**\nESMA and national authorities conduct regular supervisory reviews and issue fines for non-compliance, including data quality breaches and missed reporting deadlines.",
+  "title": "MiFIR reporting — MiFIR transaction reporting obligations investment firms EU ",
+  "url": "",
+  "tags": "grc_report",
+  "category": "reporting",
+  "severity_signal": "HIGH"
+}

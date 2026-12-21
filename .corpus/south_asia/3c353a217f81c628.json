@@ -1,0 +1,18 @@
+{
+  "id": "3c353a217f81c628",
+  "source": "SECP Handbook (AI-sourced)",
+  "regulator": "SECP",
+  "sourcebook": "SECP AML Pakistan",
+  "rule_ref": "SECP AML Pakistan",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Pakistan",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SECP AML/CFT Regulations for Capital Market Intermediaries\n\n**Regulatory Framework:** The Securities and Exchange Commission of Pakistan (SECP) enforces Anti-Money Laundering (AML) and Countering Financing of Terrorism (CFT) requirements for capital market intermediaries primarily through the AML/CFT Rules 2010 and subsequent circulars, aligned with FATF mutual evaluation recommendations and Pakistan's National AML/CFT Strategy.\n\n**Customer Due Diligence (CDD) Requirements:** Capital market intermediaries—including brokers, underwriters, investment advisors, and fund managers—must implement CDD as a foundational compliance obligation. CDD requires collection of customer identification information (name, address, identification document details), verification using independent, reliable sources, and understanding the customer's beneficial ownership structure and business nature. For corporate clients, intermediaries must identify ultimate beneficial owners (UBOs) and obtain board resolutions or equivalent authorization documents.\n\n**Key Compliance Obligations:** Intermediaries must establish CDD procedures in writing, conduct CDD before establishing business relationships, and maintain updated customer information. Enhanced Due Diligence (EDD) applies to Politically Exposed Persons (PEPs), high-net-worth individuals, and jurisdictions with strategic AML/CFT deficiencies. Ongoing transaction monitoring and customer risk profiling are mandatory. Intermediaries must designate AML/CFT compliance officers, conduct staff training, and maintain records for minimum five years.\n\n**Regulatory Oversight:** SECP conducts risk-based supervision, issuing warnings and imposing penalties (fines up to PKR 10 million, license suspension, or cancellation) for non-compliance. The Central Directorate of National Accounts (now merged into FIA) and State Bank of Pakistan coordinate with SECP on AML/CFT enforcement. Failure to implement adequate CDD exposes intermediaries to regulatory action and reputational risk.",
+  "title": "SECP AML Pakistan — SECP Securities Exchange Commission Pakistan AML CFT regulat",
+  "url": "",
+  "tags": "due_diligence,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

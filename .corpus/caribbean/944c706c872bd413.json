@@ -1,0 +1,18 @@
+{
+  "id": "944c706c872bd413",
+  "source": "CFATF Handbook (AI-sourced)",
+  "regulator": "CFATF",
+  "sourcebook": "CFATF Caribbean AML",
+  "rule_ref": "CFATF Caribbean AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Caribbean",
+  "region": "caribbean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CFATF Mutual Evaluation Framework\n\nThe Caribbean Financial Action Task Force (CFATF) conducts Mutual Evaluations (MEs) assessing member jurisdictions' compliance with the Financial Action Task Force (FATF) 40 Recommendations on AML and 9 Special Recommendations on CFT. CFATF evaluations are technical assessments examining statutory, regulatory, and institutional frameworks rather than enforcement actions.\n\n**Core Compliance Obligations:**\n\nCFATF evaluations typically identify deficiencies across Customer Due Diligence (CDD/KYC), Enhanced Due Diligence (EDD) for Politically Exposed Persons (PEPs), Suspicious Activity Reporting (SAR) to Financial Intelligence Units (FIUs), and beneficial ownership identification. Jurisdictions must demonstrate independent FIU authority, compliance by designated non-financial businesses and professions (DNFBPs—lawyers, accountants, casinos), and effective inter-agency coordination.\n\n**Key Recommendation Areas:**\n\nRecent CFATF evaluations consistently recommend: (1) strengthening beneficial ownership registries and transparency; (2) implementing risk-based AML/CFT approaches; (3) establishing robust transaction monitoring systems; (4) criminalizing terrorism financing with predicate offences; (5) ensuring financial sector independence and adequate resources; and (6) enhancing sanctions regime implementation, particularly UN-listed entities.\n\n**Offshore-Specific Considerations:**\n\nJurisdictions offering financial services (Cayman Islands, Bermuda, BVI, Trinidad & Tobago) face heightened scrutiny regarding cross-border correspondent banking, beneficial ownership verification for foreign clients, and sanctions evasion risk. CFATF recommendations emphasize third-country jurisdiction vetting and ongoing monitoring.\n\n**Follow-up Mechanism:**\n\nPost-evaluation, jurisdictions receive regular follow-up reports assessing remediation progress. Non-compliance risks CFATF-coordinated countermeasures affecting correspondent banking relationships and market access. Compliance demonstration requires documented policy adoption, regulatory amendments, and evidenced institutional execution.",
+  "title": "CFATF Caribbean AML — CFATF Caribbean Financial Action Task Force mutual evaluatio",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

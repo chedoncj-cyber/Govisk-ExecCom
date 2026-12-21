@@ -1,0 +1,18 @@
+{
+  "id": "c2859a471e370199",
+  "source": "CBB Handbook (AI-sourced)",
+  "regulator": "CBB",
+  "sourcebook": "CBB AML",
+  "rule_ref": "CBB AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Bahrain",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CBB AML/CFT Module – Customer Due Diligence Requirements**\n\nThe Central Bank of Bahrain (CBB) AML/CFT Module (Module AML/CFT issued under CBB Rulebook) establishes mandatory customer due diligence (CDD) requirements for all financial institutions operating in Bahrain. This module aligns with Financial Action Task Force (FATF) Recommendations and supersedes earlier guidance.\n\n**Regulatory Scope:** Applies to all CBB-regulated entities including conventional and Islamic banks, money changers, money remittance companies, investment firms, and insurance undertakings.\n\n**Key CDD Obligations:**\n\nFinancial institutions must verify customer identity using reliable, independent documents before establishing business relationships or processing transactions. Verification must include full name, date of birth, permanent address, and beneficial ownership information. For legal entities, institutions must obtain and verify incorporation documents, organizational structure, and ultimate beneficial owner (UBO) identification.\n\nInstitutions must understand the nature and purpose of business relationships and assess money laundering/terrorism financing (ML/TF) risks. Enhanced due diligence (EDD) applies to politically exposed persons (PEPs), high-risk jurisdictions, and high-risk customer categories. Simplified due diligence (SDD) may apply to low-risk relationships.\n\n**Timing Requirements:** CDD must be completed before account opening or commencement of transactions. Institutions must maintain and update customer information regularly, particularly for high-risk customers.\n\n**Ongoing Monitoring:** Financial institutions must conduct continuous monitoring of customer transactions and customer profiles to detect suspicious activities and ensure CDD information remains current.\n\nFailure to implement adequate CDD exposes institutions to CBB enforcement action, including sanctions, penalties, and license restrictions. Documentation must be retained for minimum seven years post-relationship termination.",
+  "title": "CBB AML — CBB Central Bank Bahrain AML CFT Module financial institutio",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

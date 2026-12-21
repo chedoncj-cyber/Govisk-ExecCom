@@ -1,0 +1,18 @@
+{
+  "id": "304a384307aa2550",
+  "source": "FATF (AI-sourced)",
+  "regulator": "FATF",
+  "sourcebook": "FATF",
+  "rule_ref": "FATF 40 AML",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "FATF Recommendation 10 outlines the **Customer Due Diligence (CDD)** requirements that **financial institutions** must implement to prevent money laundering and terrorist financing. This recommendation is a cornerstone of the FATF’s 40 Recommendations, which set the global standard for anti-money laundering and counter-terrorist financing (AML/CFT) measures.  \n\n**Key Requirements of Recommendation 10:**  \n1. **Risk-Based CDD Measures**: Financial institutions must apply CDD measures in a risk-based manner, commensurate with the risk of money laundering or terrorist financing. Higher-risk situations require enhanced due diligence (EDD), while lower-risk scenarios may permit simplified due diligence (SDD).  \n2. **Customer Identification and Verification**: Institutions must identify and verify the identity of customers, including beneficial owners, before establishing a business relationship or conducting occasional transactions above specified thresholds.  \n3. **Understanding the Purpose and Intended Nature of the Relationship**: Financial institutions must understand the purpose and intended nature of the business relationship to assess potential risks.  \n4. **Ongoing Monitoring**: Institutions must conduct ongoing monitoring of business relationships to ensure transactions are consistent with the customer’s profile and to identify suspicious activities.  \n5. **Record-Keeping**: Customer identification data and transaction records must be retained for at least five years after the business relationship ends or the occasional transaction is completed.  \n\n**Compliance Obligations**:  \nFinancial institutions are required to implement robust CDD policies, procedures, and controls, ensuring they are proportionate to the risks identified. Failure to comply can result in regulatory penalties, reputational damage, and increased exposure to financial crimes.  \n\n**Reference**: FATF 40 Recommendations (2012, as updated), Recommendation 10: Customer Due Diligence.  \n\nThis recommendation is globally applicable and is implemented through national legislation, such as the EU’s 4th and 5th Anti-Money Laundering Directives (AMLD) and the U.S. Bank Secrecy Act (BSA).",
+  "title": "FATF 40 AML — FATF Recommendation 10 customer due diligence CDD requiremen",
+  "url": "",
+  "tags": "threat_intelligence_banking",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

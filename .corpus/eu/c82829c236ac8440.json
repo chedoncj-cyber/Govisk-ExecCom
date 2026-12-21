@@ -1,0 +1,18 @@
+{
+  "id": "c82829c236ac8440",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "DPM data dictionary",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "DPM data dictionary The Data Point Model (DPM) is the data dictionary providing the structured representation of the data required for regulatory purposes by the EBA. It encompasses its regulatory processes and integrates the data of different EBA Technical Standards and Guidelines. The DPM may include also other data definitions relevant to the common understanding of the EBA regulatory data - business concepts and their relations, as well as their validation and calculation rules. Since its inception, the EBA has been using the same DPM Standard 1.0. In 2020, the EBA and EIOPA launched the joint DPM Refit project to modernise and harmonise the Data Point Model methodology used by the two authorities.",
+  "title": "DPM data dictionary",
+  "url": "https://www.eba.europa.eu/risk-and-data-analysis/reporting/dpm-data-dictionary",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "f95c575210a006cc",
+  "source": "JFSA Handbook (AI-sourced)",
+  "regulator": "JFSA",
+  "sourcebook": "JFSA FIEA",
+  "rule_ref": "JFSA FIEA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Japan",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# JFSA Client Asset Segregation Requirements under FIEA\n\n**Regulatory Reference:** Financial Instruments and Exchange Act (FIEA), Articles 43-2 and 43-3; JFSA Cabinet Office Ordinance on Financial Instruments Business (Ordinance No. 52 of 2007), Articles 126-128.\n\n**Regulatory Body:** Japan Financial Services Agency (JFSA)\n\n**Scope and Applicability:** These requirements apply to Type 1 Financial Instruments Business Operators (securities companies, brokers) and Type 2 operators handling client assets in Japan. The rules mandate segregation of customer assets from the firm's proprietary assets.\n\n**Key Requirements:**\n\nClient securities and cash must be segregated in separate accounts at qualified custodian banks or the Japan Securities Depository Center (JSDC). Firms cannot commingle customer assets with their own operational funds. Segregation must be maintained on a per-client basis for securities and on a pooled basis for cash, with clear accounting records.\n\n**Specific Compliance Obligations:**\n\nType 1 operators must establish written internal policies governing asset management. Daily reconciliation between firm records and custodian statements is mandatory. Monthly reporting to the JFSA detailing any discrepancies is required. Customer notification must occur if any breach of segregation occurs.\n\nFor cash, firms may pool customer funds but must hold equivalent amounts at custodians. Interest earned on pooled cash belongs to customers unless stated otherwise. Firms face strict liability for shortfalls; the JFSA can impose business improvement orders or revoke licenses.\n\nSegregation requirements exempt certain derivatives trades settled through clearing houses. However, firms remain liable for all custodian failures under these regulations, requiring robust due diligence and monitoring of custodian institutions.",
+  "title": "JFSA FIEA — JFSA Financial Instruments and Exchange Act FIEA client asse",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

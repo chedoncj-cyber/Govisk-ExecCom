@@ -1,0 +1,18 @@
+{
+  "id": "78f09c2fd7c99100",
+  "source": "FCA FCA Financial Crime",
+  "regulator": "FCA",
+  "sourcebook": "FCA Financial Crime",
+  "rule_ref": "FCA Financial Crime",
+  "rule_type": "FCA Publication",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "06/11/2026",
+  "last_amended": "",
+  "text": "Beginning in May 2024, the FCA ran a 3-month Market Abuse Surveillance TechSprint to explore how advanced solutions leveraging artificial intelligence (AI) and machine learning (ML) could help detect evolving forms of market abuse. On this page Problem statements Showcase Demo Day Presentations The TechSprint aimed to improve market surveillance in firms and make processes more resilient. We were particularly interested in seeing how new technologies, such as AI can help accurately identify more complex types of market abuse that are currently difficult to detect, such as cross-market manipulation. Nine teams from across the globe including Belgium, Australia, Ukraine, USA and the UK worked together over the 3-month period. At a Showcase Demo Day on 20 July 2024, teams presented solutions focused on eliminating harm and ensuring a fair and competitive market.",
+  "title": "Market Abuse Surveillance TechSprint",
+  "url": "https://www.fca.org.uk/publications/techsprints/market-abuse-surveillance",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "MEDIUM"
+}

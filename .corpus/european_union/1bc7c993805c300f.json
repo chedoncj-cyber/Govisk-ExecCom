@@ -1,0 +1,18 @@
+{
+  "id": "1bc7c993805c300f",
+  "source": "EBA Handbook (AI-sourced)",
+  "regulator": "EBA",
+  "sourcebook": "EBA outsourcing",
+  "rule_ref": "EBA outsourcing",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# EBA Guidelines on Outsourcing Arrangements\n\n**Regulation Reference:** EBA/GL/2019/02 (Guidelines on outsourcing arrangements), implementing requirements under CRD IV/CRR, PSD2, and UCITS Directive frameworks.\n\n**Scope and Applicability:** These guidelines apply to all credit institutions, investment firms, payment institutions, and electronic money institutions regulated under EU banking directives. They also extend to competent authorities overseeing these entities.\n\n**Core Requirements:**\n\nThe guidelines establish a comprehensive framework requiring institutions to:\n\n- Conduct thorough due diligence before outsourcing critical or important functions, including cybersecurity and operational resilience assessments of service providers\n- Maintain clear contractual terms specifying service levels, performance monitoring, audit rights, liability allocation, and termination clauses\n- Ensure they retain full responsibility and accountability for outsourced functions to regulators and customers\n- Implement robust governance structures with board oversight of outsourcing arrangements\n- Monitor service provider performance continuously against agreed KPIs\n- Establish business continuity and contingency plans enabling rapid transition or insourcing if necessary\n\n**Key Compliance Obligations:**\n\nInstitutions must classify functions as \"critical or important\" based on their role in business continuity. For such functions, particularly stringent requirements apply, including on-site audit rights, regulatory access to outsourced operations, and restrictions on sub-outsourcing without explicit approval.\n\nInstitutions must document all outsourcing arrangements and maintain updated inventories. Regular reporting to competent authorities regarding material outsourcing arrangements is mandatory.\n\nThe guidelines emphasize proportionality, allowing smaller institutions scaled-down requirements while maintaining essential risk management standards. Non-compliance risks regulatory intervention, enforcement actions, and capital requirement implications.",
+  "title": "EBA outsourcing — EBA guidelines outsourcing arrangements financial institutio",
+  "url": "",
+  "tags": "grc_third_party_oversight,due_diligence",
+  "category": "outsourcing",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bb7bde7332aea87d",
+  "source": "SARB PruD (AI-sourced)",
+  "regulator": "SARB",
+  "sourcebook": "SARB PruD",
+  "rule_ref": "SARB PruD",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The South African Reserve Bank (SARB) Prudential Authority, established under the **Financial Sector Regulation Act 9 of 2017**, oversees the prudential regulation of banks in South Africa, including capital and liquidity requirements, as mandated by the **Banks Act 94 of 1990**. These requirements are detailed in various regulations and directives issued by the Prudential Authority.\n\n**Capital Requirements**:  \nBanks must comply with the **Basel III framework**, as implemented in South Africa through the **Banks Act Regulations**. This includes maintaining a minimum Common Equity Tier 1 (CET1) capital ratio of 7%, a Tier 1 capital ratio of 8.5%, and a total capital ratio of 10.5%. Banks are also subject to capital buffers, such as the Capital Conservation Buffer (2.5%) and the Countercyclical Capital Buffer (0-2.5%). These requirements apply to all banks and aim to ensure sufficient capital to absorb losses during stress periods.\n\n**Liquidity Requirements**:  \nBanks must adhere to the **Net Stable Funding Ratio (NSFR)** and the **Liquidity Coverage Ratio (LCR)**, as outlined in the **Banks Act Regulations**. The LCR requires banks to hold high-quality liquid assets sufficient to cover total net cash outflows over a 30-day stress period, with a minimum ratio of 100%. The NSFR ensures stable funding over a one-year horizon, with a minimum ratio of 100%. These requirements apply to all banks and aim to mitigate liquidity risks.\n\n**Compliance Obligations**:  \nBanks must submit regular reports to the Prudential Authority, including capital and liquidity adequacy reports. Non-compliance may result in enforcement actions, including financial penalties or restrictions on operations. The Prudential Authority conducts supervisory reviews to ensure adherence to these standards.\n\nThese requirements are designed to enhance the resilience of the banking sector, protect depositors, and maintain financial stability in South Africa.",
+  "title": "SARB PruD — SARB Prudential Authority South Africa Banks Act prudential ",
+  "url": "",
+  "tags": "grc_report",
+  "category": "banking regulation",
+  "severity_signal": "HIGH"
+}

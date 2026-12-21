@@ -1,0 +1,18 @@
+{
+  "id": "5f43f35e43f3f470",
+  "source": "BNM Handbook (AI-sourced)",
+  "regulator": "BNM",
+  "sourcebook": "BNM AMLA AML",
+  "rule_ref": "BNM AMLA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Malaysia",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BNM AMLATFPUAA Compliance Framework\n\n**Regulatory Body & Jurisdiction:** Bank Negara Malaysia (BNM) under the Anti-Money Laundering, Anti-Terrorism Financing and Proceeds of Unlawful Activities Act 2012 (AMLATFPUAA).\n\n**Core Requirements:**\n\nThe AMLATFPUAA imposes mandatory compliance obligations on reporting institutions including banks, money changers, remittance operators, and designated non-financial businesses. Institutions must implement Customer Due Diligence (CDD), Know Your Customer (KYC) procedures, and ongoing transaction monitoring.\n\n**Key Compliance Obligations:**\n\n1. **Customer Identification:** Collect and verify customer identity using reliable, independent sources before establishing relationships or conducting transactions exceeding RM25,000.\n\n2. **Beneficial Ownership:** Identify and verify ultimate beneficial owners of legal entities, particularly for high-risk customers and politically exposed persons (PEPs).\n\n3. **Suspicious Transaction Reporting (STR):** File STRs with Financial Intelligence Unit Malaysia (FIUM) within 7 days of detection, without customer notification.\n\n4. **Record Keeping:** Maintain transaction records and customer documents for minimum 5 years.\n\n5. **Enhanced Due Diligence (EDD):** Apply heightened scrutiny for high-risk jurisdictions, correspondent banking relationships, and wire transfers.\n\n6. **Sanctions Compliance:** Screen against UN and BNM sanctions lists; freeze assets of designated persons/entities immediately.\n\n7. **AML/CFT Governance:** Appoint compliance officers, conduct staff training, implement internal audit programs, and develop risk-based AML policies.\n\n**Penalties:** Violations carry criminal penalties up to RM5 million and 10 years imprisonment; civil penalties up to RM5 million. BNM may issue enforcement actions and license revocation.\n\nInstitutions must maintain Risk-Based Approach (RBA) frameworks and comply with ongoing BNM guidance updates and circular letters.",
+  "title": "BNM AMLA AML — BNM Anti-Money Laundering Anti-Terrorism Financing Proceeds ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

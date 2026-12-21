@@ -1,0 +1,18 @@
+{
+  "id": "c8e2d4a451a13662",
+  "source": "CBN Handbook (AI-sourced)",
+  "regulator": "CBN",
+  "sourcebook": "CBN Cyber Nigeria",
+  "rule_ref": "CBN Cyber Nigeria",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Nigeria",
+  "region": "west-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CBN Cyber Security Framework and Risk Management Guidelines (2023)**\n\nThe Central Bank of Nigeria (CBN) issued revised Cyber Security Framework and Risk Management Guidelines applicable to all Deposit Money Banks (DMBs), other financial institutions, and payment service providers operating in Nigeria's banking sector.\n\n**Regulatory Authority & Reference:** CBN Circular Reference BSD/DIR/CIR/GEN/14/004 (2023 update), issued under CBN's supervisory mandate under the Banks and Other Financial Institutions Act (BOFIA) 1991.\n\n**Key Requirements:**\n\nThe framework mandates financial institutions establish robust cyber security governance structures including: appointing a Chief Information Security Officer (CISO) or equivalent; implementing Board-level oversight committees; conducting annual cyber risk assessments; and developing incident response and business continuity plans.\n\n**AML/Compliance Obligations:**\n\nInstitutions must integrate cyber security controls into their Know Your Customer (KYC) and anti-money laundering protocols, particularly protecting customer personal data and transaction records from unauthorized access or manipulation. This includes multi-factor authentication for digital banking channels, encryption of sensitive data, and secure API management for fintech integrations.\n\n**Risk Management Standards:**\n\nThe guidelines require third-party risk assessments for vendors and service providers; regular penetration testing and vulnerability assessments; staff training on cyber threats including phishing and social engineering; and mandatory incident reporting to CBN within specified timeframes for material cyber breaches affecting confidentiality, integrity, or availability of financial data.\n\n**Client Assets Protection:**\n\nInstitutions must implement controls preventing unauthorized access to customer funds held in custody or transit, with particular emphasis on API security for open banking arrangements and segregation of customer data from operational systems. Non-compliance risks supervisory sanctions and enforcement action.",
+  "title": "CBN Cyber Nigeria — CBN Nigeria cyber security framework financial institutions ",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

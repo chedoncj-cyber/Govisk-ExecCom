@@ -1,0 +1,18 @@
+{
+  "id": "a5e55099048886fa",
+  "source": "CFTC 1.20 (AI-sourced)",
+  "regulator": "CFTC",
+  "sourcebook": "CFTC 1.20",
+  "rule_ref": "CFTC 1.20",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reference:** CFTC Regulation 1.20 (17 CFR § 1.20) - Requirements for Futures Commission Merchants (FCMs) Regarding the Segregation of Customer Funds.\n\n**Requirement:** CFTC Rule 1.20 mandates that Futures Commission Merchants (FCMs) must segregate customer funds from their proprietary assets and conduct daily reconciliations to ensure compliance. Specifically, FCMs must compare their books and records with the records of the depository institutions holding customer funds to verify that the amounts are accurate and properly segregated. This reconciliation must be completed by the end of the business day following the day the funds are received or disbursed.\n\n**Who It Applies To:** This rule applies to all FCMs registered with the Commodity Futures Trading Commission (CFTC), which are entities that act as intermediaries between clients and futures exchanges, handling customer orders and funds.\n\n**Compliance Obligations:**  \n1. **Daily Reconciliation:** FCMs must perform a daily reconciliation of customer segregated funds accounts to ensure the amounts recorded in their books match those held at depository institutions.  \n2. **Timing:** The reconciliation must be completed by the close of business on the day following the receipt or disbursement of customer funds.  \n3. **Recordkeeping:** FCMs must maintain detailed records of these reconciliations and make them available for inspection by the CFTC.  \n4. **Immediate Reporting:** Any discrepancies identified during the reconciliation process must be reported immediately to the CFTC and resolved promptly.  \n5. **Segregation Compliance:** FCMs must ensure that customer funds are held in segregated accounts in accordance with CFTC regulations, protecting them from misuse or commingling with the firm’s proprietary funds.  \n\nFailure to comply with these requirements can result in enforcement actions, including fines, suspension, or revocation of registration.",
+  "title": "CFTC 1.20 — CFTC Rule 1.20 FCM customer fund segregation requirements da",
+  "url": "",
+  "tags": "client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "3adfe5214b8d3565",
+  "source": "QFCRA Handbook (AI-sourced)",
+  "regulator": "QFCRA",
+  "sourcebook": "QFCRA COBS",
+  "rule_ref": "QFCRA COBS",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Qatar",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**QFCRA Conduct of Business Rules - Client Assets and Client Money**\n\nThe Qatar Financial Centre Regulatory Authority (QFCRA) Conduct of Business Rules (COB Rules) establish comprehensive requirements for handling client assets and client money, primarily under Part 6 (Client Money) and Part 7 (Client Assets).\n\n**Regulatory Framework:** QFCRA COB Rules 2013 (as amended), enforced under QFC Law 2005.\n\n**Scope:** Applies to all financial services providers licensed by QFCRA, including investment firms, banks, and fund managers operating within QFC.\n\n**Client Money Requirements (Part 6):** Firms must segregate client money from their own funds in designated client money bank accounts. Client money must be held at QFC-licensed banks or other approved custodians. Firms cannot use client money for proprietary purposes and must maintain accurate records reconciling all client accounts. Insurance coverage (or equivalent protection) must be maintained if funds are held outside QFC.\n\n**Client Assets Requirements (Part 7):** Client assets must be held in custody or by a custodian. Firms are prohibited from using client assets as security except with explicit prior consent. Assets must be recorded separately, with regular reconciliation to identify discrepancies. For third-party custodians, firms must conduct due diligence and maintain written agreements specifying responsibilities, liability, and segregation requirements.\n\n**Key Compliance Obligations:** Maintain detailed books and records; conduct periodic audits; implement robust internal controls; ensure custodians provide adequate protection; promptly report any misappropriation or irregularities; comply with specific asset-type requirements (securities, commodities, derivatives).\n\n**Enforcement:** Non-compliance may result in fines, licence suspension/revocation, and regulatory action by QFCRA.",
+  "title": "QFCRA COBS — QFCRA Conduct of Business Rules QFC client assets custody cl",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

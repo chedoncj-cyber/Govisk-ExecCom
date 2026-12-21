@@ -1,0 +1,18 @@
+{
+  "id": "daf31042e0401688",
+  "source": "BEAC Handbook (AI-sourced)",
+  "regulator": "BEAC",
+  "sourcebook": "BEAC CEMAC supervision",
+  "rule_ref": "BEAC CEMAC supervision",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Central Africa (CEMAC)",
+  "region": "central-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BEAC Banking Supervision and AML/CFT Framework\n\n**Regulatory Body & Jurisdiction:**\nThe Banque des États de l'Afrique Centrale (BEAC) is the central bank of CEMAC (Cameroon, Central African Republic, Chad, Republic of Congo, Equatorial Guinea, Gabon). BEAC exercises banking supervision jointly with COBAC (Banking Commission of Central Africa), which is the specialized prudential regulator.\n\n**Key Regulatory Instruments:**\n\nBEAC's monetary policy operates through the Common Monetary Policy Framework for CEMAC. For AML/CFT specifically, BEAC works with COBAC and COSUMAF (Securities Commission) under GABAC (Financial Action Task Force equivalent for Central Africa), which coordinates regional compliance with FATF 40 Recommendations.\n\n**Supervision & Monetary Policy:**\nBEAC maintains reserve requirements (currently around 3-5% of deposits), sets the policy rate, and manages liquidity through standing facilities and open market operations. COBAC conducts on-site and off-site supervision of credit institutions, requiring minimum capital ratios (Basel III: 10.5% for CEMAC), solvency standards, and prudential reporting.\n\n**AML/CFT Obligations:**\nCredit institutions must implement Know-Your-Customer (KYC) procedures, maintain beneficial ownership records, file Suspicious Transaction Reports (STRs) with FIUs within defined timeframes, and conduct Customer Due Diligence (CDD). BEAC/COBAC directives require enhanced due diligence for Politically Exposed Persons (PEPs), sanctions screening, and wire transfer information requirements.\n\n**Compliance Framework:**\nInstitutions submit quarterly prudential reports to COBAC, undergo annual audits, and face penalties for non-compliance ranging from warnings to license revocation. BEAC's mutual evaluation reports (last: 2015) identified deficiencies; ongoing reforms strengthen CEMAC's AML/CFT regime through updated regulatory directives and capacity building.",
+  "title": "BEAC CEMAC supervision — BEAC Banque des Etats Afrique Centrale CEMAC banking supervi",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "0d1ed1936dd6879e",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "FIT",
+  "rule_ref": "FIT",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The FCA's **FIT Sourcebook (FIT)** outlines the **Fit and Proper Test** for **Approved Persons** under **SYSC 2.1** and **FIT 2**. This test ensures individuals performing controlled functions (CFs) are fit and proper to carry out their roles.  \n\n**Rule Reference**:  \n- **SYSC 2.1.1R** and **FIT 2.1** set out the Fit and Proper Test criteria.  \n\n**What it Requires**:  \nThe FCA assesses individuals against four key criteria:  \n1. **Honesty, Integrity, and Reputation** (FIT 2.1.2R): The person must be of good character, honest, and have a reputation for integrity.  \n2. **Competence and Capability** (FIT 2.1.3R): The person must possess the necessary skills, knowledge, and experience to perform their role effectively.  \n3. **Financial Soundness** (FIT 2.1.4R): The person must be financially stable, with no history of insolvency or mismanagement that could call their fitness into question.  \n4. **Threshold Conditions** (FIT 2.1.5R): The person must meet the FCA’s threshold conditions for approval, including compliance with regulatory requirements.  \n\n**Who it Applies To**:  \n- Individuals performing **Controlled Functions (CFs)** within FCA-regulated firms.  \n- Firms must ensure all Approved Persons meet the Fit and Proper Test criteria.  \n\n**Key Compliance Obligations**:  \n1. **Firms must assess** and **document** that individuals meet the Fit and Proper Test before submitting approval applications.  \n2. **Ongoing monitoring** to ensure Approved Persons continue to meet the criteria.  \n3. **Notification to the FCA** if any issues arise that may affect an individual’s fitness and propriety.  \n4. **Training and development** to maintain competence and capability.  \n\nFailure to comply may result in regulatory action, including withdrawal of approval or enforcement measures against the firm.",
+  "title": "FIT — FCA FIT sourcebook fit and proper test approved persons crit",
+  "url": "https://www.handbook.fca.org.uk/handbook/FIT/",
+  "tags": "due_diligence,executive_protection",
+  "category": "SM&CR",
+  "severity_signal": "HIGH"
+}

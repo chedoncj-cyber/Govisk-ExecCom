@@ -1,0 +1,18 @@
+{
+  "id": "ebf512e40b7c322e",
+  "source": "MAS Handbook (AI-sourced)",
+  "regulator": "MAS",
+  "sourcebook": "MAS Notice 626 SEA",
+  "rule_ref": "MAS Notice 626 SEA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Singapore",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MAS Notice 626: AML/CFT Customer Due Diligence Requirements**\n\n**Regulatory Body & Jurisdiction:** Monetary Authority of Singapore (MAS), Singapore\n\n**Exact Reference:** MAS Notice 626 (issued under the Prevention of Money Laundering and Countering the Financing of Terrorism Act - PMLTFA)\n\n**Core Requirements:**\n\nBanks must conduct Customer Due Diligence (CDD) before or during establishment of customer relationships. CDD comprises four mandatory elements:\n\n1. **Customer Identification:** Obtain and verify the customer's identity using reliable, independent sources (government-issued photo identification, certificates of incorporation for entities). Verification must occur before account opening or transaction execution.\n\n2. **Beneficial Ownership Identification:** Identify natural persons with significant control (typically ≥25% ownership or control). Banks must obtain declarations and verify through available information.\n\n3. **Purpose and Nature of Relationship:** Understand the intended use of the account and expected transaction patterns to assess money laundering/terrorism financing risks.\n\n4. **Risk Assessment:** Categorize customers into risk categories (low, medium, high) based on factors including jurisdiction of origin, customer type, business nature, and transaction patterns.\n\n**Enhanced Due Diligence (EDD):** Mandatory for high-risk customers, Politically Exposed Persons (PEPs), and customers from jurisdictions with weak AML/CFT controls.\n\n**Simplified Due Diligence:** Permitted only for low-risk customers meeting specified criteria.\n\n**Key Compliance Obligations:**\n\n- Maintain complete CDD documentation for minimum 5 years post-relationship termination\n- Conduct ongoing monitoring of customer transactions\n- Update CDD information periodically, particularly for high-risk customers\n- Implement appropriate screening mechanisms and watchlist procedures\n- File Suspicious Transaction Reports (STRs) with the Financial Intelligence Unit (FIU) when warranted\n\nNon-compliance attracts significant penalties under the PMLTFA.",
+  "title": "MAS Notice 626 SEA — MAS Notice 626 Anti-Money Laundering Countering Financing Te",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

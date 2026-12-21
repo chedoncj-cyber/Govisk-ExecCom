@@ -1,0 +1,18 @@
+{
+  "id": "e9022f210552ad23",
+  "source": "QFCRA Handbook (AI-sourced)",
+  "regulator": "QFCRA",
+  "sourcebook": "QFCRA AML",
+  "rule_ref": "QFCRA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Qatar",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**QFCRA AML/CFT Customer Due Diligence Requirements**\n\nThe Qatar Financial Centre Regulatory Authority (QFCRA) AML/CFT Rules establish comprehensive customer due diligence (CDD) obligations under Chapter 5 (Know Your Customer Rules). The primary regulatory instrument is the QFCRA AML/CFT Rules 2010, as amended.\n\n**Regulatory Requirements:** Financial institutions regulated by QFCRA must conduct CDD before establishing a business relationship or executing transactions. CDD encompasses obtaining identification information, verifying customer identity using independent, reliable documentation, understanding the nature and purpose of the business relationship, and assessing money laundering and terrorist financing risks.\n\n**Applicable Entities:** The rules apply to all QFCRA-authorized entities including banks, money services businesses, investment firms, insurance companies, and designated non-financial businesses and professions.\n\n**Key Compliance Obligations:** Institutions must collect full legal names, dates of birth, nationalities, residential addresses, and beneficial ownership information. Enhanced Due Diligence (EDD) applies to high-risk customers including PEPs (politically exposed persons), non-resident customers, and those in higher-risk jurisdictions. Continuous monitoring requirements mandate updating customer information periodically and when circumstances change materially.\n\n**Documentation:** Institutions must maintain records of CDD information for minimum five years post-relationship termination. Verification must occur before account opening, though limited services may proceed during verification completion (not exceeding 10 business days).\n\n**Beneficial Ownership:** Ultimate beneficial owner identification is mandatory, requiring disclosure of natural persons owning 25% or more of legal entities. For offshore entities, documentation standards are heightened.\n\nQFCRA conducts regular compliance examinations and imposes substantial penalties for non-compliance, including monetary fines, license sanctions, and criminal referrals for willful violations.",
+  "title": "QFCRA AML — QFCRA Qatar Financial Centre Regulatory Authority AML CFT ru",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

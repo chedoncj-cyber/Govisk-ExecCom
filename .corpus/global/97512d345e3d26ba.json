@@ -1,0 +1,18 @@
+{
+  "id": "97512d345e3d26ba",
+  "source": "COSO ERM (AI-sourced)",
+  "regulator": "COSO",
+  "sourcebook": "COSO ERM",
+  "rule_ref": "COSO ERM",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **COSO Enterprise Risk Management (ERM) Framework** is a widely adopted standard for integrating risk management into organizational strategy and performance. It is particularly relevant for financial services firms, where effective risk management is critical due to regulatory scrutiny and the complexity of operations.\n\n**Reference**: *COSO Enterprise Risk Management—Integrating with Strategy and Performance (2017)*.\n\n**What it Requires**: The framework outlines 20 principles across five interrelated components:  \n1. **Governance and Culture**: Establish oversight and a risk-aware culture.  \n2. **Strategy and Objective-Setting**: Align risk appetite with strategic goals.  \n3. **Performance**: Identify, assess, and respond to risks affecting objectives.  \n4. **Review and Revision**: Monitor and improve the ERM process.  \n5. **Information, Communication, and Reporting**: Ensure timely and accurate risk information flow.  \n\n**Risk Appetite**: A core element is defining and communicating **risk appetite**, which specifies the level of risk an organization is willing to accept to achieve its objectives. Financial services firms must align risk appetite with regulatory expectations (e.g., Basel III, Dodd-Frank) and business strategy.\n\n**Who it Applies To**: All organizations, including financial services firms (banks, insurers, asset managers), regardless of size or complexity.\n\n**Compliance Obligations**: While COSO is not a regulatory mandate, adherence is often expected by regulators (e.g., Federal Reserve, SEC, OCC) to demonstrate robust risk governance. Firms must:  \n- Integrate risk management into decision-making processes.  \n- Document and communicate risk appetite and tolerance.  \n- Conduct regular risk assessments and monitoring.  \n- Ensure board and senior management oversight.  \n- Align ERM practices with regulatory requirements (e.g., SR 11-7 for U.S. banks).  \n\nFailure to comply may result in regulatory penalties, reputational damage, or financial losses.",
+  "title": "COSO ERM — COSO enterprise risk management framework ERM financial serv",
+  "url": "",
+  "tags": "grc_report,grc_enterprise_risk",
+  "category": "risk",
+  "severity_signal": "HIGH"
+}

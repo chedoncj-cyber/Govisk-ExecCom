@@ -1,0 +1,18 @@
+{
+  "id": "98b67063cf8e584d",
+  "source": "MAS Technology Risk",
+  "regulator": "MAS",
+  "sourcebook": "MAS Technology Risk",
+  "rule_ref": "Contact Us",
+  "rule_type": "MAS Notice",
+  "jurisdiction": "Asia Pacific",
+  "region": "asia_pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Home Sorry, this service is currently unavailable. Please try accessing the page using a different device or internet browser, or by clearing your browser cache. If the issue continues, kindly reach out to us at contact us and provide the ID number 0.b7c35068.1795713010.2f1b3efa for further assistance.",
+  "title": "Contact Us",
+  "url": "https://www.mas.gov.sg/contact-us",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "MEDIUM"
+}

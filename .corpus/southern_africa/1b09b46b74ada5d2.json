@@ -1,0 +1,18 @@
+{
+  "id": "1b09b46b74ada5d2",
+  "source": "FSCA Handbook (AI-sourced)",
+  "regulator": "FSCA",
+  "sourcebook": "FSCA FAIS SA",
+  "rule_ref": "FSCA FAIS SA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "South Africa",
+  "region": "southern-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FAIS Fit and Proper Requirements - South Africa**\n\nThe Financial Advisory and Intermediary Services Act, 2002 (Act No. 37 of 2002), administered by the Financial Sector Conduct Authority (FSCA), establishes fit and proper requirements primarily under Section 2 and the General Code of Conduct for Authorised Financial Services Providers (FSPs).\n\n**Regulatory Framework:**\nThe FSCA requires all FSPs (advisers and intermediaries) to meet ongoing fit and proper standards encompassing honesty, integrity, competence, solvency, and financial soundness. These requirements apply at authorisation and throughout the FSP's operational lifecycle.\n\n**Key Compliance Obligations:**\n\nThe fit and proper test requires FSPs to demonstrate:\n\n1. **Honesty and Integrity** – No dishonest or unethical conduct; compliance with laws and industry codes.\n\n2. **Competence** – Adequate knowledge, skills, and experience relevant to the financial services provided; compliance with Continuing Professional Development (CPD) requirements (minimum 20 CPD points annually).\n\n3. **Financial Soundness** – Maintenance of adequate capital, professional indemnity insurance (minimum R1 million), and fidelity guarantee funds where applicable.\n\n4. **Solvency** – No adverse financial circumstances that impair ability to meet obligations.\n\n5. **Conduct Standards** – Adherence to the General Code of Conduct including fair dealing, disclosure of conflicts of interest, and proper record-keeping.\n\n**Enforcement:**\nThe FSCA monitors compliance through licensing conditions, ongoing supervision, and periodic audits. Breaches may result in enforcement action, cancellation of FSP license, fines, or referral for criminal prosecution.",
+  "title": "FSCA FAIS SA — FSCA Financial Advisory and Intermediary Services Act FAIS S",
+  "url": "",
+  "tags": "due_diligence,executive_protection",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "e8f15db7d6d6b196",
+  "source": "SARB Handbook (AI-sourced)",
+  "regulator": "SARB",
+  "sourcebook": "SARB FATF Remediation",
+  "rule_ref": "SARB FATF Remediation",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "South Africa",
+  "region": "southern-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SARB/FSCA FATF Grey List Remediation Framework (2023-2025)**\n\nSouth Africa was placed on the FATF grey list in February 2023, requiring comprehensive AML/CFT remediation across the financial sector. The SARB and FSCA jointly oversee implementation of the National Action Plan targeting 34 mutual evaluation deficiencies.\n\n**Key Regulatory Obligations:**\n\nThe financial sector must strengthen Customer Due Diligence (CDD) procedures under the Financial Intelligence Centre Act (FICA) Section 21, with enhanced scrutiny of beneficial ownership structures, particularly regarding shell companies and trust arrangements. Enhanced Due Diligence (EDD) requirements now mandate deeper investigation into Politically Exposed Persons (PEPs) and their family members, with specific documentation of risk assessments.\n\n**Compliance Requirements:**\n\nInstitutions must implement risk-based monitoring for Terrorist Financing (TF) with refined sanctions screening against UNSC resolution 1373 designations. Transaction reporting thresholds remain at R24,999 for cash transactions triggering Suspicious Transaction Reports (STRs). Financial institutions must establish dedicated AML/CFT governance structures with board-level accountability and independent compliance testing.\n\n**Enhanced Record-Keeping:**\n\nRegulated entities must maintain comprehensive beneficial ownership registers and transaction documentation for seven years minimum, demonstrating audit trails showing CDD execution timing and risk classifications.\n\n**SARB-Specific Requirements:**\n\nThe SARB Prudential Authority issued PD 2/2023 requiring banks to strengthen internal controls, with quarterly attestations of FATF grey list remediation progress. FSCA reinforced FIC Act compliance expectations through regulatory notices emphasizing STR quality improvements and reduced false negatives in AML detection systems.\n\n**Timeline:** Full remediation assessment scheduled for October 2024 mutual evaluation follow-up, with mutual evaluation completion expected 2025.",
+  "title": "SARB FATF Remediation — South Africa FATF grey list remediation Action Plan 2023-202",
+  "url": "",
+  "tags": "blacklist_report,country_risk,threat_intelligence_banking",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

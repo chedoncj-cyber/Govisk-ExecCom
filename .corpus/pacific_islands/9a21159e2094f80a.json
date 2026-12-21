@@ -1,0 +1,18 @@
+{
+  "id": "9a21159e2094f80a",
+  "source": "VFSC Handbook (AI-sourced)",
+  "regulator": "VFSC",
+  "sourcebook": "VFSC Vanuatu AML",
+  "rule_ref": "VFSC Vanuatu AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Vanuatu",
+  "region": "pacific-islands",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# VFSC AML/CFT Guidelines 2023 - Financial Institutions Requirements\n\nThe Vanuatu Financial Services Commission (VFSC) issued AML/CFT Guidelines 2023 applicable to all regulated financial institutions operating under Vanuatu's jurisdiction, implementing FATF Recommendations compliance.\n\n**Regulatory Authority & Jurisdiction:** VFSC, Vanuatu. These guidelines apply to banks, money remitters, money changers, insurance intermediaries, and other VFSC-licensed entities.\n\n**Core Requirements:**\n\n**Customer Due Diligence (CDD):** Financial institutions must verify customer identity using reliable, independent documents before establishing business relationships. Enhanced Due Diligence (EDD) applies to Politically Exposed Persons (PEPs), high-risk jurisdictions, and beneficial ownership structures. CDD documentation must be collected upfront and maintained throughout the relationship.\n\n**Know Your Customer (KYC):** Institutions must understand customer business nature, source of funds, and beneficial ownership. Ultimate beneficial owners (UBOs) must be identified where natural persons do not directly own legal entities.\n\n**Suspicious Activity Reporting (SAR):** Financial institutions must file SARs with the Vanuatu Financial Intelligence Unit (FIU) when suspicious transactions indicating money laundering, terrorism financing, or predicate offences are detected. Reports must be made promptly without customer notification.\n\n**Record Keeping:** All CDD documentation, transaction records, and audit trails must be retained for minimum five years post-transaction or relationship termination.\n\n**Transaction Monitoring:** Real-time and periodic monitoring systems must flag transactions inconsistent with customer profiles, suspicious patterns, or threshold-based triggers (typically VUV 100,000 or equivalent).\n\n**Sanctions Screening:** Financial institutions must screen customers and beneficiaries against UNSC sanctions lists, regional APG lists, and VFSC advisories.\n\n**Staff Training:** Mandatory annual AML/CFT compliance training for all staff involved in customer-facing functions.\n\n**Compliance Officer:** Designated senior management AML/CFT compliance officer required with direct board reporting lines and independence from business pressures.\n\nNon-compliance carries administrative penalties, licence suspension, and criminal sanctions.",
+  "title": "VFSC Vanuatu AML — VFSC Vanuatu Financial Services Commission AML CFT Guideline",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

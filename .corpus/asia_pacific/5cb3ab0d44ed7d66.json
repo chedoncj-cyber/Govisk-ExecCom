@@ -1,0 +1,18 @@
+{
+  "id": "5cb3ab0d44ed7d66",
+  "source": "RBI Handbook (AI-sourced)",
+  "regulator": "RBI",
+  "sourcebook": "RBI KYC Directions",
+  "rule_ref": "RBI KYC Directions",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "India",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The RBI Master Direction on Know Your Customer (KYC), Anti-Money Laundering (AML), and Combating the Financing of Terrorism (CFT) comprises the primary regulatory framework governing customer identification and financial crime prevention for Indian banks and financial institutions.\n\n**Regulatory Body & Scope:** Reserve Bank of India (RBI) issues these Master Directions, which supersede previous circulars and apply to all commercial banks, cooperative banks, non-banking financial companies (NBFCs), and payment system operators in India.\n\n**Core KYC Requirements:** Financial institutions must obtain, verify, and record customer identity information before account opening and ongoing relationship maintenance. Customer Identification Procedure (CIP) mandates collection of PAN, Aadhaar, passport, or other government-issued valid identification. Enhanced Due Diligence (EDD) applies to high-risk customers including politically exposed persons (PEPs), non-resident Indians, and customers with criminal antecedents. Institutions must conduct periodic reviews to update customer information at minimum annually for low-risk and every two years for standard-risk customers.\n\n**AML/CFT Compliance:** Institutions must establish independent Compliance Officers reporting to senior management, implement transaction monitoring systems to detect suspicious patterns, and file Suspicious Transaction Reports (STRs) with the Financial Intelligence Unit (FIU-IND) within specified timelines. Currency Transaction Reports (CTRs) must be filed for cash transactions exceeding ₹10 lakh.\n\n**Key Obligations:** Maintain comprehensive KYC records for minimum five years post-relationship termination, conduct staff training on AML/CFT procedures, implement enhanced scrutiny for Targeted Financial Sanctions (TFS), and establish risk-based customer categorization. Non-compliance attracts penalties ranging from ₹1 lakh to ₹10 crore depending on violation severity.",
+  "title": "RBI KYC Directions — RBI Master Direction Know Your Customer KYC AML CFT requirem",
+  "url": "",
+  "tags": "due_diligence,blacklist_report,threat_intelligence_banking",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

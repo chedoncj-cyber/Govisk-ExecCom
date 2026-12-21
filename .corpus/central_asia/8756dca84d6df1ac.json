@@ -1,0 +1,18 @@
+{
+  "id": "8756dca84d6df1ac",
+  "source": "CBU Handbook (AI-sourced)",
+  "regulator": "CBU",
+  "sourcebook": "CBU Uzbekistan Digital",
+  "rule_ref": "CBU Uzbekistan Digital",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Uzbekistan",
+  "region": "central-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBU Remote Banking AML/CFT Requirements 2023\n\n**Regulatory Authority & Reference:**\nCentral Bank of Uzbekistan (CBU) issued guidance on remote banking and digital financial services AML/CFT requirements, operationalized through the Law on Combating Money Laundering and Financing of Terrorism (2013, amended 2022) and implementing CBU regulations and instructions.\n\n**Core Requirements:**\n\nRemote banking service providers must implement enhanced Customer Due Diligence (CDD) for digital onboarding. This includes mandatory biometric identification verification, government-issued ID validation, and cross-referencing against sanctions lists (UN, national, regional designations). CBU mandates real-time transaction monitoring systems capable of detecting suspicious patterns in digital transactions, with particular scrutiny on cross-border remittances and high-risk jurisdictions.\n\n**Key Compliance Obligations:**\n\nBanks and fintech entities must establish Know Your Customer (KYC) protocols specific to digital channels, ensuring customer identity verification occurs before account activation. Transaction reporting thresholds remain at 600 million UZS or equivalent for suspicious activity, submitted to the Financial Monitoring Service (FMS).\n\nBeneficial ownership identification for corporate customers applies equally to remote banking. Customer Risk Assessment (CRA) must categorize users by risk profile, with enhanced monitoring for Politically Exposed Persons (PEPs) and high-risk jurisdictions, particularly those designated by FATF mutual evaluations.\n\n**Record Retention & Reporting:**\n\nDocumentation must be retained for five years minimum. Suspicious Transaction Reports (STRs) require submission within two business days of detection. CBU conducts regular examinations of remote banking systems' AML/CFT controls, with penalties for non-compliance ranging from administrative fines to license revocation.\n\n**Notable Provisions:**\n\nCBU emphasizes third-party risk management, requiring banks to audit fintech partners' compliance. Digital wallet providers offering money transfer services face equivalent regulatory requirements as traditional banks.",
+  "title": "CBU Uzbekistan Digital — CBU Central Bank Uzbekistan Regulation remote banking digita",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

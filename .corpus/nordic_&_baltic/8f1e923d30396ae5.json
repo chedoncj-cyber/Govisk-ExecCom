@@ -1,0 +1,18 @@
+{
+  "id": "8f1e923d30396ae5",
+  "source": "Fin-FSA Handbook (AI-sourced)",
+  "regulator": "Fin-FSA",
+  "sourcebook": "Fin-FSA Client Assets",
+  "rule_ref": "Fin-FSA Client Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Finland",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Fin-FSA Client Asset Custody Requirements under MiFID II**\n\nFin-FSA (Finanssivalvonta) regulates client asset custody for Finnish investment firms under MiFID II, transposed into Finnish Financial Services Act (Rahoituspalvelulaki) and delegated regulations EU 2017/565 and EU 2017/566.\n\n**Key Requirements:**\n\nInvestment firms providing portfolio management or reception/transmission of orders must segregate client assets from their own. Custody must be held with a \"credit institution\" (bank) or \"investment firm\" authorized in the EEA, subject to Fin-FSA approval. Firms cannot use sub-custodians without explicit prior client consent.\n\n**LAIF (Liquid Asset Funds) Specific Treatment:**\n\nClient cash invested in LAIF must be held with the LAIF operator (typically an EEA credit institution). LAIF shares themselves represent indirect client ownership; the underlying cash is segregated. LAIF operators maintain separate accounts per investor, though assets are pooled operationally. Fin-FSA classifies LAIF holdings as \"financial instruments\" requiring segregation under MiFID II's article 16.\n\n**Core Custody Obligations:**\n\nFirms must maintain client asset records separately from their own accounting (MiFID II Article 16(2)). Custody accounts require specific identification. Firms bear liability for client losses due to custodian default unless custodian meets strict prudential standards (CRR/CRD IV requirements). Reconciliation occurs daily or at minimum monthly.\n\n**DORA/MiCA Applicability:**\n\nDORA (Digital Operational Resilience Act) applies to all Fin-FSA-regulated firms from January 2025, requiring enhanced cybersecurity controls for custody systems. MiCA does not directly apply to LAIF or traditional MiFID II custody—only to crypto-asset service providers.\n\n**Reporting:**\n\nFirms must report client asset breaches to Fin-FSA within prescribed timelines and maintain evidence of segregation during supervisory inspections.",
+  "title": "Fin-FSA Client Assets — Fin-FSA Finland Financial Supervisory Authority client asset",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

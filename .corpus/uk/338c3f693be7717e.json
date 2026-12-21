@@ -1,0 +1,18 @@
+{
+  "id": "338c3f693be7717e",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "SUP",
+  "rule_ref": "SUP 15.7",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** SUP 15.7 of the FCA Handbook, specifically addressing CASS (Client Assets Sourcebook) breach notifications.\n\n**What it Requires:** SUP 15.7 mandates that firms must notify the FCA of any operational incident that results in, or may result in, a breach of CASS within **72 hours** of becoming aware of the incident. The notification must include details of the incident, its impact on client assets, and the steps taken or proposed to remedy the situation.\n\n**Who it Applies To:** This rule applies to all firms authorised by the FCA that are subject to the CASS sourcebook, including those holding or controlling client assets.\n\n**Key Compliance Obligations:**  \n1. **Timely Notification:** Firms must notify the FCA within 72 hours of identifying an operational incident that could lead to a CASS breach.  \n2. **Content of Notification:** The notification must provide sufficient detail about the incident, its potential impact on client assets, and the firm’s response.  \n3. **Record-Keeping:** Firms must maintain records of the incident and their actions to address it, ensuring transparency and accountability.  \n4. **Ongoing Obligations:** If the incident evolves or further details emerge, firms must update the FCA promptly.  \n\nFailure to comply with SUP 15.7 may result in regulatory action, including financial penalties or restrictions on the firm’s activities. This rule underscores the FCA’s emphasis on the protection of client assets and the need for prompt and transparent reporting of potential breaches.",
+  "title": "SUP 15.7 — SUP 15.7 FCA CASS breach notification 72 hours operational i",
+  "url": "https://www.handbook.fca.org.uk/handbook/SUP/15/7/",
+  "tags": "fca_incident_response",
+  "category": "supervision",
+  "severity_signal": "HIGH"
+}

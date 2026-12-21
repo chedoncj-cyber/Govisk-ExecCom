@@ -1,0 +1,18 @@
+{
+  "id": "bde483d06e32747d",
+  "source": "ISO 27001 (AI-sourced)",
+  "regulator": "ISO",
+  "sourcebook": "ISO 27001",
+  "rule_ref": "ISO 27001",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reference:** ISO/IEC 27001:2022, Information Security, Cybersecurity, and Privacy Protection — Information Security Management Systems — Requirements.\n\n**What it Requires:** ISO 27001 sets out the criteria for establishing, implementing, maintaining, and continually improving an Information Security Management System (ISMS). The standard requires organizations to systematically manage and protect their information assets through a risk-based approach. Key components include:  \n- Defining the scope of the ISMS.  \n- Conducting risk assessments and treatments.  \n- Implementing security controls (annexed in ISO/IEC 27002).  \n- Establishing objectives, policies, and processes.  \n- Monitoring, measuring, and reviewing the ISMS.  \n- Addressing nonconformities and continual improvement.  \n\n**Who it Applies to:** ISO 27001 applies to all organizations, regardless of size or industry, that seek to manage and protect their information assets. In financial services, it is particularly critical due to the sensitive nature of financial data, regulatory requirements, and the high risk of cyber threats.  \n\n**Compliance Obligations:**  \n- **Certification:** Organizations can achieve ISO 27001 certification through an independent audit, demonstrating compliance with the standard.  \n- **Regulatory Alignment:** In financial services, ISO 27001 aligns with regulatory frameworks such as GDPR, PCI DSS, and industry-specific standards like the NIST Cybersecurity Framework.  \n- **Risk Management:** Financial institutions must conduct regular risk assessments, implement appropriate controls, and ensure ongoing monitoring to protect customer data, transactions, and operational integrity.  \n- **Documentation:** Maintain documented policies, procedures, and records to demonstrate compliance and support audit requirements.  \n- **Continuous Improvement:** Regularly review and update the ISMS to address emerging threats and ensure effectiveness.  \n\nISO 27001 serves as a foundational framework for financial services firms to enhance information security, build trust with stakeholders, and meet regulatory expectations.",
+  "title": "ISO 27001 — ISO 27001 information security management system ISMS requir",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

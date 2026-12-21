@@ -1,0 +1,18 @@
+{
+  "id": "56e2737daedf86de",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "EBA Operational Resilience",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Operational resilience Operational resilience is defined as the ability of an institution to deliver critical operations through disruption. This builds on the prudential operational risk framework, encompassing internal governance, outsourcing, business continuity and relevant risk management-related aspects. Such ability enables an institution to identify and protect itself from threats and potential failures, respond and adapt to, as well as recover and learn from disruptive events in order to minimise their impact on the delivery of critical operations through disruption. EU legislation on digital operational resilience for the financial sector (DORA) sets targeted rules for institutions on ICT risk-management capabilities, incident reporting, digital operational resilience testing and ICT third-party risk monitoring. The ESAs are delivering a number of policy products, in the areas ",
+  "title": "EBA Operational Resilience",
+  "url": "https://www.eba.europa.eu/regulation-and-policy/operational-resilience",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

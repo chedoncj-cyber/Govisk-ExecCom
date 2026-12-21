@@ -1,0 +1,18 @@
+{
+  "id": "b9f43b3d72e097b0",
+  "source": "EBA Handbook (AI-sourced)",
+  "regulator": "EBA",
+  "sourcebook": "EBA ITS SREP",
+  "rule_ref": "EBA ITS SREP",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# EBA SREP Guidelines: Supervisory Review and Evaluation Process\n\n**Regulation Reference:** EBA/GL/2014/07 (updated 2018), implementing CRD IV/CRR (Directive 2013/36/EU, Regulation (EU) 575/2013)\n\n**Core Purpose:** The Supervisory Review and Evaluation Process (SREP) is the framework through which competent authorities (national banking supervisors and ECB for significant institutions) assess banks' capital adequacy, governance, and risk management on a continuous basis.\n\n**ICAAP Component:** Banks must prepare an Internal Capital Adequacy Assessment Process (ICAAP) as part of this framework. The ICAAP requires institutions to:\n\n- Identify all material risks (credit, market, operational, concentration, liquidity, etc.)\n- Assess capital needs against these risks using internal methodologies\n- Establish internal capital targets above regulatory minima (8% CET1, 10.5% total capital under CRD IV)\n- Document governance, escalation procedures, and stress-testing assumptions\n\n**Applicable Entities:** All EU-regulated credit institutions and large investment firms; enhanced requirements for systemically important institutions (G-SIIs).\n\n**Key Supervisory Obligations:** Supervisors conduct SREP annually (or biennially for lower-risk institutions), evaluating governance quality, risk appetite frameworks, capital planning, and forward-looking risk assessments. Banks must demonstrate processes independent from regulatory minima and board-approved by senior management.\n\n**Compliance Requirements:** Regular ICAAP submission to supervisors; alignment with recovery planning requirements; documented stress scenarios; proportionality applied to smaller banks through simplified approaches. Non-compliance triggers supervisory actions, including capital add-ons or enhanced monitoring.\n\nThe framework ensures banks maintain adequate capital buffers reflecting their specific risk profiles, strengthening systemic stability.",
+  "title": "EBA ITS SREP — EBA SREP Guidelines supervisory review evaluation process in",
+  "url": "",
+  "tags": "grc_report,grc_enterprise_risk",
+  "category": "supervision",
+  "severity_signal": "HIGH"
+}

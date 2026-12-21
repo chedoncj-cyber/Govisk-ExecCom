@@ -1,0 +1,18 @@
+{
+  "id": "f529a62944b81e66",
+  "source": "SAMA Handbook (AI-sourced)",
+  "regulator": "SAMA",
+  "sourcebook": "SAMA cyber",
+  "rule_ref": "SAMA cyber",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Saudi Arabia",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SAMA Cybersecurity Framework - Essential Controls for Financial Institutions\n\n**Regulatory Reference:** SAMA Cybersecurity Framework (2021) and associated Circular 2/42/2020, implementing ISO 27001/27002 standards aligned with NIST Cybersecurity Framework.\n\n**Regulatory Body:** Saudi Central Bank (SAMA), establishing binding requirements for the Kingdom's financial sector.\n\n**Applicability:** All banks, financial institutions, money changers, remittance companies, and payment service providers operating under SAMA supervision in Saudi Arabia.\n\n**Key Essential Controls:**\n\nSAMA mandates five core control domains: (1) Governance & Risk Management—establishing cybersecurity committees, risk assessments, and board-level accountability; (2) Information Security—data classification, encryption (AES-256 minimum for sensitive data), access controls, and segregation of duties; (3) Operational Resilience—business continuity planning, disaster recovery with Recovery Time Objective (RTO) ≤4 hours for critical systems, and regular testing; (4) Incident Management—mandatory breach notification to SAMA within 24 hours, forensic capabilities, and incident response procedures; (5) Third-Party Risk Management—vendor assessments, contractual cybersecurity obligations, and supply chain monitoring.\n\n**Compliance Obligations:** Institutions must conduct annual penetration testing and vulnerability assessments by independent third parties, implement multi-factor authentication (MFA) for all critical systems, maintain Security Operations Centers (SOC) or equivalent monitoring, conduct mandatory employee cybersecurity training, and report cyber incidents and security metrics quarterly to SAMA. Institutions must achieve full compliance by December 2024, with phased implementation timelines. Non-compliance results in administrative penalties up to SAR 5 million and potential license suspension. Regular audits by SAMA ensure adherence to framework requirements.",
+  "title": "SAMA cyber — SAMA Saudi Arabia cyber security framework essential control",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

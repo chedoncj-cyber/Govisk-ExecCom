@@ -1,0 +1,18 @@
+{
+  "id": "ed39b5c27bafcda7",
+  "source": "CBN Handbook (AI-sourced)",
+  "regulator": "CBN",
+  "sourcebook": "CBN Consumer Protection",
+  "rule_ref": "CBN Consumer Protection",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Nigeria",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CBN Consumer Protection Framework - Complaint Resolution**\n\nThe Central Bank of Nigeria (CBN) established its comprehensive Consumer Protection Framework through multiple regulatory instruments, primarily the CBN Consumer Protection Regulation 2021 (amended 2024) and supplemented by the Guidelines on Customer Complaint Management for Financial Institutions (2015, updated 2021).\n\n**Regulatory Reference & Scope**\nThe framework applies to all CBN-regulated financial institutions including deposit money banks, payment service banks, microfinance banks, and other non-bank financial institutions operating in Nigeria. It operates alongside the Central Bank of Nigeria Act (2007) and Financial Services Regulation Act (2023).\n\n**Key Requirements**\n\nFinancial institutions must establish dedicated complaint management units with documented procedures ensuring complaints are received, acknowledged, investigated, and resolved transparently. Institutions must acknowledge receipt of complaints within two business days and provide resolution updates every seven days. The standard resolution timeline is 30 calendar days from lodgment, extendable to 60 days only for complex cases requiring justification.\n\n**Compliance Obligations**\n\nInstitutions must maintain complaint registers with detailed records including complaint nature, receipt date, resolution timeline, and outcome. Senior management must oversee complaint handling, with quarterly reports submitted to the CBN. Alternative Dispute Resolution (ADR) mechanisms are mandatory; unresolved complaints must be escalated to the CBN's Consumer Protection Department after internal exhaustion.\n\n**Enforcement**\n\nViolations attract administrative penalties ranging from fines to license sanctions. The CBN maintains an ombudsman office (Financial Services Ombudsman) as the final escalation point for unresolved disputes, binding on financial institutions but allowing consumers recourse to courts.",
+  "title": "CBN Consumer Protection — CBN Consumer Protection Framework financial institutions cus",
+  "url": "",
+  "tags": "grc_report",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "aa6d293f8055ae82",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "SYSC",
+  "rule_ref": "SYSC 7.1",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SYSC 7.1.1R** of the FCA's Senior Management Arrangements, Systems and Controls (SYSC) sourcebook outlines the requirements for risk management systems and internal controls. This rule mandates that firms must establish and maintain effective risk management systems and internal controls, ensuring they are proportionate to the size, nature, and complexity of their business.  \n\n**Who it applies to**: All firms regulated by the FCA, including those subject to the Client Assets Sourcebook (CASS), must comply with this rule.  \n\n**Key requirements**:  \n1. **Risk Identification**: Firms must identify the risks they face, including operational, financial, regulatory, and reputational risks.  \n2. **Risk Assessment**: Risks must be assessed to determine their potential impact and likelihood.  \n3. **Risk Mitigation**: Appropriate measures must be implemented to mitigate identified risks.  \n4. **Regular Review**: Risk management systems and internal controls must be regularly reviewed and updated to remain effective.  \n5. **Documentation**: Firms must maintain clear and up-to-date documentation of their risk management processes and internal controls.  \n6. **Senior Management Oversight**: Senior management must take responsibility for the effectiveness of risk management systems and internal controls.  \n\n**Compliance obligations**: Firms must ensure their systems and controls are robust enough to prevent regulatory breaches, financial losses, and harm to clients. They must also demonstrate compliance through regular reporting and audits. Failure to meet these requirements can result in regulatory action, including fines or restrictions on business activities.  \n\nThis rule is fundamental to ensuring firms operate with integrity, transparency, and stability, aligning with the FCA’s objectives of protecting consumers and maintaining market confidence.",
+  "title": "SYSC 7.1 — SYSC 7.1 FCA risk management systems internal control requir",
+  "url": "https://www.handbook.fca.org.uk/handbook/SYSC/7/1/",
+  "tags": "grc_report",
+  "category": "risk",
+  "severity_signal": "HIGH"
+}

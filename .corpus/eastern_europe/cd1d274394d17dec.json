@@ -1,0 +1,18 @@
+{
+  "id": "cd1d274394d17dec",
+  "source": "BNR Handbook (AI-sourced)",
+  "regulator": "BNR",
+  "sourcebook": "BNR Romania AML",
+  "rule_ref": "BNR Romania AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Romania",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BNR AML/CFT Risk Management Requirements for Credit Institutions\n\n**Regulatory Framework & Reference:** Romania's credit institutions operate under BNR (Banca Națională a României) regulations implementing EU Directive 2015/849 (4AMLD) and Directive 2018/843 (5AMLD), codified primarily in BNR Regulation 5/2018 on AML/CFT internal governance and risk management.\n\n**Regulatory Body & Jurisdiction:** The National Bank of Romania (BNR) as the prudential supervisor exercises direct authority over credit institutions' AML/CFT compliance under Law 129/2004 (framework law) and Law 656/2004 (AML/CFT operative law).\n\n**Key Risk Management Obligations:**\n\nCredit institutions must establish a risk-based approach to AML/CFT, requiring: (1) institutional risk assessment identifying ML/TF threats; (2) customer risk assessment evaluating client and transaction risk profiles; (3) geographical risk assessment considering third-country exposure; and (4) product/service risk evaluation. The institution's AML/CFT officer reports directly to senior management and the board.\n\n**Compliance Structures:** Institutions must implement customer due diligence (CDD) proportionate to assessed risk levels, enhanced due diligence (EDD) for high-risk customers including PEPs and beneficial ownership verification, and ongoing transaction monitoring with suspicious activity reporting (SAR) to FIU-Romania (ANAF).\n\n**Specific Requirements:** Internal policies, procedures, and controls must address: customer screening against sanctions lists (OFAC/EU), transaction filtering systems, staff training (annual minimum), and third-party outsourcing governance with equivalent AML/CFT standards.\n\n**EU Law Applicability:** Fully applicable—Romania's framework directly transposes AMLD5, subject to future amendments under AML/CFT Regulation (forthcoming EU consolidation framework) and DORA's operational resilience requirements.\n\n**Enforcement:** BNR conducts on-site and off-site supervision; material non-compliance results in administrative fines, remedial actions, or license revocation.",
+  "title": "BNR Romania AML — BNR National Bank Romania AML CFT regulations credit institu",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

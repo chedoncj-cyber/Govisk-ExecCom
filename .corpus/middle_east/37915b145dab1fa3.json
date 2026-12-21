@@ -1,0 +1,18 @@
+{
+  "id": "37915b145dab1fa3",
+  "source": "DFSA Handbook (AI-sourced)",
+  "regulator": "DFSA",
+  "sourcebook": "DFSA AML",
+  "rule_ref": "DFSA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "UAE (DIFC)",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**DFSA AML/CFT Module - Regulatory Framework**\n\nThe DFSA Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) Module is codified in the **DFSA Rulebook, Module AML**, established under the **DFSA's regulatory authority within the Dubai International Financial Centre (DIFC)**. This module implements international standards from the Financial Action Task Force (FATF) recommendations and United Nations Security Council resolutions.\n\n**Regulatory Scope and Applicability:**\nThe AML/CFT Module applies to all DFSA-regulated entities operating within the DIFC, including investment firms, insurance intermediaries, credit institutions, money services businesses, and digital asset service providers. The regime covers natural and legal persons engaged in financial services activities as defined under DFSA Rulemaking Instrument (Rules).\n\n**Key Compliance Obligations:**\nRegulated entities must implement comprehensive risk-based Know Your Customer (KYC) and Customer Due Diligence (CDD) procedures proportionate to identified risks. Enhanced Due Diligence (EDD) applies to higher-risk customers, Politically Exposed Persons (PEPs), and beneficial ownership verification. The Module mandates Suspicious Activity Reporting (SAR) to the DFSA's Financial Intelligence Unit (FIU) within specified timeframes when transactions raise money laundering or terrorism financing concerns.\n\n**Operational Requirements:**\nEntities must designate an AML/CFT Compliance Officer, establish independent audit functions, implement transaction monitoring systems, maintain comprehensive records for minimum five years, and conduct regular staff training. The Module emphasizes ongoing customer risk reassessment and third-party compliance management.\n\n**Enforcement:**\nNon-compliance triggers administrative penalties, fines, licence suspension, or revocation. The DFSA conducts regular examinations and publishes enforcement actions to ensure regulatory adherence within the DIFC financial ecosystem.",
+  "title": "DFSA AML — DFSA Anti-Money Laundering Combating Financing Terrorism AML",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

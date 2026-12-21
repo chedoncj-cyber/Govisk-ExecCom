@@ -1,0 +1,18 @@
+{
+  "id": "89055b27e223616d",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Guidelines on ICT and security risk management",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines on ICT and security risk management Status: Final and translated into the EU official languages These draft Guidelines establish requirements for credit institutions, investment firms and payment service providers (PSPs) on the mitigation and management of their information and communication technology (ICT) risks and aim to ensure a consistent and robust approach across the Single market. Once into force, these Guidelines will replace those on security measures for operational and security risks (EBA GL/2017/17), which will then be repealed.",
+  "title": "Guidelines on ICT and security risk management",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/guidelines-ict-and-security-risk-management",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

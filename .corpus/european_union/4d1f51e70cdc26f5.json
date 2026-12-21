@@ -1,0 +1,18 @@
+{
+  "id": "4d1f51e70cdc26f5",
+  "source": "ESMA Handbook (AI-sourced)",
+  "regulator": "ESMA",
+  "sourcebook": "MiFID II Art.16",
+  "rule_ref": "MiFID II Art.16",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MiFID II Article 16: Organisational Requirements for Safeguarding Client Assets**\n\nMiFID II Article 16 (Directive 2014/65/EU) establishes mandatory organisational requirements for investment firms handling client financial instruments and funds. This provision applies to all MiFID II-regulated investment firms providing investment services involving client asset management.\n\n**Core Requirements:**\n\nInvestment firms must arrange for client financial instruments and funds to be segregated from the firm's own assets through one of three methods: (1) holding assets with a third-party custodian, (2) holding assets with a qualifying central counterparty or settlement system, or (3) where national law permits, holding assets in-house under strict conditions with enhanced regulatory safeguards.\n\n**Key Compliance Obligations:**\n\nFirms must implement robust governance frameworks ensuring segregation at all times, including operational and accounting separation. Where outsourcing custodial functions, firms remain fully liable to clients and must conduct rigorous due diligence on custodians, verifying their regulatory authorisation and financial stability.\n\nDocumentation requirements mandate clear written agreements specifying client asset handling procedures, including circumstances where firms may lend or pledge segregated assets. Firms must maintain detailed records enabling complete asset identification and reconciliation.\n\n**Additional Safeguards:**\n\nInvestment firms must maintain adequate insurance covering professional indemnity and, where applicable, client asset protection. Regular independent audits verify compliance with segregation requirements. Firms must establish procedures for returning client assets promptly upon request or service termination.\n\n**Regulatory Supervision:**\n\nESMA provides technical standards (ESMA36-07-16) detailing implementation procedures. National competent authorities supervise compliance through regular inspections and reporting requirements. Breaches may result in substantial administrative penalties under MiFID II Article 69.",
+  "title": "MiFID II Art.16 — MiFID II Article 16 organisational requirements investment f",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation,due_diligence",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

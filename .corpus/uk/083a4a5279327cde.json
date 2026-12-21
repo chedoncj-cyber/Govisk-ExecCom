@@ -1,0 +1,18 @@
+{
+  "id": "083a4a5279327cde",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "SUP",
+  "rule_ref": "SUP 15.3",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** SUP 15.3 of the FCA Handbook (Supervisory Reporting and Regulatory References)\n\n**What it Requires:** SUP 15.3 mandates that firms notify the Financial Conduct Authority (FCA) of any breaches of regulatory obligations, including those under the Client Assets Sourcebook (CASS). Firms must report significant breaches promptly, typically within specified timeframes, to ensure the FCA can assess the impact on clients, markets, or the firm’s compliance.\n\n**Who it Applies To:** This rule applies to all firms authorised by the FCA, including those subject to CASS requirements. It is particularly relevant for firms handling client assets, as breaches of CASS rules are considered serious and require immediate attention.\n\n**Key Compliance Obligations:**  \n1. **Prompt Reporting:** Firms must notify the FCA of significant breaches \"as soon as possible,\" ideally within 5 business days of becoming aware of the breach.  \n2. **Content of Notification:** The report must include details of the breach, its cause, impact, and the firm’s proposed remedial actions.  \n3. **Ongoing Updates:** Firms may need to provide updates to the FCA if the situation evolves or if further details emerge.  \n4. **Record-Keeping:** Firms must maintain records of breaches and their handling for at least 5 years.  \n5. **CASS-Specific Breaches:** For CASS breaches, firms must also follow specific CASS 11 notification requirements, which may involve additional reporting to the FCA and clients.  \n\nFailure to comply with SUP 15.3 can result in regulatory action, including fines or restrictions on the firm’s activities.",
+  "title": "SUP 15.3 — SUP 15.3 FCA notification rules breach reporting requirement",
+  "url": "https://www.handbook.fca.org.uk/handbook/SUP/15/3/",
+  "tags": "fca_incident_response,cass_breach_log",
+  "category": "supervision",
+  "severity_signal": "HIGH"
+}

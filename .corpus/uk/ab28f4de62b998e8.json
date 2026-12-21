@@ -1,0 +1,18 @@
+{
+  "id": "ab28f4de62b998e8",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7A",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 7A.5** of the FCA Client Assets Sourcebook (CASS) outlines the rules for the distribution of client money in the event of a firm's insolvency. This section applies to firms that hold client money and are subject to the CASS rules.\n\n**CASS 7A.5.1R** requires firms to ensure that client money is distributed to clients or the FCA as soon as practicable after the firm becomes insolvent. The distribution must be made in accordance with the rules set out in **CASS 7A.5**.\n\n**Applicability**: This rule applies to all firms that are subject to the CASS client money rules, including those that hold client money in accordance with **CASS 7**.\n\n**Key Compliance Obligations**:\n\n1. **Distribution Plan**: Firms must have a written plan for the distribution of client money in the event of insolvency, which must be approved by the FCA (CASS 7A.5.2R).\n2. **Priority of Claims**: Client money claims must be prioritised over other creditors' claims, in accordance with the insolvency hierarchy set out in the Insolvency Act 1986 (CASS 7A.5.3R).\n3. **Transfer of Client Money**: If the firm is unable to distribute client money directly, it must transfer the money to the FCA or another authorised firm to distribute on its behalf (CASS 7A.5.4R).\n4. **Notification**: Firms must notify the FCA and clients promptly if they become insolvent or are unable to distribute client money (CASS 7A.5.5R).\n5. **Record-Keeping**: Firms must maintain accurate records of client money and its distribution, which must be made available to the FCA upon request (CASS 7A.5.6R).\n\nFirms must also ensure that their systems and controls are adequate to facilitate the prompt distribution of client money in the event of insolvency, in accordance with **CASS 10** (client money and asset sourcebook: systems and controls).\n\nFailure to comply with these rules may result in enforcement action by the FCA, including fines and sanctions.",
+  "title": "CASS 7A — CASS 7A FCA client money distribution transfer insolvency ru",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7A/",
+  "tags": "cass_resolution_pack",
+  "category": "CASS 7A",
+  "severity_signal": "HIGH"
+}

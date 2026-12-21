@@ -1,0 +1,18 @@
+{
+  "id": "5f9f5e903b987efb",
+  "source": "IFSCA Handbook (AI-sourced)",
+  "regulator": "IFSCA",
+  "sourcebook": "IFSCA Client Assets",
+  "rule_ref": "IFSCA Client Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "India",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# IFSCA Client Assets Framework – GIFT City, India\n\n**Regulatory Authority:** International Financial Services Centres Authority (IFSCA)\n**Jurisdiction:** Gujarat International Financial Tec-City (GIFT City), India\n**Primary Reference:** IFSCA (Client Assets) Regulations, 2021 and subsequent circulars\n\n**Core Requirements:**\n\nThe framework mandates segregation and protection of client assets held by financial service providers operating in GIFT City. Licensed entities (brokers, custodians, investment managers) must maintain separate client asset accounts, segregated from their own proprietary holdings. This applies to securities, cash, and other financial instruments.\n\n**Key Compliance Obligations:**\n\n1. **Segregation Requirements:** Client money and securities must be held in separate accounts with authorized custodians. Cross-collateralisation is prohibited except where explicitly permitted.\n\n2. **Record-Keeping:** Detailed books of account, position records, and settlement reports must be maintained in accordance with IFSCA standards. Daily reconciliation between internal records and custodian confirmations is mandatory.\n\n3. **Custodial Arrangements:** Only IFSCA-approved custodians or international custodians meeting equivalence standards can hold client assets. Letter of Undertaking (LoU) must be executed.\n\n4. **Reporting:** Quarterly returns on client asset positions, reconciliation statements, and periodic audit confirmations must be filed with IFSCA.\n\n5. **Insurance & Protection:** Adequate insurance coverage for client assets and cybersecurity protocols are mandated.\n\n6. **Insolvency Protection:** Client assets remain protected under insolvency proceedings, subject to jurisdictional provisions.\n\n**Enforcement:** IFSCA conducts on-site inspections and can impose penalties for non-compliance, including license suspension or cancellation for material violations of segregation requirements.",
+  "title": "IFSCA Client Assets — IFSCA International Financial Services Centres Authority cli",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

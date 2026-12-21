@@ -1,0 +1,18 @@
+{
+  "id": "cc06035731f17ac5",
+  "source": "CFTC Customer Funds",
+  "regulator": "CFTC",
+  "sourcebook": "CFTC Customer Funds",
+  "rule_ref": "CFTC Customer Funds",
+  "rule_type": "US/Canada Regulation",
+  "jurisdiction": "North America",
+  "region": "north_america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Futures commission merchants (FCMs) and retail foreign exchange dealers (RFEDs) must file monthly financial reports with the CFTC's Market Participants Division (MPD) within 17 business days after the end of the month. Selected financial information from these reports is published below. The most recent month-end information generally is added within 12 business days after FCMs and RFEDs file their reports, but occasionally may be added later. For example: The 17th business day filing “due date\" for August 31, 2024 financial reports was September 25, 2024. The 12 business day target for posting these data was October 11, 2024. Once posted, the CFTC does not revise this information to reflect any amended financial information subsequently received. You can subscribe to email alerts that provide notice when the Financial Data for FCMs webpage is updated.",
+  "title": "Financial Data for FCMs",
+  "url": "https://www.cftc.gov/MarketReports/financialfcmdata/index.htm",
+  "tags": "client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "MEDIUM"
+}

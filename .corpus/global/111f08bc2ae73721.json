@@ -1,0 +1,18 @@
+{
+  "id": "111f08bc2ae73721",
+  "source": "BCP DR (AI-sourced)",
+  "regulator": "BCP",
+  "sourcebook": "BCP DR",
+  "rule_ref": "BCP DR",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reference:**  \nFinancial Conduct Authority (FCA) Handbook, **SYSC 4: Operational Resilience** (specifically SYSC 4.1 to SYSC 4.10) and **Senior Managers and Certification Regime (SM&CR)**.  \n\n**What it Requires:**  \nThe FCA mandates that firms in the financial services sector must identify, assess, and mitigate the impact of operational disruptions, including those caused by disasters. Firms must have robust Business Continuity Planning (BCP) and Disaster Recovery (DR) strategies to ensure the continuity of critical functions and services. Key requirements include:  \n1. **Identification of Important Business Services (IBS):** Firms must identify and document critical services that could cause harm to consumers or market integrity if disrupted.  \n2. **Risk Assessment:** Conduct regular assessments of risks to operational resilience, including IT failures, cyber-attacks, natural disasters, and pandemics.  \n3. **BCP and DR Plans:** Develop, maintain, and test plans to ensure the timely recovery of critical functions and services.  \n4. **Testing and Review:** Regularly test BCP and DR plans and update them based on test results and changes in the business environment.  \n5. **Governance:** Ensure senior management accountability under the SM&CR for operational resilience, including BCP and DR.  \n\n**Who it Applies To:**  \nAll FCA-regulated firms, including banks, investment firms, insurers, and other financial institutions operating in the UK.  \n\n**Compliance Obligations:**  \nFirms must:  \n- Document and maintain BCP and DR policies and procedures.  \n- Ensure plans are proportionate to the size, complexity, and risk profile of the firm.  \n- Report significant operational disruptions to the FCA promptly.  \n- Demonstrate compliance during FCA supervisory reviews and audits.  \n- Ensure senior managers take responsibility for operational resilience under the SM&CR.  \n\nFailure to comply may result in regulatory penalties, including fines and restrictions on business activities.",
+  "title": "BCP DR — business continuity planning BCP disaster recovery DR regula",
+  "url": "",
+  "tags": "physical_security_audit,grc_report",
+  "category": "operational resilience",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "63e296aef9b574b6",
+  "source": "BOT Handbook (AI-sourced)",
+  "regulator": "BOT",
+  "sourcebook": "BOT Cyber Framework",
+  "rule_ref": "BOT Cyber Framework",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Thailand",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BOT Cyber Resilience Framework for Financial Institutions\n\n**Regulatory Body & Reference:** Bank of Thailand (BOT), specifically the \"Notification of the Bank of Thailand Re: Information Security Management for Financial Institutions B.E. 2564 (2021)\" and the \"Cyber Resilience Framework for Financial Institutions.\"\n\n**Jurisdiction:** Thailand\n\n**Core Requirements:**\n\nBOT mandates that all financial institutions establish comprehensive cyber resilience frameworks addressing operational continuity, information security governance, and IT risk management. The framework requires institutions to implement three-tier controls: prevention, detection, and response capabilities.\n\n**Key Compliance Obligations:**\n\n1. **Information Security Governance:** Establish a dedicated cybersecurity function with board-level oversight and clear accountability chains. Institutions must appoint a Chief Information Security Officer (CISO) or equivalent.\n\n2. **Risk Assessment & Management:** Conduct regular cyber risk assessments identifying critical systems, vulnerabilities, and potential impact scenarios. Document IT risks within enterprise risk management frameworks.\n\n3. **System Security Controls:** Implement access controls, encryption for sensitive data, network segmentation, and secure software development practices. Regular penetration testing and vulnerability assessments are mandatory.\n\n4. **Business Continuity & Disaster Recovery:** Maintain documented recovery procedures with Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO). Annual testing of backup systems is required.\n\n5. **Incident Response:** Establish incident management protocols with notification procedures. Institutions must report significant cyber incidents to BOT within specified timeframes.\n\n6. **Third-Party Risk Management:** Monitor and assess cybersecurity practices of service providers and vendors with access to critical systems.\n\n7. **Staff Training & Awareness:** Implement mandatory cybersecurity training programs for all personnel.\n\n**Compliance Timeline:** Phased implementation with ongoing assessment requirements, proportionate to institution size and risk profile.",
+  "title": "BOT Cyber Framework — Bank of Thailand BOT cyber resilience financial institutions",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

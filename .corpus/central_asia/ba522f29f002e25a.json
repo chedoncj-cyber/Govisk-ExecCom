@@ -1,0 +1,18 @@
+{
+  "id": "ba522f29f002e25a",
+  "source": "NBKR Handbook (AI-sourced)",
+  "regulator": "NBKR",
+  "sourcebook": "NBKR Kyrgyzstan AML",
+  "rule_ref": "NBKR Kyrgyzstan AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kyrgyzstan",
+  "region": "central-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**NBKR AML/CFT Customer Due Diligence and Reporting Requirements**\n\nThe National Bank of the Kyrgyz Republic (NBKR) enforces AML/CFT obligations primarily through the Law of the Kyrgyz Republic \"On Combating Money Laundering and Financing of Terrorism\" (2009, amended) and implementing regulations, particularly Decree No. 480/1 (2015) establishing prudential requirements.\n\n**CDD Requirements:** Financial institutions must conduct Customer Due Diligence at account opening and ongoing monitoring. CDD encompasses: (1) customer identification (full name, date of birth, nationality, residential address), (2) beneficial ownership verification for legal entities, identifying natural persons holding 25% or more ownership/control, and (3) purpose and nature of business relationship assessment. Enhanced Due Diligence (EDD) applies to Politically Exposed Persons (PEPs), high-risk jurisdictions, and complex ownership structures.\n\n**Reporting Obligations:** Institutions must file Suspicious Transaction Reports (STRs) to the Financial Intelligence Unit (FIU) within three business days of detecting transactions indicating money laundering or terrorist financing suspicion. Threshold-based reporting requires Currency Transaction Reports (CTRs) for cash transactions exceeding 1 million KGS or equivalent foreign currency.\n\n**Key Compliance Obligations:** Maintain CDD documentation for minimum five years post-transaction; implement transaction monitoring systems; establish AML/CFT compliance officer designation; conduct staff training; apply risk-based approach; file reports without customer notification (tipping-off prohibition); and comply with UN sanctions lists.\n\n**Regulatory Body:** NBKR oversees banking sector compliance with on-site and desk-based examinations. Non-compliance incurs administrative penalties from 50,000 to 1,000,000 KGS depending on violation severity.",
+  "title": "NBKR Kyrgyzstan AML — NBKR National Bank Kyrgyz Republic AML CFT regulations finan",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "3a432c8f8ac1683b",
+  "source": "MAS Technology Risk",
+  "regulator": "MAS",
+  "sourcebook": "MAS Technology Risk",
+  "rule_ref": "A Singapore Government Agency Website",
+  "rule_type": "MAS Notice",
+  "jurisdiction": "Asia Pacific",
+  "region": "asia_pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "National Day Rally 2026 A Changed World, A Stronger Singapore Read more about NDR 2026 Features Stay informed with updates and insights on key government policies and initiatives. Singapore Parliament Find updates from Singapore Parliament sittings (opens in new tab) Singapore Budget 2026 Find out the second support package for Singaporeans, workers and businesses in response to the Middle East situation (opens in new tab) Let’s Table It: The gov.sg Podcast A gov.sg's podcast series that explores the issues shaping Singapore and what they mean for everyday Singaporeans. (opens in new tab) The Ripple Effect: How the Middle East Situation Can Impact Your Daily Kopi As a small, open economy, Singapore imports practically everything – from food products and raw materials to much of our energy needs.",
+  "title": "A Singapore Government Agency Website",
+  "url": "https://www.gov.sg/",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "MEDIUM"
+}

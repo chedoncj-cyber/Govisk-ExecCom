@@ -1,0 +1,18 @@
+{
+  "id": "984cfc97a96ff55c",
+  "source": "EBA/ESMA/EIOPA Handbook (AI-sourced)",
+  "regulator": "EBA/ESMA/EIOPA",
+  "sourcebook": "DORA Art.26",
+  "rule_ref": "DORA Art.26",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Digital Operational Resilience Act (DORA) Article 26 – Threat-Led Penetration Testing (TLPT)**\n\nDORA (Regulation (EU) 2022/2554) Article 26 establishes mandatory threat-led penetration testing requirements for financial entities to assess their digital operational resilience against simulated cyber attacks.\n\n**Scope and Applicability**\n\nArticle 26 applies to all financial entities subject to DORA: credit institutions, investment firms, payment institutions, electronic money institutions, crypto-asset service providers, central securities depositories, trading venues, and competent authorities as supervisors. ESMA, EBA, and EDPB jointly developed implementing technical standards (ITS) specifying detailed TLPT procedures, adopted in December 2023 (EBA/EDPB/ESMA ITS 2023/2047).\n\n**Key Requirements**\n\nFinancial entities must conduct TLPT on a regular basis, with frequency determined by size and criticality. Entities classified as \"significant\" under prudential frameworks typically require annual testing. Testing must simulate realistic cyber threats aligned with the entity's specific threat landscape and critical functions. External specialized testers (either accredited service providers or internally supervised teams) must execute testing with appropriate operational independence.\n\n**Compliance Obligations**\n\nEntities must establish documented TLPT frameworks specifying scope, methodology, and governance. Results require board-level review and disclosure to competent authorities. Remediating identified vulnerabilities is mandatory with documented follow-up procedures. Entities must maintain detailed records of testing activities, findings, and remediation actions for supervisory inspection.\n\nTesting must encompass systems supporting critical or important functions, including APIs, cloud services, and third-party dependencies. Entities cannot conduct TLPT without obtaining prior authorization from competent authorities, ensuring controlled execution preventing actual service disruption.\n\nCompliance deadlines vary by entity category, with larger institutions required to complete initial TLPT by January 2025, while smaller entities have extended timelines through 2026.",
+  "title": "DORA Art.26 — DORA Article 26 digital operational resilience testing TLPT ",
+  "url": "",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

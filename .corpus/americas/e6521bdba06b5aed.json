@@ -1,0 +1,18 @@
+{
+  "id": "e6521bdba06b5aed",
+  "source": "CFTC Handbook (AI-sourced)",
+  "regulator": "CFTC",
+  "sourcebook": "CFTC 1.73",
+  "rule_ref": "CFTC 1.73",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CFTC Rule 1.73 - Segregated Funds Shortfall Risk Requirements\n\n**Regulatory Reference:** 17 CFR § 1.73\n\n**Regulatory Body:** Commodity Futures Trading Commission (CFTC)\n\n**Overview:** Rule 1.73 establishes stress testing requirements for Futures Commission Merchants (FCMs) to assess the adequacy of their segregated customer funds. The rule mandates that FCMs must conduct daily stress tests on their customer segregated accounts to identify potential shortfalls under various adverse market scenarios.\n\n**Key Requirements:**\nFCMs must perform daily stress tests that model the potential impact of extreme market movements, clearing member defaults, and operational disruptions on segregated fund balances. The stress tests must cover multiple scenarios including significant price moves in major commodity contracts, correlated moves across multiple markets, and liquidity constraints. FCMs are required to maintain sufficient liquid resources to cover potential shortfalls identified through these stress tests.\n\n**Applicability:** The rule applies to all registered FCMs holding customer segregated funds, including those clearing commodity futures, options, and swaps contracts.\n\n**Compliance Obligations:**\n- Conduct daily stress testing analysis\n- Document and retain stress test methodologies and results\n- Monitor segregated fund adequacy relative to stress test findings\n- Maintain minimum liquidity thresholds based on stress test outcomes\n- Report material shortfall risks to the CFTC when identified\n- Implement enhanced risk management procedures if stress tests reveal inadequate segregation levels\n\nThe rule strengthens customer fund protection by requiring FCMs to proactively identify and mitigate segregation shortfall risks before they materialize, particularly following instances of FCM failures that threatened customer assets.",
+  "title": "CFTC 1.73 — CFTC Rule 1.73 FCM stress test segregated funds shortfall ri",
+  "url": "",
+  "tags": "client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

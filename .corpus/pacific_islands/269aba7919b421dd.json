@@ -1,0 +1,18 @@
+{
+  "id": "269aba7919b421dd",
+  "source": "APG Handbook (AI-sourced)",
+  "regulator": "APG",
+  "sourcebook": "APG Pacific AML",
+  "rule_ref": "APG Pacific AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Pacific Islands",
+  "region": "pacific-islands",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# APG Mutual Evaluation Recommendations: Pacific Islands AML/CFT Compliance\n\nThe Asia/Pacific Group on Money Laundering (APG) conducts mutual evaluations assessing FATF (Financial Action Task Force) compliance across member jurisdictions, including Fiji, Papua New Guinea, Samoa, Solomon Islands, Tonga, and Vanuatu. These evaluations measure adherence to 40 FATF Recommendations and 9 Special Recommendations on counter-terrorism financing.\n\n**Key Compliance Deficiencies Identified Across Pacific Jurisdictions:**\n\nAPG evaluations consistently highlight critical gaps: inadequate AML/CFT legal frameworks, weak enforcement of beneficial ownership identification, insufficient customer due diligence (CDD) implementation, and limited cross-border transaction monitoring. Most Pacific Islands regulators—RBF (Fiji), BPNG (Papua New Guinea), CBSI (Solomon Islands), and VFSC (Vanuatu)—have documented deficiencies in suspicious activity reporting (SAR) mechanisms and financial intelligence unit (FIU) operational capacity.\n\n**Primary Recommendations Include:**\n\nStrengthening legislative frameworks to mandate comprehensive KYC/CDD procedures; establishing robust asset tracing and freezing mechanisms for UN-designated persons; enhancing FIU resources and inter-agency coordination; implementing beneficial ownership registries with public access provisions; and conducting regular risk assessments identifying high-risk sectors (offshore banking, remittances, cash-intensive businesses).\n\n**Compliance Obligations for Financial Institutions:**\n\nAll regulated entities must implement transaction monitoring systems, maintain detailed customer records, report suspicious transactions within prescribed timeframes (typically 10 business days), and conduct enhanced due diligence for politically exposed persons (PEPs) and high-risk jurisdictions. Failure to comply results in regulatory penalties, license suspension, or criminal prosecution.\n\nPacific regulators remain on APG's monitoring list, requiring periodic progress reports demonstrating substantive implementation of mutual evaluation recommendations.",
+  "title": "APG Pacific AML — APG Asia Pacific Group Money Laundering mutual evaluation re",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

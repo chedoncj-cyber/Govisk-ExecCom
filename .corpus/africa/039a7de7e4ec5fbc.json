@@ -1,0 +1,18 @@
+{
+  "id": "039a7de7e4ec5fbc",
+  "source": "SARB Prudential Authority",
+  "regulator": "SARB",
+  "sourcebook": "SARB Prudential Authority",
+  "rule_ref": "SARB Prudential Authority",
+  "rule_type": "Reference",
+  "jurisdiction": "Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "SARB (South Africa) regulatory framework. Category: banking regulation. Official source: https://www.resbank.co.za/en/home/what-we-do/regulation-and-supervision/prudential-authority. Content to be populated via manual corpus ingestion or future scrape run.",
+  "title": "SARB Prudential Authority",
+  "url": "https://www.resbank.co.za/en/home/what-we-do/regulation-and-supervision/prudential-authority",
+  "tags": "grc_report",
+  "category": "banking regulation",
+  "severity_signal": "MEDIUM"
+}

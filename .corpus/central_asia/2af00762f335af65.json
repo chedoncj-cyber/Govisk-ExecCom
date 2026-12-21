@@ -1,0 +1,18 @@
+{
+  "id": "2af00762f335af65",
+  "source": "AFSA Handbook (AI-sourced)",
+  "regulator": "AFSA",
+  "sourcebook": "AFSA AML AIFC",
+  "rule_ref": "AFSA AML AIFC",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kazakhstan (AIFC)",
+  "region": "central-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# AFSA AML/CFT KYC Requirements - AIFC\n\n**Regulatory Body & Jurisdiction:** The Astana International Financial Centre Authority (AFSA) oversees the AIFC, a special economic zone in Astana, Kazakhstan, operating under common law frameworks distinct from Kazakhstan's civil law system.\n\n**Primary Rules:** AFSA's AML/CFT Rules (comprising the AML/CFT Rulebook and supplementary directives) implement Financial Action Task Force (FATF) standards within the AIFC jurisdiction.\n\n**KYC Core Requirements:**\n\nFinancial institutions regulated by AFSA must conduct Customer Due Diligence (CDD) before establishing client relationships, including:\n\n1. **Customer Identification:** Obtain full legal name, residential address, date of birth, nationality, and unique identifying documentation (passport, national ID).\n\n2. **Beneficial Ownership Verification:** Identify and verify natural persons ultimately owning or controlling the customer, particularly for corporate entities. Identify beneficial owners holding 25% or greater ownership interests.\n\n3. **Business Purpose Assessment:** Understand the nature and purpose of the business relationship and expected transaction patterns.\n\n4. **Source of Funds/Wealth Verification:** Document the origin of customer assets and wealth, particularly for high-risk clients.\n\n5. **Ongoing Monitoring:** Conduct continuous due diligence throughout the customer relationship, updating information periodically and monitoring transactions for suspicious activity.\n\n**Enhanced Due Diligence (EDD):** Required for Politically Exposed Persons (PEPs), high-risk jurisdictions, and high-risk customer categories. PEP verification must include beneficial owners and family members.\n\n**Simplified Due Diligence:** Available for low-risk customers (certain regulated entities, public companies), subject to specific criteria.\n\n**Timing & Documentation:** KYC documentation must be completed before account activation. AFSA requires records retention for minimum five years post-relationship termination.\n\nNon-compliance carries administrative and potentially criminal penalties, with AFSA conducting regular supervision and examinations.",
+  "title": "AFSA AML AIFC — AFSA AIFC AML CFT rules financial institutions Astana Intern",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

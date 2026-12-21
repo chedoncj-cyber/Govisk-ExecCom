@@ -1,0 +1,18 @@
+{
+  "id": "b0f4576939dcbdf5",
+  "source": "ESAAMLG Handbook (AI-sourced)",
+  "regulator": "ESAAMLG",
+  "sourcebook": "ESAAMLG Indian Ocean",
+  "rule_ref": "ESAAMLG Indian Ocean",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Indian Ocean Islands",
+  "region": "indian-ocean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# ESAAMLG Mutual Evaluation: AML/CFT Compliance Framework\n\nThe Eastern and Southern Africa Anti-Money Laundering Group (ESAAMLG) conducts mutual evaluations assessing member jurisdictions' compliance with FATF 40 Recommendations and 9 Special Recommendations on AML/CFT. Mauritius, Seychelles, Maldives, and Comoros are ESAAMLG members subject to periodic peer reviews.\n\n**Regulatory Scope and Requirements**\n\nMutual evaluations examine: (1) institutional frameworks and AML/CFT policies; (2) criminalization of money laundering and terrorist financing; (3) confiscation and proceeds of crime measures; (4) financial institution customer due diligence (CDD); (5) reporting of suspicious transactions; (6) international cooperation and mutual legal assistance; and (7) designated non-financial businesses' compliance.\n\n**Key Compliance Obligations**\n\nEach jurisdiction must establish: Financial Intelligence Units (FIUs)—Bank of Mauritius, Central Bank of Seychelles, Maldives Monetary Authority, and Banque Centrale des Comores respectively—operating independently to receive, analyze, and disseminate suspicious transaction reports (STRs). Reporting entities must implement risk-based AML/CFT programs, maintain transaction records, and perform enhanced due diligence on politically exposed persons (PEPs) and high-risk customers.\n\n**Current Assessment Status**\n\nMauritius completed its mutual evaluation in 2016, identified deficiencies in legal professional privilege exemptions and maritime beneficial ownership transparency. Seychelles' 2017 evaluation noted gaps in terrorist financing designations and cash courier controls. Maldives' 2019 evaluation highlighted vulnerabilities in money remittance regulation and trade-based money laundering detection. Comoros underwent evaluation in 2017, requiring strengthened AML/CFT legislation and FIU capacity-building.\n\n**Ongoing Obligations**\n\nMembers must implement technical assistance recommendations, submit progress reports to ESAAMLG, and comply with updated FATF standards including beneficial ownership and virtual asset regulations within prescribed timelines.",
+  "title": "ESAAMLG Indian Ocean — ESAAMLG mutual evaluation Mauritius Seychelles Maldives Como",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

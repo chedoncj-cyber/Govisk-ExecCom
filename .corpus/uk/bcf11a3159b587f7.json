@@ -1,0 +1,18 @@
+{
+  "id": "bcf11a3159b587f7",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7.11",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** CASS 7.11.4R (Client Money Sourcebook, FCA)  \n**What it Requires:** CASS 7.11.4R mandates that firms holding client money in a bank account must obtain a written acknowledgement letter from the bank. This letter must confirm that the bank understands the money is held by the firm as client money, in accordance with the FCA’s Client Assets Sourcebook (CASS). The letter must also acknowledge that the bank is not entitled to combine the client money with any other money belonging to the firm or to exercise any right of set-off or counterclaim against the client money.  \n\n**Who it Applies To:** This rule applies to all firms authorised by the FCA that hold client money under CASS 7, including those using third-party banks to hold such funds.  \n\n**Key Compliance Obligations:**  \n1. **Obtain Acknowledgement Letter:** Firms must secure a written acknowledgement from the bank holding client money, ensuring it meets the requirements of CASS 7.11.4R.  \n2. **Third-Party Banks:** If a third-party bank is used, the firm remains responsible for ensuring the bank provides the necessary acknowledgement.  \n3. **Regular Review:** Firms must review and, if necessary, renew the acknowledgement letter periodically or when there are material changes to the banking arrangements.  \n4. **Record-Keeping:** Firms must retain the acknowledgement letter as part of their client money records, ensuring it is readily accessible for FCA inspection.  \n5. **Breach Reporting:** Any failure to obtain or maintain a valid acknowledgement letter must be reported to the FCA promptly, in accordance with CASS 10 (Notifications to the FCA).  \n\nFailure to comply with CASS 7.11.4R may result in regulatory action, including financial penalties or restrictions on the firm’s ability to hold client money.",
+  "title": "CASS 7.11 — CASS 7.11 FCA client money bank acknowledgement letter CASS ",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/11/",
+  "tags": "client_money_segregation",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

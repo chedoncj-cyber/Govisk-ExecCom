@@ -1,0 +1,18 @@
+{
+  "id": "48b03922a2a549c9",
+  "source": "GIABA Handbook (AI-sourced)",
+  "regulator": "GIABA",
+  "sourcebook": "GIABA West Africa",
+  "rule_ref": "GIABA West Africa",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "West Africa",
+  "region": "west-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# GIABA Mutual Evaluation Recommendations - AML/CFT Framework\n\n**Regulatory Body & Scope:** GIABA (Intergovernmental Action Group Against Money Laundering in West Africa) conducts mutual evaluations of member states' compliance with the Financial Action Task Force (FATF) 40 Recommendations and 9 Special Recommendations on AML/CFT. GIABA operates across WAEMU (West African Economic and Monetary Union) and non-WAEMU West African states.\n\n**Key Evaluation Criteria:** Mutual evaluations assess technical compliance and effectiveness of each jurisdiction's AML/CFT regime, covering: legal frameworks, financial intelligence units (FIUs), customer due diligence (CDD), beneficial ownership identification, suspicious activity reporting (SAR), cross-border transaction reporting, sanctions implementation, and international cooperation mechanisms.\n\n**Primary Obligations from Recommendations:**\n\nFinancial institutions must implement robust know-your-customer (KYC) procedures, including customer identification, verification of beneficial ownership, and ongoing transaction monitoring. Enhanced due diligence (EDD) applies to politically exposed persons (PEPs), high-risk jurisdictions, and correspondent banking relationships. Institutions must report suspicious transactions to FIUs within specified timeframes (typically 24-72 hours depending on jurisdiction).\n\n**Compliance Requirements:** Member states must criminalize money laundering and terrorist financing, establish independent FIUs, implement asset freezing mechanisms for UN-designated persons, and maintain comprehensive AML/CFT supervision. Financial institutions require AML compliance officers, staff training programs, and audit protocols. Record retention periods typically span 5-10 years.\n\n**Enforcement:** Non-compliance results in mutual evaluation reports with recommendations for legislative and operational improvements. GIABA publishes follow-up reports monitoring remedial actions. Deficiencies may trigger FATF grey-listing or enhanced scrutiny affecting international correspondent banking relationships and cross-border capital flows for affected jurisdictions.",
+  "title": "GIABA West Africa — GIABA Intergovernmental Action Group Against Money Launderin",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

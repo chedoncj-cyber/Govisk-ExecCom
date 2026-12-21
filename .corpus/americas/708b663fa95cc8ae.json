@@ -1,0 +1,18 @@
+{
+  "id": "708b663fa95cc8ae",
+  "source": "GAFILAT Handbook (AI-sourced)",
+  "regulator": "GAFILAT",
+  "sourcebook": "GAFILAT AML",
+  "rule_ref": "GAFILAT AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Latin America",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# GAFILAT Mutual Evaluation Requirements\n\n**Regulatory Body & Authority:**\nGAFILAT (Financial Action Task Force of Latin America) is a FATF-style regional body established under the FATF framework. It operates as an independent international organization without treaty status, though member countries voluntarily commit to FATF standards and GAFILAT's mutual evaluation process.\n\n**Mutual Evaluation Framework:**\nGAFILAT conducts Mutual Evaluations (MEs) of member countries' anti-money laundering (AML) and combating the financing of terrorism (CFT) frameworks. These evaluations assess compliance with FATF Recommendations (currently the 40 Recommendations on AML/CFT and 9 Special Recommendations on Terrorist Financing). The evaluation process includes desk-based reviews, on-site visits by evaluation teams, and comprehensive assessment against approximately 60 technical compliance (TC) criteria and effectiveness measures.\n\n**Key Compliance Obligations:**\nMember countries must: (1) establish comprehensive AML/CFT legal and regulatory frameworks; (2) implement Financial Intelligence Units (FIUs); (3) mandate suspicious activity reporting (SAR) and currency transaction reporting (CTR); (4) impose customer due diligence (CDD) and beneficial ownership requirements; (5) freeze terrorist assets; (6) criminalize money laundering and terrorism financing; (7) establish asset forfeiture mechanisms; and (8) provide international cooperation through mutual legal assistance and extradition.\n\n**Applicability:**\nObligations apply to all GAFILAT member countries and their financial institutions, designated non-financial businesses and professions (DNFBPs), government agencies, and reporting entities. Non-compliance triggers follow-up procedures and potential listing on GAFILAT's grey or black list.\n\n**Enforcement:**\nGAFILAT publishes evaluation reports publicly; negative assessments affect international cooperation and can influence sanctions and correspondent banking relationships.",
+  "title": "GAFILAT AML — GAFILAT FATF-style regional body Latin America AML CFT mutua",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

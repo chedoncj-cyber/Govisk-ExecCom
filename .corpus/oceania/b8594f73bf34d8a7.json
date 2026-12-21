@@ -1,0 +1,18 @@
+{
+  "id": "b8594f73bf34d8a7",
+  "source": "APRA Handbook (AI-sourced)",
+  "regulator": "APRA",
+  "sourcebook": "APRA CPS 234 OC",
+  "rule_ref": "APRA CPS 234 OC",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "oceania",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**APRA Prudential Standard CPS 234: Information Security**\n\n**Regulatory Body & Jurisdiction:** Australian Prudential Regulation Authority (APRA), Australia\n\n**Scope:** Applies to authorized deposit-taking institutions (ADIs), including banks, building societies, and credit unions, and Australian authorised general and life insurers.\n\n**Core Requirements:**\n\nCPS 234 establishes a comprehensive information security framework requiring institutions to implement robust controls protecting information assets from unauthorized access, modification, loss, or misuse. Key obligations include:\n\n**Governance & Risk Management:** Boards must approve information security strategies aligned with business objectives. Senior management must establish governance frameworks with clear accountability, regular risk assessments, and incident response protocols.\n\n**Security Controls:** Institutions must implement technical and operational safeguards including access controls, encryption, vulnerability management, and network security appropriate to the sensitivity of information and risk profile.\n\n**Third-Party Management:** Requirements extend to managing security risks from service providers and contractors through contractual arrangements, monitoring, and audit rights.\n\n**Incident Management:** Institutions must detect, contain, and respond to security incidents. Serious incidents must be reported to APRA within defined timeframes. Recovery and business continuity measures are mandatory.\n\n**Compliance & Accountability:** Regular testing, monitoring, and reporting of security controls are required. Internal and external audits must verify compliance.\n\n**Key Compliance Obligations:** Appointing a senior manager responsible for information security governance; implementing information security policies; conducting regular penetration testing and vulnerability assessments; maintaining audit logs; providing security awareness training; and maintaining incident registers accessible to APRA.\n\nNon-compliance may result in enforceable undertakings, civil penalties, or license conditions.",
+  "title": "APRA CPS 234 OC — APRA Prudential Standard CPS 234 information security requir",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

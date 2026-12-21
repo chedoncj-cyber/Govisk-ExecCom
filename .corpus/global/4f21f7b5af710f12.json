@@ -1,0 +1,18 @@
+{
+  "id": "4f21f7b5af710f12",
+  "source": "FATF (AI-sourced)",
+  "regulator": "FATF",
+  "sourcebook": "FATF",
+  "rule_ref": "FATF 15 PEPs",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "FATF Recommendation 12 focuses on the enhanced due diligence (EDD) measures that financial institutions and designated non-financial businesses and professions (DNFBPs) must apply to **politically exposed persons (PEPs)**. PEPs are individuals who are or have been entrusted with prominent public functions, as well as their family members and close associates. Due to their position and influence, PEPs present a higher risk for potential involvement in money laundering or terrorist financing.\n\n**Key Requirements of Recommendation 12:**\n\n1. **Identification of PEPs**: Institutions must identify domestic and foreign PEPs, including their family members and close associates, through reliable and up-to-date sources.  \n2. **Enhanced Due Diligence Measures**: When establishing or maintaining a business relationship with a PEP, institutions must apply EDD measures, including:  \n   - Obtaining senior management approval for establishing relationships.  \n   - Taking reasonable measures to understand the source of wealth and funds.  \n   - Conducting enhanced ongoing monitoring of the business relationship.  \n3. **Foreign PEPs vs. Domestic PEPs**: While EDD is mandatory for all foreign PEPs, countries may apply a risk-based approach for domestic PEPs, considering factors such as corruption levels and the robustness of anti-money laundering/counter-terrorist financing (AML/CFT) systems.  \n4. **Former PEPs**: EDD measures should continue to apply to former PEPs for a reasonable period after they leave their public function, typically at least 12 months.  \n\n**Compliance Obligations**:  \nFinancial institutions and DNFBPs must implement robust policies, procedures, and controls to identify PEPs and apply EDD measures effectively. They must also maintain records of the due diligence process and report suspicious transactions to the relevant authorities.  \n\n**Reference**: FATF 40 Recommendations, 2012 (updated 2023), Recommendation 12: Politically Exposed Persons.",
+  "title": "FATF 15 PEPs — FATF Recommendation 12 politically exposed persons PEP enhan",
+  "url": "",
+  "tags": "due_diligence,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

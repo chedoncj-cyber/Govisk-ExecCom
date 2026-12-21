@@ -1,0 +1,18 @@
+{
+  "id": "484dd434ca373817",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 7.10 Segregation of Client Money**  \n**Rule Reference**: CASS 7.10 of the FCA Handbook.  \n\n**What it Requires**:  \nCASS 7.10 mandates that firms holding client money must segregate it from their own funds and ensure it is held in designated client bank accounts. This segregation protects client money in the event of the firm’s insolvency. Firms must also ensure that client money is identifiable and not used for any purpose other than that for which it is intended.  \n\n**Who it Applies To**:  \nApplies to all firms authorised by the FCA that hold or control client money, including investment firms, brokers, and other intermediaries.  \n\n**Key Compliance Obligations**:  \n1. **Segregation**: Client money must be held in separate client bank accounts, distinct from the firm’s own funds (CASS 7.10.1R).  \n2. **Designated Accounts**: Client money accounts must be designated as such, and the firm must notify the bank that the money belongs to clients (CASS 7.10.2R).  \n3. **Prohibition on Use**: Firms are prohibited from using client money for their own purposes or to discharge their obligations (CASS 7.10.3R).  \n4. **Reconciliation**: Daily reconciliation of client money records to bank statements is required to ensure accuracy (CASS 10.5).  \n5. **Insolvency Protection**: Client money must be protected in accordance with the Client Assets Sourcebook (CASS) to ensure it is returned to clients in the event of the firm’s insolvency.  \n6. **Record-Keeping**: Firms must maintain accurate records of all client money transactions and ensure they are readily accessible (CASS 7.13).  \n\nFailure to comply with CASS 7.10 may result in regulatory action, including fines, restrictions, or loss of authorisation.",
+  "title": "CASS 7 — CASS 7 client money rules FCA Handbook segregation requireme",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cb78ade80588ce7c",
+  "source": "FinCEN Handbook (AI-sourced)",
+  "regulator": "FinCEN",
+  "sourcebook": "FinCEN CDD Rule",
+  "rule_ref": "FinCEN CDD Rule",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# FinCEN Customer Due Diligence Rule (2018)\n\n**Regulation Reference:** 31 CFR § 1010.230 (Customer Due Diligence for Financial Institutions), implemented May 18, 2018\n\n**Regulatory Body:** Financial Crimes Enforcement Network (FinCEN), U.S. Department of Treasury\n\n**Core Requirements:**\n\nThe CDD Rule mandates that financial institutions establish and maintain written procedures for conducting due diligence to understand the nature and purpose of customer relationships, identify customers, and identify and verify information about beneficial owners of legal entity customers.\n\n**Beneficial Ownership Identification & Verification Obligations:**\n\nFor legal entity customers, institutions must identify and verify beneficial owners—individuals who, directly or indirectly, own 25% or more of the entity's ownership interest—or identify those with significant management authority if ownership cannot be determined. Verification must use documents, non-documentary methods, or a combination thereof. Acceptable methods include reviewing business registries, government-issued identification, financial statements, or third-party databases.\n\n**Applicability:**\n\nThe rule applies to all financial institutions regulated by FinCEN and subject to Anti-Money Laundering (AML) compliance, including banks, credit unions, broker-dealers, insurance companies, and money services businesses.\n\n**Key Compliance Obligations:**\n\nInstitutions must: (1) document beneficial owner information; (2) compare customer and beneficial owner names against sanctions lists (OFAC, etc.); (3) maintain beneficial ownership records for at least five years; (4) incorporate CDD procedures into existing AML compliance programs; and (5) provide certifications of beneficial ownership to FinCEN when required. Non-compliance carries civil money penalties up to $100,000 per violation.",
+  "title": "FinCEN CDD Rule — FinCEN Customer Due Diligence CDD Rule beneficial ownership ",
+  "url": "",
+  "tags": "due_diligence,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

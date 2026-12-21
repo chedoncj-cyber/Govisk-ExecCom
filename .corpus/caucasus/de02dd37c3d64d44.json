@@ -1,0 +1,18 @@
+{
+  "id": "de02dd37c3d64d44",
+  "source": "MONEYVAL Handbook (AI-sourced)",
+  "regulator": "MONEYVAL",
+  "sourcebook": "MONEYVAL Caucasus",
+  "rule_ref": "MONEYVAL Caucasus",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Caucasus",
+  "region": "caucasus",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# MONEYVAL 5th Round Follow-Up Evaluations: Caucasus Jurisdictions\n\n**Regulatory Framework & Bodies**\nMONEYVAL (Committee of Experts on the Evaluation of Anti-Money Laundering Measures and the Financing of Terrorism) conducts mutual evaluations under Council of Europe auspices against the FATF Recommendations (40+9). The 5th Round (2013-2019 cycle) assessed Georgia, Armenia, and Azerbaijan's AML/CFT systems through detailed reports followed by follow-up procedures evaluating remedial actions.\n\n**Georgia**\nNBG (National Bank of Georgia) and FRD (Financial Regulation Department) are primary regulators. Georgia's 5th Round MER (2018) identified technical compliance gaps in beneficial ownership identification, correspondent banking controls, and STR reporting consistency. Follow-up reviews (2020-2023) tracked implementation of amended AML Law (2017, 2018, 2020), enhanced FIU coordination protocols, and improved financial institution supervision standards aligned with FATF mutual evaluation outcomes.\n\n**Armenia**\nCBA (Central Bank of Armenia) and FIU oversee AML/CFT. The 5th Round evaluation (2015) highlighted deficiencies in customer due diligence, wire transfer procedures, and sanctions implementation. Subsequent follow-ups monitored Armenia's legislative amendments, particularly enhanced UBO disclosure requirements and expanded reporting obligations across non-bank financial sectors.\n\n**Azerbaijan**\nCBAR (Central Bank of Azerbaijan) coordinates with Financial Monitoring Service. The 5th Round assessment (2016) flagged inconsistent preventive measure application and limited cross-border cooperation. Follow-up procedures tracked implementation of updated AML regulations (Presidential Decree compliance), deepened international exchange protocols with FIUs, and strengthened money services regulation.\n\n**Key Compliance Obligations**\nAll three jurisdictions must demonstrate: enhanced CDD/KYC standards, complete transaction monitoring, STR submission within legal timeframes, beneficial ownership verification, correspondent relationship due diligence, wire transfer data inclusion, and international cooperation mechanisms. MONEYVAL issues progress reports evaluating technical compliance and effectiveness against FATF criteria.",
+  "title": "MONEYVAL Caucasus — MONEYVAL Council of Europe AML CFT mutual evaluation Georgia",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

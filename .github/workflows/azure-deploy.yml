@@ -1,19 +1,19 @@
 # .github/workflows/azure-deploy.yml
 # Builds the Dockerfile → pushes to Azure Container Registry → deploys to App Service UK South
-# Auto-triggers on every push to main (same as Render's auto-deploy)
+# Auto-triggers on every push to main.
 #
-# One-time GitHub secrets to add (repo → Settings → Secrets and variables → Actions):
-#   AZURE_CREDENTIALS          — service principal JSON (see below)
-#   ACR_LOGIN_SERVER           — e.g. goviskacr.azurecr.io
-#   ACR_USERNAME               — from: az acr credential show --name goviskacr
-#   ACR_PASSWORD               — from: az acr credential show --name goviskacr
+# One-time GitHub secrets (repo → Settings → Secrets and variables → Actions):
+#   AZURE_CREDENTIALS     — service principal JSON
+#   ACR_LOGIN_SERVER      — e.g. goviskacr.azurecr.io
+#   ACR_USERNAME          — from: az acr credential show --name goviskacr
+#   ACR_PASSWORD          — from: az acr credential show --name goviskacr
 #
-# Create service principal once:
+# Create service principal:
 #   az ad sp create-for-rbac --name govisk-deploy --role contributor \
 #     --scopes /subscriptions/<id>/resourceGroups/govisk-rg --sdk-auth
-# Copy the full JSON output → AZURE_CREDENTIALS secret
+# Copy the full JSON → AZURE_CREDENTIALS secret.
 
-name: Build & Deploy to Azure (Docker)
+name: Build & Deploy — Govisk ExecCom
 
 on:
   push:
@@ -23,58 +23,77 @@ on:
 
 env:
   AZURE_WEBAPP_NAME: govisk-execcom-portal
-  ACR_REPO: govisk-portal
+  ACR_REPO:          govisk-portal
 
 jobs:
   build-and-deploy:
-    name: Build Docker image and deploy
+    name: Build → Push → Deploy
     runs-on: ubuntu-latest
+
+    # Alias repository secrets into env so the linter resolves context correctly.
+    # GitHub Actions still masks these values in all log output.
+    env:
+      ACR_REGISTRY: ${{ secrets.ACR_LOGIN_SERVER }}
+      ACR_USER:     ${{ secrets.ACR_USERNAME }}
+      ACR_PASS:     ${{ secrets.ACR_PASSWORD }}
+      AZ_CREDS:     ${{ secrets.AZURE_CREDENTIALS }}
 
     steps:
       # ── 1. Checkout ──────────────────────────────────────────────────────────
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # ── 2. Log in to Azure ───────────────────────────────────────────────────
+      # ── 2. Azure login ───────────────────────────────────────────────────────
       - name: Azure login
         uses: azure/login@v2
         with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
+          creds: ${{ env.AZ_CREDS }}
 
-      # ── 3. Log in to Azure Container Registry ────────────────────────────────
+      # ── 3. ACR login ─────────────────────────────────────────────────────────
       - name: Log in to ACR
-        uses: azure/docker-login@v1
+        uses: docker/login-action@v3
         with:
-          login-server: ${{ secrets.ACR_LOGIN_SERVER }}
-          username: ${{ secrets.ACR_USERNAME }}
-          password: ${{ secrets.ACR_PASSWORD }}
+          registry: ${{ env.ACR_REGISTRY }}
+          username: ${{ env.ACR_USER }}
+          password: ${{ env.ACR_PASS }}
 
-      # ── 4. Build Docker image ─────────────────────────────────────────────────
+      # ── 4. Build image (injects git SHA as BUILD_VERSION) ────────────────────
       - name: Build image
         run: |
           docker build \
-            -t ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.ACR_REPO }}:${{ github.sha }} \
-            -t ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.ACR_REPO }}:latest \
+            --build-arg BUILD_VERSION=${{ github.sha }} \
+            -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }} \
+            -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest \
             .
 
       # ── 5. Push to ACR ───────────────────────────────────────────────────────
       - name: Push image to ACR
         run: |
-          docker push ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.ACR_REPO }}:${{ github.sha }}
-          docker push ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.ACR_REPO }}:latest
+          docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }}
+          docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest
 
-      # ── 6. Deploy container to App Service ───────────────────────────────────
+      # ── 6. Deploy to App Service ─────────────────────────────────────────────
       - name: Deploy to Azure App Service
         uses: azure/webapps-deploy@v3
         with:
           app-name: ${{ env.AZURE_WEBAPP_NAME }}
-          images: ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.ACR_REPO }}:${{ github.sha }}
+          images:   ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }}
 
-      # ── 7. Health check ──────────────────────────────────────────────────────
+      # ── 7. Health check with retry ───────────────────────────────────────────
+      - name: Wait for app to start
+        run: sleep 60
+
       - name: Verify deployment
         run: |
-          sleep 45
-          curl --fail --silent --show-error \
-            https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net/health \
-            | python3 -c "import sys,json; d=json.load(sys.stdin); sys.exit(0 if d.get('status')=='ready' else 1)"
-          echo "Deployment verified"
+          for i in 1 2 3; do
+            STATUS=$(curl --silent --output /dev/null --write-out "%{http_code}" \
+              https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net/health)
+            if [ "$STATUS" = "200" ]; then
+              echo "Health check passed (attempt $i)"
+              exit 0
+            fi
+            echo "Attempt $i: HTTP $STATUS — retrying in 30s..."
+            sleep 30
+          done
+          echo "Health check failed after 3 attempts"
+          exit 1

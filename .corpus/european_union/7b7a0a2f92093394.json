@@ -1,0 +1,18 @@
+{
+  "id": "7b7a0a2f92093394",
+  "source": "EBA/ECB Handbook (AI-sourced)",
+  "regulator": "EBA/ECB",
+  "sourcebook": "CRD V governance",
+  "rule_ref": "CRD V governance",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CRD V Governance and Risk Management Framework**\n\nCRD V (Capital Requirements Directive 2013/36/EU as amended by Directive 2019/878/EU) establishes comprehensive governance and internal control requirements for EU credit institutions, applicable from January 2020.\n\n**Scope and Applicability:**\nApplies to all EU credit institutions and certain investment firms subject to prudential regulation. Requirements vary by institution size, with proportionality provisions for smaller entities.\n\n**Governance Requirements:**\nInstitutions must establish a clear organizational structure with clearly defined, transparent, and consistent allocation of responsibilities. The management body requires both management (executive) and supervisory (non-executive) functions with appropriate segregation of duties and independence. Institutions must appoint a Chief Risk Officer (or equivalent) reporting directly to executive management and the supervisory function. Board members require appropriate collective knowledge, skills, and experience relevant to the institution's activities. CRD V introduced gender diversity requirements (40% representation in non-executive positions from January 2022).\n\n**Risk Management Obligations:**\nInstitutions must implement robust risk management frameworks encompassing identification, measurement, monitoring, and control of all material risks. This includes operational risk, credit risk, market risk, liquidity risk, and concentration risk. A comprehensive risk appetite statement must be established and approved by the management body's supervisory function. Senior management requires regular reporting on risk exposures and compliance.\n\n**Internal Control Requirements:**\nEffective internal control systems must cover all organizational levels. Internal audit functions must be independent and report to the management body's supervisory function. Compliance functions must monitor adherence to legal and regulatory requirements. Remuneration policies must align with risk management objectives and avoid excessive risk-taking incentives.\n\nNational competent authorities supervise compliance and can impose specific governance remedies for deficiencies.",
+  "title": "CRD V governance — CRD V Capital Requirements Directive governance risk managem",
+  "url": "",
+  "tags": "grc_report,executive_protection",
+  "category": "governance",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "4c8845a63b42b19a",
+  "source": "SBP Handbook (AI-sourced)",
+  "regulator": "SBP",
+  "sourcebook": "SBP PSO PSP Regulations",
+  "rule_ref": "SBP PSO PSP Regulations",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Pakistan",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SBP Payment System Operator & Payment Service Provider AML/CFT Requirements\n\n**Regulatory Framework:** State Bank of Pakistan's \"Regulations for Payment System Operators and Payment Service Providers, 2017\" (amended periodically, most recently 2023), aligned with SBP's AML/CFT guidelines under Pakistan's Anti-Money Laundering Act, 1997, and Counter Terrorism Financing (Conventions) Act, 1997.\n\n**Regulatory Body & Jurisdiction:** State Bank of Pakistan (SBP) maintains supervisory authority over all payment systems and non-bank payment service providers operating in Pakistan's jurisdiction.\n\n**Core AML/CFT Requirements:**\n\nPSOs and PSPs must implement comprehensive AML/CFT compliance programs including: (1) Customer Due Diligence (CDD) with Know Your Customer (KYC) verification at on-boarding, maintaining complete beneficial ownership information; (2) Enhanced Due Diligence (EDD) for high-risk customers including PEPs (Politically Exposed Persons), foreign nationals, and high-value transactions; (3) Ongoing Transaction Monitoring with suspicious activity detection systems; (4) Suspicious Transaction Reporting (STR) to FIU (Financial Monitoring Unit) within prescribed timelines; (5) Record retention for minimum five years; (6) Staff training and designated Compliance Officer appointment.\n\n**Key Compliance Obligations:**\n\nTransaction thresholds require reporting transactions exceeding PKR 500,000 (or equivalent foreign currency). PSPs must implement real-time transaction screening against UNSC sanctions lists and national watchlists. Blacklisting procedures for high-risk jurisdictions are mandatory. PSOs/PSPs cannot facilitate transactions involving designated persons/entities. Quarterly AML/CFT audit reports to SBP are required. Enhanced scrutiny applies to cross-border remittances and account closures involving suspected non-compliance.\n\n**Penalties:** Non-compliance risks monetary penalties up to PKR 50 million, license suspension/revocation, and criminal prosecution for willful violations.",
+  "title": "SBP PSO PSP Regulations — SBP State Bank Pakistan Payment System Operator Payment Serv",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

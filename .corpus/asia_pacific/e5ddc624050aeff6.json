@@ -1,0 +1,18 @@
+{
+  "id": "e5ddc624050aeff6",
+  "source": "HKMA Handbook (AI-sourced)",
+  "regulator": "HKMA",
+  "sourcebook": "HKMA SPM TM-G-1",
+  "rule_ref": "HKMA SPM TM-G-1",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Hong Kong",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**HKMA TM-G-1: Technology Risk Management – General Principles**\n\n**Regulatory Body:** Hong Kong Monetary Authority (HKMA)\n\n**Rule Reference:** Supervisory Policy Manual TM-G-1\n\n**Applicability:** All authorized institutions (banks, deposit-taking companies, and licensed money lenders) in Hong Kong, with particular emphasis on banks given their systemic importance.\n\n**Core Requirements:**\n\nTM-G-1 establishes foundational principles for managing technology risks across AI systems, cloud computing, cybersecurity, and operational technology infrastructure. Banks must implement comprehensive governance frameworks that integrate technology risk management into enterprise-wide risk governance, with clear board and senior management accountability.\n\n**Key Compliance Obligations:**\n\nBanks must conduct regular technology risk assessments identifying inherent risks from new technologies, legacy systems, and third-party dependencies. Risk mitigation strategies must address confidentiality, integrity, and availability of critical systems and data. Institutions must establish business continuity and disaster recovery arrangements ensuring operational resilience, with recovery time objectives (RTOs) and recovery point objectives (RPOs) aligned to critical functions.\n\nCybersecurity controls must include access controls, encryption, vulnerability management, and incident response protocols. Banks must implement technology change management procedures governing system modifications and testing protocols.\n\n**Third-Party Management:** Specific requirements apply to outsourcing arrangements and vendor management, requiring due diligence, contractual safeguards, and ongoing monitoring of service providers handling critical functions or sensitive data.\n\n**Documentation and Reporting:** Banks must maintain comprehensive technology risk documentation and report significant technology incidents to HKMA within specified timeframes, particularly those affecting service availability or data security.\n\nCompliance requires annual attestation of technology risk management effectiveness, with proportionality considerations for smaller institutions.",
+  "title": "HKMA SPM TM-G-1 — HKMA Supervisory Policy Manual TM-G-1 general principles tec",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

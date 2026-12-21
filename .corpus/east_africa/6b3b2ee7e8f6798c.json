@@ -1,0 +1,18 @@
+{
+  "id": "6b3b2ee7e8f6798c",
+  "source": "CBK Handbook (AI-sourced)",
+  "regulator": "CBK",
+  "sourcebook": "CBK AML Kenya",
+  "rule_ref": "CBK AML Kenya",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kenya",
+  "region": "east-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBK AML/CFT Guidance Notes 2023 - Suspicious Transaction Reporting\n\n**Regulatory Reference & Authority:** Central Bank of Kenya (CBK) AML/CFT Guidance Notes 2023, issued under the Proceeds of Crime and Money Laundering Act (POCML) 2009 and the Prevention of Terrorism Act (POTA) 2012.\n\n**Jurisdiction:** Kenya\n\n**Core Requirement:**\nFinancial institutions must report all suspicious transactions to the Financial Reporting Centre (FRC), regardless of transaction size or customer relationship duration. A transaction is deemed suspicious when it involves circumstances suggesting potential money laundering, terrorism financing, or predicate offences, even if no criminal activity is confirmed.\n\n**Key Compliance Obligations:**\n\n1. **Reporting Threshold:** No minimum threshold applies; all suspicious activities warrant reporting. The suspicion standard is objective—what a reasonable financial institution would consider suspicious.\n\n2. **Reporting Timeline:** Institutions must file reports within 60 days of detecting the suspicious activity (or immediately if imminent risk exists).\n\n3. **Content Requirements:** Reports must include customer identification details, transaction descriptions, amounts, dates, beneficiary information, and the specific grounds for suspicion.\n\n4. **Confidentiality:** Financial institutions cannot disclose to customers or third parties that a suspicious activity report (SAR) has been filed, except to FRC, law enforcement, or as legally required.\n\n5. **Record Retention:** Transaction documentation supporting the SAR must be retained for minimum five years.\n\n6. **Training Obligation:** Staff conducting customer due diligence and transaction monitoring must receive regular AML/CFT training.\n\n**Exemption:** Reports made in good faith to FRC provide legal protection against civil and criminal liability.",
+  "title": "CBK AML Kenya — Central Bank of Kenya CBK AML CFT Guidance Notes 2023 financ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

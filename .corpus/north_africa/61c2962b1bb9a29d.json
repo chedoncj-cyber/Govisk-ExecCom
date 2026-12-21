@@ -1,0 +1,18 @@
+{
+  "id": "61c2962b1bb9a29d",
+  "source": "BAM Handbook (AI-sourced)",
+  "regulator": "BAM",
+  "sourcebook": "BAM AML Morocco",
+  "rule_ref": "BAM AML Morocco",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Morocco",
+  "region": "north-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BAM AML/CFT Customer Due Diligence & Beneficial Ownership Requirements\n\n**Regulatory Framework:** Law 43-05 on Money Laundering (as amended by Law 19-12) and implementing regulations; BAM Circular Letters and guidelines; Morocco's adoption of FATF Recommendations.\n\n**Regulatory Body & Jurisdiction:** Bank Al-Maghrib (BAM) oversees AML/CFT compliance for all financial institutions in Morocco, with coordination through MENAFATF (MENA Financial Action Task Force member).\n\n**CDD Requirements:** Financial institutions must conduct Customer Due Diligence at account opening and ongoing throughout the relationship. CDD obligations include: identity verification using reliable, independent documents; verification of beneficial ownership and control structures; understanding customer's business nature and expected transaction patterns; and risk assessment based on customer profile, geographic origin, and transaction characteristics.\n\n**Beneficial Ownership Identification:** BAM mandates identification of ultimate beneficial owners (natural persons) holding directly or indirectly 25% or more of legal entity ownership or voting rights, or exercising effective control. Institutions must obtain and maintain documentation evidencing ownership chains, including corporate registry extracts, shareholder certificates, and organizational charts. For complex structures (trusts, foundations, offshore entities), enhanced due diligence applies with detailed documentation of settlors, trustees, and beneficiaries.\n\n**Compliance Obligations:** Financial institutions must file beneficial ownership information in internal AML files, update records within 30 days of ownership changes, and report suspicious transactions to Morocco's DGVN (financial intelligence unit). BAM conducts on-site and off-site inspections verifying CDD file completeness. Non-compliance carries administrative penalties up to MAD 10 million and criminal sanctions. Enhanced scrutiny applies to PEPs and high-risk jurisdictions.",
+  "title": "BAM AML Morocco — Bank Al-Maghrib BAM Morocco AML CFT regulations financial in",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

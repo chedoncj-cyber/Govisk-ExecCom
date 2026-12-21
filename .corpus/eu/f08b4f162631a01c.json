@@ -1,0 +1,18 @@
+{
+  "id": "f08b4f162631a01c",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Guidelines on ICT Risk Assessment under the SREP",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines on ICT Risk Assessment under the SREP Status: Final and translated into the EU official languages These draft Guidelines are addressed to competent authorities and aim at promoting common procedures and methodologies for the assessment of ICT risk.",
+  "title": "Guidelines on ICT Risk Assessment under the SREP",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-and-pillar-2/guidelines-ict-risk-assessment-under-srep",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

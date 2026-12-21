@@ -1,0 +1,18 @@
+{
+  "id": "77c7dcad65003a41",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 6.6",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 6.6.1R** requires firms to take all reasonable steps to ensure that their safe custody records are accurate and up-to-date. This rule applies to all firms that hold client assets in safe custody, including banks, investment firms, and other financial institutions authorized by the FCA.\n\n**Key requirements (CASS 6.6.2R-6.6.8G)**:\n1. **Daily reconciliation**: Firms must reconcile their safe custody records with their accounting records at least daily (CASS 6.6.2R).\n2. **Prompt investigation**: Any discrepancies identified during reconciliation must be promptly investigated and resolved (CASS 6.6.3R).\n3. **Independent review**: Firms must ensure that the reconciliation process is subject to an independent review, either by a supervisor or an automated system (CASS 6.6.4R).\n4. **Retention of records**: Firms must retain reconciliation records for at least 5 years, demonstrating compliance with CASS 6.6 (CASS 6.6.8G).\n\n**Compliance obligations**:\n- Implement robust procedures for maintaining accurate safe custody records.\n- Ensure daily reconciliation between safe custody and accounting records.\n- Investigate and resolve discrepancies promptly.\n- Maintain an independent review process for reconciliations.\n- Retain records for the required period, demonstrating compliance with the rules.\n\nFirms must also comply with additional requirements outlined in **CASS 6.6.5R-6.6.7G**, which provide further guidance on the reconciliation process, including the need to verify the existence of safe custody assets and ensure the accuracy of client ownership records. Failure to comply with CASS 6.6 may result in regulatory action, including financial penalties or restrictions on the firm's activities.",
+  "title": "CASS 6.6 — CASS 6.6 FCA reconciliation safe custody records requirement",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/6/6/",
+  "tags": "cass_health_check",
+  "category": "CASS 6",
+  "severity_signal": "HIGH"
+}

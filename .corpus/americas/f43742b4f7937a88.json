@@ -1,0 +1,18 @@
+{
+  "id": "f43742b4f7937a88",
+  "source": "FinCEN Handbook (AI-sourced)",
+  "regulator": "FinCEN",
+  "sourcebook": "FinCEN CTR SAR",
+  "rule_ref": "FinCEN CTR SAR",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Currency Transaction Report (CTR) - 31 CFR § 1010.314**\n\nFinCEN requires financial institutions to file a CTR for each currency transaction exceeding $10,000 in a single transaction. The threshold applies to aggregate transactions by one person on the same business day that total over $10,000. CTRs must be filed within 15 days of the transaction date using FinCEN Form 112. All depository institutions, money services businesses, casinos, and certain other financial entities must comply. Reports include customer identification, transaction details, and amount. Structuring transactions to avoid the $10,000 threshold is illegal regardless of whether reporting actually occurs.\n\n**Suspicious Activity Report (SAR) - 31 CFR § 1010.320**\n\nFinancial institutions must file a SAR for suspected violations of federal law or patterns of suspicious activity involving at least $5,000 in a single transaction or series of related transactions within a 30-day period. Unlike CTRs, SARs focus on potential criminal activity rather than transaction size alone. SARs must be filed within 30 days of detecting the suspicious activity using FinCEN Form 111. Institutions must maintain strict confidentiality; disclosing SAR filing to subjects is prohibited except under limited exceptions. SARs apply to banks, credit unions, money services businesses, broker-dealers, casinos, and loan/finance companies.\n\n**Key Distinctions**\n\nCTRs are mandatory threshold-based filings with no discretion; SARs are based on suspicion of illicit activity. CTR thresholds are $10,000; SAR thresholds are $5,000. CTRs provide transaction documentation; SARs target suspicious patterns. Both are essential to FinCEN's anti-money laundering framework. Failure to file carries civil and criminal penalties. Financial institutions cannot rely on structuring indicators alone to avoid CTR filing—they must file when thresholds are met.",
+  "title": "FinCEN CTR SAR — FinCEN Currency Transaction Report CTR Suspicious Activity R",
+  "url": "",
+  "tags": "threat_intelligence_banking,fca_incident_response",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

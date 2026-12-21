@@ -1,0 +1,18 @@
+{
+  "id": "e0d16df1ed34c4b0",
+  "source": "SIB Handbook (AI-sourced)",
+  "regulator": "SIB",
+  "sourcebook": "SIB Guatemala AML",
+  "rule_ref": "SIB Guatemala AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Guatemala",
+  "region": "central-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SIB Guatemala AML/CFT Regulatory Framework\n\n**Regulatory Body & Jurisdiction:** Superintendencia de Instituciones Bancarias (SIB), Guatemala\n\n**Primary Regulatory Instruments:** SIB operates under the Law Against Money Laundering (Decree 67-2001, reformed by Decree 2-2006) and the Law for the Prevention of Terrorist Financing (Decree 109-2002). These establish mandatory AML/CFT compliance for all regulated financial institutions, including banks, finance companies, and money transmission operators.\n\n**Core Compliance Obligations:**\n\nFinancial institutions must implement Know Your Customer (KYC) procedures including customer identification, beneficial ownership verification, and source of funds documentation. Enhanced due diligence is mandatory for politically exposed persons (PEPs), high-risk jurisdictions, and complex ownership structures.\n\nInstitutions must establish Compliance Officers with direct board access and independent reporting lines, plus implement internal controls, audit functions, and staff training programs on AML/CFT requirements.\n\nSuspicious Activity Reporting (SAR) to the Financial Intelligence Unit (UIF) is mandatory within specific timeframes when transactions exhibit money laundering or terrorist financing indicators. Reporting thresholds and patterns require immediate notification regardless of monetary value when suspicion exists.\n\nRecord retention requirements mandate maintaining transaction documentation, customer due diligence files, and correspondence for minimum seven years.\n\n**Key Compliance Areas:** Customer due diligence, transaction monitoring, SAR filing procedures, beneficial ownership identification, PEP screening, and correspondent banking controls.\n\n**Sanctions:** Non-compliance triggers administrative fines up to Q1,000,000, institution closure recommendations, and criminal referrals for willful violations or obstruction of investigations.\n\nSIB conducts regular on-site inspections to verify compliance implementation and effectiveness.",
+  "title": "SIB Guatemala AML — SIB Superintendencia de Bancos Guatemala AML CFT regulations",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

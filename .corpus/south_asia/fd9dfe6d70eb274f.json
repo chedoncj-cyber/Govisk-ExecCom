@@ -1,0 +1,18 @@
+{
+  "id": "fd9dfe6d70eb274f",
+  "source": "SEBI Handbook (AI-sourced)",
+  "regulator": "SEBI",
+  "sourcebook": "SEBI AML 2023",
+  "rule_ref": "SEBI AML 2023",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "India",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SEBI Anti-Money Laundering/CFT Framework - 2023\n\n**Regulatory Authority & Reference:** Securities and Exchange Board of India (SEBI), through its Master Circular on Anti-Money Laundering (AML) and Combating the Financing of Terrorism (CFT) requirements, effective from April 2023, supplementing the Prevention of Money Laundering Act, 2002.\n\n**Jurisdiction:** India; applicable to all SEBI-registered intermediaries including securities brokers, dealers, merchant bankers, and portfolio managers.\n\n**KYC & Beneficial Ownership Requirements:**\n\nSEBI mandates that securities intermediaries conduct rigorous Know Your Customer (KYC) due diligence before establishing client relationships. For beneficial ownership, intermediaries must identify and verify the natural persons who ultimately own or control entities (direct or indirect ownership exceeding 25% threshold). Documentation must include:\n\n- Certified copies of incorporation documents and board resolutions\n- Declaration forms specifying beneficial owners with PAN/Aadhaar verification\n- For non-individual clients, corporate structure charts showing ownership chains\n\n**Key Compliance Obligations:**\n\n1. **Customer Identification:** Collect full identity, address, occupation, and financial background\n2. **Enhanced Due Diligence (EDD):** Apply stricter scrutiny to Politically Exposed Persons (PEPs), high-risk jurisdictions, and cash-intensive businesses\n3. **Ongoing Monitoring:** Maintain transaction surveillance systems identifying suspicious patterns; file Suspicious Transaction Reports (STRs) with FIU-IND\n4. **Record Retention:** Preserve KYC documents and transaction records for minimum five years post-relationship termination\n5. **Training:** Conduct mandatory AML/CFT compliance training for all staff\n\n**Sanctions Compliance:** Cross-reference transactions against UNSC consolidated sanctions list, Reserve Bank of India's restricted entities list, and OFAC designations.\n\nNon-compliance attracts penalties up to ₹5 crore and license suspension under SEBI Act Section 15.",
+  "title": "SEBI AML 2023 — SEBI Anti-Money Laundering CFT circular 2023 securities brok",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

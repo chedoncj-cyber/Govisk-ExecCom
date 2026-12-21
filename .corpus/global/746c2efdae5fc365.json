@@ -1,0 +1,18 @@
+{
+  "id": "746c2efdae5fc365",
+  "source": "FSB (AI-sourced)",
+  "regulator": "FSB",
+  "sourcebook": "FSB",
+  "rule_ref": "FSB cyber",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **Financial Stability Board (FSB)** has been actively involved in enhancing the resilience of the financial sector against cyber threats, particularly through the development of a **cyber incident reporting framework** and the establishment of a **common lexicon** for financial institutions. This effort is closely aligned with the **G7 Cyber Expert Group**, which focuses on coordinating international responses to cyber risks in the financial sector.\n\nIn 2021, the FSB published a report titled *\"Effective Practices for Cyber Incident Response and Recovery\"* (FSB, 2021), which emphasizes the importance of consistent cyber incident reporting and the need for a standardized lexicon to facilitate communication among financial institutions, regulators, and international bodies. The report highlights the role of the **G7 Cyber Expert Group** in promoting these practices across G7 countries and beyond.\n\nThe **common lexicon** aims to standardize terminology related to cyber incidents, ensuring clarity and consistency in reporting. This is critical for effective cross-border cooperation, risk assessment, and regulatory oversight. The lexicon includes definitions for terms such as \"cyber incident,\" \"materiality,\" and \"recovery time objective,\" which are essential for financial institutions to report incidents accurately and promptly.\n\nFinancial institutions are obligated to comply with these standards by implementing robust cyber incident response frameworks, adopting the common lexicon, and reporting incidents in a timely and consistent manner. This aligns with the **FATF** (Financial Action Task Force) recommendations on combating cyber-enabled financial crimes and the **Basel Committee on Banking Supervision (BCBS)** guidelines on operational risk management.\n\nThe FSB’s work, supported by the G7 Cyber Expert Group, underscores the global commitment to strengthening cyber resilience in the financial sector through harmonized reporting practices and standardized terminology. Financial institutions must integrate these requirements into their risk management frameworks to ensure compliance and contribute to global financial stability.\n\n**References:**  \n- FSB (2021). *Effective Practices for Cyber Incident Response and Recovery.*  \n- G7 Cyber Expert Group Reports (various years).  \n- FATF Recommendations on Cyber-Enabled Financial Crimes.  \n- BCBS Guidelines on Operational Risk Management.",
+  "title": "FSB cyber — FSB cyber incident reporting financial institutions lexicon ",
+  "url": "",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

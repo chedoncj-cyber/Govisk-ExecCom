@@ -1,0 +1,18 @@
+{
+  "id": "49061fee00c58904",
+  "source": "EBA/ESMA/EIOPA Handbook (AI-sourced)",
+  "regulator": "EBA/ESMA/EIOPA",
+  "sourcebook": "DORA ICT NB",
+  "rule_ref": "DORA ICT NB",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**DORA ICT Risk Management and Operational Resilience – Nordic-Baltic Implementation**\n\nThe Digital Operational Resilience Act (DORA) applies directly across all Nordic and Baltic jurisdictions as an EU Regulation (2023/2821), effective January 17, 2025. National competent authorities—Finanstilsynet (Norway exemption; partial application in Denmark), Finansinspektionen (Sweden), Fin-FSA (Finland), Finantsinspektsioon (Estonia), FKTK (Latvia), and LB (Lithuania)—enforce compliance for financial entities meeting scope thresholds.\n\n**Core ICT Risk Management Requirements (Articles 6-20):** Financial institutions must establish comprehensive ICT risk management frameworks addressing identification, assessment, monitoring, and mitigation of digital risks. This includes mapping critical ICT third-party dependencies, documenting ICT assets, implementing advanced threat detection, and maintaining incident classification protocols proportionate to entity size and systemic importance.\n\n**Operational Resilience Pillars:** Institutions must achieve ICT security through authentication mechanisms, encryption, vulnerability management, and business continuity/disaster recovery planning with defined recovery time objectives (RTO) and recovery point objectives (RPO). Testing obligations include annual advanced scenario testing for large institutions and periodic testing for others (Articles 18-20).\n\n**Third-Party Risk (Article 28):** Mandatory due diligence on critical ICT service providers with contractual protections ensuring audit rights, data portability, and termination provisions.\n\n**Reporting:** Significant ICT incidents (causing material operational/financial impact or affecting 500+ customers) require notification within 24 hours to competent authorities and affected customers (Articles 19-20).\n\nProportionality applies: large, systemically important institutions face stricter requirements than smaller entities. Non-compliance triggers administrative fines up to €10 million or 3% annual turnover. Competent authorities issue sector-specific implementation guidance through 2024-2025.",
+  "title": "DORA ICT NB — DORA Digital Operational Resilience Act ICT risk management ",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

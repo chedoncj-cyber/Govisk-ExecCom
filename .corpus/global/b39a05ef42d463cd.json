@@ -1,0 +1,18 @@
+{
+  "id": "b39a05ef42d463cd",
+  "source": "HKMA ORSO (AI-sourced)",
+  "regulator": "HKMA",
+  "sourcebook": "HKMA ORSO",
+  "rule_ref": "HKMA ORSO",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reference:** HKMA Supervisory Policy Manual, Module TM-G-1: General Principles for Technology Risk Management  \n\n**What it Requires:**  \nTM-G-1 outlines the foundational principles for effective technology risk management in authorized institutions (AIs) operating in Hong Kong. It emphasizes the need for a robust governance framework, clear accountability, and a risk-based approach to managing technology risks. Key requirements include:  \n1. **Board and Senior Management Oversight:** The Board and senior management must ensure technology risks are identified, assessed, monitored, and mitigated effectively.  \n2. **Risk Management Framework:** AIs must establish a comprehensive technology risk management framework aligned with their risk appetite, business strategies, and regulatory expectations.  \n3. **Risk Assessment and Monitoring:** Regular risk assessments and continuous monitoring are required to identify emerging technology risks.  \n4. **Incident Management:** AIs must have processes to report, manage, and learn from technology-related incidents.  \n5. **Third-Party Risk Management:** Risks associated with third-party technology service providers must be managed effectively.  \n6. **Business Continuity and Disaster Recovery:** Robust plans must be in place to ensure operational resilience during technology disruptions.  \n\n**Who it Applies To:**  \nAll authorized institutions (AIs) regulated by the Hong Kong Monetary Authority (HKMA), including banks, deposit-taking companies, and other financial institutions.  \n\n**Compliance Obligations:**  \nAIs must ensure their technology risk management practices comply with TM-G-1 principles. This includes regular self-assessments, reporting to the HKMA, and addressing any supervisory findings. Non-compliance may result in regulatory action, including financial penalties or restrictions on operations. The HKMA expects AIs to adopt a proactive and adaptive approach to technology risk management, reflecting the evolving nature of technological threats and innovations.",
+  "title": "HKMA ORSO — HKMA Supervisory Policy Manual TM-G-1 general principles tec",
+  "url": "",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

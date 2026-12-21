@@ -1,0 +1,18 @@
+{
+  "id": "002c6db3d581dd36",
+  "source": "FKTK Handbook (AI-sourced)",
+  "regulator": "FKTK",
+  "sourcebook": "FKTK Latvia AML",
+  "rule_ref": "FKTK Latvia AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Latvia",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# FKTK AML/CFT Supervision Requirements for Credit Institutions\n\n**Regulatory Authority & Jurisdiction:** FKTK (Finanšu un Kapitāla Tirgus Komisija / Financial and Capital Market Commission) operates under Latvia's Financial Instrument Market Law and the AML/CFT Law (Law on Prevention of Money Laundering and Terrorism Financing).\n\n**Key Regulatory Framework:** Credit institutions in Latvia must comply with FKTK regulations implementing EU Directives 2015/849 (4AMLD) and 2018/843 (5AMLD), transposed into Latvian legislation. The primary supervision framework is outlined in FKTK regulations on credit institution licensing and supervision.\n\n**Core AML/CFT Obligations:**\n- Customer Due Diligence (CDD): Enhanced KYC procedures including beneficial ownership verification and source of funds assessment\n- Suspicious Activity Reporting: Mandatory reporting to Financial Intelligence Unit (FIU) within specific timeframes for transactions suspected of money laundering or terrorist financing\n- Transaction Monitoring: Continuous real-time monitoring systems detecting unusual patterns\n- Compliance Officer: Designation of AML/CFT compliance officer with direct access to management\n- Record Retention: Maintaining transaction and customer documentation for minimum five years\n- Staff Training: Regular AML/CFT training for all relevant personnel\n\n**FKTK Supervision Mechanism:** On-site and off-site inspections, compliance testing, and risk-based examination of AML/CFT controls. FKTK issues guidance through administrative acts and regulatory notices.\n\n**EU Regulatory Context:** These requirements align with DORA (Digital Operational Resilience Act) for critical ICT third parties and comply with the EU's AML/CFT framework. MiCA applicability depends on crypto-asset services provided.\n\n**Enforcement:** FKTK can impose administrative penalties, license restrictions, or revocation for non-compliance.",
+  "title": "FKTK Latvia AML — FKTK Financial and Capital Market Commission Latvia AML CFT ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

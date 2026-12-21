@@ -1,0 +1,18 @@
+{
+  "id": "dbfa80af603de839",
+  "source": "EBA Handbook (AI-sourced)",
+  "regulator": "EBA",
+  "sourcebook": "AMLD6 PEPs",
+  "rule_ref": "AMLD6 PEPs",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# EU AMLD6 PEPs Enhanced Due Diligence Requirements\n\n**Regulation Reference:** Directive (EU) 2015/849 as amended by Directive (EU) 2018/843 (Sixth Anti-Money Laundering Directive), transposed into Member State law by January 2020.\n\n**PEP Definition:** AMLD6 defines PEPs as natural persons who hold or have held prominent public functions within the past 12 months, including heads of state/government, senior judicial/military officials, and senior executives of large state-owned enterprises. This extends to family members and known close associates.\n\n**Scope:** Applies to all financial institutions regulated under AMLD6, including credit institutions, payment institutions, investment firms, cryptocurrency exchange platforms, and custodian wallet providers.\n\n**Enhanced Due Diligence (EDD) Requirements:**\n\nFinancial institutions must:\n- Identify beneficial ownership and source of funds/wealth for PEPs and their family members/close associates\n- Obtain senior management approval before establishing or maintaining customer relationships with PEPs\n- Conduct enhanced ongoing monitoring during the entire customer relationship\n- Document PEP status and justification for acceptance\n- Implement enhanced scrutiny proportionate to risk\n\n**Domestic PEPs:** As of AMLD6, domestic PEPs (holding prominent functions in home jurisdiction) now receive equivalent treatment to international PEPs, though competent authorities may allow risk-based exemptions based on institutional safeguards and independence.\n\n**Risk-Based Approach:** AMLD6 permits proportionate application—simplified measures may apply to PEPs in lower-risk situations; however, standard EDD minimum requirements remain mandatory.\n\nNon-compliance carries criminal and administrative sanctions including fines up to €5 million or 10% of annual turnover.",
+  "title": "AMLD6 PEPs — EU AMLD6 politically exposed persons PEPs enhanced due dilig",
+  "url": "",
+  "tags": "due_diligence,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

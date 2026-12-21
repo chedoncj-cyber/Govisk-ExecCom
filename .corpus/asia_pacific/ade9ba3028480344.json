@@ -1,0 +1,18 @@
+{
+  "id": "ade9ba3028480344",
+  "source": "MAS Handbook (AI-sourced)",
+  "regulator": "MAS",
+  "sourcebook": "MAS TRM 2021",
+  "rule_ref": "MAS TRM 2021",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Singapore",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# MAS Technology Risk Management Guidelines 2021\n\n**Regulatory Body:** Monetary Authority of Singapore (MAS)\n\n**Rule Reference:** MAS Notice 626 (Technology Risk Management Guidelines), effective 12 January 2021\n\n**Scope and Applicability:** Applies to all financial institutions regulated by MAS, including banks, insurers, capital market services licensees, and stored value facility operators.\n\n**Key Requirements:**\n\nThe Guidelines mandate a comprehensive technology risk management framework covering governance, cyber resilience, operational resilience, and third-party technology service provider management. Financial institutions must establish board and senior management oversight of technology risks with dedicated accountability structures.\n\n**Cyber Resilience Obligations:**\n\nInstitutions must implement multi-layered security controls aligned with internationally recognized standards. Requirements include incident response and recovery frameworks, penetration testing, vulnerability assessments, and security monitoring. Cyber incidents must be reported to MAS based on materiality thresholds affecting confidentiality, integrity, or availability of critical systems.\n\n**Operational Resilience:** Institutions must identify critical information and communication technology (ICT) services, conduct impact assessments, and establish recovery time objectives (RTOs) and recovery point objectives (RPOs). Business continuity and disaster recovery plans must be tested regularly.\n\n**Third-Party Risk Management:** Financial institutions must conduct due diligence on technology service providers, establish contractual controls, monitor performance, and ensure audit rights. Critical dependencies on external service providers require enhanced oversight.\n\n**Compliance Obligations:** Institutions must implement these guidelines by 12 January 2021 (compliance deadline extended for certain provisions). MAS conducts regular examinations to verify compliance. Non-compliance may result in regulatory action, fines, or enforcement sanctions.",
+  "title": "MAS TRM 2021 — MAS Technology Risk Management Guidelines 2021 Singapore fin",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

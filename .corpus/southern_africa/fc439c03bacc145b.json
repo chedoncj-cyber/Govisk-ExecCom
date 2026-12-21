@@ -1,0 +1,18 @@
+{
+  "id": "fc439c03bacc145b",
+  "source": "NAMFISA Handbook (AI-sourced)",
+  "regulator": "NAMFISA",
+  "sourcebook": "NAMFISA Namibia AML",
+  "rule_ref": "NAMFISA Namibia AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Namibia",
+  "region": "southern-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**NAMFISA AML/CFT Requirements for Non-Banking Financial Institutions**\n\nNAMFISA, the Namibia Financial Institutions Supervisory Authority, enforces AML/CFT obligations primarily through the Financial Intelligence Act (FIA) 2012 and supplementary guidance documents. These requirements apply to non-banking financial institutions (NBFIs) including money remitters, money changers, insurance intermediaries, and securities dealers licensed or regulated by NAMFISA.\n\n**Core Compliance Obligations:**\n\nRegulated NBFIs must implement comprehensive AML/CFT programs including customer due diligence (CDD), beneficial ownership verification, and enhanced due diligence (EDD) for higher-risk clients. Institutions must maintain detailed records of customer identity, transaction purposes, and beneficial owners for minimum five-year retention periods.\n\n**Specific Requirements:**\n\nSuspicious transaction reporting (STR) to the Financial Intelligence Centre (FIC) is mandatory when institutions have reasonable grounds to suspect money laundering or terrorist financing. No threshold applies—all suspicious activities must be reported regardless of transaction value. Institutions must appoint AML/CFT compliance officers responsible for policy implementation, staff training, and regulatory liaison.\n\n**Ongoing Monitoring:**\n\nNBFIs must conduct transaction monitoring to detect unusual patterns and maintain politically exposed persons (PEPs) screening protocols. NAMFISA expects documented risk assessment frameworks addressing customer, product, geographical, and delivery channel risks.\n\n**Enforcement:**\n\nNAMFISA conducts regular AML/CFT examinations and imposes administrative penalties for non-compliance, including fines, license suspension, or revocation. The FIA criminalizes money laundering with maximum 25-year imprisonment and substantial financial penalties.\n\n**Current Status:**\n\nNAMFISA has progressively enhanced AML/CFT requirements following ESAAMLG mutual evaluation recommendations, emphasizing beneficial ownership transparency and STR quality. NBFIs must maintain current compliance awareness as NAMFISA regularly updates guidance through circulars and directives addressing emerging risks.",
+  "title": "NAMFISA Namibia AML — NAMFISA Namibia Financial Institutions Supervisory Authority",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

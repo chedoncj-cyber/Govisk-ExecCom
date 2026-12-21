@@ -1,0 +1,18 @@
+{
+  "id": "b3b07aeff3312269",
+  "source": "LB Handbook (AI-sourced)",
+  "regulator": "LB",
+  "sourcebook": "LB Lithuania AML",
+  "rule_ref": "LB Lithuania AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Lithuania",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Lithuania Anti-Money Laundering and Countering Financing of Terrorism Requirements\n\n**Regulatory Body & Jurisdiction:** Lietuvos Bankas (LB), Central Bank of Lithuania\n\n**Primary Legal Framework:** Law on Prevention of Money Laundering and Terrorism Financing (2004, as amended), implementing EU Directive (EU) 2015/849 (4AMLD) and (EU) 2018/1673 (5AMLD). Lithuania is transposing 6AMLD (EU 2023/1673) requirements.\n\n**Applicability to Financial Market Participants & Payment Institutions:** These entities qualify as obligated entities under Lithuanian AML/CFT law and face comprehensive compliance obligations enforced by LB and the Financial Crime Investigation Service.\n\n**Key Compliance Obligations:**\n\nPayment institutions and financial market participants must: (1) conduct customer due diligence (CDD) including beneficial ownership identification; (2) perform enhanced due diligence (EDD) for high-risk clients and jurisdictions; (3) implement ongoing transaction monitoring systems; (4) establish and maintain internal AML/CFT compliance programs with designated compliance officers; (5) file suspicious activity reports (SARs) to LB within specific timeframes; (6) maintain transaction records for minimum five years; (7) conduct risk assessments; and (8) implement staff training programs.\n\n**DORA/MiCA Applicability:** While DORA (Digital Operational Resilience Act) applies to financial entities, MiCA (Markets in Crypto Assets Regulation) specifically impacts payment institutions offering crypto-asset services. Crypto service providers in Lithuania must register with LB and comply with integrated AML/CFT-MiCA requirements.\n\n**Sanctions Compliance:** Obligated entities must screen against EU and UN sanctions lists and freeze assets of designated persons/entities immediately.\n\nNon-compliance penalties range from administrative fines to criminal sanctions and operating license revocation.",
+  "title": "LB Lithuania AML — LB Bank of Lithuania AML CFT requirements financial market p",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

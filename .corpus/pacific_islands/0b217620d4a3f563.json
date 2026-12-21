@@ -1,0 +1,18 @@
+{
+  "id": "0b217620d4a3f563",
+  "source": "RBF Handbook (AI-sourced)",
+  "regulator": "RBF",
+  "sourcebook": "RBF Fiji AML",
+  "rule_ref": "RBF Fiji AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Fiji",
+  "region": "pacific-islands",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reserve Bank of Fiji - Financial Transactions Reporting Act (FTRA) AML Guidelines: Customer Due Diligence Requirements**\n\nThe Reserve Bank of Fiji (RBF) implements AML/CFT obligations under the FTRA 1992 and subsequent amendments, aligned with FATF standards and APG mutual evaluation recommendations.\n\n**Regulatory Reference:** Financial Transactions Reporting Act 1992 (Fiji); RBF AML/CFT Prudential Standards and Guidelines; RBF Supervisory Policy Document on Customer Due Diligence\n\n**Jurisdiction:** Fiji\n\n**CDD Requirements:**\n\nRBF-regulated entities (banks, financial institutions, money remitters, casinos) must conduct customer due diligence at account opening and throughout the relationship. CDD comprises three tiers:\n\n**Simplified CDD** applies to low-risk customers (domestic retail, government entities). Institutions verify identity using single reliable document and confirm beneficial ownership.\n\n**Standard CDD** requires collection of full customer identification data, beneficial owner information, and understanding of the nature and purpose of business relationships. Institutions must verify identity through independent, reliable documentation before establishing accounts.\n\n**Enhanced CDD** applies to higher-risk customers including politically exposed persons (PEPs), non-resident customers, cash-intensive businesses, and customers from non-cooperative jurisdictions. Enhanced measures include senior management approval, additional verification, and enhanced ongoing monitoring.\n\n**Key Obligations:**\n\nInstitutions must identify and verify customer identity using government-issued documents; establish beneficial ownership structure for legal entities (minimum to 25% threshold); document the purpose and intended nature of relationships; conduct ongoing customer due diligence with periodic profile updates; maintain CDD records for minimum five years post-relationship termination; and report suspicious transactions to the Financial Intelligence Unit within prescribed timeframes.\n\nFailure to implement adequate CDD triggers RBF enforcement action, including civil penalties and license suspension.",
+  "title": "RBF Fiji AML — RBF Reserve Bank Fiji Financial Transactions Reporting Act A",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

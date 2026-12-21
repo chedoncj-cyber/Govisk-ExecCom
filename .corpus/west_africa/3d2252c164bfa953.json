@@ -1,0 +1,18 @@
+{
+  "id": "3d2252c164bfa953",
+  "source": "SEC Nigeria Handbook (AI-sourced)",
+  "regulator": "SEC Nigeria",
+  "sourcebook": "SEC Nigeria Digital Assets",
+  "rule_ref": "SEC Nigeria Digital Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Nigeria",
+  "region": "west-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The SEC Nigeria Digital Assets Rules 2022 establish a regulatory framework for Virtual Assets Service Providers (VASPs) operating in Nigeria, administered by the Securities and Exchange Commission of Nigeria.\n\n**Regulatory Reference:** SEC Digital Assets Rules 2022 (Part C covers VASPs)\n\n**Jurisdiction:** Nigeria\n\n**Core Requirements:**\n\nVASPs must obtain SEC authorization before providing services including custody, trading, exchange, and investment management of virtual assets. The rules define VASPs broadly to capture exchanges, wallet providers, custodians, and investment fund managers dealing in digital assets.\n\n**AML/CFT Compliance Obligations:**\n\nVASPs must implement comprehensive Know Your Customer (KYC) procedures aligned with FATF standards and GIABA guidance. This includes customer identity verification, beneficial ownership identification, and risk-based customer due diligence (CDD). Enhanced Due Diligence (EDD) applies to high-risk customers and transactions exceeding specified thresholds.\n\nMandatory reporting requirements include Suspicious Activity Reports (SARs) to the Financial Intelligence Unit (FIU-Nigeria) within prescribed timelines. VASPs must maintain transaction records for minimum five years and implement transaction monitoring systems to detect suspicious patterns.\n\n**Client Asset Protection:**\n\nVASPs providing custody services must segregate client assets from operational funds, maintain detailed asset registers, and obtain appropriate insurance coverage. Custodial arrangements require documented policies on asset safeguarding and loss procedures.\n\n**Additional Requirements:**\n\nGovernance frameworks must include Board oversight, compliance officers, and internal audit functions. VASPs face ongoing supervision including compliance audits and regulatory examinations. The rules impose significant penalties for non-compliance, including fines, license revocation, and criminal prosecution for money laundering facilitation.\n\nThe framework aligns Nigerian standards with international FATF mutual evaluation recommendations and GIABA best practices for digital asset regulation.",
+  "title": "SEC Nigeria Digital Assets — SEC Nigeria Digital Assets Rules 2022 virtual assets service",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

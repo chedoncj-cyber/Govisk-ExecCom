@@ -1,0 +1,18 @@
+{
+  "id": "b04f6c6f8661f972",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "OFSI",
+  "rule_ref": "OFSI sanctions",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The UK Office of Financial Sanctions Implementation (OFSI) enforces financial sanctions under the **Financial Sanctions (Sectoral Sanctions) (Asset-Freezing) Regulations 2022** (SI 2022/1153) and other relevant legislation, including the **Policing and Crime Act 2017**. These regulations implement the UK’s financial sanctions regime, which includes asset freezes against designated persons, entities, or regimes.\n\n**Exact Rule Reference**:  \n- **Section 14(1) of the Policing and Crime Act 2017** prohibits dealing with funds or economic resources owned, held, or controlled by a designated person, unless licensed by OFSI.  \n- **Regulation 7 of the Financial Sanctions (Sectoral Sanctions) (Asset-Freezing) Regulations 2022** requires freezing of funds and economic resources of designated persons or entities.\n\n**What it Requires**:  \nAsset freezes mandate the immediate freezing of all funds and economic resources belonging to designated individuals or entities. This prohibits any direct or indirect dealing with these assets, including transactions, transfers, or making them available to designated parties, without a license from OFSI.\n\n**Who it Applies To**:  \n- **UK financial institutions**, including banks, asset managers, and payment service providers.  \n- **Individuals and entities** operating within the UK or UK nationals operating abroad.  \n- **Third-party service providers** facilitating financial transactions.\n\n**Key Compliance Obligations**:  \n1. **Screening**: Regularly screen customers, transactions, and assets against the UK sanctions list.  \n2. **Reporting**: Report any identified frozen assets to OFSI within specified timelines.  \n3. **Licensing**: Apply for a license from OFSI for any permitted transactions involving frozen assets.  \n4. **Record-Keeping**: Maintain records of screening and compliance activities for at least 5 years.  \n5. **Penalties for Non-Compliance**:  \n   - **Civil Monetary Penalties**: Up to £1 million or 50% of the value of the breach, whichever is higher.  \n   - **Criminal Penalties**: Up to 7 years’ imprisonment and/or unlimited fines for intentional breaches.  \n\nCompliance with OFSI’s asset freeze requirements is mandatory to avoid severe penalties and reputational damage.",
+  "title": "OFSI sanctions — OFSI UK financial sanctions regime asset freeze designation ",
+  "url": "https://www.handbook.fca.org.uk/handbook/OFSI/sanctions/",
+  "tags": "country_risk,blacklist_report",
+  "category": "sanctions",
+  "severity_signal": "HIGH"
+}

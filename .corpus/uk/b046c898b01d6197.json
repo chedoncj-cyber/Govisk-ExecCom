@@ -1,0 +1,18 @@
+{
+  "id": "b046c898b01d6197",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7.9",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 7.9.10R** (Primary Pooling Event and Secondary Pooling Event) outlines the requirements for the distribution of client money in the event of a firm's insolvency. This rule is part of the FCA's Client Assets Sourcebook (CASS), which governs the safeguarding of client assets.\n\n**What it requires**: In the event of a firm's insolvency, client money held in a client money account must be distributed to clients. If a **Primary Pooling Event** occurs (i.e., the firm is unable to identify which clients' money is held in a particular account), the money must be pooled and distributed proportionally to all clients whose money was held in that account. If a **Secondary Pooling Event** occurs (i.e., after the Primary Pooling Event, there are residual funds or deficits), the remaining money or losses must be allocated across the affected clients.\n\n**Who it applies to**: This rule applies to firms authorised by the FCA that hold client money under CASS, particularly those operating under CASS 7 (Client Money Rules).\n\n**Key compliance obligations**:  \n1. **Identification of Client Money**: Firms must maintain records to identify which client money is held in each account to avoid a Primary Pooling Event.  \n2. **Pooling and Distribution**: In the event of pooling, firms (or their administrators) must distribute client money proportionally based on the total amount each client is entitled to.  \n3. **Notification**: Clients must be informed of the pooling event and the distribution process.  \n4. **Residual Handling**: Any residual funds or deficits after the Primary Pooling Event must be addressed through the Secondary Pooling Event process.  \n\nFailure to comply with these requirements may result in regulatory action, including financial penalties or loss of authorisation.",
+  "title": "CASS 7.9 — CASS 7.9 FCA primary pooling event secondary pooling client ",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/9/",
+  "tags": "cass_resolution_pack",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "e762df273f0f841b",
+  "source": "AUSTRAC Handbook (AI-sourced)",
+  "regulator": "AUSTRAC",
+  "sourcebook": "AUSTRAC AML CTF OC",
+  "rule_ref": "AUSTRAC AML CTF OC",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "oceania",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (AML/CTF Act), as amended through 2024, establishes Australia's primary AML/CTF legislative framework administered by AUSTRAC. The Act applies to \"reporting entities\" including financial institutions, casinos, money changers, remittance dealers, bullion dealers, lawyers, accountants, real estate agents, and designated non-financial businesses and professions (DNFBPs).\n\n**Key Reporting Obligations:**\n\nReporting entities must file Suspicious Matter Reports (SMRs) to AUSTRAC when they suspect or have reasonable grounds to suspect engagement in money laundering or terrorism financing. These must be filed within a prescribed timeframe and cannot be disclosed to the subject (legal privilege exceptions apply).\n\nThreshold Transaction Reports (TTRs) require reporting of cash transactions exceeding AUD 10,000. Cross-border movement of physical currency over AUD 10,000 triggers Border Crossing Reports (BCRs).\n\n**Core Compliance Requirements:**\n\nEntities must implement Customer Due Diligence (CDD), including customer identification and verification, beneficial ownership verification for legal entities, and understanding customer risk profiles. Enhanced Due Diligence (EDD) applies to high-risk customers. Ongoing transaction monitoring and record-keeping for seven years are mandatory.\n\n**2024 Amendments:**\n\nRecent amendments strengthened beneficial ownership transparency requirements, expanded DNFBP obligations, introduced enhanced supervision for high-risk sectors, and increased penalties for non-compliance.\n\n**Penalties:**\n\nCivil penalties reach AUD 2.1 million for individuals and AUD 10.5 million for corporations. Criminal penalties include imprisonment up to ten years and fines up to AUD 2.6 million.\n\nFailure to comply with reporting obligations constitutes a serious offense. AUSTRAC conducts civil compliance audits and criminal investigations. Entities should maintain detailed audit trails and documentation demonstrating reasonable steps undertaken to meet obligations.",
+  "title": "AUSTRAC AML CTF OC — AUSTRAC AML CTF Act 2006 amended 2024 anti-money laundering ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

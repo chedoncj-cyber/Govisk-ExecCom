@@ -1,0 +1,18 @@
+{
+  "id": "4cd689e5a15af733",
+  "source": "BNM Handbook (AI-sourced)",
+  "regulator": "BNM",
+  "sourcebook": "BNM RMiT 2020",
+  "rule_ref": "BNM RMiT 2020",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Malaysia",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**BNM Risk Management in Technology (RMiT) 2020 – Cyber Operational Resilience Framework**\n\n**Regulatory Body & Jurisdiction:** Bank Negara Malaysia (BNM), Malaysia\n\n**Regulation Reference:** RMiT 2020 (issued June 2020), specifically Section 4 on Technology Risk Management and Section 5 on Cyber Resilience\n\n**Core Requirements:**\n\nRMiT 2020 mandates that financial institutions establish comprehensive cyber operational resilience frameworks encompassing identification, protection, detection, response, and recovery capabilities. Institutions must implement baseline security controls aligned with industry standards (NIST Cybersecurity Framework, ISO/IEC 27001) and conduct regular cyber risk assessments.\n\n**Key Compliance Obligations:**\n\n1. **Governance Structure:** Establish cyber resilience oversight at board/senior management level with clear accountability and resource allocation\n\n2. **Security Architecture:** Deploy multi-layered defense mechanisms, including access controls, encryption, network segmentation, and endpoint protection\n\n3. **Third-Party Risk Management:** Assess and monitor cyber risks from technology service providers, vendors, and outsourced functions through contractual obligations and regular audits\n\n4. **Incident Response & Business Continuity:** Develop documented incident response plans, conduct regular testing, and maintain recovery time objectives (RTO) and recovery point objectives (RPO) for critical systems\n\n5. **Reporting & Notifications:** Report significant cyber incidents to BNM within prescribed timeframes; maintain incident logs and conduct root cause analysis\n\n6. **Testing & Validation:** Perform penetration testing, vulnerability assessments, and cyber resilience testing at least annually\n\n7. **Staff Competency:** Ensure adequate cybersecurity training and awareness programs for all personnel\n\nThe framework emphasizes proportionate implementation based on institutional size and risk profile, with compliance required by June 2021 for all BNM-regulated institutions.",
+  "title": "BNM RMiT 2020 — BNM Bank Negara Malaysia Risk Management in Technology RMiT ",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

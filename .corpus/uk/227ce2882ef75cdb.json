@@ -1,0 +1,18 @@
+{
+  "id": "227ce2882ef75cdb",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7.1",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 7.1 Application Scope for Client Money (FCA Authorised Firms)**  \n\n**Rule Reference**: CASS 7.1 of the Client Assets Sourcebook (CASS) under the FCA Handbook.  \n\n**What it Requires**: CASS 7.1 defines the scope of the client money rules for FCA-authorised firms. It specifies when a firm must treat money received from or held for clients as \"client money,\" subjecting it to the stringent protections outlined in CASS. The rule clarifies that client money arises when a firm receives or holds money in the course of, or in connection with, its regulated activities, and that money is held for or due to clients.  \n\n**Who it Applies To**: FCA-authorised firms that receive or hold client money in the course of their regulated activities. This includes, but is not limited to, investment firms, brokers, and other intermediaries handling client funds.  \n\n**Key Compliance Obligations**:  \n1. **Identification of Client Money**: Firms must accurately identify when money qualifies as client money under CASS 7.1.  \n2. **Segregation**: Client money must be segregated from the firm’s own funds and held in designated client bank accounts (CASS 7.3).  \n3. **Record-Keeping**: Firms must maintain detailed records to demonstrate compliance with CASS requirements (CASS 7.10).  \n4. **Reconciliation**: Daily reconciliation of client money records with bank statements is mandatory (CASS 7.5).  \n5. **Protection**: Client money must be protected in accordance with CASS rules, ensuring it is safeguarded in the event of the firm’s insolvency.  \n\nFirms must ensure robust systems and controls to comply with CASS 7.1, as failure to do so can result in regulatory penalties and harm to client interests.",
+  "title": "CASS 7.1 — CASS 7.1 client money application scope FCA authorised firms",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/1/",
+  "tags": "client_money_segregation",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

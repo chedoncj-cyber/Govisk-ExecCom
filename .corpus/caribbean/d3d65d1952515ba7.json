@@ -1,0 +1,18 @@
+{
+  "id": "d3d65d1952515ba7",
+  "source": "ECCB Handbook (AI-sourced)",
+  "regulator": "ECCB",
+  "sourcebook": "ECCB Crypto Caribbean",
+  "rule_ref": "ECCB Crypto Caribbean",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Eastern Caribbean",
+  "region": "caribbean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# ECCB DCash AML Framework\n\n**Regulatory Body & Jurisdiction:** Eastern Caribbean Central Bank (ECCB), serving eight member states (Antigua & Barbuda, Dominica, Grenada, Montserrat, St. Kitts & Nevis, St. Lucia, St. Vincent & the Grenadines, Anguilla).\n\n**Regulatory Framework:** The ECCB's DCash AML compliance operates under the ECCB's AML/CFT Guidelines (aligned with FATF recommendations) and each member state's domestic AML legislation, typically modeled on the CFATF-compliant frameworks. DCash transactions are subject to the same AML obligations as traditional financial instruments under the Payment Systems Act and related directives.\n\n**Key AML Obligations for Financial Institutions:**\n\nFinancial institutions participating in DCash distribution and settlement must implement Customer Due Diligence (CDD) and Enhanced Due Diligence (EDD) for high-risk customers. Know-Your-Customer (KYC) requirements apply to all DCash wallet holders above defined thresholds. Institutions must maintain transaction records with transaction monitoring for suspicious activity reporting to Financial Intelligence Units (FIUs).\n\n**Offshore Considerations:** DCash transactions involving non-resident entities and cross-border flows require heightened scrutiny. Beneficial ownership verification is mandatory for corporate accounts. The ECCB emphasizes sanctions screening and PEP identification.\n\n**Client Assets:** While DCash operates on distributed ledger technology, participating institutions retain custodial responsibility for settlement risk and must segregate customer funds according to prudential guidelines. Transaction immutability does not eliminate AML investigation obligations.\n\n**Compliance Note:** The ECCB monitors DCash usage patterns and reserves authority to implement real-time transaction monitoring, velocity controls, and transaction limits based on ML/TF risk assessments.",
+  "title": "ECCB Crypto Caribbean — ECCB Eastern Caribbean Central Bank digital currency DCash A",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

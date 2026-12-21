@@ -1,0 +1,18 @@
+{
+  "id": "30bf4d49a5dfd4e2",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CBEST",
+  "rule_ref": "CBEST",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Bank of England's CBEST (Consolidated Intelligence-led Penetration Testing) framework is not a specific FCA rule but a collaborative initiative between the Bank of England, FCA, and other regulators to enhance cyber resilience in the financial sector. It is aligned with the FCA's **CASS 11** (Client Assets Sourcebook) and **SYSC 20** (Systems and Controls) requirements, which mandate firms to maintain robust operational resilience and protect client assets.\n\n**CBEST Framework Overview**:  \nCBEST is an intelligence-led penetration testing framework designed to simulate advanced cyber threats targeting financial institutions. It combines threat intelligence, bespoke testing, and scenario-based exercises to assess a firm's ability to detect, respond to, and recover from cyber attacks.  \n\n**Key Components**:  \n1. **Threat Intelligence**: Tailored to the firm's profile, using insights from UK intelligence agencies and cyber threat experts.  \n2. **Controlled Penetration Testing**: Simulates real-world attack scenarios to test defences.  \n3. **Outcome-Based Reporting**: Provides actionable insights for improving cyber resilience.  \n\n**Applicability**:  \nCBEST applies to **Tier 1** and **Tier 2** firms, including banks, building societies, and critical financial market infrastructures, as identified by the Bank of England and FCA.  \n\n**Compliance Obligations**:  \n- Firms must participate in CBEST testing as required by the Bank of England or FCA.  \n- Results must inform risk management strategies and operational resilience plans.  \n- Firms must address identified vulnerabilities and report remediation actions to regulators.  \n\n**Relevant FCA Rules**:  \n- **CASS 11**: Ensures client assets are protected, including from cyber threats.  \n- **SYSC 20**: Requires firms to maintain effective systems and controls, including cyber resilience measures.  \n\nCBEST complements these rules by providing a structured approach to assessing and improving cyber defences against sophisticated threats.",
+  "title": "CBEST — Bank of England CBEST cyber resilience framework intelligenc",
+  "url": "https://www.handbook.fca.org.uk/handbook/CBEST/",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

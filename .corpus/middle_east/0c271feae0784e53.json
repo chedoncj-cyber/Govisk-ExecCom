@@ -1,0 +1,18 @@
+{
+  "id": "0c271feae0784e53",
+  "source": "SAMA Handbook (AI-sourced)",
+  "regulator": "SAMA",
+  "sourcebook": "SAMA AML",
+  "rule_ref": "SAMA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Saudi Arabia",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SAMA Anti-Money Laundering Rules - KYC Requirements**\n\n**Regulatory Authority:** Saudi Arabian Monetary Authority (SAMA)\n\n**Primary Instrument:** Anti-Money Laundering Rules (AML Rules) issued under the Anti-Money Laundering Law (Royal Decree M/15 of 1424H), supplemented by SAMA Circular 575000018308 and subsequent guidance.\n\n**Scope:** Applies to all financial institutions operating in Saudi Arabia, including banks, exchange houses, finance companies, and entities under SAMA's direct supervision.\n\n**Core KYC Obligations:**\n\nFinancial institutions must establish customer identification procedures requiring:\n- Full customer names and national identification/passport details\n- Verification of customer identity using reliable documents\n- Understanding of customer's nature of business and source of funds\n- Collection of residential addresses and contact information\n- Beneficial ownership identification for non-individual customers\n\n**Enhanced Due Diligence (EDD):** Mandatory for high-risk customers, including politically exposed persons (PEPs), customers from high-risk jurisdictions, and those engaged in cash-intensive businesses.\n\n**Ongoing Monitoring:** Institutions must conduct continuous transaction monitoring and periodic customer re-verification, particularly when customer risk profile changes.\n\n**Documentation:** Complete KYC files must be maintained for minimum five years post-customer relationship termination.\n\n**Key Compliance Obligations:**\n- Establish written KYC policies and procedures\n- Designate compliance officers responsible for AML oversight\n- Provide mandatory AML training to staff\n- Report suspicious activities to SAMA's Financial Intelligence Unit (FIU)\n- Implement transaction monitoring systems\n\n**Penalties:** Non-compliance risks administrative penalties, license suspension, or revocation under SAMA's enforcement powers.",
+  "title": "SAMA AML — SAMA Saudi Arabia Monetary Authority Anti-Money Laundering r",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "4e0211f7617b8fbf",
+  "source": "RBNZ Handbook (AI-sourced)",
+  "regulator": "RBNZ",
+  "sourcebook": "RBNZ Cyber NZ",
+  "rule_ref": "RBNZ Cyber NZ",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "New Zealand",
+  "region": "oceania",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# RBNZ Operational Resilience and Cyber Risk Guidance\n\nThe Reserve Bank of New Zealand (RBNZ) addresses operational resilience and cyber risk primarily through the **Prudential Supervision Statement on Operational Resilience** and integration within its broader regulatory framework under the **Reserve Bank of New Zealand Act 1989** and applicable prudential requirements.\n\n**Regulatory Framework:**\nThe RBNZ issued guidance on operational resilience as part of its enhanced prudential requirements, aligning with international standards (Basel Committee principles). This applies to all registered banks and significant non-bank deposit takers (NBDTs).\n\n**Key Requirements:**\nRegistered entities must establish comprehensive operational resilience frameworks addressing cyber risks as critical threats to financial stability. Core obligations include: (1) identifying important business services and critical functions; (2) assessing impact tolerances and recovery time objectives; (3) conducting regular stress testing and scenario analysis including cyber attack scenarios; (4) establishing incident response and business continuity plans; (5) implementing strong governance oversight by boards and senior management; (6) maintaining adequate cyber security controls including access management, encryption, and segmentation.\n\n**Cyber-Specific Obligations:**\nEntities must implement robust information security frameworks, conduct regular cyber vulnerability assessments, establish third-party cyber risk management processes, and maintain incident reporting protocols. The RBNZ expects entities to test resilience through cyber-specific scenario analysis and tabletop exercises.\n\n**Compliance Expectations:**\nBanks must document operational resilience strategies, maintain audit trails, and report material operational incidents to the RBNZ. The guidance emphasizes proportionality—larger institutions face more intensive requirements. Regular Board reporting on cyber and operational resilience is mandatory. Compliance demonstration occurs through regulatory returns, on-site examinations, and direct supervisory engagement.",
+  "title": "RBNZ Cyber NZ — RBNZ Reserve Bank New Zealand operational resilience cyber r",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

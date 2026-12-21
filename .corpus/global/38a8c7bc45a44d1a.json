@@ -1,0 +1,18 @@
+{
+  "id": "38a8c7bc45a44d1a",
+  "source": "FinCEN AML (AI-sourced)",
+  "regulator": "FinCEN",
+  "sourcebook": "FinCEN AML",
+  "rule_ref": "FinCEN AML",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **Financial Crimes Enforcement Network (FinCEN) Customer Due Diligence (CDD) Rule** (31 CFR § 1010.230) is part of the Bank Secrecy Act (BSA) anti-money laundering (AML) program requirements. Effective May 11, 2018, this rule enhances customer due diligence obligations for covered financial institutions, primarily banks, broker-dealers, mutual funds, and futures commission merchants.\n\n**What it Requires:**  \nThe CDD Rule mandates that covered institutions establish and maintain written policies, procedures, and processes to:  \n1. **Identify and Verify** the identity of customers.  \n2. **Identify and Verify** the identity of beneficial owners of legal entity customers (those owning 25% or more, and a controlling individual).  \n3. **Understand the Nature and Purpose** of customer relationships to develop a customer risk profile.  \n4. **Conduct Ongoing Monitoring** to identify and report suspicious transactions, and maintain and update customer information.  \n\n**Who it Applies To:**  \nThe rule applies to **banks**, **savings associations**, **credit unions**, **securities brokers or dealers**, **mutual funds**, and **futures commission merchants**. It does not apply to casinos, money services businesses, or other non-bank financial institutions.  \n\n**Compliance Obligations:**  \nCovered institutions must incorporate CDD requirements into their BSA/AML programs, ensuring:  \n- Written policies and procedures are in place.  \n- Beneficial ownership information is collected for legal entity customers at account opening (with exceptions for excluded entities like public companies or government entities).  \n- Ongoing monitoring and risk assessment are conducted to detect and report suspicious activity.  \n- Records are retained for five years after account closure.  \n\nFailure to comply may result in regulatory penalties, including fines and enforcement actions. The rule aligns U.S. regulations with international standards, such as those set by the Financial Action Task Force (FATF).",
+  "title": "FinCEN AML — FinCEN Bank Secrecy Act AML program requirements CDD custome",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

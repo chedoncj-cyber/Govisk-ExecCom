@@ -1,0 +1,18 @@
+{
+  "id": "8671880723d06662",
+  "source": "NBG Handbook (AI-sourced)",
+  "regulator": "NBG",
+  "sourcebook": "NBG AML Georgia",
+  "rule_ref": "NBG AML Georgia",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Georgia",
+  "region": "caucasus",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**NBG Prudential Supervisory Order 165/2022 - AML/CFT Framework**\n\nNational Bank of Georgia (NBG) Prudential Supervisory Order 165/2022 establishes comprehensive anti-money laundering and combating the financing of terrorism (AML/CFT) requirements for all financial institutions under NBG supervision, including banks, non-bank credit organizations, and money remittance service providers.\n\n**Key Regulatory Obligations:**\n\nThe order mandates customer due diligence (CDD) protocols requiring institutions to verify customer identity through reliable documentation, assess beneficial ownership structures, and understand the nature and purpose of customer relationships. Enhanced due diligence (EDD) applies to higher-risk customers, including politically exposed persons (PEPs), correspondent banking relationships, and customers from high-risk jurisdictions.\n\nInstitutions must establish ongoing transaction monitoring systems to identify suspicious patterns and file Suspicious Transaction Reports (STRs) with the Financial Monitoring Service within prescribed timeframes. Record-keeping requirements mandate retention of customer identification documents and transaction records for minimum periods specified by NBG.\n\n**EU Approximation:**\n\nOrder 165/2022 substantially aligns with the EU's Fourth and Fifth Anti-Money Laundering Directives (2015/849/EU and 2018/1673/EU), reflecting Georgia's EU integration commitments and MONEYVAL mutual evaluation recommendations. The framework incorporates risk-based approaches and beneficial ownership transparency standards consistent with EU standards.\n\n**Compliance Scope:**\n\nFinancial institutions must implement written AML/CFT policies, designate compliance officers, conduct staff training, and establish independent audit functions. Sanctions screening against OFAC and UN lists is mandatory, alongside reporting obligations to NBG for significant violations or suspicious activities.\n\nNon-compliance triggers administrative penalties ranging from warnings to license revocation, enforced by NBG's supervisory authority.",
+  "title": "NBG AML Georgia — NBG National Bank Georgia Prudential Supervisory Order 165/2",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

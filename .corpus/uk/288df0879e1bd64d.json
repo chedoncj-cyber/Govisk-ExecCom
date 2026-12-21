@@ -1,0 +1,18 @@
+{
+  "id": "288df0879e1bd64d",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "Governance",
+  "rule_ref": "Governance FCA",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The FCA’s governance requirements for board and senior management responsibility, particularly regarding culture, are outlined in the **Senior Managers and Certification Regime (SM&CR)** and **SYSC (Senior Management Arrangements, Systems and Controls)**.  \n\n**SYSC 1.1.1R** requires firms to take reasonable care to organise and control their affairs responsibly and effectively, with explicit accountability for senior managers. Under **SYSC 1.1.2R**, firms must ensure their governance arrangements are adequate to promote a culture of compliance and accountability.  \n\n**SM&CR** applies to all FCA-regulated firms, with specific obligations for **Senior Managers** (SMFs), who must be approved by the FCA and are accountable for defined responsibilities. **SYSC 2** details the need for clear management responsibilities, including the **Overall Responsibility Rule (SYSC 2.1.1R)**, which requires a Senior Manager to take responsibility for the firm’s activities, policies, and culture.  \n\nKey compliance obligations include:  \n1. **Individual Accountability**: Senior Managers must take reasonable steps to ensure their areas of responsibility comply with regulatory requirements.  \n2. **Conduct Rules**: Non-Executive Directors and Senior Managers must adhere to conduct rules promoting integrity and due skill, care, and diligence.  \n3. **Cultural Responsibility**: Firms must foster a culture that prioritises customer outcomes, ethical behaviour, and risk awareness, with Senior Managers held accountable for failures in this area.  \n4. **Governance Mapping**: Firms must maintain a clear management responsibilities map (Statement of Responsibilities) and ensure all SMFs understand their duties.  \n\nFailure to comply can result in enforcement actions, including fines and individual accountability under the **SM&CR**.",
+  "title": "Governance FCA — FCA governance requirements board senior management responsi",
+  "url": "https://www.handbook.fca.org.uk/handbook/Governance/FCA/",
+  "tags": "grc_report,grc_panel",
+  "category": "governance",
+  "severity_signal": "HIGH"
+}

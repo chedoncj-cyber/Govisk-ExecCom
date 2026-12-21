@@ -1,0 +1,18 @@
+{
+  "id": "90ad07ee28f4c7c1",
+  "source": "MONEYVAL Handbook (AI-sourced)",
+  "regulator": "MONEYVAL",
+  "sourcebook": "MONEYVAL EE",
+  "rule_ref": "MONEYVAL EE",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Eastern Europe",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# MONEYVAL Follow-Up Evaluation Framework for Eastern European Jurisdictions\n\nMONEYVAL (Committee of Experts on the Evaluation of Anti-Money Laundering Measures and the Financing of Terrorism) operates under the Council of Europe as an independent AML/CFT mutual evaluation mechanism covering 25+ member states, including Poland, Czech Republic, Romania, Serbia, and Ukraine.\n\n## Key Follow-Up Requirements\n\nMONEYVAL conducts periodic mutual evaluations based on FATF standards and issues follow-up recommendations typically 2-3 years post-evaluation. Jurisdictions must submit written progress reports demonstrating:\n\n1. **Legislative/Regulatory Amendments**: Implementation of recommendations through statutory changes aligned with FATF 40 Recommendations and 9 Special Recommendations\n2. **Institutional Strengthening**: Enhanced FIU capacity, compliance controls, and inter-agency coordination\n3. **Risk Assessment Completion**: Comprehensive NRAs (National Risk Assessments) covering sectoral vulnerabilities\n4. **Third-Country Controls**: Enhanced due diligence for high-risk jurisdictions per mutual evaluation findings\n\n## Eastern European Specific Areas\n\nRecurring MONEYVAL follow-up priorities for the region include: beneficial ownership transparency (particularly corporate structures), correspondent banking controls, AML training for financial institutions, cash transaction reporting mechanisms, and typologies-driven supervision.\n\n**Verification Process**: MONEYVAL conducts on-site follow-up missions to validate implementation, reviewing FIU statistics, case files, and supervisor examination records. Non-compliance risks mutual evaluation downgrades, potentially triggering FATF grey-list placement or financial sanctions recommendations.\n\nEach country maintains individual follow-up schedules; Poland, Romania, and Serbia completed recent evaluations (2015-2020 cycle). Reports are publicly available via MONEYVAL's online database, providing compliance benchmarks and enforcement expectations for regulated financial institutions.",
+  "title": "MONEYVAL EE — MONEYVAL Council of Europe AML CFT mutual evaluation require",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

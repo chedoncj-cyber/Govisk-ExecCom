@@ -1,0 +1,18 @@
+{
+  "id": "7c6b83d4ed8158e2",
+  "source": "FMA Handbook (AI-sourced)",
+  "regulator": "FMA",
+  "sourcebook": "FMA AML New Zealand",
+  "rule_ref": "FMA AML New Zealand",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "New Zealand",
+  "region": "oceania",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FMA Anti-Money Laundering Act 2009 Supervision Requirements**\n\nThe Financial Markets Authority (FMA) supervises Anti-Money Laundering and Countering Financing of Terrorism (AML/CFT) compliance under the AML/CFT Act 2009 for specified financial entities operating in New Zealand.\n\n**Regulatory Framework**\nThe AML/CFT Act 2009 establishes mandatory AML/CFT obligations for FMA-supervised entities, primarily financial institutions including banks, non-bank deposit takers, money remitters, casinos, and certain licensed financial service providers. The FMA's supervisory role focuses on entities within its jurisdiction that fall under the Act's scope.\n\n**Core Compliance Obligations**\n\nSupervised entities must implement risk-based customer due diligence (CDD) and enhanced due diligence (EDD) for higher-risk customers. These include identifying and verifying customer identity using government-issued documentation and conducting beneficial ownership verification for legal entities. Entities must file Suspicious Activity Reports (SARs) with the Financial Intelligence Unit (FIU) when transactions appear connected to money laundering or terrorist financing, and Transaction Reports for high-value cash transactions exceeding NZD 15,000.\n\nEntities must establish and maintain AML/CFT compliance programmes including appointed compliance officers, staff training protocols, and independent auditing. Record-keeping requirements mandate retention of customer identification information and transaction records for minimum five years.\n\n**FMA Enforcement**\n\nThe FMA conducts regular prudential supervision through risk-based assessments, on-site examinations, and enforcement actions. The authority can impose conditions, vary licenses, or initiate prosecution for non-compliance, with penalties including substantial fines and criminal liability under the Act.\n\nSupervised entities face ongoing reporting obligations and must demonstrate effective AML/CFT systems through regular compliance attestations and documentation.",
+  "title": "FMA AML New Zealand — FMA New Zealand Financial Markets Authority Anti-Money Laund",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

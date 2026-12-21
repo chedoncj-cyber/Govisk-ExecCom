@@ -1,0 +1,18 @@
+{
+  "id": "000cd67e7663ba79",
+  "source": "BMA Handbook (AI-sourced)",
+  "regulator": "BMA",
+  "sourcebook": "BMA Digital Assets",
+  "rule_ref": "BMA Digital Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Bermuda",
+  "region": "caribbean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**BMA Digital Asset Business Act 2018 – Licensing & AML Requirements**\n\nThe Digital Asset Business Act 2018 (DABA), as amended, establishes Bermuda's regulatory framework for digital asset businesses under the Bermuda Monetary Authority (BMA). Key licensing provisions require entities engaging in digital asset custody, exchange services, or investment fund management to obtain appropriate licenses unless exempt.\n\n**Regulatory Authority & Jurisdiction**\nThe BMA administers DABA under Bermuda's offshore financial services regime, with jurisdiction over all digital asset businesses operating from or controlled within Bermuda, regardless of client location.\n\n**AML/CFT Compliance Obligations**\nLicensed digital asset businesses must comply with the Anti-Money Laundering and Anti-Terrorist Financing (AML/ATF) Regulations 2020, which incorporates FATF standards. Core requirements include:\n\n- Customer Due Diligence (CDD): Beneficial ownership identification; politically exposed persons (PEPs) screening\n- Enhanced Due Diligence (EDD): High-risk jurisdictions; complex ownership structures\n- Ongoing monitoring and suspicious activity reporting to Bermuda's Financial Intelligence Unit (FIU)\n- Transaction reporting thresholds and record retention (minimum 6 years)\n\n**Client Asset Protections**\nLicensed custodians must segregate customer digital assets, implement robust cybersecurity protocols, and maintain insurance coverage. The BMA requires detailed operational resilience frameworks addressing custody risk and technology governance.\n\n**Key Amendments**\nRecent amendments expanded the definition of \"digital asset\" to include stablecoins and clarified licensing distinctions between business models. Non-compliance results in administrative penalties, license suspension, or criminal prosecution under Bermuda's Proceeds of Crime Act 1997.\n\nThe framework positions Bermuda as a compliant offshore digital asset hub balancing innovation with robust regulatory safeguards.",
+  "title": "BMA Digital Assets — BMA Bermuda Monetary Authority Digital Asset Business Act 20",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "325a3d456e6567f0",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 6.2",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 6.2** of the FCA's Client Assets Sourcebook (CASS) deals with the registration of custody assets held by firms. This section is crucial for firms that hold or control client assets, ensuring that such assets are adequately protected and segregated.\n\n**Exact Rule Reference**: CASS 6.2 (Registration of Title to Custody Assets).\n\n**What it Requires**:  \nCASS 6.2 mandates that firms must register or ensure the registration of custody assets in the name of the client, the firm as trustee for the client, or in a nominee name where the firm can clearly identify the client's assets. This ensures that clients' assets are legally distinguishable and protected in the event of the firm's insolvency.\n\n**Who it Applies To**:  \nThis rule applies to firms authorised by the FCA that hold or control custody assets on behalf of clients. This includes investment firms, asset managers, and other entities providing custody services.\n\n**Key Compliance Obligations**:  \n1. **Registration of Assets**: Firms must ensure that custody assets are registered in accordance with the specified options (client's name, firm as trustee, or nominee name).  \n2. **Nominee Arrangements**: Where assets are held in a nominee name, firms must maintain accurate records to identify each client's assets.  \n3. **Segregation**: Assets must be segregated from the firm's own assets to prevent commingling.  \n4. **Reconciliation**: Regular reconciliation of custody assets is required to ensure accuracy and completeness.  \n5. **Client Notification**: Clients must be informed of how their assets are registered and held.  \n\nFailure to comply with CASS 6.2 can result in regulatory action, including fines or restrictions on the firm's activities, as it undermines the protection of client assets.",
+  "title": "CASS 6.2 — CASS 6.2 FCA custody asset registration firm requirements",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/6/2/",
+  "tags": "cass_health_check",
+  "category": "CASS 6",
+  "severity_signal": "HIGH"
+}

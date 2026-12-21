@@ -1,0 +1,18 @@
+{
+  "id": "60f982d5681e276a",
+  "source": "NBG Handbook (AI-sourced)",
+  "regulator": "NBG",
+  "sourcebook": "NBG Virtual Assets",
+  "rule_ref": "NBG Virtual Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Georgia",
+  "region": "caucasus",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# NBG Virtual Asset Service Provider AML/CFT Requirements (2023)\n\n**Regulatory Framework:** NBG Directive on Virtual Asset Service Providers (VASP) establishing AML/CFT requirements, effective 2023, implementing Georgia's compliance with FATF Travel Rule and MONEYVAL recommendations.\n\n**Regulatory Body & Jurisdiction:** National Bank of Georgia (NBG), with oversight authority over all VASP activities within Georgian territory.\n\n**Key Regulatory Obligations:**\n\n**Registration & Licensing:** All entities providing virtual asset services (exchanges, custodians, transfer services) must obtain NBG approval before operating. Beneficial ownership documentation and fit-and-proper testing required.\n\n**Customer Due Diligence (CDD):** Enhanced KYC procedures mandatory for all customers, including identity verification using government-issued documentation. Risk-based approach applied to customer categorization.\n\n**Travel Rule Compliance:** VASPs must implement the FATF Travel Rule—transmitting originator and beneficiary information for virtual asset transfers exceeding specified thresholds (initially set at €1,000 equivalent or lower at NBG discretion). Technical standards for data transmission required.\n\n**Transaction Monitoring:** Real-time monitoring systems detecting suspicious patterns, with Suspicious Transaction Reports (STRs) filed with the Georgian Financial Monitoring Unit (FMU) within defined timeframes.\n\n**Record Keeping:** VASPs must maintain transaction records, customer documentation, and compliance files for minimum five years, accessible to NBG upon request.\n\n**Sanctions Screening:** Integration with international sanctions lists (UN, OFAC, EU) with automated screening protocols for all transactions and customers.\n\n**Compliance Officers:** Designated AML/CFT compliance officers responsible for policy implementation and staff training.\n\n**EU Approximation:** Directive aligns with EU 5th Anti-Money Laundering Directive (AMLD5) provisions on cryptoassets, though Georgia maintains supplementary requirements specific to its regulatory regime.",
+  "title": "NBG Virtual Assets — NBG National Bank Georgia virtual asset service provider reg",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

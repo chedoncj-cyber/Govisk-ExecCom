@@ -1,0 +1,18 @@
+{
+  "id": "d8db14e6b3e1d9f3",
+  "source": "Bangladesh Bank Handbook (AI-sourced)",
+  "regulator": "Bangladesh Bank",
+  "sourcebook": "Bangladesh Bank AML",
+  "rule_ref": "Bangladesh Bank AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Bangladesh",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Bangladesh Bank AMLD CDD Reporting Requirements\n\n**Regulatory Authority:** Bangladesh Bank, Anti-Money Laundering Department (AMLD)\n**Jurisdiction:** Bangladesh\n**Primary Guidance:** Bangladesh Bank's Anti-Money Laundering Rules, 2009 (amended 2013, 2016, 2018) and ongoing AMLD circulars\n\n**Customer Due Diligence (CDD) Requirements:**\n\nFinancial institutions must conduct CDD at account opening and throughout the customer relationship. Required information includes: full legal name, date of birth, permanent and present address, occupation/business nature, purpose of account, source of funds, beneficial ownership details (for entities), and national identification verification.\n\n**Reporting Obligations:**\n\n1. **Suspicious Transaction Reports (STRs):** Filed to Bangladesh Bank AMLD when transactions show indicators of money laundering or terrorist financing, regardless of amount. No predetermined threshold exists; judgment-based reporting mandatory within 48 hours.\n\n2. **Currency Transaction Reports (CTRs):** Filed for cash transactions exceeding BDT 500,000 (approximately USD 6,000) within 15 days of transaction.\n\n3. **Quarterly Compliance Reports:** Financial institutions submit comprehensive AML compliance status and CDD implementation effectiveness reports.\n\n4. **Customer Information Files:** Maintained for minimum 5 years post-account closure containing all CDD documentation.\n\n**Key Compliance Obligations:**\n\n- Appointment of AML Compliance Officer at senior management level\n- Staff training on AML/CFT procedures and CDD protocols\n- Risk-based approach to CDD intensity based on customer profile and business relationship type\n- Enhanced due diligence (EDD) for Politically Exposed Persons (PEPs), high-risk jurisdictions, and beneficial ownership verification for corporate customers\n- Screening against Bangladesh Bank's consolidated sanctions list and international FATF lists\n\nNon-compliance penalties range from administrative actions to criminal prosecution under the Money Laundering Prevention Act, 2012.",
+  "title": "Bangladesh Bank AML — Bangladesh Bank Anti-Money Laundering Department AMLD guidel",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

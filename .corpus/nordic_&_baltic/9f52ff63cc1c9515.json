@@ -1,0 +1,18 @@
+{
+  "id": "9f52ff63cc1c9515",
+  "source": "Finansinspektionen Handbook (AI-sourced)",
+  "regulator": "Finansinspektionen",
+  "sourcebook": "FI Sweden AML",
+  "rule_ref": "FI Sweden AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Sweden",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Regulatory Framework: Swedish AML/CFT Supervision (Finansinspektionen)**\n\nFinansinspektionen (FI) supervises anti-money laundering (AML) and counter-terrorism financing (CFT) under the Swedish Money Laundering Act (Lag (2017:630) om penningtvätt och finansiering av terrorism), implementing EU Directive 2015/849 (4AMLD) and 2018/843 (5AMLD).\n\n**Key Compliance Obligations:**\n\nBanks and financial institutions must establish comprehensive AML/CFT programs including: (1) Know Your Customer (KYC) procedures identifying beneficial owners and understanding customer business; (2) Customer Due Diligence (CDD) proportionate to risk, performed before establishing relationships; (3) Enhanced Due Diligence (EDD) for high-risk customers, politically exposed persons (PEPs), and cross-border correspondent relationships; (4) Ongoing transaction monitoring and customer screening against sanctions lists.\n\n**Risk Assessment Requirements:**\n\nFirms must conduct written AML/CFT risk assessments covering customer, geographic, and product/service risks. These assessments inform risk-based compliance calibration. FI issues annual supervision priorities and risk assessments guiding institutional expectations.\n\n**Supervisory Approach:**\n\nFI employs risk-based supervision combining desk-based monitoring, on-site inspections, and thematic reviews. Enforcement includes administrative fines up to SEK 10 million or 10% of turnover (whichever higher) for breaches.\n\n**DORA/MiCA Applicability:**\n\nDORA (Operational Resilience Regulation EU 2023/2664) applies to crypto service providers and large financial institutions; MiCA (Markets in Crypto-Assets Regulation EU 2023/1114) establishes AML/CFT standards for crypto service providers supervised by FI.\n\n**Documentation:**\n\nFI Handbook 3.1 provides detailed AML/CFT expectations; regulatory guidelines on beneficial ownership identification (2015) and sanctions compliance (2017) offer interpretive guidance.",
+  "title": "FI Sweden AML — Finansinspektionen Sweden AML CFT supervision requirements b",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

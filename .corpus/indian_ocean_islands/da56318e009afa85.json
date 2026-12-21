@@ -1,0 +1,18 @@
+{
+  "id": "da56318e009afa85",
+  "source": "FSC Handbook (AI-sourced)",
+  "regulator": "FSC",
+  "sourcebook": "FSC Mauritius Client Assets",
+  "rule_ref": "FSC Mauritius Client Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Mauritius",
+  "region": "indian-ocean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FSC Mauritius Client Assets Custody and Segregation Requirements for Investment Dealers and Collective Investment Schemes**\n\nThe Financial Services Commission (FSC) Mauritius regulates client asset custody through the **Financial Services Act 2007** and the **FSC Rules for Investment Dealers 2008**, along with guidance in the **Collective Investment Scheme (CIS) Code 2017**.\n\n**Investment Dealers - Custody Segregation Requirements:**\n\nInvestment dealers holding client assets must maintain **segregated accounts** with approved custodians or banks, clearly distinguishing client assets from the dealer's own assets. The FSC Rules mandate that client monies be held in trust accounts separate from operational funds. Dealers cannot use client assets for their own business purposes or lending activities. Monthly reconciliations between dealer records and custodian statements are mandatory, with discrepancies reported to the FSC within specified timeframes.\n\nApproved custodians must hold professional indemnity insurance and meet FSC suitability criteria. Dealers remain responsible for custodian performance despite outsourcing custody functions.\n\n**Collective Investment Schemes - Custody Segregation:**\n\nThe CIS Code requires scheme assets be held by a **depository** (a separate entity from the fund manager) in custody accounts segregated by scheme and participant. Depositories must be banks or specialized custodians licensed by the FSC. Daily reconciliation protocols between fund managers and depositories are mandatory.\n\n**Key Compliance Obligations:**\n\nBoth investment dealers and CIS managers must maintain comprehensive documentation evidencing segregation, obtain annual audit confirmations, implement robust controls preventing misuse of client assets, report custody breaches within 48 hours, and ensure adequate insurance coverage for deposited assets.\n\nNon-compliance risks FSC sanctions, license suspension, or cancellation plus potential civil liability to clients.",
+  "title": "FSC Mauritius Client Assets — FSC Mauritius client assets custody segregation requirements",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

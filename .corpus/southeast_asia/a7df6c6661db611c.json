@@ -1,0 +1,18 @@
+{
+  "id": "a7df6c6661db611c",
+  "source": "OJK Handbook (AI-sourced)",
+  "regulator": "OJK",
+  "sourcebook": "OJK POJK AML",
+  "rule_ref": "OJK POJK AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Indonesia",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**POJK No. 11/2022 - Anti-Money Laundering and Terrorism Financing Prevention**\n\n**Regulatory Body & Jurisdiction:** Otoritas Jasa Keuangan (OJK), Indonesia\n\n**Effective Date:** This regulation updates OJK's AML/CFT framework, superseding previous iterations to align with Financial Action Task Force (FATF) recommendations and Indonesia's National AML/CFT Strategy.\n\n**Core Requirements:**\n\nFinancial service institutions (banks, insurance companies, securities firms, pension funds, fintech operators, and money services businesses) must implement comprehensive AML/CFT compliance programs including: Customer Due Diligence (CDD), Enhanced Due Diligence (EDD) for high-risk clients, Beneficial Ownership identification, and Politically Exposed Persons (PEPs) screening.\n\n**Key Compliance Obligations:**\n\nInstitutions must establish independent compliance functions with dedicated AML/CFT officers, conduct ongoing transaction monitoring with risk-based thresholds, and maintain suspicious transaction reporting to the Financial Transaction Reports and Analysis Centre (PPATK) within mandatory timeframes. Know Your Customer (KYC) procedures must verify customer identity, understand business nature, and assess risk profiles at account opening and periodically thereafter.\n\n**Enhanced Provisions:**\n\nThe regulation mandates correspondent banking due diligence, wire transfer information requirements, and specific screening protocols against UN sanctions lists, national terror watchlists, and FATF grey/black lists. Institutions must implement sanctions compliance programs and document all CDD/EDD procedures for minimum five-year retention.\n\n**Sanctions & Enforcement:**\n\nNon-compliance triggers administrative penalties ranging from written warnings to license suspension/revocation, plus potential criminal liability. OJK conducts regular examinations and off-site monitoring to ensure adherence. Financial institutions face reputational and operational risks from AML/CFT failures, including international correspondent banking restrictions.",
+  "title": "OJK POJK AML — OJK POJK 11/2022 Anti-Money Laundering Terrorism Financing P",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

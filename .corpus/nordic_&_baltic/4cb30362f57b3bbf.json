@@ -1,0 +1,18 @@
+{
+  "id": "4cb30362f57b3bbf",
+  "source": "Fin-FSA Handbook (AI-sourced)",
+  "regulator": "Fin-FSA",
+  "sourcebook": "Fin-FSA AML Finland",
+  "rule_ref": "Fin-FSA AML Finland",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Finland",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Fin-FSA (Finanssivalvonta) supervises Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) compliance under Finland's **Act on Detecting and Preventing Money Laundering and Terrorist Financing (506/2011)**, as amended to implement the EU's Fifth Anti-Money Laundering Directive (AMLD5, 2018/1110/EU).\n\n**Key Regulatory Framework:**\nFin-FSA's AML/CFT supervision guidance establishes mandatory obligations for credit institutions, payment institutions, electronic money institutions, investment firms, and certain non-financial businesses. The Act transposes AMLD5 requirements into Finnish law, effective June 2017 (AMLD5 amendments effective June 2020).\n\n**Core Compliance Obligations:**\nFinancial institutions must implement Customer Due Diligence (CDD), including identity verification and beneficial ownership identification. Enhanced Due Diligence (EDD) applies to high-risk jurisdictions, Politically Exposed Persons (PEPs), and correspondent banking relationships. Institutions must maintain Suspicious Activity Reporting (SAR) procedures and report to the Financial Intelligence Unit (Rahanpesuun Liittyvien Poikkeamien Ilmoituskeskus). Transaction monitoring systems must detect unusual patterns; record-keeping requirements extend to five years post-transaction.\n\n**Supervisory Approach:**\nFin-FSA conducts on-site and off-site inspections, assessing governance, risk assessments, training, and remedial actions. Violations trigger administrative penalties up to €500,000 or 10% of annual turnover.\n\n**DORA/MiCA Applicability:**\nThe Digital Operational Resilience Act (DORA, 2022/2554/EU) applies operationally but does not replace AML/CFT obligations. Markets in Crypto-Assets Regulation (MiCA, 2023/1114/EU) extends AML/CFT requirements to crypto service providers under Fin-FSA oversight.",
+  "title": "Fin-FSA AML Finland — Fin-FSA Finland AML CFT supervision guidance financial insti",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

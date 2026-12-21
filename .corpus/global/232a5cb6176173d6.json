@@ -1,0 +1,18 @@
+{
+  "id": "232a5cb6176173d6",
+  "source": "Insider Threat (AI-sourced)",
+  "regulator": "Insider",
+  "sourcebook": "Insider Threat",
+  "rule_ref": "Insider Threat",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The UK Financial Conduct Authority (FCA) addresses insider threats through its **Senior Managers and Certification Regime (SM&CR)** and **SYSC (Senior Management Arrangements, Systems and Controls)** sourcebook. Specifically, **SYSC 20** outlines requirements for systems and controls to mitigate risks, including insider threats.\n\n**Exact Reference**: SYSC 20.1 to SYSC 20.7.\n\n**What it Requires**: Firms must establish and maintain effective systems and controls to prevent, detect, and manage risks, including those posed by insider threats. This includes:\n- **Risk Assessments**: Identifying and assessing risks of insider threats (e.g., unauthorized trading, data breaches, or misuse of confidential information).\n- **Policies and Procedures**: Implementing clear policies for employee conduct, access controls, and monitoring.\n- **Training and Awareness**: Ensuring staff understand their responsibilities and the risks of insider threats.\n- **Monitoring and Surveillance**: Regularly monitoring employee activities, particularly in high-risk areas like trading or access to sensitive data.\n- **Incident Reporting**: Establishing procedures to report and investigate suspected insider threats.\n\n**Who it Applies To**: All FCA-regulated firms, including banks, investment firms, and asset managers.\n\n**Compliance Obligations**:\n- **Senior Managers**: Under SM&CR, Senior Managers are accountable for ensuring effective systems and controls are in place.\n- **Regular Reviews**: Firms must regularly review and update their systems and controls to address evolving risks.\n- **Record-Keeping**: Maintain records of policies, procedures, and monitoring activities to demonstrate compliance.\n- **Reporting**: Report significant breaches or incidents to the FCA as required.\n\nFailure to comply may result in regulatory action, including fines or restrictions on the firm’s activities.",
+  "title": "Insider Threat — insider threat financial services regulatory requirements FC",
+  "url": "",
+  "tags": "threat_intelligence_banking,executive_protection",
+  "category": "risk",
+  "severity_signal": "HIGH"
+}

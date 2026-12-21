@@ -1,0 +1,18 @@
+{
+  "id": "26a33f41861d1a8c",
+  "source": "MAS TRM (AI-sourced)",
+  "regulator": "MAS",
+  "sourcebook": "MAS TRM",
+  "rule_ref": "MAS TRM",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **Monetary Authority of Singapore (MAS) Technology Risk Management (TRM) Guidelines** (issued in June 2013 and updated periodically) provide a framework for financial institutions (FIs) to manage technology risks, including cyber resilience. The guidelines are outlined in the **Notices on Technology Risk Management (TRM)**, specifically **MAS Notice 107** for banks, **MAS Notice 628** for insurers, and **MAS Notice 111** for capital markets intermediaries.\n\n**What it requires**: The TRM Guidelines mandate FIs to establish a robust technology risk governance framework, including clear roles and responsibilities, risk assessment processes, and incident management procedures. Key requirements include:  \n1. **Risk Assessment**: Regular identification and assessment of technology risks, including cybersecurity threats.  \n2. **Risk Mitigation**: Implementation of controls to mitigate identified risks, such as secure system development, access controls, and data protection measures.  \n3. **Incident Management**: Establishment of processes to detect, respond to, and recover from technology-related incidents, including cyberattacks.  \n4. **Third-Party Risk Management**: Ensuring third-party service providers meet equivalent risk management standards.  \n5. **Business Continuity**: Maintaining resilience to ensure critical operations continue during disruptions.  \n\n**Who it applies to**: The guidelines apply to all financial institutions regulated by MAS, including banks, insurers, capital markets intermediaries, and other licensed entities.  \n\n**Compliance Obligations**: FIs must demonstrate compliance through regular self-assessments, audits, and reporting to MAS. Non-compliance may result in regulatory penalties, including financial sanctions or restrictions on operations. FIs are also expected to stay updated with evolving cyber threats and adapt their risk management practices accordingly.  \n\nThe TRM Guidelines align with international standards such as ISO 27001 and NIST Cybersecurity Framework, ensuring a globally consistent approach to technology risk management.",
+  "title": "MAS TRM — MAS Singapore Technology Risk Management Guidelines TRM fina",
+  "url": "",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "38321fc5bb5cacb6",
+  "source": "ESAAMLG Handbook (AI-sourced)",
+  "regulator": "ESAAMLG",
+  "sourcebook": "ESAAMLG East Africa",
+  "rule_ref": "ESAAMLG East Africa",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "East Africa",
+  "region": "east-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# ESAAMLG Mutual Evaluation Requirements\n\n**Regulatory Body & Framework:**\nThe Eastern and Southern Africa Anti-Money Laundering Group (ESAAMLG) is a Financial Action Task Force (FATF)-style regional body established to combat money laundering and terrorist financing across its member jurisdictions, including Kenya, Uganda, Tanzania, Rwanda, Ethiopia, and others. ESAAMLG operates under FATF's 40 Recommendations and 9 Special Recommendations on Terrorist Financing.\n\n**Mutual Evaluation Process:**\nESAAMLG conducts periodic mutual evaluations (MEs) of member countries' AML/CFT systems, typically every 5-7 years. The process assesses compliance with FATF standards across legal frameworks, institutional capacity, financial sector controls, and law enforcement effectiveness. Evaluations produce detailed reports rating each jurisdiction's compliance and effectiveness against FATF criteria.\n\n**Key Compliance Obligations for Member States:**\n\nMember jurisdictions must establish comprehensive AML/CFT regimes including: (1) criminalizing money laundering and terrorist financing; (2) implementing customer due diligence (CDD), Know Your Customer (KYC), and beneficial ownership identification requirements; (3) establishing Financial Intelligence Units (FIUs) with reporting obligations; (4) imposing suspicious transaction reporting requirements on financial institutions; (5) implementing asset freezing mechanisms for terrorists and sanctions compliance; (6) establishing adequate record-keeping procedures; (7) ensuring appropriate training and staffing of AML/CFT personnel.\n\n**Mutual Evaluation Outcomes:**\nMember countries receive compliance ratings (compliant, largely compliant, partially compliant, or non-compliant) for each FATF recommendation. Non-compliance or deficiencies trigger follow-up reviews and technical assistance programs. ESAAMLG also monitors implementation of mutual evaluation recommendations through ongoing assessment frameworks.\n\nNon-compliance risks include international financial isolation, correspondent banking restrictions, and reputational damage affecting economic competitiveness and foreign investment.",
+  "title": "ESAAMLG East Africa — ESAAMLG Eastern Southern Africa AML CFT mutual evaluation re",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

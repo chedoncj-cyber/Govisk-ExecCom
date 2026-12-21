@@ -1,0 +1,18 @@
+{
+  "id": "19e2af848eba2729",
+  "source": "CIMA Handbook (AI-sourced)",
+  "regulator": "CIMA",
+  "sourcebook": "CIMA AML 2023",
+  "rule_ref": "CIMA AML 2023",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Cayman Islands",
+  "region": "caribbean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CIMA AML/CFT Regulations 2023 – CDD & Beneficial Ownership Requirements**\n\nThe Cayman Islands Monetary Authority (CIMA) AML/CFT Regulations 2023 mandate Customer Due Diligence (CDD) and beneficial ownership identification across all regulated entities, including banks, trust companies, investment firms, and money services businesses operating in the Cayman Islands.\n\n**CDD Requirements:** Regulated entities must conduct CDD before establishing business relationships or processing transactions. CDD encompasses customer identity verification using independent, reliable documentation; assessment of customer purpose and nature of intended business; and ongoing monitoring of customer activity and beneficial ownership changes throughout the relationship lifecycle.\n\n**Beneficial Ownership Identification:** The regulations require identification and verification of all beneficial owners—natural persons who ultimately own or control the customer entity, directly or indirectly, with ownership thresholds typically at 25% and above. Entities must obtain documentary evidence of ownership structures, including corporate records, shareholder registers, trust deeds, and partnership agreements. Where beneficial ownership cannot be clearly identified through standard documentation, entities must conduct enhanced due diligence.\n\n**Offshore Considerations:** As Cayman Islands is a primary offshore financial centre, CIMA applies heightened scrutiny to Politically Exposed Persons (PEPs), non-resident customers, and high-risk jurisdictions. Entities must screen customers against CFATF and international sanctions lists (OFAC, UN, EU, UK).\n\n**Compliance Obligations:** Regulated entities must maintain CDD records for minimum five years post-relationship termination; report suspicious transactions to the Financial Reporting Unit (FRU); and comply with Cayman Islands Proceeds of Crime Law (2017). Failure to maintain adequate CDD documentation attracts enforcement action, substantial fines, and potential business license revocation.",
+  "title": "CIMA AML 2023 — CIMA Cayman Islands Monetary Authority AML CFT Regulations 2",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

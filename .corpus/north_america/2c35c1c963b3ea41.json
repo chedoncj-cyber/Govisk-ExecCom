@@ -1,0 +1,18 @@
+{
+  "id": "2c35c1c963b3ea41",
+  "source": "SEC Rules & Regulations",
+  "regulator": "SEC",
+  "sourcebook": "SEC Rules & Regulations",
+  "rule_ref": "Rule 14a-8",
+  "rule_type": "US/Canada Regulation",
+  "jurisdiction": "North America",
+  "region": "north_america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "More in this Section Rulemaking Activity This index of the SEC’s rulemaking activity can be filtered by year, status (proposed or final), or division/office that recommended the rulemaking to the Commission. Under the Regulatory Flexibility Act, the SEC is required to publish an agenda identifying rules that the agency estimates it may consider in upcoming months. View the latest SEC Reg Flex agenda .",
+  "title": "Rulemaking Activity",
+  "url": "https://www.sec.gov/rules/final.shtml",
+  "tags": "grc_report",
+  "category": "securities regulation",
+  "severity_signal": "MEDIUM"
+}

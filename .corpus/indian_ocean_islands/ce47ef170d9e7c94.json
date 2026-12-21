@@ -1,0 +1,18 @@
+{
+  "id": "ce47ef170d9e7c94",
+  "source": "MMA Handbook (AI-sourced)",
+  "regulator": "MMA",
+  "sourcebook": "MMA Maldives AML",
+  "rule_ref": "MMA Maldives AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Maldives",
+  "region": "indian-ocean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# MMA AML/CFT Regulations 2023 – Customer Due Diligence Requirements\n\n**Regulatory Framework:** Maldives Monetary Authority (MMA) AML/CFT Regulations 2023, issued under the Anti-Money Laundering Act 2012 (as amended).\n\n**Jurisdiction:** Maldives\n\n**Regulatory Body:** Maldives Monetary Authority\n\n**Core CDD Requirements:**\n\nFinancial institutions must obtain, verify, and maintain customer identification information before establishing business relationships or conducting transactions. CDD comprises three tiers:\n\n**Simplified Due Diligence (SDD):** Applied to low-risk customers (government entities, listed companies, certain financial institutions). Institutions may rely on publicly available information and documentary verification.\n\n**Standard Due Diligence (SDD/EDD):** Required for all customers. Financial institutions must obtain: (1) full legal name, date of birth/incorporation, address, occupation/business type; (2) beneficial ownership information identifying natural persons holding >25% ownership; (3) source of funds/wealth documentation; (4) purpose and nature of business relationship.\n\n**Enhanced Due Diligence (EDD):** Mandatory for high-risk customers (Politically Exposed Persons (PEPs), non-resident customers, cash-intensive businesses, jurisdictions with AML/CFT deficiencies). EDD requires senior management approval, enhanced documentation, and ongoing enhanced monitoring.\n\n**Key Compliance Obligations:**\n\n- Verification using independent, reliable sources (government-issued documents, utility bills)\n- Ongoing transaction monitoring and customer information updating\n- Documentation retention for minimum 5 years post-relationship termination\n- Suspicious transaction reporting to Financial Intelligence Unit (FIU)\n- CDD implementation before account opening or transaction execution\n- Risk-based approach to customer categorization and monitoring intensity\n\nNon-compliance risks regulatory penalties, license suspension, or revocation.",
+  "title": "MMA Maldives AML — MMA Maldives Monetary Authority AML CFT Regulations 2023 fin",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

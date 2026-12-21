@@ -1,0 +1,18 @@
+{
+  "id": "5a3f6e818a52d84b",
+  "source": "SBP Handbook (AI-sourced)",
+  "regulator": "SBP",
+  "sourcebook": "Panama LSPNRFD AML",
+  "rule_ref": "Panama LSPNRFD AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Panama",
+  "region": "central-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Panama Law on Special Supervision Subjects (LSPNRFD) - AML 2023\n\n**Regulatory Body & Jurisdiction:** Superintendencia de Bancos de Panamá (SBP) under Panama's financial regulatory framework.\n\n**Legal Reference:** Law on Special Supervision Subjects for Non-Financial Reporting Entities (LSPNRFD), aligned with Panama's 2023 AML/CFT amendments implementing GAFILAT recommendations.\n\n**Scope:** Establishes supervision requirements for designated non-financial businesses and professions (DNFBPs) including real estate agents, dealers in precious metals/stones, casinos, lawyers, notaries, and accountants engaged in financial transactions.\n\n**Key Requirements:**\n\nSBP mandates these entities implement comprehensive AML/CFT programs including customer due diligence (CDD), enhanced due diligence (EDD) for politically exposed persons (PEPs), and ongoing transaction monitoring. Entities must maintain beneficial ownership records and establish internal compliance officers responsible for regulatory adherence and suspicious activity reporting to the Financial Intelligence Unit (UIF).\n\n**Compliance Obligations:**\n\n- Conduct customer identification and verification before establishing business relationships\n- Document source of funds and beneficial ownership information\n- File Suspicious Activity Reports (SAR) within 10 business days of detection\n- Maintain records for minimum five years\n- Implement employee training on AML/CFT obligations\n- Conduct risk assessments identifying money laundering and terrorism financing exposure\n- Report large cash transactions (threshold-based reporting)\n\n**Enforcement:** SBP conducts on-site and off-site inspections with penalties for non-compliance including administrative fines, license revocation, and criminal referrals for willful violations.\n\nThe regulation strengthens Panama's FATF mutual evaluation compliance and addresses previously identified GAFILAT deficiencies in DNFBP supervision.",
+  "title": "Panama LSPNRFD AML — Panama Law on Special Supervision Subjects LSPNRFD AML 2023 ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "56980d8eafa8b9c4",
+  "source": "DFSA Handbook (AI-sourced)",
+  "regulator": "DFSA",
+  "sourcebook": "DFSA COBS",
+  "rule_ref": "DFSA COBS",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "UAE (DIFC)",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**DFSA Conduct of Business Module (COBS) - Client Assets and Client Money Rules**\n\n**Regulatory Reference:** DFSA COBS 6 and COBS 7 modules; applicable law: DIFC Law No. 1 of 2004 (Regulatory Law).\n\n**Regulatory Body:** Dubai Financial Services Authority (DFSA), Dubai International Financial Centre (DIFC).\n\n**Scope and Application:** COBS 6 (Client Assets) and COBS 7 (Client Money) apply to all DFSA-regulated financial institutions holding client assets or client money, including investment firms, brokers, fund managers, and credit institutions operating in the DIFC.\n\n**Client Money Requirements (COBS 7):** Firms must segregate client money from firm money in designated trust accounts held with approved credit institutions (banks and custodians). Client money must not be commingled with operational funds. Firms must maintain accurate accounting records, conduct regular reconciliations, and report shortfalls immediately to the DFSA. Insurance coverage is mandatory for certain depositary institutions. Firms cannot use client money for proprietary purposes and must return funds promptly upon request or contract termination.\n\n**Client Assets Requirements (COBS 6):** Client assets must be held in custody with approved custodians (typically third-party independent custodians). Firms must maintain detailed records identifying beneficial ownership. Assets must be segregated and protected against firm insolvency. Firms must conduct periodic reconciliations and promptly resolve discrepancies. Custody arrangements must include written service agreements detailing safeguarding obligations.\n\n**Key Compliance Obligations:** Appointment of compliant custodians/depositaries; segregation verification; regulatory reporting; client notification of custody arrangements; insurance arrangements; timely client fund/asset return; detailed record maintenance; annual compliance certification to DFSA.",
+  "title": "DFSA COBS — DFSA Conduct of Business Module COBS client assets custody c",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

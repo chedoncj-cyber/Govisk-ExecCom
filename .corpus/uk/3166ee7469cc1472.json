@@ -1,0 +1,18 @@
+{
+  "id": "3166ee7469cc1472",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7.15",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** CASS 7.15 of the FCA Client Assets Sourcebook (CASS)\n\n**What it Requires:** CASS 7.15 provides guidance on the treatment of mixed remittances received by firms, where the payment includes both client money and non-client money elements. The rule ensures that client money is appropriately segregated and accounted for, even when received as part of a mixed payment. Firms must allocate the client money portion to the client money account and treat it in accordance with CASS requirements, while the non-client money portion should be handled separately.\n\n**Who it Applies To:** This rule applies to all firms authorised by the FCA that hold or control client money under the CASS regime. This includes, but is not limited to, investment firms, brokers, and other entities that manage client assets.\n\n**Key Compliance Obligations:**\n1. **Identification and Allocation:** Firms must identify the client money component within a mixed remittance and allocate it to the appropriate client money account without delay.\n2. **Record-Keeping:** Detailed records must be maintained to demonstrate how the allocation was made, ensuring transparency and auditability.\n3. **Segregation:** The client money portion must be segregated from the firm’s own funds and other non-client money, in accordance with CASS 7.1.\n4. **Reporting:** Firms must ensure that their internal processes and systems are capable of accurately reporting on client money movements, including those from mixed remittances.\n5. **Reconciliation:** Regular reconciliation must be performed to ensure that all client money received, including from mixed remittances, is correctly accounted for and matches the firm’s records.\n\nCompliance with CASS 7.15 is critical to maintaining the integrity of client money protection and avoiding breaches of FCA regulations.",
+  "title": "CASS 7.15 — CASS 7.15 FCA client money received paid out treatment mixed",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/15/",
+  "tags": "client_money_segregation",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "47863f35427cad79",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 10",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** CASS 10.12 (Client Assets Sourcebook, FCA Handbook)\n\n**What it Requires:**  \nCASS 10.12 mandates that firms maintain a *CASS Resolution Pack* to facilitate the prompt and effective return of client assets in the event of the firm’s insolvency or other triggering events. The pack must include a *Client Asset Return*, which is a detailed report outlining the client money and custody assets held by the firm, enabling a swift and accurate distribution to clients.\n\n**Who it Applies To:**  \nThis rule applies to all firms authorised by the FCA that hold or control client money or custody assets under the CASS regime, including banks, investment firms, and other financial institutions subject to CASS.\n\n**Key Compliance Obligations:**  \n1. **Content of Client Asset Return:**  \n   - A complete and accurate list of all client money and custody assets held.  \n   - Clear identification of each client’s entitlement.  \n   - Details of any shortfalls or discrepancies in client assets.  \n   - Information on the location and segregation status of assets.  \n\n2. **Accessibility and Maintenance:**  \n   - The Client Asset Return must be readily accessible and kept up-to-date, typically on a daily basis.  \n   - It should be stored in a format that allows immediate retrieval and use by the firm, the FCA, or an insolvency practitioner.  \n\n3. **Integration with CASS Resolution Pack:**  \n   - The Client Asset Return must form part of the broader CASS Resolution Pack, which includes other critical information such as processes for asset return, key contacts, and legal documentation.  \n\n4. **Testing and Review:**  \n   - Firms must regularly test the effectiveness of the Client Asset Return and ensure it remains fit for purpose.  \n   - The pack and return should be reviewed at least annually or following significant operational changes.  \n\nFailure to comply with these requirements may result in regulatory action, including financial penalties or restrictions on the firm’s activities.",
+  "title": "CASS 10 — CASS 10 FCA CASS resolution pack requirements contents clien",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/10/",
+  "tags": "cass_resolution_pack",
+  "category": "CASS 10",
+  "severity_signal": "HIGH"
+}

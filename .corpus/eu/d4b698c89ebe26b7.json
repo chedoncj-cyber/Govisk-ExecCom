@@ -1,0 +1,18 @@
+{
+  "id": "d4b698c89ebe26b7",
+  "source": "EBA Guidelines",
+  "regulator": "EBA",
+  "sourcebook": "EBA Guidelines",
+  "rule_ref": "Guidelines on internal governance arrangements for issuers o",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines on internal governance arrangements for issuers of ARTs under MiCAR Status: Final and translated into the EU official languages These Guidelines on internal governance arrangements for issuers of asset-referenced tokens (ARTs) under the Markets in Crypto-Assets Regulation (MiCAR), specify the governance provisions that these issuers should comply with, taking into account the proportionality principle. This governance framework aims at ensuring a sound management of all risks associated with the activities of issuers of ARTs, such as operational risks, including fraud, cyber, and compliance risks. In addition, the provisions aim to adequately protect consumers and investors.",
+  "title": "Guidelines on internal governance arrangements for issuers of ARTs under MiCAR",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/asset-referenced-and-e-money-tokens-micar/guidelines-internal-governance-arrangements-issuers-arts-under-micar",
+  "tags": "grc_report,executive_protection",
+  "category": "governance",
+  "severity_signal": "MEDIUM"
+}

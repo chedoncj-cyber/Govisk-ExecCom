@@ -1,0 +1,18 @@
+{
+  "id": "1071aad5560aee3e",
+  "source": "GABAC Handbook (AI-sourced)",
+  "regulator": "GABAC",
+  "sourcebook": "GABAC Central Africa",
+  "rule_ref": "GABAC Central Africa",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Central Africa",
+  "region": "central-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# GABAC Mutual Evaluation Framework: FATF AML/CFT Compliance Assessment\n\nGABAC (Groupe d'Action contre le Blanchiment de Capitaux en Afrique Centrale) conducts peer-to-peer mutual evaluations of member states' Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) frameworks against FATF Recommendations standards. This evaluation process is mandatory for all six member countries: Cameroon, Central African Republic, Chad, Republic of Congo, Equatorial Guinea, and Gabon.\n\nThe mutual evaluation examines compliance across FATF's 40 Recommendations and 9 Special Recommendations, assessing both technical compliance (laws, regulations, institutional frameworks) and effectiveness in implementation. Evaluations follow a standardized methodology, with peer reviewers conducting on-site missions, analyzing legislation, interviewing financial institutions and authorities, and evaluating operational capacity.\n\nKey compliance obligations include: establishing and maintaining robust AML/CFT legal frameworks; implementing customer due diligence (CDD) and Know Your Customer (KYC) requirements; reporting suspicious transactions to Financial Intelligence Units (FIUs); implementing sanctions regimes against terrorist financing; ensuring adequate resources for competent authorities; and maintaining effective inter-agency coordination.\n\nGABAC publishes evaluation reports with detailed findings, ratings (Compliant, Largely Compliant, Partially Compliant, Non-Compliant), and country-specific recommendations for remediation. Jurisdictions must develop action plans addressing identified deficiencies, with follow-up assessments conducted within prescribed timeframes. Failure to implement adequate measures can result in FATF gray-listing or sanctions, affecting international financial relationships and economic reputation. Mutual evaluations occur approximately every five years, ensuring ongoing regulatory evolution and systemic risk mitigation across Central African financial sectors.",
+  "title": "GABAC Central Africa — GABAC Action Group Against Money Laundering Central Africa m",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

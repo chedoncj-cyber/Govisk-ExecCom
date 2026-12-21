@@ -1,0 +1,18 @@
+{
+  "id": "2bb4826e22e18531",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "FATF",
+  "rule_ref": "FATF 40 Recs",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **FATF 40 Recommendations** are the global standard for combating money laundering (ML), terrorist financing (TF), and proliferation financing (PF). **Recommendation 10** specifically addresses the **risk-based approach (RBA) to customer due diligence (CDD)**. This recommendation requires countries and obliged entities to identify, assess, and understand the ML/TF/PF risks they face, and to apply CDD measures in a manner proportionate to those risks.\n\n**Key Requirements (Recommendation 10):**\n1. **Risk Assessment**: Obliged entities (e.g., banks, financial institutions, DNFBPs) must conduct a risk assessment to identify and understand their ML/TF/PF risks.\n2. **Risk-Based CDD**: CDD measures should be tailored to the level of risk identified. Higher-risk customers or transactions require enhanced due diligence (EDD), while lower-risk scenarios may permit simplified due diligence (SDD).\n3. **Core CDD Measures**: For all customers, entities must:\n   - Identify and verify customer identity (including beneficial owners).\n   - Understand the purpose and intended nature of the business relationship.\n   - Conduct ongoing monitoring of transactions to ensure they are consistent with the customer’s profile.\n4. **Enhanced Due Diligence (EDD)**: For higher-risk customers (e.g., PEPs, high-risk jurisdictions), entities must apply additional measures, such as obtaining senior management approval, enhanced transaction monitoring, and understanding sources of wealth.\n5. **Simplified Due Diligence (SDD)**: For lower-risk customers, entities may apply simplified measures, provided the risks are effectively managed and permitted by national regulations.\n\n**Applicability**: This recommendation applies to all countries and obliged entities supervised under AML/CFT laws, including financial institutions, designated non-financial businesses and professions (DNFBPs), and virtual asset service providers (VASPs).\n\n**Compliance Obligations**: Entities must implement robust policies, procedures, and controls to ensure effective risk assessment, customer identification, and ongoing monitoring. They must also maintain records of CDD measures taken and ensure staff are trained to apply the RBA effectively.",
+  "title": "FATF 40 Recs — FATF 40 Recommendations AML CFT risk-based approach customer",
+  "url": "https://www.handbook.fca.org.uk/handbook/FATF/40/Recs/",
+  "tags": "blacklist_report,threat_intelligence_banking",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

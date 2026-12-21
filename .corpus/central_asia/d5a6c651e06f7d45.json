@@ -1,0 +1,18 @@
+{
+  "id": "d5a6c651e06f7d45",
+  "source": "EAG Handbook (AI-sourced)",
+  "regulator": "EAG",
+  "sourcebook": "EAG Central Asia AML",
+  "rule_ref": "EAG Central Asia AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Central Asia",
+  "region": "central-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# EAG Mutual Evaluation Recommendations: Central Asia FATF Compliance\n\nThe Eurasian Group on Combating Money Laundering and Terrorism Financing (EAG) conducts mutual evaluations assessing member states' compliance with FATF Recommendations. Central Asian jurisdictions have undergone multiple evaluation rounds with identified deficiencies.\n\n**Key Compliance Gaps Identified:**\n\nKazakhstan (last full ME: 2015, follow-up 2019) received findings on inadequate beneficial ownership transparency, insufficient AML/CFT supervision of non-bank financial institutions, and weak cross-border reporting mechanisms. Recommendations focused on strengthening NBK supervisory capacity and implementing corporate transparency registries.\n\nUzbekistan (last full ME: 2017) faced significant findings regarding independent FIU authority, limited financial sector AML controls, and insufficient TF designation procedures. CBU was directed to enhance autonomous operational capacity and reporting standards.\n\nKyrgyzstan (last full ME: 2015) showed substantial deficiencies in legal framework implementation, FIU resources, and institutional coordination between NBKR and law enforcement regarding suspicious activity reporting.\n\nTajikistan (last full ME: 2015) identified critical gaps in AML legislation enforcement, inadequate regulation of money services businesses, and minimal cross-border control mechanisms.\n\n**Core FATF Recommendation Requirements Emphasized:**\n\nEAG recommendations consistently stress FATF Recommendations 1-10 (legal frameworks and institutional arrangements), 13-15 (financial sector AML/CFT obligations), 24-25 (beneficial ownership and transparency), and 26-28 (cooperation mechanisms). Follow-up evaluations assess progress on corrective action plans, with particular emphasis on mutual legal assistance treaty expansion, FIU operational independence, and proportionate AML/CFT supervision across all financial sectors.\n\nCompliance remains ongoing through technical assistance and periodic review cycles.",
+  "title": "EAG Central Asia AML — EAG Eurasian Group Money Laundering mutual evaluation recomm",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

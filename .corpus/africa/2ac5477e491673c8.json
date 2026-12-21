@@ -1,0 +1,18 @@
+{
+  "id": "2ac5477e491673c8",
+  "source": "CBK Handbook (AI-sourced)",
+  "regulator": "CBK",
+  "sourcebook": "CBK AML",
+  "rule_ref": "CBK AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kenya",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBK AML/CFT Suspicious Transaction Reporting Requirements\n\n**Regulatory Authority & Reference:**\nCentral Bank of Kenya (CBK) under the Proceeds of Crime and Money Laundering Act (PCMLA), 2009, and the Counter-Terrorism (Prevention) Act, 2012. The operative guidance derives from CBK AML/CFT guidelines issued under its prudential supervision mandate.\n\n**Core Requirement:**\nFinancial institutions regulated by CBK must file Suspicious Transaction Reports (STRs) with the Financial Reporting Centre (FRC), Kenya's FIU, for transactions or patterns of activity that reasonably indicate possible involvement in money laundering, terrorist financing, or other predicate offences.\n\n**Key Compliance Obligations:**\n\nFiling threshold operates on suspicion, not proof. Institutions must report within 24 hours of identifying suspicious activity, though this window may be extended to 7-10 working days if filing earlier would compromise law enforcement investigations.\n\nSuspicious indicators include: transactions inconsistent with customer profile, unusual patterns, structuring/layering activity, involvement of high-risk jurisdictions, cash-intensive dealings without legitimate economic rationale, and sanctions-related concerns.\n\nSTRs must contain complete customer identification (KYC documentation), transaction details with dates/amounts, nature of suspicion with factual basis, and the reporting officer's recommendation.\n\n**Critical Provisions:**\nFinancial institutions have statutory immunity for good faith STR filing and face prohibition on tipping off customers. Failure to report attracts penalties up to KES 500,000 and potential criminal liability for senior management. The CBK conducts periodic compliance testing through on-site and off-site supervision.\n\nInstitutions must establish internal AML/CFT committees, designate compliance officers, conduct staff training, and maintain STR documentation for five years. The regime emphasizes risk-based approach aligned with FATF recommendations.",
+  "title": "CBK AML — Central Bank of Kenya AML CFT Guidance Notes financial insti",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

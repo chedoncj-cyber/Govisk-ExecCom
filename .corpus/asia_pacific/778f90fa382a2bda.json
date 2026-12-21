@@ -1,0 +1,18 @@
+{
+  "id": "778f90fa382a2bda",
+  "source": "ASIC Regulatory Guides",
+  "regulator": "ASIC",
+  "sourcebook": "ASIC Regulatory Guides",
+  "rule_ref": "ASIC Regulatory Guides",
+  "rule_type": "Regulatory Guideline",
+  "jurisdiction": "Asia Pacific",
+  "region": "asia_pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Regulatory guides give guidance to regulated entities by: explaining when and how ASIC will exercise specific powers under legislation (primarily the Corporations Act) explaining how ASIC interprets the law describing the principles underlying ASIC’s approach giving practical guidance (for example, describing the steps of a process such as applying for a licence or giving practical examples of how regulated entities may decide to meet their obligations). Related links See the Regulatory resources search for a list of all regulatory guide Regulatory tracker to search for regulatory documents (Regulatory guides, Consultation papers, Reports, Information sheets, Legislative instruments) published since 2020 categorised by subject. Regulatory document updates to search an archive of chronological listings of regulatory documents published on the ASIC website from 2013–2022.",
+  "title": "Related links",
+  "url": "https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/",
+  "tags": "grc_report",
+  "category": "regulation",
+  "severity_signal": "MEDIUM"
+}

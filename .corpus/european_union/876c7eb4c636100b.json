@@ -1,0 +1,18 @@
+{
+  "id": "876c7eb4c636100b",
+  "source": "ESMA Handbook (AI-sourced)",
+  "regulator": "ESMA",
+  "sourcebook": "MiFID II Art.25",
+  "rule_ref": "MiFID II Art.25",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MiFID II Article 25: Suitability and Appropriateness Framework**\n\nMiFID II Article 25 establishes mandatory conduct-of-business rules distinguishing between investment advice (suitability) and execution-only services (appropriateness). This provision applies to all MiFID II investment firms providing services to retail or professional clients.\n\n**Suitability Obligation (Article 25(2))**\nWhen providing investment advice, firms must obtain necessary information about clients' knowledge, experience, financial situation, investment objectives, and risk tolerance. Firms must assess whether the recommended investment is suitable for the specific client, considering their circumstances. Advice must be documented and justified based on collected information. This applies to personalized recommendations about financial instruments.\n\n**Appropriateness Obligation (Article 25(3))**\nFor non-advised services (execution-only or portfolio management), firms must assess whether the client possesses sufficient knowledge and experience to understand the risks involved in executing transactions in certain financial instruments. Where clients lack this knowledge, firms must issue explicit warnings about instrument complexity or risks. Firms may execute transactions without appropriateness assessment if clients are classified as eligible counterparties or professional clients.\n\n**Key Compliance Requirements**\nFirms must maintain comprehensive client records documenting suitability assessments. Regular monitoring of recommendations' continued suitability is required post-sale. Firms must implement policies and procedures ensuring compliance with both obligations. ESMA Guidelines on certain aspects of MiFID II (ESMA35-43-1568) provide detailed technical standards for implementation.\n\n**Exemptions**\nRegulated pension funds managing discretionary portfolios and certain tied agents have limited exemptions. However, most distribution channels, including execution-only platforms, must comply with appropriateness requirements before executing certain complex instrument transactions for retail clients.",
+  "title": "MiFID II Art.25 — MiFID II Article 25 suitability appropriateness obligations ",
+  "url": "",
+  "tags": "grc_report,executive_protection",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

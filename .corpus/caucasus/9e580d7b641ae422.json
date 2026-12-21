@@ -1,0 +1,18 @@
+{
+  "id": "9e580d7b641ae422",
+  "source": "CBAR Handbook (AI-sourced)",
+  "regulator": "CBAR",
+  "sourcebook": "CBAR AML Azerbaijan",
+  "rule_ref": "CBAR AML Azerbaijan",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Azerbaijan",
+  "region": "caucasus",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBAR AML/CFT Requirements on Suspicious Transaction Reporting\n\n**Regulatory Framework:** Law of the Republic of Azerbaijan \"On Combating Money Laundering and Financing of Terrorism\" (amended 2023), enforced by the Central Bank of Azerbaijan Republic (CBAR).\n\n**Jurisdiction & Authority:** Azerbaijan. CBAR functions as the primary AML/CFT supervisor for credit institutions, money remitters, and financial service providers.\n\n**Exact Obligations:**\n\nFinancial institutions must file Suspicious Transaction Reports (STRs) with the Financial Monitoring Service (FMS) without undue delay—typically within 10 business days of identifying suspicious activity. The 2023 amendments strengthened threshold-less reporting requirements, mandating institutions report any transaction lacking apparent economic purpose or exhibiting AML/CFT red flags, regardless of amount.\n\n**Key Compliance Elements:**\n\n- Establish independent compliance functions with dedicated AML/CFT officers\n- Implement risk-based customer due diligence (CDD) and enhanced due diligence (EDD) for high-risk clients\n- Conduct transaction monitoring systems identifying patterns inconsistent with customer profiles\n- File STRs with detailed transaction data, customer identification, beneficial ownership information, and specific indicators of suspicion\n- Maintain confidentiality—prohibited from disclosing STR filing to customers (\"tipping off\" restrictions)\n- Retain documentation for minimum 5 years\n\n**EU Approximation:** Broadly aligned with FATF recommendations and EU 5th AML Directive principles, though Azerbaijan maintains independent technical standards. MONEYVAL has previously assessed Azerbaijan's compliance in mutual evaluation reports.\n\n**Penalties:** Non-compliance incurs administrative fines up to 50,000 AZN and potential criminal sanctions for institutions and responsible officers.",
+  "title": "CBAR AML Azerbaijan — CBAR Central Bank Azerbaijan AML CFT Law 2023 financial inst",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

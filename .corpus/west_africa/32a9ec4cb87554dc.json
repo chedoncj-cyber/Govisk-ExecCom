@@ -1,0 +1,18 @@
+{
+  "id": "32a9ec4cb87554dc",
+  "source": "BCEAO Handbook (AI-sourced)",
+  "regulator": "BCEAO",
+  "sourcebook": "BCEAO UEMOA AML",
+  "rule_ref": "BCEAO UEMOA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "West Africa (UEMOA)",
+  "region": "west-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BCEAO Instruction 008-05-2015: AML/CFT Requirements for UEMOA Financial Institutions\n\n**Regulatory Body & Jurisdiction:** Central Bank of West African States (BCEAO), applicable across all eight UEMOA member states (Benin, Burkina Faso, Côte d'Ivoire, Guinea-Bissau, Mali, Niger, Senegal, Togo).\n\n**Core Requirements:** This instruction establishes mandatory anti-money laundering and combating the financing of terrorism (AML/CFT) standards for all financial institutions operating within the UEMOA zone. It implements international standards from FATF recommendations into regional framework.\n\n**Key Obligations:**\n\n**Client Identification & Verification:** Financial institutions must conduct customer due diligence (CDD) at account opening, verifying identity through government-issued documents, confirming beneficial owners, and understanding customer business nature and transaction patterns.\n\n**Suspicious Activity Reporting:** Institutions must report suspicious transactions to Financial Intelligence Units (FIUs) within prescribed timeframes. Reporting is mandatory when funds are suspected to relate to money laundering, terrorist financing, or predicate offenses.\n\n**Record Keeping:** Institutions must maintain transaction records and customer documentation for minimum seven years, ensuring rapid retrieval for regulatory and law enforcement requests.\n\n**Enhanced Due Diligence (EDD):** For politically exposed persons (PEPs), high-risk jurisdictions, and complex ownership structures, enhanced procedures apply with senior management approval required.\n\n**Compliance Infrastructure:** Financial institutions must establish dedicated AML/CFT compliance units, appoint compliance officers, implement staff training programs, and conduct independent audits.\n\n**Sanctions Screening:** Institutions must screen customers and transactions against UNSC sanctions lists and designated terrorist/entity lists.\n\n**Sanctions:** Non-compliance triggers administrative fines, operational restrictions, or license revocation by BCEAO.",
+  "title": "BCEAO UEMOA AML — BCEAO Banque Centrale Etats Afrique Ouest Instruction 008-05",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

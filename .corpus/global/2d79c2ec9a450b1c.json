@@ -1,0 +1,18 @@
+{
+  "id": "2d79c2ec9a450b1c",
+  "source": "FSB Cyber Lexicon",
+  "regulator": "FSB",
+  "sourcebook": "FSB Cyber Lexicon",
+  "rule_ref": "FSB Cyber Lexicon",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Publications Reports to the G20 Cyber Lexicon Cyber Lexicon 12 November 2018 | PDF full text (339 KB) This lexicon comprises a set of approximately 50 core terms related to cyber security and cyber resilience in the financial sector. It is intended to support the work of the FSB, standard-setting bodies, authorities and private sector participants, e.g. financial institutions and international standards organisations, to address financial sector cyber resilience.",
+  "title": "Cyber Lexicon",
+  "url": "https://www.fsb.org/2018/11/cyber-lexicon/",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "MEDIUM"
+}

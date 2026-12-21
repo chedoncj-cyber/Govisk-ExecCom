@@ -1,0 +1,18 @@
+{
+  "id": "f57e3443fb3bc7fa",
+  "source": "ESMA Handbook (AI-sourced)",
+  "regulator": "ESMA",
+  "sourcebook": "MiCA Crypto EE",
+  "rule_ref": "MiCA Crypto EE",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MiCA Title III-V: Crypto-Asset Service Provider Licensing Framework**\n\nMiCA (Regulation (EU) 2023/1114) establishes mandatory licensing requirements for crypto-asset service providers across the EU, including Eastern European member states (Poland, Czech Republic, Romania) and applicable to Serbia and Ukraine under future harmonization contexts.\n\n**Regulatory Body & Scope:**\nThe European Securities and Markets Authority (ESMA) coordinates oversight, with national regulators implementing requirements: KNF (Poland), CNB (Czech Republic), BNR (Romania), NBS (Serbia), NBU (Ukraine).\n\n**Title III Requirements (Articles 59-77):**\nCrypto-asset service providers must obtain authorization before providing services including custody, operation of trading platforms, exchange services, and lending. Authorization requires: capital adequacy (minimum €50,000-€730,000 depending on service type), organizational requirements, governance standards, and consumer protection measures. Applicants must demonstrate fit-and-proper requirements for directors and senior management.\n\n**Title IV-V Compliance Obligations:**\nProviders must implement robust anti-money laundering procedures consistent with FATF standards and EU AML regulations. Operational resilience protocols, cybersecurity standards, and transaction monitoring are mandatory. Consumer disclosure requirements mandate clear information on risks, fees, and complaint procedures. Market manipulation and insider trading prohibitions apply.\n\n**Eastern Europe Implementation:**\nPoland (KNF), Czech Republic (CNB), and Romania (BNR) finalized authorization frameworks by December 2023. Transitional provisions allowed existing crypto service providers 12 months for compliance. Ukraine and Serbia face implementation challenges due to geopolitical circumstances but must align eventually.\n\n**Key Compliance Deadlines:**\nFull authorization regime mandatory since December 20, 2024. Non-compliance attracts administrative fines up to €5 million or 10% of annual turnover.",
+  "title": "MiCA Crypto EE — MiCA Markets in Crypto-Assets Regulation Title III IV V lice",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

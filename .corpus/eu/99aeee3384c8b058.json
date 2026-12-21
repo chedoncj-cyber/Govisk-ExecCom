@@ -1,0 +1,18 @@
+{
+  "id": "99aeee3384c8b058",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Guidelines on necessary services",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines on necessary services Status: Final and translated into the EU official languages The Guidelines on necessary services aim at fostering convergent practices among Member States’ resolution authorities by giving comprehensive guidance on which circumstances resolution authorities should assess when taking their decisions. They define, in particular, a minimum list of necessary ‘critical’ services that the resolution authority may require from the institution under resolution.",
+  "title": "Guidelines on necessary services",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/resolution/guidelines-necessary-services",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

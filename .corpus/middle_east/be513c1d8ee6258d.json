@@ -1,0 +1,18 @@
+{
+  "id": "be513c1d8ee6258d",
+  "source": "FSRA Handbook (AI-sourced)",
+  "regulator": "FSRA",
+  "sourcebook": "FSRA COBS",
+  "rule_ref": "FSRA COBS",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "UAE (ADGM)",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# FSRA Conduct of Business and Client Assets Requirements\n\n**Regulatory Authority & Reference:**\nFinancial Services Regulatory Authority (FSRA), ADGM. Primary rules: FSRA Rulebook Module 2 (Conduct of Business) and Module 4 (Investment Business), specifically the Client Assets Rules (CAR) within Module 4.\n\n**Scope & Applicability:**\nThese rules apply to FSRA-regulated firms providing financial services within ADGM, including investment firms, fund managers, and authorized institutions holding or controlling client assets.\n\n**Key Requirements:**\n\n*Conduct of Business:* Firms must observe high standards of integrity, treat clients fairly, provide clear information about services and costs, and manage conflicts of interest. Classification requirements mandate firms categorize clients (retail, professional, or eligible counterparties) with corresponding protection levels.\n\n*Client Assets Rules (CAR):* Firms must keep client assets separate from their own operational assets through segregation requirements. Specific obligations include: maintaining detailed records of all client assets held; obtaining and maintaining appropriate insurance coverage; implementing robust systems and controls to prevent misappropriation; and conducting regular reconciliations.\n\nFirms holding client money must segregate funds in designated client bank accounts. Where client securities are held, firms must ensure custody arrangements maintain clear client ownership and prevent unauthorized use or pledging without explicit consent.\n\n**Compliance Obligations:**\nFirms must establish governance frameworks covering asset handling, implement conflict-of-interest policies, provide regular statements to clients, and conduct annual compliance certifications. Documentation requirements are extensive, including client agreements detailing asset handling arrangements, risk disclosures, and fee structures.\n\nNon-compliance may result in enforcement action, fines, license suspension, or revocation under FSRA's supervisory authority.",
+  "title": "FSRA COBS — FSRA Financial Services Regulatory Authority Abu Dhabi Globa",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

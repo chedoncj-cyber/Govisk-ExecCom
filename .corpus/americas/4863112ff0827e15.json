@@ -1,0 +1,18 @@
+{
+  "id": "4863112ff0827e15",
+  "source": "SEC Handbook (AI-sourced)",
+  "regulator": "SEC",
+  "sourcebook": "SEC Reg S-P",
+  "rule_ref": "SEC Reg S-P",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SEC Regulation S-P (17 CFR Parts 248-249): Safeguards and Privacy of Customer Information**\n\n**Regulatory Body:** Securities and Exchange Commission (SEC)\n\n**Overview:** Regulation S-P establishes comprehensive safeguards and privacy requirements for the protection of nonpublic personal information (NPI) of customers and clients. The rule comprises two primary components: the Privacy Rule (Part 248) and the Safeguards Rule (Part 249).\n\n**Applies To:** Broker-dealers, investment advisers, transfer agents, and certain other SEC-regulated entities that collect or maintain NPI.\n\n**Key Requirements:**\n\n*Privacy Rule* mandates that covered entities: (1) provide notice of privacy policies and practices to customers; (2) disclose information sharing practices with nonaffiliated third parties; (3) provide opt-out rights before disclosing NPI to nonaffiliated third parties for marketing purposes; and (4) maintain procedures ensuring confidentiality and security.\n\n*Safeguards Rule* requires entities to: (1) designate a qualified individual responsible for the information security program; (2) identify and assess risks to customer information; (3) design and implement safeguards addressing identified risks; (4) regularly test and monitor safeguard effectiveness; (5) oversee service providers handling customer data; (6) develop incident response plans; and (7) provide employee training.\n\n**Compliance Obligations:** Entities must maintain written privacy notices, implement administrative, technical, and physical safeguards proportionate to data sensitivity, conduct regular risk assessments, document security programs, respond to breaches, and report material cybersecurity events to the SEC. The Safeguards Rule underwent significant modernization in 2023, emphasizing governance structures and third-party risk management rather than prescriptive technical standards.",
+  "title": "SEC Reg S-P — SEC Regulation S-P safeguards rule customer financial inform",
+  "url": "",
+  "tags": "grc_report,executive_protection",
+  "category": "data protection",
+  "severity_signal": "HIGH"
+}

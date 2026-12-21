@@ -1,0 +1,18 @@
+{
+  "id": "c925dc08f97e4003",
+  "source": "FSCA Handbook (AI-sourced)",
+  "regulator": "FSCA",
+  "sourcebook": "FSCA FMA",
+  "rule_ref": "FSCA FMA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "South Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# FSCA Conduct of Business Requirements under the Financial Markets Act\n\n**Regulatory Framework:** The Financial Sector Conduct Authority (FSCA) enforces conduct of business requirements primarily through the Financial Markets Act, 2012 (Act No. 19 of 2012), supplemented by FSCA Board Notices and regulatory guidance documents.\n\n**Scope and Key Requirements:** The conduct regime applies to market participants, including authorized users, trading venues, and clearing and settlement facilities. Core obligations include fair dealing, transparency, and proper disclosure to clients and counterparties.\n\n**Specific Compliance Obligations:**\n\nThe Financial Markets Act mandates that market participants must act honestly, fairly, and professionally in accordance with generally accepted market practices. Key requirements encompass: (1) maintaining adequate systems and controls; (2) keeping accurate records of transactions; (3) disclosing material information and conflicts of interest; (4) managing conflicts of interest through information barriers; (5) protecting client assets segregation; and (6) reporting suspicious market conduct or breaches to the FSCA.\n\n**Market Abuse Prevention:** Entities must implement policies preventing insider trading, market manipulation, and disruptive trading practices. The FSCA requires comprehensive transaction monitoring and suspicious activity reporting mechanisms.\n\n**Practical Implementation:** Market participants must establish written policies documenting compliance with conduct requirements, designate compliance officers, conduct staff training, and maintain audit trails. The FSCA conducts regular inspections and can impose administrative penalties, fines up to R50 million, or license suspension for violations.\n\n**Enforcement:** The FSCA published the Conduct Standards Notice (2020) clarifying expectations. Breaches trigger investigations potentially resulting in public censures, remedial orders, or criminal referrals to prosecuting authorities for serious violations like market manipulation.",
+  "title": "FSCA FMA — FSCA Financial Markets Act conduct of business requirements ",
+  "url": "",
+  "tags": "grc_report",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

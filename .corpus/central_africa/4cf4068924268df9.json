@@ -1,0 +1,18 @@
+{
+  "id": "4cf4068924268df9",
+  "source": "BCC Handbook (AI-sourced)",
+  "regulator": "BCC",
+  "sourcebook": "BCC DRC Crypto",
+  "rule_ref": "BCC DRC Crypto",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "DRC",
+  "region": "central-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BCC Instruction 24: Crypto-Assets and Virtual Currency Regulation\n\n**Regulatory Authority & Jurisdiction:** Banque Centrale du Congo (BCC), Democratic Republic of Congo\n\n**Regulation Reference:** BCC Instruction 24 (issued within the BCC's regulatory framework governing financial institutions)\n\n**Core Requirements:**\n\nBCC Instruction 24 establishes the regulatory framework for financial institutions' engagement with crypto-assets and virtual currencies in the DRC. The instruction prohibits traditional commercial banks and financial institutions from directly holding, trading, or facilitating crypto-asset transactions for their own account or on behalf of customers without explicit BCC authorization.\n\n**Key Compliance Obligations:**\n\nFinancial institutions must implement strict due diligence procedures before engaging with any crypto-asset-related services. If authorized, institutions must maintain comprehensive documentation of all virtual currency transactions, including customer identification, transaction purposes, and counterparty verification.\n\nThe instruction requires financial institutions to segregate crypto-asset operations from traditional banking activities, ensuring separate risk management protocols and capital adequacy assessments specific to digital asset exposure.\n\nCustomer Know-Your-Customer (KYC) and Anti-Money Laundering (AML) obligations are heightened for crypto transactions. Institutions must conduct enhanced due diligence on customers engaged in virtual currency activities, with mandatory reporting of suspicious transactions to the BCC's financial intelligence unit.\n\n**Restrictions:** \n\nMost commercial banks are effectively restricted from crypto-asset operations unless granted specific exemptions by the BCC Governor. The instruction reflects the DRC's cautious approach toward cryptocurrency market participation, prioritizing financial stability and consumer protection.\n\nFailure to comply incurs substantial penalties, including fines and potential license suspension.",
+  "title": "BCC DRC Crypto — BCC Banque Centrale du Congo Instruction 24 crypto-assets vi",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

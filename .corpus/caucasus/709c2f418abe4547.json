@@ -1,0 +1,18 @@
+{
+  "id": "709c2f418abe4547",
+  "source": "CBA Handbook (AI-sourced)",
+  "regulator": "CBA",
+  "sourcebook": "CBA AML Armenia",
+  "rule_ref": "CBA AML Armenia",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Armenia",
+  "region": "caucasus",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBA AML/CFT Customer Due Diligence Requirements 2023\n\n**Regulatory Authority & Jurisdiction:**\nCentral Bank of Armenia (CBA) under the Law on Combating Money Laundering and Terrorism Financing (2018, amended 2022), enforced through prudential regulations and guidelines aligned with FATF recommendations and MONEYVAL mutual evaluation framework.\n\n**CDD Framework:**\nCBA requires financial institutions to conduct Customer Due Diligence at account opening and ongoing basis, establishing customer identity through reliable, independent documentation. Enhanced Due Diligence (EDD) applies to high-risk customers: politically exposed persons (PEPs), correspondent banking relationships, non-resident customers, cash-intensive businesses, and jurisdictions with strategic AML/CFT deficiencies.\n\n**Key CDD Obligations:**\nFinancial institutions must obtain and verify full legal name, date of birth, address, beneficial ownership structure (for legal entities), and source of funds/wealth. Documentation requirements include government-issued identification, incorporation certificates, and beneficial ownership registers. CBA mandates real-time verification against international sanctions lists and domestic PEP registers.\n\n**Risk-Based Approach:**\nCBA implements graduated procedures calibrated to customer risk profile. Simplified Due Diligence applies to low-risk categories (domestic public employees, regulated entities). Customer Risk Assessments must document rationale for CDD intensity applied.\n\n**Ongoing Monitoring:**\nInstitutions must conduct periodic customer file updates proportionate to risk, with transaction pattern monitoring for anomalies. Threshold reporting requirements apply for suspicious transactions exceeding AMD 2 million equivalent or unusual behavioral patterns.\n\n**EU Approximation:**\nCBA's 2023 framework substantially mirrors AMLD5 provisions on beneficial ownership transparency and PEP identification, though Armenia remains unaligned on automatic information exchange timelines.\n\n**Compliance Deadline:** Immediate implementation; legacy account remediation concluded by Q2 2023.",
+  "title": "CBA AML Armenia — CBA Central Bank Armenia AML CFT Guidelines 2023 financial i",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

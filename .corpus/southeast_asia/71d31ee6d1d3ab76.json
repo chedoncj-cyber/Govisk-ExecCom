@@ -1,0 +1,18 @@
+{
+  "id": "71d31ee6d1d3ab76",
+  "source": "BSP Handbook (AI-sourced)",
+  "regulator": "BSP",
+  "sourcebook": "BSP Philippines AML",
+  "rule_ref": "BSP Philippines AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Philippines",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BSP Anti-Money Laundering Circular 2023\n\n**Regulatory Body & Jurisdiction:** Bangko Sentral ng Pilipinas (BSP), Philippines\n\n**Primary Reference:** BSP Circular No. 1156 (issued 2023) and superseding amendments to the Anti-Money Laundering Act (AMLA) of 2001, as amended by the AMLA Amendments of 2021\n\n**Key Requirements:**\n\nBanks and financial institutions must implement enhanced customer due diligence (CDD) and know-your-customer (KYC) procedures. All customers engaging in transactions above prescribed thresholds require full identity verification, beneficial ownership identification, and source-of-funds documentation. Institutions must establish risk-based compliance programs with designated Money Laundering Reporting Officers (MLRO) responsible for suspicious transaction reporting to the Financial Intelligence Unit (FIU).\n\n**Compliance Obligations:**\n\n1. Conduct Customer Risk Assessment: Classify customers by risk profile (low, medium, high) and apply proportionate CDD measures\n2. Maintain Enhanced Records: Keep transaction records, customer identification documents, and beneficial ownership information for minimum 5 years\n3. Report Suspicious Transactions: File Suspicious Transaction Reports (STR) with FIU within 10 days of detection\n4. Implement Transaction Monitoring: Use automated systems to identify patterns indicating potential money laundering or terrorist financing\n5. Staff Training: Conduct mandatory annual AML/CFT training for all employees\n6. Sanctions Screening: Maintain compliance with UN sanctions lists and domestic designations\n\n**Penalties:** Non-compliance results in administrative fines up to PHP 5 million, criminal prosecution, and license revocation. The BSP conducts regular on-site and off-site examinations to verify adherence to these requirements.",
+  "title": "BSP Philippines AML — Bangko Sentral ng Pilipinas BSP Anti-Money Laundering Circul",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

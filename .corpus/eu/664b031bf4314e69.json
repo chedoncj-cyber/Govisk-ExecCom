@@ -1,0 +1,18 @@
+{
+  "id": "664b031bf4314e69",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Save Bookmark × Bookmark Name Use as default view Yes No Is Public Bookmark Yes No Cancel Delete Save Copy Webhook Private Key Copy Link Scheduled Email × Email Task Name None PDF PNG Power Point Export Format All Pages Current Page Only Export Pages Current Filters Applied Report Default Export state Date/Time Email Trigger Type Hourly Daily Weekly Monthly Annually Frequency Select Event Webhooks To BCC Email Subject Date Start Date End Email Content * Cancel Save Export to × None PDF PNG Power Point Export Format All Pages Current Page Only Export Pages Current Filters Applied Report Default Export state Close Export Report Report × Report No Yes Must log in to see the report No Yes Use full page Link expires at Loading... Getting link Shareable link Close Share Copy Link Save Report As × Saving Report Save As Close Save",
+  "title": "",
+  "url": "https://edap-public.eba.europa.eu/Report/index/MTE1?rhversion=20260121164608-2#",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

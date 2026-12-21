@@ -1,0 +1,18 @@
+{
+  "id": "ec7edfc80e45306b",
+  "source": "APRA Handbook (AI-sourced)",
+  "regulator": "APRA",
+  "sourcebook": "APRA CPS 230 OC",
+  "rule_ref": "APRA CPS 230 OC",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "oceania",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**APRA CPS 230: Operational Resilience** is an Oceania prudential standard issued by the Australian Prudential Regulation Authority (APRA) applicable to Australian Authorised Deposit-taking Institutions (ADIs), including banks, building societies, and credit unions.\n\n**Regulatory Body & Jurisdiction:** APRA (Australia)\n\n**Core Requirements:** CPS 230 establishes a framework requiring ADIs to identify, assess, and manage operational resilience risks. The standard mandates that institutions develop comprehensive operational resilience strategies addressing their ability to absorb and recover from severe but plausible operational disruptions affecting critical operations and services.\n\n**Key Compliance Obligations:**\n\nADIs must establish governance frameworks that clearly assign operational resilience responsibilities to board and senior management levels. Institutions must identify critical operations—those whose disruption could pose systemic risks or materially harm customers or financial system stability.\n\nThe standard requires scenario analysis and stress testing of identified critical operations, with documented impact tolerances and recovery time objectives established for each. ADIs must map dependencies (internal and third-party, including outsourced functions) supporting critical operations.\n\nInstitutions must develop and maintain resilience plans addressing identified vulnerabilities, including business continuity and disaster recovery arrangements. Regular testing and assurance activities demonstrating operational resilience capabilities are mandatory.\n\n**Documentation & Reporting:** ADIs must maintain detailed operational resilience documentation and report material operational incidents to APRA within specified timeframes. The framework emphasizes proportionality—larger or systemically important institutions face more stringent requirements.\n\n**Implementation Timeline:** APRA has provided transitional arrangements for implementation, with full compliance expectations established by 2025 for most categories of ADIs.\n\nThe standard reflects international Basel Committee guidance while addressing Australian institutional contexts and regulatory priorities regarding critical infrastructure resilience.",
+  "title": "APRA CPS 230 OC — APRA CPS 230 Operational Risk Management Prudential Standard",
+  "url": "",
+  "tags": "physical_security_audit,grc_report",
+  "category": "operational resilience",
+  "severity_signal": "HIGH"
+}

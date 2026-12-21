@@ -1,0 +1,18 @@
+{
+  "id": "deb1c139c85329e4",
+  "source": "CIMA Handbook (AI-sourced)",
+  "regulator": "CIMA",
+  "sourcebook": "CIMA Client Assets",
+  "rule_ref": "CIMA Client Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Cayman Islands",
+  "region": "caribbean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CIMA Securities Investment Business Act (SIBA) - Client Assets Custody Segregation**\n\nThe Cayman Islands Monetary Authority (CIMA) regulates client asset segregation under SIBA 2001 and the Securities Investment Business (Client Assets) Rules 2020 (as amended). These rules establish mandatory segregation requirements for all licensed securities investment business firms.\n\n**Key Regulatory Framework:**\nLicensed firms must maintain client assets separately from their own operational assets. Under Rule 15, client cash and securities must be held in designated client asset accounts at licensed custodians or banks. Firms cannot commingle client funds with proprietary holdings. Physical securities must be recorded with clear identification of beneficial ownership.\n\n**Custodian Requirements:**\nCustodians holding client assets must themselves be licensed deposit-taking institutions or regulated entities subject to CIMA oversight. Firms retain ultimate responsibility for client assets even when using third-party custodians (Rule 17). Custodians must provide monthly reconciliation statements verifying holdings against firm records.\n\n**Offshore Considerations:**\nCIMA permits custody with regulated overseas custodians (Cayman-licensed banks' international branches or foreign regulators' approved institutions), but only with explicit written client consent. Firms must conduct adequate due diligence on foreign custodians and maintain contingency plans for asset recovery.\n\n**AML/Compliance Obligations:**\nFirms must implement enhanced due diligence on custodial arrangements (AML/CFT Regulations 2020). Documentation must demonstrate source of funds and beneficial ownership. Regular audits (at minimum annual) must verify segregation compliance. Breaches require immediate notification to CIMA and affected clients.\n\n**Non-Compliance Risk:**\nViolations trigger enforcement action, potential license suspension, and criminal liability for beneficial owners of commingled assets.",
+  "title": "CIMA Client Assets — CIMA Cayman Islands Securities Investment Business Act clien",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

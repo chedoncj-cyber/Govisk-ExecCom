@@ -1,0 +1,18 @@
+{
+  "id": "21e355bda5cde5ab",
+  "source": "BoZ Handbook (AI-sourced)",
+  "regulator": "BoZ",
+  "sourcebook": "BoZ Zambia FinTech",
+  "rule_ref": "BoZ Zambia FinTech",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Zambia",
+  "region": "southern-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Bank of Zambia FinTech Regulatory Sandbox - Digital Financial Services AML Compliance\n\nThe Bank of Zambia established its FinTech Regulatory Sandbox framework in 2023 to facilitate innovation in digital financial services while maintaining prudential oversight. The sandbox operates under the Banking and Financial Services Act (BAFSA) and the Anti-Money Laundering/Combating the Financing of Terrorism (AML/CFT) framework.\n\n**Regulatory Authority & Jurisdiction:**\nBank of Zambia (BoZ) Financial Services Supervision Division oversees sandbox participants operating within Zambian territory.\n\n**Key AML Compliance Requirements for Sandbox Participants:**\n\nSandbox entrants must implement baseline AML/CFT controls proportionate to risk levels, though requirements are tailored to the innovation being tested. Mandatory obligations include:\n\n**Customer Due Diligence (CDD):** Participants must conduct CDD consistent with BoZ guidelines, including identity verification, beneficial ownership identification, and source of funds assessment. Digital identity solutions may satisfy requirements if compliant with standards.\n\n**Enhanced Due Diligence (EDD):** Applied to higher-risk customers, Politically Exposed Persons (PEPs), and high-value transactions exceeding applicable thresholds.\n\n**Suspicious Activity Reporting:** All suspicious transactions must be reported to the Financial Intelligence Centre (FIC) within prescribed timeframes, regardless of sandbox status.\n\n**Recordkeeping:** Transaction records, customer documentation, and AML procedures must be maintained for minimum five years.\n\n**Transaction Monitoring:** Real-time or batch monitoring systems detecting patterns indicative of money laundering or terrorism financing.\n\n**Compliance Governance:** Designated AML/CFT compliance officers and documented policies, procedures, and staff training programs.\n\nThe BoZ applies regulatory flexibility regarding *proportionality*, allowing simplified measures for lower-risk digital services, while maintaining rigorous oversight for higher-risk activities. Non-compliance results in sandbox exit and potential enforcement action.",
+  "title": "BoZ Zambia FinTech — Bank of Zambia BoZ FinTech Regulatory Sandbox 2023 digital f",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

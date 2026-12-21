@@ -1,0 +1,18 @@
+{
+  "id": "849305fd7dc237fd",
+  "source": "CVM Brazil",
+  "regulator": "CVM",
+  "sourcebook": "CVM Brazil",
+  "rule_ref": "CVM Brazil",
+  "rule_type": "Reference",
+  "jurisdiction": "Latin America",
+  "region": "latin_america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "CVM (Brazil) regulatory framework. Category: securities regulation. Official source: https://www.gov.br/cvm/en/subject/regulation. Content to be populated via manual corpus ingestion or future scrape run.",
+  "title": "CVM Brazil",
+  "url": "https://www.gov.br/cvm/en/subject/regulation",
+  "tags": "grc_report",
+  "category": "securities regulation",
+  "severity_signal": "MEDIUM"
+}

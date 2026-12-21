@@ -1,0 +1,18 @@
+{
+  "id": "da830d46d6359e5e",
+  "source": "BMA Handbook (AI-sourced)",
+  "regulator": "BMA",
+  "sourcebook": "BMA AML Bermuda",
+  "rule_ref": "BMA AML Bermuda",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Bermuda",
+  "region": "caribbean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**BMA AML/CFT Regulatory Framework**\n\nThe Bermuda Monetary Authority enforces AML/CFT obligations primarily through the **Proceeds of Crime Act 1997 (POCA)**, the **Anti-Money Laundering and Anti-Terrorism Financing (AML/CFT) Code of Conduct**, and supervisory guidance applicable to banks, insurers, and investment firms.\n\n**Customer Due Diligence (CDD) Requirements**\n\nFinancial institutions must conduct CDD on all customers before establishing business relationships, encompassing customer identification, beneficial ownership verification, and source of funds assessment. The BMA mandates collecting and verifying customer names, addresses, dates of birth, and official documentation (passports, driver's licenses). For corporate entities, institutions must identify ultimate beneficial owners (UBOs) holding 10% or greater ownership stakes and maintain this information throughout the relationship.\n\n**Enhanced Due Diligence (EDD) Triggers**\n\nEDD is mandatory for higher-risk customers, including: politically exposed persons (PEPs) and their family members; customers from CFATF grey-listed jurisdictions; non-resident customers; cash-intensive businesses; shell companies; and customers with complex corporate structures. EDD procedures require additional documentation, source of funds verification, senior management approval, and enhanced ongoing monitoring.\n\n**Offshore-Specific Considerations**\n\nAs an offshore financial centre, Bermuda applies heightened scrutiny to cross-border transactions. Non-resident customers engaging with BMA-regulated entities trigger automatic EDD protocols. Institutions must verify that customers are not evading home jurisdiction obligations and confirm legitimate business purposes.\n\n**Ongoing Compliance Obligations**\n\nInstitutions must conduct periodic CDD reviews, maintain detailed records for minimum five years, and report suspicious transactions to the Financial Intelligence Agency (FIA). Failure to comply incurs administrative penalties, licence suspension, or criminal liability under POCA.",
+  "title": "BMA AML Bermuda — BMA Bermuda Monetary Authority AML CFT regulations financial",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

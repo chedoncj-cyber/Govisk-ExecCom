@@ -1,0 +1,7 @@
+{
+  // The GitHub Actions extension cannot introspect repository secrets and
+  // generates false-positive "Context access might be invalid" warnings for
+  // every secrets.* reference that isn't the built-in secrets.GITHUB_TOKEN.
+  // CI/CD is unaffected — this setting silences the noise locally.
+  "github-actions.validation.enabled": false
+}

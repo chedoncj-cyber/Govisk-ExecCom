@@ -1,0 +1,18 @@
+{
+  "id": "5cb3ab0d44ed7d66",
+  "source": "RBI Handbook (AI-sourced)",
+  "regulator": "RBI",
+  "sourcebook": "RBI KYC Directions",
+  "rule_ref": "RBI KYC Directions",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "India",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**RBI Master Direction on KYC, AML/CFT (Updated 2023)**\n\n**Regulatory Body & Reference:** Reserve Bank of India (RBI), Master Direction – Know Your Customer (KYC) Direction, 2016, as amended through 2023 amendments.\n\n**Jurisdiction:** All banks operating in India, including scheduled commercial banks, cooperative banks, and their agents.\n\n**Core Requirements:**\n\n**Customer Identification:** Banks must collect full name, date of birth, occupation, permanent and residential addresses for all customers. PAN is mandatory for high-risk customers. For non-resident Indians and foreign nationals, additional proof of overseas residence is required.\n\n**Beneficial Ownership Verification:** Mandatory for customers with complex ownership structures, partnerships, trusts, and corporate entities. Banks must identify persons exercising ultimate control.\n\n**Enhanced Due Diligence (EDD):** Required for politically exposed persons (PEPs), their relatives, and known associates. Ongoing monitoring of transactions and source of funds is mandatory.\n\n**Ongoing Monitoring:** Banks must maintain transaction records for minimum 10 years and monitor customer accounts for suspicious patterns, ensuring compliance with updated risk categories.\n\n**2023 Key Amendments:**\n- Relaxed video KYC provisions for resident individuals using Aadhaar authentication\n- Enhanced digital onboarding capabilities with regulatory safeguards\n- Revised risk categorization of countries/entities based on FATF mutual evaluation reports\n- Strengthened CFT (Countering Financing of Terrorism) framework aligned with UN resolutions\n\n**Compliance Obligations:**\nBanks must designate Principal Compliance Officer and Customer Due Diligence Officer. Mandatory Suspicious Transaction Reporting (STR) within 10 days to Financial Intelligence Unit (FIU-IND). Board-approved KYC policies and annual certification of compliance are required.\n\n**Penalties:** Non-compliance attracts monetary penalties up to ₹5 crore and license suspension risks.",
+  "title": "RBI KYC Directions — RBI Master Direction Know Your Customer KYC AML CFT requirem",
+  "url": "",
+  "tags": "due_diligence,blacklist_report,threat_intelligence_banking",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

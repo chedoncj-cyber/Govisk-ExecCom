@@ -1,0 +1,18 @@
+{
+  "id": "f6b217d3a1d1714e",
+  "source": "CBS Handbook (AI-sourced)",
+  "regulator": "CBS",
+  "sourcebook": "CBS Seychelles AML",
+  "rule_ref": "CBS Seychelles AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Seychelles",
+  "region": "indian-ocean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBS AML/CFT Suspicious Transaction Reporting Requirements\n\nThe Central Bank of Seychelles (CBS) enforces AML/CFT obligations primarily through the **Financial Institutions Act (FIA) 2004** and the **Money Laundering and Financing of Terrorism (Prevention) Act (MLFTA) 2007**, supplemented by CBS directives and guidelines.\n\n**Regulatory Obligation:** Financial institutions licensed by CBS must file Suspicious Transaction Reports (STRs) with the Financial Intelligence Unit (FIU) when they detect transactions suspected of involvement in money laundering, terrorism financing, or predicate offences, regardless of transaction size.\n\n**Key Reporting Requirements:**\n\nFinancial institutions must report suspicions without regard to whether the customer is known or customer due diligence (CDD) is complete. The report must be submitted within **10 working days** of detecting the suspicious activity. STRs must contain detailed transaction information, customer identification data, nature of suspicion, and relevant background context. Reporting must occur even if the transaction is ultimately rejected or not executed.\n\n**Compliance Obligations:**\n\nDesignated financial institutions—including banks, money changers, remittance operators, and registered financial service providers—must establish independent AML/CFT compliance units. Compliance officers bear responsibility for STR filing, coordination with management, and preservation of confidential reporting. Institutions must implement robust transaction monitoring systems capable of identifying suspicious patterns. Staff must receive regular AML/CFT training.\n\n**Protected Disclosure:** CBS prohibits tipping-off; financial institution employees reporting suspicions are legally protected from liability for good-faith disclosures.\n\nNon-compliance attracts administrative penalties, licence suspension, or revocation under FIA 2004, enforced directly by CBS supervisory authority.",
+  "title": "CBS Seychelles AML — Central Bank of Seychelles CBS AML CFT regulations financial",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

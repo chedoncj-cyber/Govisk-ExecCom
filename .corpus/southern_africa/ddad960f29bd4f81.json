@@ -1,0 +1,18 @@
+{
+  "id": "ddad960f29bd4f81",
+  "source": "SARB Handbook (AI-sourced)",
+  "regulator": "SARB",
+  "sourcebook": "SARB Crypto Directive",
+  "rule_ref": "SARB Crypto Directive",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "South Africa",
+  "region": "southern-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SARB Directive 7/2022 - Crypto-Assets Financial Sector Conduct Requirements\n\n**Regulatory Authority & Jurisdiction:** South African Reserve Bank (SARB), South Africa\n\n**Directive Reference:** SARB Directive 7/2022, issued under the National Payment System Act, 1998 (NPS Act) and Banking Regulation Act, 1990\n\n**Scope & Applicability:** This directive applies to authorized financial institutions (banks, cooperative banks, mutual banks) and payment system participants conducting crypto-asset related activities, including custody, exchange, settlement, and advisory services.\n\n**Key Requirements:**\n\nThe directive mandates that financial institutions implementing crypto-asset services must establish robust governance frameworks and risk management policies. Institutions are required to conduct comprehensive due diligence on crypto-asset service providers and implement stringent liquidity and capital adequacy assessments specific to crypto-asset exposures.\n\n**Operational Obligations:**\n\n- Implement enhanced know-your-customer (KYC) and anti-money laundering (AML) controls aligned with FATF recommendations\n- Maintain segregation of customer crypto-assets from institutional holdings\n- Establish operational resilience protocols addressing blockchain technology risks and custody arrangements\n- Conduct regular stress testing for crypto-asset market volatility and counterparty risk\n- Document all crypto-asset transactions and maintain audit trails compliant with SARB reporting standards\n\n**Compliance & Reporting:**\n\nInstitutions must obtain prior SARB approval before commencing crypto-asset activities. Regular reporting on crypto-asset exposure, risk metrics, and compliance status is mandatory. Institutions must demonstrate adequate capital allocation for crypto-related risks and maintain contingency arrangements for service disruptions.\n\n**Non-Compliance:** Violations may result in regulatory sanctions, enforcement action, license suspension, or monetary penalties under the NPS Act and Banking Regulation Act.",
+  "title": "SARB Crypto Directive — SARB South African Reserve Bank Directive 7/2022 crypto-asse",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

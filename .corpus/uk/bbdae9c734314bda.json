@@ -1,0 +1,18 @@
+{
+  "id": "bbdae9c734314bda",
+  "source": "FCA Operational Resilience",
+  "regulator": "FCA",
+  "sourcebook": "Operational Resilience",
+  "rule_ref": "Operational Resilience",
+  "rule_type": "FCA Publication",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Home Publications Publications Search all or filter by publication type I want to find... Search for all publications Corporate Notices and decisions Policy and guidance Research and data https://www.fca.org.uk/publications/search-results?live_c=1 Open consultations See our current open consultations and the deadlines for giving feedback. Respond to our consultations Latest consultations DP26/4: Reforming the UK benchmarks regime CP26/41: Regulatory fees and levies: policy proposals for 2027/28 GC26/9: Cyber risk and resilience management CP26/40: Exempting performance fees from the workplace pensions charge cap GC26/8: Primary Market Bulletin No.",
+  "title": "Publications",
+  "url": "https://www.fca.org.uk/publications?topic=operational-resilience",
+  "tags": "physical_security_audit,cyber_threat_assessment",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

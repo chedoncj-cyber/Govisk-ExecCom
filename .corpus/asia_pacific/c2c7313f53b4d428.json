@@ -1,0 +1,18 @@
+{
+  "id": "c2c7313f53b4d428",
+  "source": "APRA Handbook (AI-sourced)",
+  "regulator": "APRA",
+  "sourcebook": "APRA CPS 230",
+  "rule_ref": "APRA CPS 230",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**APRA CPS 230: Operational Risk Management**\n\nAPRA CPS 230 is the Prudential Standard for Operational Risk Management issued by the Australian Prudential Regulation Authority (APRA). This standard sets minimum requirements for authorised deposit-taking institutions (ADIs), including banks, building societies, and credit unions, to identify, measure, monitor, and manage operational risk.\n\n**Key Requirements:**\n\nThe standard mandates that ADIs establish a comprehensive operational risk management framework encompassing: risk identification and assessment, risk measurement and monitoring, risk mitigation and control strategies, and incident reporting and learning mechanisms. ADIs must maintain adequate capital buffers against operational losses through the standardised approach or Advanced Measurement Approach (AMA), where eligible.\n\n**Operational Resilience Focus (2025 Updates):**\n\nRecent APRA guidance emphasises operational resilience—an institution's ability to absorb operational shocks while continuing critical functions. This includes robust business continuity and disaster recovery planning, cyber resilience requirements, and third-party operational risk management. ADIs must identify critical functions and ensure their systems can withstand significant disruptions.\n\n**Compliance Obligations:**\n\nADIs must appoint a Board-level Operational Risk Committee, document their framework in an Operational Risk Management Policy, maintain operational risk data and incident databases, and conduct regular stress testing. They must report material operational losses to APRA and implement remediation plans for deficiencies.\n\n**Applicability:**\n\nCPS 230 applies to all APRA-regulated ADIs. Larger institutions and those using AMA face more intensive requirements. The 2025 emphasis on operational resilience reflects heightened focus on cyber threats, third-party dependencies, and systemic operational vulnerabilities across the Australian financial system.",
+  "title": "APRA CPS 230 — APRA CPS 230 Operational Risk Management Prudential Standard",
+  "url": "",
+  "tags": "physical_security_audit,grc_report",
+  "category": "operational resilience",
+  "severity_signal": "HIGH"
+}

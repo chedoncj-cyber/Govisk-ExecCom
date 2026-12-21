@@ -1,0 +1,18 @@
+{
+  "id": "4415396f08cbb92b",
+  "source": "FSRA Handbook (AI-sourced)",
+  "regulator": "FSRA",
+  "sourcebook": "FSRA AML",
+  "rule_ref": "FSRA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "UAE (ADGM)",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FSRA AML/CFT Rulebook – Customer Due Diligence and Sanctions Screening**\n\n**Regulatory Authority:** Financial Services Regulatory Authority (FSRA), Abu Dhabi Global Market (ADGM)\n\n**Primary Reference:** AML/CFT Module (AML) of the FSRA Rulebook, particularly AML-1 (Application), AML-2 (Customer Due Diligence), and AML-4 (Sanctions)\n\n**Scope:** Applies to all ADGM-regulated firms including banks, investment firms, money services businesses, insurance entities, and designated non-financial businesses and professions (DNFBPs).\n\n**Customer Due Diligence Requirements (AML-2):**\nFirms must perform CDD before establishing customer relationships or conducting transactions. CDD obligations include: obtaining customer identification information; verifying identity using reliable, independent documents; understanding beneficial ownership and control structures (for legal entities); assessing the nature and purpose of the business relationship; and conducting ongoing due diligence. Enhanced due diligence (EDD) applies to higher-risk customers, politically exposed persons (PEPs), and correspondent banking relationships.\n\n**Sanctions Screening Requirements (AML-4):**\nFirms must implement robust sanctions screening procedures to identify whether customers, beneficial owners, or transaction counterparties appear on United Nations, OFAC, EU, UK, or other relevant sanctions lists. Screening must occur at customer onboarding and periodically throughout the relationship. Transaction screening is mandatory before execution. Firms must have documented policies, audit trails, and escalation procedures for sanctions matches or alerts.\n\n**Key Compliance Obligations:**\nMaintain comprehensive CDD documentation; establish and implement written AML/CFT policies and procedures; conduct sanctions screening using approved compliance software; report suspicious transactions to the ADGM Financial Intelligence Unit; and train staff appropriately.\n\n**Enforcement:** Non-compliance risks administrative fines, license restrictions, or revocation.",
+  "title": "FSRA AML — FSRA Abu Dhabi Global Market ADGM AML CFT rulebook customer ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

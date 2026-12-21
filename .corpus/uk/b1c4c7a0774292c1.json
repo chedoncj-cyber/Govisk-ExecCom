@@ -1,0 +1,18 @@
+{
+  "id": "b1c4c7a0774292c1",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "SM&CR",
+  "rule_ref": "SM&CR",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The FCA's Senior Managers & Certification Regime (SM&CR) enhances individual accountability through specific Conduct Rules, which are outlined in the **SYSC 18** (Senior Management Arrangements, Systems and Controls) section of the FCA Handbook. These rules apply to individuals within firms regulated by the FCA, categorized as **Senior Managers**, **Certification Staff**, and **Non-Executive Directors**.\n\n**Key Conduct Rules** (SYSC 18.5-18.6) include:\n\n1. **Act with Integrity** (SC1): Individuals must act with honesty, integrity, and due skill, care, and diligence.  \n2. **Due Skill, Care, and Diligence** (SC2): Individuals must take reasonable steps to ensure their decisions and actions are informed and prudent.  \n3. **Open and Cooperative with the FCA** (SC3): Individuals must cooperate with the FCA and other regulators, disclosing anything that could impact their fitness and propriety.  \n4. **Disclose Properly** (SC4): Individuals must disclose appropriately any information about the firm of which they are aware, unless legally prohibited.  \n5. **Additional Rules for Senior Managers** (SC5-SC7): Senior Managers must take reasonable steps to ensure their firm complies with regulatory obligations (SC5), notify the FCA of any breach or potential breach (SC6), and not knowingly participate in actions that could cause the firm to breach regulatory requirements (SC7).  \n\n**Applicability**:  \n- **Senior Managers**: Subject to all Conduct Rules, including additional rules (SC5-SC7).  \n- **Certification Staff**: Subject to SC1-SC4.  \n- **Non-Executive Directors**: Subject to SC1-SC4.  \n\n**Compliance Obligations**:  \nFirms must ensure individuals understand and adhere to these rules, provide training, and maintain records of compliance. Breaches can result in disciplinary action, including fines, revocation of approval, or criminal sanctions. Firms must also notify the FCA of any breaches or disciplinary actions taken against individuals.  \n\nThese rules aim to foster a culture of accountability and ensure individuals at all levels act responsibly and in the best interests of customers and the market.",
+  "title": "SM&CR — FCA SM&CR Senior Manager Certification Regime individual acc",
+  "url": "https://www.handbook.fca.org.uk/handbook/SM&CR/",
+  "tags": "executive_protection,grc_report",
+  "category": "SM&CR",
+  "severity_signal": "HIGH"
+}

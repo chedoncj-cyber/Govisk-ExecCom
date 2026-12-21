@@ -1,0 +1,18 @@
+{
+  "id": "21835b478cc09721",
+  "source": "FATF (AI-sourced)",
+  "regulator": "FATF",
+  "sourcebook": "FATF",
+  "rule_ref": "FATF wire transfer",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "FATF Recommendation 16, commonly referred to as the \"Travel Rule,\" mandates that financial institutions (including banks, money transmitters, and virtual asset service providers) collect, retain, and transmit specific originator and beneficiary information for wire transfers and related transactions. This requirement aims to enhance the traceability of funds, combat money laundering, and support the investigation of illicit financial activities.\n\n**Key Requirements:**  \n1. **Originator Information:** Financial institutions must obtain and retain the following details about the originator of the transaction:  \n   - Name  \n   - Account number (if applicable)  \n   - Physical address or national ID number (or equivalent reliable data).  \n\n2. **Beneficiary Information:** Similar details must be collected for the beneficiary:  \n   - Name  \n   - Account number (if applicable)  \n   - Physical address or national ID number (or equivalent reliable data).  \n\n3. **Transmission of Information:** This data must be transmitted with the transaction and remain available throughout the payment chain, ensuring it is accessible to competent authorities for investigative purposes.  \n\n4. **Thresholds:** The Travel Rule applies to domestic and international wire transfers exceeding a specified threshold, typically USD/EUR 1,000 or equivalent. However, countries may apply lower thresholds based on risk assessments.  \n\n**Compliance Obligations:**  \n- Financial institutions must implement robust systems to collect, store, and transmit the required information securely.  \n- They must ensure data accuracy and completeness to avoid regulatory penalties.  \n- Virtual asset service providers (VASPs) are also subject to these requirements under FATF’s revised standards (2019), extending the rule to cryptocurrency transactions.  \n\n**References:**  \n- FATF Recommendation 16 (2012 and 2019 revisions).  \n- FATF Guidance for a Risk-Based Approach to Virtual Assets and VASPs (June 2019).  \n\nNon-compliance may result in sanctions, fines, or restrictions imposed by national authorities or international bodies.",
+  "title": "FATF wire transfer — FATF Recommendation 16 wire transfer travel rule originator ",
+  "url": "",
+  "tags": "threat_intelligence_banking",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

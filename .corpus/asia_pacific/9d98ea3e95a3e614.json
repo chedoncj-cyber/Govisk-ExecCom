@@ -1,0 +1,18 @@
+{
+  "id": "9d98ea3e95a3e614",
+  "source": "ASIC Handbook (AI-sourced)",
+  "regulator": "ASIC",
+  "sourcebook": "ASIC RG 212",
+  "rule_ref": "ASIC RG 212",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "ASIC Regulatory Guide 212 (RG 212) addresses financial adviser compensation arrangements and professional indemnity insurance requirements, not client money reporting. However, ASIC's client money rules are principally governed by the Corporations Act 2001 (Cth) Chapter 7, Division 2, Subdivision D and ASIC Corporations (Client Money) Rules 2007.\n\n**Relevant Framework:**\nThe primary client money breach reporting obligation falls under section 912D of the Corporations Act, requiring Australian Financial Services Licensees (AFS Licensees) to notify ASIC of significant breaches within 10 business days. ASIC Regulatory Guide 78 (RG 78) provides detailed guidance on breach reporting procedures.\n\n**Key Obligations:**\n\nAFS Licensees holding client money must maintain reconciliation procedures ensuring client money balances match client records. Breaches triggering mandatory reporting include: failure to reconcile client money within required timeframes, shortfalls in client trust accounts, or failure to promptly return client money.\n\n**Who It Applies To:**\nAustralian Financial Services Licensees, including financial advisers, mortgage brokers, and investment advisors managing client money.\n\n**Compliance Requirements:**\n- Monthly reconciliation of client money accounts against client records\n- Immediate investigation of discrepancies\n- Written notification to ASIC within 10 business days for significant breaches\n- Retention of reconciliation documentation for seven years\n- Implementation of internal compliance procedures addressing breach identification and reporting timelines\n\nBreaches must be assessed for significance considering impact on clients, breach duration, and regulatory implications. ASIC may impose civil penalties or license suspension for non-compliance. Licensees should maintain detailed breach registers documenting discovery, investigation, and remediation steps.",
+  "title": "ASIC RG 212 — ASIC Regulatory Guide 212 client money reporting rules breac",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

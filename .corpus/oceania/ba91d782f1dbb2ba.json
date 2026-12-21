@@ -1,0 +1,18 @@
+{
+  "id": "ba91d782f1dbb2ba",
+  "source": "RBNZ Handbook (AI-sourced)",
+  "regulator": "RBNZ",
+  "sourcebook": "RBNZ Prudential 2024",
+  "rule_ref": "RBNZ Prudential 2024",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "New Zealand",
+  "region": "oceania",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# RBNZ Capital Adequacy and Liquidity Requirements 2024\n\n**Regulatory Framework:** Reserve Bank of New Zealand (RBNZ) operates under the Reserve Bank of New Zealand Act 1989 and applies Basel III standards through the Banking (Prudential Supervision) Requirements 2015.\n\n**Capital Adequacy Standards:**\nRBNZ requires registered banks to maintain minimum capital ratios: Common Equity Tier 1 (CET1) ratio of 10.5% (including 4.5% Basel III minimum plus 6% buffer), Tier 1 ratio of 12%, and Total Capital ratio of 14% of risk-weighted assets. These requirements include the Countercyclical Capital Buffer (up to 2.5%) and Systemic Risk Buffer (1% for systemically important banks). As of 2024, the RBNZ continues reviewing capital settings, with possible adjustments to align with regulatory developments.\n\n**Key Compliance Obligations:**\nBanks must calculate risk-weighted assets using standardised or internal models approaches for credit, market, and operational risk. Quarterly reporting to RBNZ is mandatory via the Prudential Supervision Returns system. Banks must maintain capital plans and demonstrate adequate capital planning processes.\n\n**Liquidity Risk Requirements:**\nRBNZ mandates the Liquidity Coverage Ratio (LCR) of minimum 100% and the Net Stable Funding Ratio (NSFR) of minimum 100%. LCR requires high-quality liquid assets to cover net cash outflows during 30-day stress scenarios. NSFR ensures stable funding availability over one-year horizons. Banks must also comply with daily bank bill funding markets participation requirements and maintain appropriate maturity profiles.\n\n**Governance:** Banks must establish robust capital and liquidity management frameworks, including stress testing, scenario analysis, and Board-level oversight. RBNZ conducts regular assessments and can impose higher requirements based on institution-specific risk profiles or macro-prudential concerns.",
+  "title": "RBNZ Prudential 2024 — RBNZ Reserve Bank New Zealand Banking Prudential Requirement",
+  "url": "",
+  "tags": "grc_report",
+  "category": "prudential",
+  "severity_signal": "HIGH"
+}

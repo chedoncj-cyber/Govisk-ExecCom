@@ -1,0 +1,18 @@
+{
+  "id": "27abc9c69c8e84b1",
+  "source": "FATF ESAAMLG (AI-sourced)",
+  "regulator": "FATF",
+  "sourcebook": "FATF ESAAMLG",
+  "rule_ref": "FATF ESAAMLG",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Eastern and Southern Africa Anti-Money Laundering Group (ESAAMLG) is a regional body associated with the Financial Action Task Force (FATF) that conducts mutual evaluations (MEs) to assess compliance with international Anti-Money Laundering and Counter-Financing of Terrorism (AML/CFT) standards. These evaluations are based on the FATF Recommendations, which are the global standard for AML/CFT measures.\n\n**Exact Reference**: ESAAMLG mutual evaluations are conducted in accordance with the **FATF Methodology for Assessing Technical Compliance and Effectiveness (2013, updated 2020)**, which outlines the process for evaluating compliance with the **FATF 40 Recommendations on AML** and **9 Special Recommendations on CFT**.\n\n**What It Requires**: The evaluation assesses both technical compliance (the existence and adequacy of laws and regulations) and effectiveness (how well the system works in practice). Key areas include:\n- **Legal and Institutional Framework**: Adequacy of AML/CFT laws and the roles of competent authorities.\n- **Preventive Measures**: Obligations on financial institutions and designated non-financial businesses and professions (DNFBPs), such as customer due diligence (CDD), record-keeping, and reporting of suspicious transactions.\n- **Supervision and Monitoring**: Effectiveness of supervisory authorities in ensuring compliance.\n- **Law Enforcement and International Cooperation**: Capacity to investigate and prosecute ML/TF cases and cooperate internationally.\n- **Sanctions and Coordination**: Availability of appropriate sanctions for breaches and coordination among relevant agencies.\n\n**Who It Applies To**: ESAAMLG member countries, which include Angola, Botswana, Eswatini, Ethiopia, Kenya, Lesotho, Madagascar, Malawi, Mauritius, Mozambique, Namibia, Rwanda, Seychelles, South Africa, Tanzania, Uganda, Zambia, and Zimbabwe.\n\n**Compliance Obligations**: Member countries must undergo periodic mutual evaluations, implement recommendations to address deficiencies, and provide follow-up reports on progress. Failure to comply may result in adverse ratings, increased scrutiny, or potential countermeasures from the international community. The process aims to strengthen national AML/CFT regimes and enhance regional and global financial integrity.",
+  "title": "FATF ESAAMLG — ESAAMLG Eastern Southern Africa AML CFT mutual evaluation re",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

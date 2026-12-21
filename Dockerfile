@@ -3,12 +3,17 @@
 # Build: docker build -t govisk-portal .
 # Run:   docker run -p 8080:8080 --env-file .env govisk-portal
 #
-# v20261220a — adds DATA_DIR, corpus scraper support, PYTHONDONTWRITEBYTECODE
+# v20261220c — CI/CD pipeline env-aliasing (linter fix), .vscode/settings.json,
+#              deploy-azure.sh rewritten for container flow (ACR + managed identity)
 
 FROM python:3.11-slim
 
-LABEL version="v20261220a"
+# Injected by GitHub Actions: docker build --build-arg BUILD_VERSION=${{ github.sha }}
+ARG BUILD_VERSION=dev
+
+LABEL version="v20261220c"
 LABEL build-date="2026-12-20"
+LABEL build-version="${BUILD_VERSION}"
 LABEL description="Govisk ExecCom — FCA/CASS/SM&CR intelligence portal"
 
 WORKDIR /app
@@ -18,22 +23,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         gcc \
         libffi-dev \
         libssl-dev \
+        curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies first (layer-cached unless requirements.txt changes)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application source (venv/ excluded via .dockerignore)
+# Copy application source (.tmp/ .env .git/ excluded via .dockerignore)
 COPY . .
 
-# Runtime directories
-# /data  → Azure Files persistent volume mount (overrides .tmp fallback)
-# .tmp   → ephemeral local fallback when /data is not mounted
-# shared → cross-process cache dir
-RUN mkdir -p /data .tmp shared
+# Runtime directories:
+#   /data    → Azure Files persistent volume (corpus DB + generated reports)
+#   .tmp     → ephemeral fallback when /data not mounted
+#   .corpus  → scraper_base.py chunk cache
+#   shared   → cross-process cache (observability, rate-limit state)
+RUN mkdir -p /data .tmp .corpus shared
 
-# Non-root user — security hardening for Azure App Service and Fly.io
+# Non-root user — required by Azure App Service sandbox and Fly.io
 RUN useradd -m -u 1001 govisk \
     && chown -R govisk:govisk /app /data
 USER govisk
@@ -41,16 +48,17 @@ USER govisk
 # Environment
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-# DATA_DIR tells intel_corpus_db.py and scraper_base.py to use the mounted volume.
-# Azure App Service: set this to /home (always writable) if Azure Files is not configured.
+# DATA_DIR → intel_corpus_db.py and scraper_base.py write here.
+# Azure App Service: set to /home if Azure Files not configured (always writable).
 ENV DATA_DIR=/data
 ENV PORT=8080
+ENV BUILD_VERSION=${BUILD_VERSION}
 
 EXPOSE 8080
 
-# Liveness probe used by Fly.io, Azure App Service, and Docker health checks
+# Liveness probe: Fly.io, Azure App Service, and docker-compose health checks
 HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"
+    CMD curl -f http://localhost:8080/health || exit 1
 
 CMD ["uvicorn", "api.gateway:app", \
      "--host", "0.0.0.0", \

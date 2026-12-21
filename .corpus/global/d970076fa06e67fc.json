@@ -1,0 +1,18 @@
+{
+  "id": "d970076fa06e67fc",
+  "source": "FSB (AI-sourced)",
+  "regulator": "FSB",
+  "sourcebook": "FSB",
+  "rule_ref": "FSB resolution",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Financial Stability Board (FSB) **Key Attributes of Effective Resolution Regimes for Financial Institutions** (2014, updated 2020) outline essential elements for resolving systemically important financial institutions (SIFIs) without taxpayer bailouts, while maintaining financial stability. These attributes are critical for implementing the FSB’s **Total Loss-Absorbing Capacity (TLAC)** and **Gone Concern Loss-Absorbing Capacity (GCLAC)** standards for global systemically important banks (G-SIBs) and insurers (G-SIIs).\n\n**Key Requirements:**\n1. **Legal Framework**: A robust resolution framework granting authorities powers to intervene in failing SIFIs, including cross-border coordination (FSB, 2020).\n2. **Resolution Planning**: Authorities must develop credible resolution plans (e.g., living wills) for SIFIs, ensuring continuity of critical functions (FSB, 2014).\n3. **Bail-in Mechanism**: A statutory bail-in power to write down or convert unsecured debt and equity into equity to absorb losses, as per the FSB’s TLAC/GCLAC standards (FSB, 2020).\n4. **No Taxpayer Exposure**: Resolution should avoid taxpayer-funded bailouts, with losses borne by shareholders and creditors (FSB, 2014).\n5. **Cross-Border Cooperation**: Effective cooperation among authorities to manage global SIFIs, supported by FSB’s **Guidance on Cooperation and Information Sharing** (FSB, 2015).\n6. **Safeguards**: Clear criteria for triggering resolution and safeguards for protected creditors (e.g., insured depositors) (FSB, 2020).\n\n**Compliance Obligations**:\n- Jurisdictions must implement the Key Attributes into domestic law, as assessed by FSB peer reviews.\n- SIFIs must maintain sufficient TLAC/GCLAC resources, as regulated by Basel Committee on Banking Supervision (BCBS) and International Association of Insurance Supervisors (IAIS).\n- Regular reporting to supervisory authorities and adherence to resolution planning requirements.\n\n**References**:\n- FSB (2020). *Key Attributes of Effective Resolution Regimes for Financial Institutions*.\n- FSB (2015). *Guidance on Cooperation and Information Sharing with Host Authorities*.\n- BC",
+  "title": "FSB resolution — FSB Key Attributes effective resolution regimes systemically",
+  "url": "",
+  "tags": "grc_report",
+  "category": "financial stability",
+  "severity_signal": "HIGH"
+}

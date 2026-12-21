@@ -1,0 +1,18 @@
+{
+  "id": "10d9973e3ff03f6d",
+  "source": "NBE Handbook (AI-sourced)",
+  "regulator": "NBE",
+  "sourcebook": "NBE Ethiopia Digital",
+  "rule_ref": "NBE Ethiopia Digital",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Ethiopia",
+  "region": "east-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# NBE Directive SBB/62/2021 - Digital Payments Mobile Banking\n\n**Regulatory Authority:** National Bank of Ethiopia (NBE)\n**Jurisdiction:** Federal Democratic Republic of Ethiopia\n**Directive Reference:** SBB/62/2021\n\n**Scope and Requirements:**\n\nDirective SBB/62/2021 establishes comprehensive regulatory requirements for digital payments and mobile banking services provided by commercial banks in Ethiopia. The directive applies to all licensed banks offering mobile money and digital payment products.\n\n**Key Compliance Obligations:**\n\n**Security and Operational Standards:** Banks must implement robust cybersecurity frameworks, encryption protocols, and multi-factor authentication mechanisms. All mobile banking platforms require pre-launch NBE approval and periodic security audits.\n\n**Customer Due Diligence:** Enhanced KYC/AML compliance applies to mobile banking registration, with tiered verification based on transaction limits. Banks must maintain comprehensive customer identification records and monitor suspicious transaction patterns.\n\n**Consumer Protection:** Banks must establish clear terms and conditions, transparent fee structures, and effective complaint resolution mechanisms. Mandatory customer notification protocols for transactions and account activities are required.\n\n**Transaction Limits and Controls:** The directive establishes daily/monthly transaction ceilings for different user categories. Banks must implement real-time transaction monitoring systems and fraud detection mechanisms.\n\n**Data Privacy and Retention:** Customer data handling must comply with NBE data protection standards. Banks must retain transaction records for minimum periods specified by NBE and regulatory authorities.\n\n**Service Availability and Continuity:** Banks must ensure 24/7 service availability with documented business continuity and disaster recovery plans, including backup systems.\n\n**Reporting Requirements:** Banks must submit regular compliance reports, incident disclosures, and performance metrics to NBE, including transaction volumes and fraud statistics.\n\n**Capital and Reserve Adequacy:** Mobile banking operations must be supported by adequate capital allocations and reserves as determined by NBE prudential requirements.\n\nNon-compliance triggers administrative penalties and operational restrictions.",
+  "title": "NBE Ethiopia Digital — NBE National Bank Ethiopia Directive SBB/62/2021 digital pay",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

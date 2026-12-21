@@ -1,0 +1,18 @@
+{
+  "id": "996c70276a274392",
+  "source": "EBA/ESMA/EIOPA Handbook (AI-sourced)",
+  "regulator": "EBA/ESMA/EIOPA",
+  "sourcebook": "DORA Art.17 EE",
+  "rule_ref": "DORA Art.17 EE",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "eastern-europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# DORA Article 17: Major Incident Notification\n\n**Regulatory Framework:** Digital Operational Resilience Act (EU) 2022/2554, Article 17 – Major ICT-related Incident Reporting\n\n**Jurisdiction & Applicability:** EU-wide binding regulation applicable to all EU financial entities including those in Eastern Europe (Poland, Czech Republic, Romania, Serbia). Supervisory authorities include KNF (Poland), CNB (Czech Republic), BNR (Romania), and NBS (Serbia) for their respective jurisdictions.\n\n**Key Compliance Obligations:**\n\nFinancial entities must notify their competent authorities without undue delay, and no later than 72 hours after detecting a major ICT-related incident. A major incident is defined as one materially impacting the entity's network and information systems, with significant impact on financial services delivery or operational continuity.\n\nEntities must provide: (1) initial notification including basic incident details, systems affected, and estimated impact; (2) comprehensive report within two weeks including root cause analysis, remediation measures, and financial impact assessment; (3) follow-up reports on investigation progress.\n\n**Triggering Criteria:** Incidents causing service unavailability exceeding 15 minutes, compromising data integrity or confidentiality affecting more than 1,000 natural persons, or generating losses exceeding €1 million.\n\n**Supervisory Authority Response:** Competent authorities coordinate through the Financial Stability Committee and may request additional information. Persistent non-compliance carries administrative penalties up to €10 million or 2% of annual turnover.\n\n**Eastern European Implementation:** Each national authority (KNF, CNB, BNR, NBS) established incident reporting procedures aligned with DORA standards, though operational protocols vary. National authorities maintain coordination mechanisms for cross-border incident impact assessment.\n\nEntities must maintain incident logs and documentation demonstrating timely reporting compliance.",
+  "title": "DORA Art.17 EE — DORA Article 17 ICT-related incident reporting major inciden",
+  "url": "",
+  "tags": "fca_incident_response,cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

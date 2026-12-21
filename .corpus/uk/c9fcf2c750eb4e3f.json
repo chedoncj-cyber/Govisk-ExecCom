@@ -1,0 +1,18 @@
+{
+  "id": "c9fcf2c750eb4e3f",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 7.13",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Rule Reference:** CASS 7.13 of the FCA Client Assets Sourcebook (CASS)\n\n**What it Requires:**  \nCASS 7.13 mandates that firms holding client money must perform regular reconciliations between their internal client money records and external records (e.g., bank statements or third-party records). The purpose is to ensure the accuracy and completeness of client money balances and to identify and resolve any discrepancies promptly.  \n\n**Who it Applies To:**  \nThis rule applies to all firms authorised by the FCA that hold client money under CASS, including investment firms, banks, and other financial institutions subject to CASS requirements.  \n\n**Key Compliance Obligations:**  \n1. **Internal Reconciliation (CASS 7.13.1R):** Firms must reconcile their internal client money records (e.g., ledgers, accounting systems) to ensure they accurately reflect all client money transactions.  \n2. **External Reconciliation (CASS 7.13.2R):** Firms must reconcile their internal records with external records (e.g., bank statements, third-party statements) to verify the actual client money held matches the internal records.  \n3. **Frequency (CASS 7.13.3R):** Reconciliations must be performed at least daily for firms holding client money in a single bank account and at least monthly for firms using multiple bank accounts or omnibus accounts.  \n4. **Discrepancy Resolution (CASS 7.13.4R):** Any discrepancies identified must be investigated and resolved promptly, with corrective action taken to ensure client money is protected.  \n5. **Documentation (CASS 7.13.5R):** Firms must maintain records of all reconciliations, including details of discrepancies and actions taken, for at least five years.  \n6. **Senior Management Oversight:** Firms must ensure senior management is aware of reconciliation processes and any material issues arising from them.  \n\nCompliance with CASS 7.13 is critical to safeguarding client money and maintaining the integrity of client asset arrangements. Failure to adhere to these requirements may result in regulatory action.",
+  "title": "CASS 7.13 — CASS 7.13 FCA client money reconciliation internal external ",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/7/13/",
+  "tags": "cass_health_check",
+  "category": "CASS 7",
+  "severity_signal": "HIGH"
+}

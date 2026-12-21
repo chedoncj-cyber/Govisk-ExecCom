@@ -1,0 +1,18 @@
+{
+  "id": "ca16a9c3f83a090d",
+  "source": "CBN Handbook (AI-sourced)",
+  "regulator": "CBN",
+  "sourcebook": "CBN Risk Management",
+  "rule_ref": "CBN Risk Management",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Nigeria",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBN Risk Management Framework: Operational Risk Governance\n\n**Regulatory Reference:** CBN Prudential Guidelines for Deposit Money Banks (2010, revised iterations), specifically Section 12 on Risk Management and Internal Control Framework.\n\n**Regulatory Body & Jurisdiction:** Central Bank of Nigeria (CBN), applicable to all Deposit Money Banks (DMBs) licensed to operate in Nigeria.\n\n**Core Requirements:**\n\nThe framework mandates that Nigerian banks establish comprehensive operational risk governance structures identifying, measuring, monitoring, and controlling operational risk exposures. Banks must implement a three-lines-of-defence model: business unit management, independent risk oversight functions, and internal audit.\n\n**Key Compliance Obligations:**\n\nBanks must appoint a Chief Risk Officer (CRO) responsible directly to the board, with operational independence and adequate resources. The board Risk Committee must oversee operational risk strategy, including policies for fraud, information technology security, business continuity, and regulatory compliance.\n\nInternal control systems must encompass segregation of duties, transaction authorization protocols, reconciliation procedures, and audit trails. Banks must maintain documented operational risk policies aligned with business strategy and risk appetite statements approved by boards.\n\n**Specific Governance Requirements:**\n\nBusiness continuity and disaster recovery plans must be tested quarterly. Data security and cybersecurity frameworks addressing threats to systems and customer information are mandatory. Banks must report operational risk incidents exceeding materiality thresholds to the CBN within prescribed timelines.\n\nOperational loss data must be systematically collected and analyzed to inform risk assessment. The framework requires capital allocation for operational risk using standardized or advanced measurement approaches (AMA), aligned with Basel III compliance standards adopted by CBN.\n\n**Documentation & Reporting:**\n\nAnnual operational risk management assessment documentation must be submitted to CBN during regulatory examinations. Non-compliance attracts regulatory sanctions, capital adjustments, or enforcement actions.",
+  "title": "CBN Risk Management — CBN Risk Management Framework guidelines Nigerian banks oper",
+  "url": "",
+  "tags": "grc_report,grc_enterprise_risk",
+  "category": "risk",
+  "severity_signal": "HIGH"
+}

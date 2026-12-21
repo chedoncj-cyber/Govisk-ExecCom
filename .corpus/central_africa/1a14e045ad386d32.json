@@ -1,0 +1,18 @@
+{
+  "id": "1a14e045ad386d32",
+  "source": "COBAC Handbook (AI-sourced)",
+  "regulator": "COBAC",
+  "sourcebook": "COBAC CEMAC AML",
+  "rule_ref": "COBAC CEMAC AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Central Africa (CEMAC)",
+  "region": "central-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# COBAC R-2016/01 and CEMAC AML/CFT Regulation 01/16\n\n**COBAC Regulation R-2016/01** is the Banking Commission of Central African States' prudential framework governing credit risk management for banks and financial institutions operating within the CEMAC zone (Cameroon, Central African Republic, Chad, Republic of Congo, Equatorial Guinea, Gabon).\n\nThe regulation establishes mandatory credit risk classification standards requiring banks to categorize exposures into five categories: standard, watch, substandard, doubtful, and loss. Institutions must maintain minimum provisions against each category tier, with loss provisions at 100%. The framework mandates loan-to-value constraints, single borrower exposure limits (typically 25% of capital), and large exposure reporting thresholds. Banks must implement formal credit risk assessment methodologies and document underwriting standards.\n\n**CEMAC Regulation 01/16** (Central African Economic and Monetary Community's AML/CFT directive) sets anti-money laundering and counter-terrorism financing obligations across member states. This regulation requires financial institutions to:\n\n- Conduct customer due diligence (CDD) and enhanced due diligence (EDD) for politically exposed persons (PEPs) and high-risk clients\n- Maintain beneficial ownership records and verify ultimate controllers\n- File suspicious activity reports (SARs) with Financial Intelligence Units (FIUs) within prescribed timeframes\n- Implement transaction monitoring systems and maintain seven-year transaction records\n- Provide AML/CFT staff training and designate compliance officers\n- Screen against UNSC sanctions lists and national/international watchlists\n\n**Key compliance obligations** include quarterly regulatory reporting to COBAC on credit quality metrics and risk concentrations, plus annual AML/CFT compliance certifications. Violations incur administrative fines ranging from FCFA 10-500 million, potential license suspension, or criminal prosecution for severe breaches.",
+  "title": "COBAC CEMAC AML — COBAC Regulation R-2016/01 Credit Risk CEMAC AML CFT Regulat",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

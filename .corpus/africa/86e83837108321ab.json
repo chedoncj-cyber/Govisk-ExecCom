@@ -1,0 +1,18 @@
+{
+  "id": "86e83837108321ab",
+  "source": "ESAAMLG",
+  "regulator": "ESAAMLG",
+  "sourcebook": "ESAAMLG",
+  "rule_ref": "ESAAMLG",
+  "rule_type": "Regulation",
+  "jurisdiction": "Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "ESAAMLG (Eastern/Southern Africa) regulatory framework. Category: AML. URL: https://www.esaamlg.org/index.php/publications.",
+  "title": "",
+  "url": "https://www.esaamlg.org/index.php/publications",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "MEDIUM"
+}

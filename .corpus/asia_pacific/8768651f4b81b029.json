@@ -1,0 +1,18 @@
+{
+  "id": "8768651f4b81b029",
+  "source": "MAS Handbook (AI-sourced)",
+  "regulator": "MAS",
+  "sourcebook": "MAS RMIT",
+  "rule_ref": "MAS RMIT",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Singapore",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MAS Technology Risk Management Guidelines – Cloud Outsourcing Requirements**\n\n**Regulatory Body & Reference:** Monetary Authority of Singapore (MAS), Technology Risk Management Guidelines (2016, updated 2021)\n\n**Scope & Applicability:** Applies to all financial institutions regulated by MAS, including banks, insurers, and capital markets intermediaries undertaking cloud outsourcing arrangements.\n\n**Key Requirements:**\n\nMAS mandates that financial institutions remain fully responsible for technology risks regardless of outsourcing arrangements. For cloud services specifically, institutions must:\n\n1. **Due Diligence:** Conduct comprehensive assessment of third-party service providers' security controls, financial stability, and operational resilience before engagement.\n\n2. **Contractual Obligations:** Establish service level agreements (SLAs) with explicit requirements for data security, availability, disaster recovery (minimum 99.5% uptime), and incident response procedures. Contracts must permit MAS access to audit reports and information.\n\n3. **Data Security & Sovereignty:** Ensure encryption of data in transit and at rest. Maintain clear understanding of data location; institutions must comply with local data residency requirements where applicable.\n\n4. **Vendor Oversight:** Implement continuous monitoring, periodic audits, and right-to-audit clauses. Require vendors to notify institutions of material security incidents within 24 hours.\n\n5. **Business Continuity:** Maintain detailed recovery plans with clearly defined recovery time objectives (RTO) and recovery point objectives (RPO).\n\n6. **Exit Strategy:** Plan for orderly transition with data portability provisions if vendor relationship terminates.\n\n**Compliance Obligation:** Non-compliance may result in MAS enforcement actions, including capital requirements adjustments or restrictions on business operations.",
+  "title": "MAS RMIT — MAS Risk Management in Technology Guidelines outsourcing clo",
+  "url": "",
+  "tags": "grc_third_party_oversight,cyber_threat_assessment",
+  "category": "outsourcing",
+  "severity_signal": "HIGH"
+}

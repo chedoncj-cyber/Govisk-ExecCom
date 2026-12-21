@@ -1,0 +1,18 @@
+{
+  "id": "ed0d3e6b2bd94a75",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "SYSC",
+  "rule_ref": "SYSC 6.1",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SYSC 6.1.1R** of the FCA's Senior Management Arrangements, Systems and Controls (SYSC) sourcebook outlines the requirements for a firm's compliance function. This rule mandates that all firms, except those designated as \"limited scope firms,\" must maintain an **effective compliance function** that assists the firm, its employees, and its senior management in complying with relevant requirements and standards of the regulatory system.\n\n**Key Requirements:**\n1. **Independence**: The compliance function must be independent of all other operational units to ensure objectivity.\n2. **Resources**: Firms must provide adequate resources, including competent staff, to enable the compliance function to operate effectively.\n3. **Reporting Lines**: The compliance function should report directly to the firm's senior management and, where applicable, to the governing body (e.g., the board).\n4. **Written Terms of Reference**: Firms must document the role, responsibilities, and scope of the compliance function in writing.\n\n**Compliance Obligations:**\n- **Monitoring and Advising**: The compliance function must monitor the firm’s compliance with regulatory obligations and provide advice to senior management.\n- **Risk Assessment**: It must identify and assess compliance risks and ensure these are managed effectively.\n- **Reporting**: Regular reports on compliance matters must be submitted to senior management and the governing body.\n- **Training**: The function should ensure employees receive appropriate training on regulatory requirements.\n\n**Applicability:**\nThis rule applies to all FCA-regulated firms, excluding limited scope firms (e.g., certain collective investment schemes or small introducers). Firms must ensure their compliance function is proportionate to their size, nature, and complexity of their business.\n\nFailure to comply with SYSC 6.1.1R may result in regulatory action, including financial penalties or restrictions on the firm’s activities.",
+  "title": "SYSC 6.1 — SYSC 6.1 FCA compliance function requirements financial serv",
+  "url": "https://www.handbook.fca.org.uk/handbook/SYSC/6/1/",
+  "tags": "grc_report",
+  "category": "compliance",
+  "severity_signal": "HIGH"
+}

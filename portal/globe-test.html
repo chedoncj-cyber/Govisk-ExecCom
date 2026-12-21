@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Globe Test</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090E1C;font-family:'IBM Plex Mono',monospace;min-height:100vh}
+
+/* ── Dual Section ── */
+.cg-dual-section{
+  position:relative;
+  background:linear-gradient(180deg,#04080f 0%,#071122 40%,#0a1628 60%,#04080f 100%);
+  border-top:1px solid rgba(62,189,250,0.20);
+  border-bottom:1px solid rgba(62,189,250,0.20);
+  padding:48px 28px 56px;
+  overflow:hidden;
+}
+.cg-dual-label{
+  text-align:center;
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  color:rgba(62,189,250,0.60);
+  text-transform:uppercase;
+  margin-bottom:36px;
+}
+.cg-dual-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1380px;
+  margin:0 auto;
+  gap:24px;
+}
+.cg-unit{display:flex;align-items:center;gap:18px;pointer-events:auto}
+.cg-unit-left{flex-direction:row-reverse}
+.cg-unit-right{flex-direction:row}
+
+/* ── Globe ── */
+.cg-globe-unit{
+  --sz:clamp(200px,25vw,370px);
+  position:relative;
+  width:var(--sz);
+  height:var(--sz);
+  flex-shrink:0;
+}
+.cg-globe-wrap{
+  width:100%;height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  background:radial-gradient(circle at 38% 36%,
+    rgba(62,189,250,0.28) 0%,
+    rgba(14,42,80,0.95) 45%,
+    rgba(6,12,30,1) 100%);
+  box-shadow:
+    0 0 50px rgba(62,189,250,0.50),
+    0 0 110px rgba(62,189,250,0.22),
+    0 0 220px rgba(62,189,250,0.09),
+    inset 0 0 60px rgba(62,189,250,0.08);
+}
+.cg-vid{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.cg-vid-mirror{transform:scaleX(-1)}
+.cg-region-ring{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3}
+.cg-region-dot{
+  position:absolute;width:9px;height:9px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,0.25);cursor:pointer;pointer-events:auto;
+  opacity:0.78;transition:opacity .15s,transform .15s;padding:0;outline:none;
+}
+.cg-region-dot:hover{opacity:1;transform:scale(1.7);box-shadow:0 0 7px currentColor}
+.cg-region-dot.cg-active{opacity:1;transform:scale(1.9);box-shadow:0 0 10px currentColor,0 0 20px currentColor}
+
+/* ── Orbit Cards ── */
+.cg-cards{display:flex;flex-direction:column;gap:7px}
+.cg-card{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 11px 6px 9px;border-radius:7px;
+  border:1px solid rgba(62,189,250,0.18);
+  background:rgba(9,14,28,0.72);
+  backdrop-filter:blur(10px);
+  color:rgba(226,232,240,0.88);
+  font-size:.70rem;font-weight:600;font-family:'IBM Plex Mono',monospace;
+  letter-spacing:.04em;cursor:pointer;
+  transition:border-color .14s,background .14s,transform .14s;
+  white-space:nowrap;min-width:155px;
+}
+.cg-card:hover{border-color:rgba(62,189,250,0.5);background:rgba(62,189,250,0.1)}
+.cg-unit-left .cg-card:hover{transform:translateX(-3px)}
+.cg-unit-right .cg-card:hover{transform:translateX(3px)}
+.cg-pip{width:7px;height:7px;border-radius:50%;background:var(--c,#3EBDFA);flex-shrink:0;display:inline-block}
+.cg-ct{margin-left:auto;font-size:.62rem;color:rgba(148,163,184,0.7);padding-left:8px}
+
+/* ── Country Panel ── */
+.cg-country-panel{
+  position:absolute;left:50%;bottom:24px;
+  transform:translateX(-50%) translateY(12px);
+  width:min(680px,88vw);
+  background:rgba(7,11,22,0.94);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(62,189,250,0.22);
+  border-radius:12px;padding:16px 20px 18px;z-index:12;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+}
+.cg-country-panel[aria-hidden="false"]{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.cg-cp-inner{display:flex;flex-direction:column;gap:10px}
+.cg-cp-head{display:flex;justify-content:space-between;align-items:flex-start}
+.cg-cp-name{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:#3EBDFA;text-transform:uppercase}
+.cg-cp-regs{font-size:.64rem;color:rgba(148,163,184,0.75);margin-top:3px}
+.cg-cp-close{background:none;border:none;color:rgba(148,163,184,0.6);cursor:pointer;font-size:.95rem;padding:2px 4px;border-radius:4px}
+.cg-cp-close:hover{color:#fff}
+.cg-cp-countries{display:flex;flex-wrap:wrap;gap:5px}
+.cg-cp-ctry{
+  display:inline-block;padding:3px 10px;border-radius:20px;
+  background:rgba(62,189,250,0.07);border:1px solid rgba(62,189,250,0.14);
+  font-size:.64rem;color:rgba(203,213,225,0.85);
+}
+</style>
+</head>
+<body>
+
+<section class="cg-dual-section" id="cg-dual-section">
+  <div class="cg-dual-label">&#9670; Global Intelligence Command &#9670;</div>
+  <div class="cg-dual-inner">
+
+    <!-- LEFT GLOBE -->
+    <div class="cg-unit cg-unit-left">
+      <nav class="cg-cards">
+        <button class="cg-card" data-filter="cass"><span class="cg-pip" style="--c:#3B82F6"></span>CASS<span class="cg-ct">5</span></button>
+        <button class="cg-card" data-filter="fca"><span class="cg-pip" style="--c:#EF4444"></span>FCA &amp; Regulatory<span class="cg-ct">2</span></button>
+        <button class="cg-card" data-filter="risk"><span class="cg-pip" style="--c:#F97316"></span>Country &amp; Due Diligence<span class="cg-ct">2</span></button>
+        <button class="cg-card" data-filter="exec"><span class="cg-pip" style="--c:#22C55E"></span>Executive (SM&amp;CR)<span class="cg-ct">1</span></button>
+        <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#F59E0B"></span>Gov &amp; Control<span class="cg-ct">6</span></button>
+        <button class="cg-card" data-filter="idr"><span class="cg-pip" style="--c:#A855F7"></span>Identity &amp; Data<span class="cg-ct">6</span></button>
+      </nav>
+      <div class="cg-globe-unit" id="cg-globe-left-unit">
+        <div class="cg-globe-wrap">
+          <video class="cg-vid" autoplay loop muted playsinline>
+            <source src="assets/cinematic-globe.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="cg-region-ring" id="cg-ring-left"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT GLOBE -->
+    <div class="cg-unit cg-unit-right">
+      <div class="cg-globe-unit" id="cg-globe-right-unit">
+        <div class="cg-globe-wrap">
+          <video class="cg-vid cg-vid-mirror" autoplay loop muted playsinline>
+            <source src="assets/cinematic-globe.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="cg-region-ring" id="cg-ring-right"></div>
+      </div>
+      <nav class="cg-cards">
+        <button class="cg-card" data-filter="intel"><span class="cg-pip" style="--c:#14B8A6"></span>Threat Intelligence<span class="cg-ct">1</span></button>
+        <button class="cg-card" data-filter="cyber"><span class="cg-pip" style="--c:#06B6D4"></span>Cyber &amp; Quantum<span class="cg-ct">3</span></button>
+        <button class="cg-card" data-filter="phys"><span class="cg-pip" style="--c:#10B981"></span>Physical Security<span class="cg-ct">1</span></button>
+        <button class="cg-card" data-filter="grc"><span class="cg-pip" style="--c:#6366F1"></span>GRC<span class="cg-ct">12</span></button>
+        <button class="cg-card" data-filter="intel"><span class="cg-pip" style="--c:#EF4444"></span>Blacklist / Intel<span class="cg-ct">&#8599;</span></button>
+      </nav>
+    </div>
+
+  </div>
+
+  <div class="cg-country-panel" id="cg-country-panel" aria-hidden="true">
+    <div class="cg-cp-inner">
+      <div class="cg-cp-head">
+        <div>
+          <div class="cg-cp-name" id="cg-cp-name">&#8212;</div>
+          <div class="cg-cp-regs" id="cg-cp-regs"></div>
+        </div>
+        <button class="cg-cp-close" id="cg-cp-close">&#10005;</button>
+      </div>
+      <div class="cg-cp-countries" id="cg-cp-countries"></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/cg-globes.js"></script>
+</body>
+</html>

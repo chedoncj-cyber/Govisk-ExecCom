@@ -1,0 +1,18 @@
+{
+  "id": "5180dd8c3c976d26",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Guidelines for institutions and resolution authorities on im",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines for institutions and resolution authorities on improving resolvability Status: Final and translated into the EU official languages The Guidelines for institutions and resolution authorities on improving resolvability aim to implement existing international standards on resolvability and take stock of the best practices so far developed by EU resolution authorities on resolvability topics. In particular, these Guidelines set-out requirements to improve resolvability in the areas of Operational Continuity in Resolution, Access to FMIs, Funding and liquidity in resolution, bail-in execution, business reorganisation and communication. In June 2023, EBA amended these guidelines to introduce a section on resolvability testing.",
+  "title": "Guidelines for institutions and resolution authorities on improving resolvability",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/recovery-resolution-and-dgs/guidelines",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

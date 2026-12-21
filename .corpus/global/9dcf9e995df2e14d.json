@@ -1,0 +1,18 @@
+{
+  "id": "9dcf9e995df2e14d",
+  "source": "Physical Security FCA (AI-sourced)",
+  "regulator": "Physical",
+  "sourcebook": "Physical Security FCA",
+  "rule_ref": "Physical Security FCA",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Financial Conduct Authority (FCA) Policy Statement **PS21/6: Operational Resilience: Impact Tolerances for Important Business Services** does not explicitly mandate physical operational resilience requirements for banking branch offices or data centres. However, it aligns with the broader **FCA Operational Resilience Framework** and the **Bank of England’s (BoE) Policy Statement PS1/21**, which emphasize the need for firms to identify and mitigate risks to their important business services, including physical infrastructure.\n\n**Reference:**  \nFCA PS21/6, published in March 2021, and BoE PS1/21.\n\n**Requirements:**  \nFirms must ensure operational resilience by identifying critical operations, setting impact tolerances, and maintaining the ability to deliver important business services within those tolerances. This includes addressing physical risks such as natural disasters, cyber-attacks, or infrastructure failures affecting branch offices or data centres.\n\n**Applicability:**  \nApplies to **FCA-regulated firms**, including banks, building societies, and investment firms, particularly those providing important business services.\n\n**Compliance Obligations:**  \n1. **Risk Assessment:** Identify and assess physical risks to branch offices and data centres.  \n2. **Impact Tolerances:** Set clear thresholds for disruptions (e.g., maximum acceptable downtime).  \n3. **Resilience Strategies:** Implement measures to prevent, respond to, and recover from physical disruptions (e.g., backup sites, disaster recovery plans).  \n4. **Testing and Review:** Regularly test and update resilience plans to ensure effectiveness.  \n5. **Documentation:** Maintain records of risk assessments, impact tolerances, and resilience strategies.  \n\nWhile PS21/6 does not specify physical requirements, firms must ensure their operational resilience frameworks address physical vulnerabilities to comply with the broader regulatory expectations.",
+  "title": "Physical Security FCA — FCA PS6/21 physical operational resilience requirements bank",
+  "url": "",
+  "tags": "physical_security_audit",
+  "category": "physical security",
+  "severity_signal": "HIGH"
+}

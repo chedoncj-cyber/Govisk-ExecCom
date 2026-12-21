@@ -1,0 +1,18 @@
+{
+  "id": "599c4360677c8937",
+  "source": "NIST CSF (AI-sourced)",
+  "regulator": "NIST",
+  "sourcebook": "NIST CSF",
+  "rule_ref": "NIST CSF",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **NIST Cybersecurity Framework (CSF)** (NIST SP 800-37 Rev. 2, SP 800-53 Rev. 5, and CSF Version 1.1) provides a voluntary, risk-based approach to managing cybersecurity risks. While not specific to the financial sector, it is widely adopted across industries, including financial institutions, due to its comprehensive structure. The framework is organized into five core functions: **Identify, Protect, Detect, Respond, and Recover**.\n\n**1. Identify**: Requires organizations to understand their systems, assets, data, and capabilities to prioritize and manage cybersecurity risks. This includes conducting risk assessments, maintaining an asset inventory, and understanding the business environment (e.g., supply chain, third-party risks). Financial institutions must comply with sector-specific regulations like **GLBA** or **PCI DSS** while using NIST CSF as a guiding framework.\n\n**2. Protect**: Focuses on implementing safeguards to ensure the delivery of critical services. This includes access control, data encryption, employee training, and maintenance of protective technologies. Financial firms must align these measures with regulatory requirements such as **FFIEC** guidelines.\n\n**3. Detect**: Involves developing and implementing activities to identify cybersecurity events in a timely manner. This includes continuous monitoring, anomaly detection, and ensuring personnel are trained to recognize potential threats.\n\n**4. Respond**: Requires organizations to develop and implement response plans to mitigate the impact of cybersecurity incidents. This includes communication protocols, analysis of incidents, and coordination with law enforcement and regulators, as mandated by **FINRA** or **SEC** rules.\n\n**5. Recover**: Focuses on restoring capabilities or services impaired due to a cybersecurity incident. This includes recovery planning, improvements based on lessons learned, and coordination with stakeholders.\n\n**Applicability**: The NIST CSF applies to all organizations, including financial institutions, seeking to manage cybersecurity risks. Compliance obligations depend on overlapping regulations (e.g., **GDPR**, **NYDFS Cybersecurity Regulation**), requiring alignment with both NIST CSF and sector-specific mandates. Organizations must document their implementation, conduct regular audits, and ensure continuous improvement.",
+  "title": "NIST CSF — NIST cybersecurity framework identify protect detect respond",
+  "url": "",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

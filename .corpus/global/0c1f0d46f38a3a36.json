@@ -1,0 +1,18 @@
+{
+  "id": "0c1f0d46f38a3a36",
+  "source": "FATF (AI-sourced)",
+  "regulator": "FATF",
+  "sourcebook": "FATF",
+  "rule_ref": "FATF 20 STR",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FATF Recommendation 20 (R.20)** focuses on the obligation of financial institutions to submit **Suspicious Transaction Reports (STRs)** to their designated Financial Intelligence Unit (FIU). This recommendation is a cornerstone of global anti-money laundering (AML) and counter-terrorist financing (CFT) frameworks.  \n\n**Key Requirements**:  \n1. **Mandatory Reporting**: Financial institutions must promptly submit STRs when they suspect or have reasonable grounds to suspect that funds are the proceeds of criminal activity, are related to terrorist financing, or are linked to a predicate offense.  \n2. **Threshold-Free Reporting**: There should be no minimum transaction value threshold for reporting suspicious activities.  \n3. **Tipping-Off Prohibition**: Financial institutions are prohibited from disclosing to customers or third parties that an STR has been filed.  \n4. **Internal Procedures**: Institutions must establish and maintain internal procedures for identifying, handling, and reporting suspicious transactions, including training employees to recognize such activities.  \n5. **Safe Harbor**: Employees who report suspicious transactions in good faith should be protected from legal, administrative, or employment-related liabilities.  \n\n**Compliance Obligations**:  \n- Financial institutions must ensure their AML/CFT programs include robust systems for detecting and reporting suspicious activities.  \n- FIUs are responsible for receiving, analyzing, and disseminating STRs to relevant authorities for further investigation.  \n- Countries must implement legal frameworks that enforce these requirements and impose sanctions for non-compliance.  \n\n**Reference**: FATF 40 Recommendations, 2012 (updated in 2023), Recommendation 20: \"Suspicious Transaction Reporting.\"  \n\nThis recommendation aligns with international standards set by bodies such as the **Basel Committee on Banking Supervision (BCBS)** and is integral to the **FATF mutual evaluation process**, ensuring global consistency in combating financial crimes.",
+  "title": "FATF 20 STR — FATF Recommendation 20 suspicious transaction reporting STR ",
+  "url": "",
+  "tags": "threat_intelligence_banking",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "d80de9bc0cb624b6",
+  "source": "CBEST Framework (AI-sourced)",
+  "regulator": "CBEST",
+  "sourcebook": "CBEST Framework",
+  "rule_ref": "CBEST Framework",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **TIBER-EU (Threat Intelligence-Based Ethical Red Teaming)** framework is an intelligence-led, advanced cyber resilience testing methodology endorsed by the **Bank of England** and aligned with the **CBEST (Cyber Essential Testing)** regime. It is designed to help financial institutions identify and address cyber vulnerabilities through realistic, bespoke threat simulations.\n\n**Reference**: European Banking Authority (EBA) Guidelines on the TIBER-EU framework (EBA/GL/2020/05).\n\n**What it requires**: TIBER-EU mandates a structured, multi-stage process:  \n1. **Pre-Test Phase**: Define scope, identify critical assets, and select threat actors.  \n2. **Threat Intelligence Phase**: Develop realistic threat scenarios based on intelligence.  \n3. **Testing Phase**: Conduct ethical red-teaming exercises to simulate cyber attacks.  \n4. **Post-Test Phase**: Analyze results, identify weaknesses, and develop remediation plans.  \n\n**Who it applies to**: Primarily applies to **financial institutions** operating in the EU/UK, including banks, payment service providers, and critical financial market infrastructures.  \n\n**Compliance Obligations**:  \n- Firms must collaborate with competent authorities (e.g., Bank of England, FCA) and certified TIBER-EU providers.  \n- Results must be reported to regulators, with remediation actions tracked and implemented.  \n- Participation is voluntary but strongly encouraged for firms within the CBEST scope to enhance cyber resilience.  \n\nTIBER-EU complements CBEST by providing a more advanced, threat-specific testing approach, ensuring firms are prepared for sophisticated cyber threats.",
+  "title": "CBEST Framework — Bank of England CBEST intelligence-led cyber resilience test",
+  "url": "",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

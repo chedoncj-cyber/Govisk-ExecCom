@@ -1,0 +1,18 @@
+{
+  "id": "017c5257036e38f1",
+  "source": "JMLSG Guidance (AI-sourced)",
+  "regulator": "JMLSG",
+  "sourcebook": "JMLSG Guidance",
+  "rule_ref": "JMLSG Guidance",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **Joint Money Laundering Steering Group (JMLSG)** provides guidance on money laundering for UK financial institutions, which is aligned with the **Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017** (as amended) and the **Proceeds of Crime Act 2002 (POCA)**. The JMLSG guidance is not legally binding but is widely recognized as a benchmark for compliance with UK anti-money laundering (AML) and counter-terrorist financing (CTF) requirements.\n\n**Exact Reference**: JMLSG Guidance, Chapter 3 (Risk Assessment) and Chapter 4 (Customer Due Diligence (CDD)).\n\n**What it Requires**: Financial institutions must conduct **Customer Due Diligence (CDD)** to verify the identity of customers, understand the nature and purpose of the business relationship, and assess the risk of money laundering or terrorist financing. Enhanced Due Diligence (EDD) is required for higher-risk customers, such as Politically Exposed Persons (PEPs) or customers from high-risk jurisdictions. Ongoing monitoring of transactions is also mandatory to detect suspicious activity.\n\n**Who it Applies To**: All UK financial institutions, including banks, building societies, credit unions, investment firms, and other entities regulated by the **Financial Conduct Authority (FCA)** or the **Prudential Regulation Authority (PRA)**.\n\n**Compliance Obligations**: Institutions must:  \n1. **Identify and Verify** customers using reliable, independent sources.  \n2. **Understand the Business Relationship** and the customer’s source of wealth or funds.  \n3. **Screen** customers against sanctions and PEP lists.  \n4. **Apply Risk-Based CDD**, with higher scrutiny for higher-risk customers.  \n5. **Maintain Records** of CDD measures and transactions for at least five years.  \n6. **Report Suspicious Activity** to the **National Crime Agency (NCA)** via a Suspicious Activity Report (SAR).  \n\nFailure to comply can result in regulatory penalties, including fines and reputational damage. Institutions should regularly update their policies to reflect changes in JMLSG guidance and regulatory requirements.",
+  "title": "JMLSG Guidance — JMLSG guidance on money laundering UK financial institutions",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

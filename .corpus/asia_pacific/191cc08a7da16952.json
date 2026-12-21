@@ -1,0 +1,18 @@
+{
+  "id": "191cc08a7da16952",
+  "source": "JFSA Handbook (AI-sourced)",
+  "regulator": "JFSA",
+  "sourcebook": "JFSA AML",
+  "rule_ref": "JFSA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Japan",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# JFSA Anti-Money Laundering and Counter-Terrorist Financing Guidelines – Suspicious Transaction Reporting\n\n**Regulatory Reference:** Payment Services Act (PSA) Articles 4, 10; Money Laundering Control Law (MMCL) Article 11; JFSA's \"Guidelines for Anti-Money Laundering and Combating the Financing of Terrorism\" and related administrative guidance.\n\n**Regulatory Body:** Japan Financial Services Agency (JFSA)\n\n**Core Requirement:** Financial institutions must file suspicious transaction reports (STRs) with the Japan Financial Intelligence Unit (JFIU) when they detect transactions suspected of involvement in money laundering or terrorist financing, without notifying the customer.\n\n**Applies To:** Banks, credit unions, securities firms, insurance companies, money transfer services, money changers, and certain designated non-financial businesses (casinos, real estate agents).\n\n**Key Compliance Obligations:**\n\n1. **Detection and Reporting:** File STRs with the JFIU within prescribed timeframes (typically no later than the end of the business day following detection, though extensions apply for complex matters).\n\n2. **Red Flags:** Monitor for suspicious indicators including structuring/smurfing, unusual transaction patterns inconsistent with customer profile, high-risk jurisdictions, terrorism-related entities, and sanctions-listed individuals.\n\n3. **Documentation:** Maintain internal AML/CFT procedures, conduct customer due diligence (CDD) and enhanced due diligence (EDD) for higher-risk clients, and preserve transaction records for at least seven years.\n\n4. **Staff Training:** Implement mandatory AML/CFT training for relevant personnel and designate compliance officers.\n\n5. **Tipping-Off Prohibition:** Strictly prohibited from alerting customers about STR filings or investigations.\n\n**Non-Compliance Risk:** Administrative monetary penalties, business suspension orders, or criminal liability under the MMCL.",
+  "title": "JFSA AML — JFSA Anti-Money Laundering CFT guidelines Japan financial in",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

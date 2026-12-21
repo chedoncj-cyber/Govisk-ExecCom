@@ -1,0 +1,18 @@
+{
+  "id": "50ff8d83385f42b2",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Guidelines on internal governance for investment firms",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines on internal governance for investment firms Status: Final and translated into the EU official languages The Guidelines on internal governance under the Investment Firms Directive (IFD) specify the governance provisions that Class 2 investment firms should comply with, taking into account the proportionality principle. This governance framework aims at ensuring that investment firms have a clear organisational structure, effectively manage their risks and have adequate internal control mechanisms in place.",
+  "title": "Guidelines on internal governance for investment firms",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/guidelines-internal-governance-investment-firms",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

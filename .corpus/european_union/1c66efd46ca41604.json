@@ -1,0 +1,18 @@
+{
+  "id": "1c66efd46ca41604",
+  "source": "ECB SSM Handbook (AI-sourced)",
+  "regulator": "ECB SSM",
+  "sourcebook": "ECB SSM expectations",
+  "rule_ref": "ECB SSM expectations",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# ECB Banking Supervision SREP - Governance & Risk Management Framework\n\nThe Single Supervisory Mechanism (SSM), established under Council Regulation (EU) No 1024/2013, grants the ECB direct supervisory authority over significant institutions (SIs) in participating Member States. The Supervisory Review and Evaluation Process (SREP) is the ECB's annual assessment framework for evaluating these institutions' capital and liquidity adequacy.\n\n**Regulatory Basis:** ECB Banking Supervision Guide (regularly updated), supplemented by EBA Guidelines on SREP methodology and guidance documents from SSM supervisors.\n\n**Key Governance Expectations:**\n\nSIs must maintain robust governance structures including clear management body roles (management layer and supervisory function), documented policies, and effective internal controls. The ECB expects independent audit functions, risk committees with appropriate expertise, and clear decision-making hierarchies. Remuneration policies must align risk incentives with long-term institutional soundness.\n\n**Risk Management Obligations:**\n\nInstitutions must establish comprehensive risk management frameworks covering credit, market, operational, liquidity, and reputational risks. Requirements include independent risk oversight functions reporting directly to senior management, documented risk appetite statements, stress-testing capabilities, and contingency planning. Governance structures must enable timely escalation of emerging risks to the management body.\n\n**SREP Application:**\n\nThe ECB evaluates governance quality and risk management maturity as part of SREP, assigning scores that inform capital requirement decisions under Pillar 2. Deficiencies identified during SREP can trigger specific supervisory measures, including capital add-ons under Pillar 2 Requirement (P2R), restrictions on distributions, or enforcement action.\n\nCompliance requires documented evidence of governance policies, risk management procedures, audit reports, and management body minutes demonstrating oversight quality. Non-compliance risks supervisory escalation, capital penalties, and potential enforcement proceedings.",
+  "title": "ECB SSM expectations — ECB Banking Supervision SREP expectations governance risk ma",
+  "url": "",
+  "tags": "grc_report",
+  "category": "supervision",
+  "severity_signal": "HIGH"
+}

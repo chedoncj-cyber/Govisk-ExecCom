@@ -1,0 +1,18 @@
+{
+  "id": "a5e55099048886fa",
+  "source": "CFTC Handbook (AI-sourced)",
+  "regulator": "CFTC",
+  "sourcebook": "CFTC 1.20",
+  "rule_ref": "CFTC 1.20",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CFTC Rule 1.20: Customer Fund Segregation and Daily Reconciliation**\n\n**Regulatory Body:** Commodity Futures Trading Commission (CFTC)\n\n**Exact Reference:** 17 CFR § 1.20\n\n**Core Requirement:**\nRule 1.20 mandates that Futures Commission Merchants (FCMs) maintain customer funds in segregated accounts and perform daily reconciliations to verify that segregated account balances equal or exceed customer fund obligations. This is a cornerstone of customer asset protection in futures markets.\n\n**Key Compliance Obligations:**\n\nFCMs must segregate all customer funds from firm proprietary funds and deposit them with approved depositories (banks, other FCMs, or derivatives clearing organizations). Daily reconciliation requires comparing the actual cash and positions held in segregated accounts against the aggregate amount of customer funds required to be segregated based on customer account balances and open positions.\n\nFCMs must immediately bring any deficiency to the attention of senior management and their designated self-regulatory organization (SRO). The rule requires contemporaneous reconciliation—the comparison must be done each business day, typically using daily closing positions and account balances.\n\n**Who It Applies To:**\nAll FCMs registered with the CFTC, including introducing brokers (IBs) that maintain customer accounts.\n\n**Additional Requirements:**\nRule 1.20 incorporates segregation principles under the Commodity Exchange Act Section 4d. FCMs must maintain records demonstrating compliance for at least five years and report any segregation deficiencies to the CFTC within specified timeframes. Failure to maintain proper segregation or perform accurate daily reconciliations constitutes a significant regulatory violation subject to enforcement action, fines, and potential license revocation.",
+  "title": "CFTC 1.20 — CFTC Rule 1.20 FCM futures commission merchant customer fund",
+  "url": "",
+  "tags": "client_money_segregation,cass_health_check",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

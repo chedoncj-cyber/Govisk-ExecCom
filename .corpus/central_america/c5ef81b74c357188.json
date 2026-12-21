@@ -1,0 +1,18 @@
+{
+  "id": "c5ef81b74c357188",
+  "source": "GAFILAT Handbook (AI-sourced)",
+  "regulator": "GAFILAT",
+  "sourcebook": "GAFILAT AML CA",
+  "rule_ref": "GAFILAT AML CA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Central America",
+  "region": "central-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**GAFILAT Correspondent Banking Requirements in AML/CFT Framework**\n\nGAFILAT (Grupo de Acción Financiera de Latinoamérica), the Financial Action Task Force-style regional body for Latin America and the Caribbean, incorporates correspondent banking safeguards primarily through FATF Recommendation 13 implementation standards, which GAFILAT member jurisdictions must adopt during Mutual Evaluation Process assessments.\n\nCorrespondent banking requirements mandate that financial institutions establish and maintain due diligence policies before establishing correspondent relationships with foreign banks. Institutions must gather sufficient information to understand the nature and purpose of correspondent activities, verify that foreign correspondents are licensed and regulated, assess their AML/CFT compliance frameworks, and document that correspondent banks do not permit shell banks or unregulated entities to maintain correspondent accounts.\n\nGAFILAT mutual evaluations assess each member jurisdiction's compliance with these standards. Required obligations include written policies establishing criteria for correspondent relationships, evidence of beneficial ownership verification, regular monitoring of correspondent activities, and ensuring no indirect correspondent relationships exist without proper vetting. Financial institutions must immediately terminate relationships with correspondents lacking adequate AML/CFT controls.\n\nThe directive specifically addresses \"payable-through accounts,\" requiring institutions maintaining such accounts to verify the foreign correspondent knows its customers and certify that it maintains AML/CFT safeguards equivalent to FATF standards. Institutions must refuse to maintain relationships with shell banks or entities that cannot demonstrate adequate regulatory supervision.\n\nGAFILAT's mutual evaluation methodology evaluates both technical compliance (legal framework) and effectiveness (actual implementation). Non-compliance findings directly impact a jurisdiction's rating and may trigger enhanced due diligence measures from international counterparts, affecting institutional correspondent banking relationships and international financial flows. Central American regulators (SUGEF, CNBS, SBP, SSF, SMV, SIB) enforce these standards domestically as GAFILAT members.",
+  "title": "GAFILAT AML CA — GAFILAT FATF-style regional body Latin America Central Ameri",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

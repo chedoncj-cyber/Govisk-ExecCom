@@ -1,0 +1,18 @@
+{
+  "id": "a9a4acf1e9dd3d36",
+  "source": "CMA Kenya",
+  "regulator": "CMA Kenya",
+  "sourcebook": "CMA Kenya",
+  "rule_ref": "CMA Kenya",
+  "rule_type": "Reference",
+  "jurisdiction": "Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "CMA Kenya (Kenya) regulatory framework. Category: securities regulation. Official source: https://www.cma.or.ke/regulations-guidelines/. Content to be populated via manual corpus ingestion or future scrape run.",
+  "title": "CMA Kenya",
+  "url": "https://www.cma.or.ke/regulations-guidelines/",
+  "tags": "grc_report",
+  "category": "securities regulation",
+  "severity_signal": "MEDIUM"
+}

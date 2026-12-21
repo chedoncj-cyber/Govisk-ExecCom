@@ -1,0 +1,18 @@
+{
+  "id": "4be677f86aa308c9",
+  "source": "EBA Handbook (AI-sourced)",
+  "regulator": "EBA",
+  "sourcebook": "EBA AML risk",
+  "rule_ref": "EBA AML risk",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# EBA Guidelines on ML/TF Risk Factors and CDD\n\n**Regulation Reference:** EBA/GL/2021/06 (Guidelines on Customer Due Diligence and beneficial ownership under AMLD5), implementing Directive (EU) 2015/849 (Anti-Money Laundering Directive 4th recasted as AMLD5).\n\n**Core Requirements:**\n\nThe guidelines mandate that financial institutions identify and assess ML/TF risks associated with individual customers using a risk-based approach. Institutions must evaluate customer risk factors across customer-related, product/service-related, and transaction/delivery-related dimensions. These assessments determine the intensity of customer due diligence (CDD) applied.\n\n**Key ML/TF Risk Factor Categories:**\n\nCustomer factors include: high-risk jurisdictions, PEP status, complex ownership structures, lack of transparency, and adverse media/regulatory history. Product/service factors encompass: high-value transactions, cash-intensive products, correspondent banking, and politically exposed persons' accounts. Transaction patterns assessed include: unusual frequency/amounts, structured transactions, and cash operations inconsistent with customer profile.\n\n**Applicable Entities:**\n\nRequirements apply to all obligated entities under AMLD5: credit institutions, payment service providers, investment firms, insurance companies, money transmitters, gambling operators, real estate dealers, and high-value goods traders.\n\n**Compliance Obligations:**\n\nInstitutions must document risk assessments and maintain proportionate CDD records. Enhanced due diligence (EDD) applies to higher-risk customers; simplified due diligence may apply to lower-risk scenarios. Beneficial ownership verification extends to customers with complex ownership chains. Institutions must implement systems to identify politically exposed persons and conduct ongoing transaction monitoring. Risk assessments require periodic review and updating, with competent authorities assessing institutional compliance through supervisory oversight.",
+  "title": "EBA AML risk — EBA revised AML CFT guidelines risk factors ML TF customer d",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

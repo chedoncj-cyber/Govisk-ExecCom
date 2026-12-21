@@ -1,0 +1,18 @@
+{
+  "id": "c38f9e8b8db404f6",
+  "source": "FINTRAC Handbook (AI-sourced)",
+  "regulator": "FINTRAC",
+  "sourcebook": "FINTRAC AML",
+  "rule_ref": "FINTRAC AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Canada",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FINTRAC AML Program Requirements Under PCMLTFA**\n\nFINTRAC (Financial Transactions and Reports Analysis Centre of Canada) administers the *Proceeds of Crime (Money Laundering) and Terrorist Financing Act* (PCMLTFA), which establishes mandatory AML/CFT compliance frameworks for Canadian reporting entities.\n\n**Regulatory Authority & Scope**\nFINTRAC operates under federal jurisdiction, requiring compliance from designated reporting entities including banks, credit unions, insurance companies, money services businesses, casinos, real estate professionals, accountants, lawyers, and virtual asset service providers.\n\n**Core AML Program Requirements (Section 36-37, PCMLTFA)**\n\nReporting entities must establish and maintain comprehensive written AML/CFT programs including: (1) Know Your Client (KYC) procedures with client identification and beneficial ownership verification; (2) ongoing client monitoring; (3) suspicious transaction reporting to FINTRAC; (4) record-keeping for six years; (5) employee training; (6) third-party oversight and testing; and (7) designation of a compliance officer.\n\n**Key Reporting Obligations**\n\nEntities must file Suspicious Transaction Reports (STRs) within 30 days when they suspect transactions involve proceeds of crime or terrorist financing (Section 24). Large cash transaction reports (now $10,000+) must be filed quarterly. Cross-border currency movement reports require disclosure of amounts exceeding $10,000.\n\n**Compliance Standards**\n\nThe program must be risk-based, proportionate to business size and risk profile. FINTRAC conducts compliance audits and enforcement actions, with penalties reaching $500,000 for individuals and $1 million for entities for violations. Entities must demonstrate ongoing compliance through documented policies, procedures, and testing protocols updated annually.",
+  "title": "FINTRAC AML — FINTRAC Proceeds of Crime Money Laundering Terrorist Financi",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

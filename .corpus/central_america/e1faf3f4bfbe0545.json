@@ -1,0 +1,18 @@
+{
+  "id": "e1faf3f4bfbe0545",
+  "source": "SSF Handbook (AI-sourced)",
+  "regulator": "SSF",
+  "sourcebook": "El Salvador Bitcoin",
+  "rule_ref": "El Salvador Bitcoin",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "El Salvador",
+  "region": "central-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**El Salvador Bitcoin Law (2021) - Financial Institution AML Framework**\n\n**Regulatory Framework:** El Salvador's Bitcoin Law (Decree 57-2021, June 9, 2021) and implementing regulations under the SSF (Superintendencia del Sistema Financiero).\n\n**Jurisdiction & Authority:** SSF oversees compliance for all financial institutions accepting or transacting Bitcoin and other digital assets within El Salvador's financial system.\n\n**Core Requirements for Financial Institutions:**\n\nFinancial institutions must implement enhanced due diligence (EDD) for digital asset transactions. The SSF mandates customer identification and verification for all Bitcoin transactions, particularly those exceeding established thresholds. Institutions must maintain records of all digital asset transactions for minimum five years, consistent with traditional AML standards under El Salvador's Money Laundering Prevention Law.\n\n**Key Compliance Obligations:**\n\n1. **Know Your Customer (KYC):** Complete identity verification using government-issued documentation before permitting Bitcoin transactions.\n\n2. **Transaction Monitoring:** Real-time monitoring of digital asset flows to detect suspicious patterns, with reporting to UIF (Unidad de Investigaciones Financieras) for suspicious activity above $10,000 or equivalent.\n\n3. **Beneficial Ownership:** Identification of ultimate beneficial owners in complex transaction structures involving digital assets.\n\n4. **Sanctions Compliance:** Screening transactions against OFAC and international sanctions lists.\n\n5. **Record Keeping:** Maintain detailed transaction records including wallet addresses, amounts, timestamps, and parties involved.\n\n6. **Reporting:** Suspicious Activity Reports (SARs) to UIF within prescribed timeframes; Currency Transaction Reports (CTRs) for reportable transactions.\n\n**GAFILAT Assessment:** El Salvador underwent GAFILAT mutual evaluation (2022-2023), highlighting deficiencies in digital asset AML framework implementation. Institutions face significant compliance gaps regarding wallet traceability and beneficial ownership identification in peer-to-peer transactions.\n\nNon-compliance triggers administrative fines, operational restrictions, and potential criminal liability.",
+  "title": "El Salvador Bitcoin — El Salvador Bitcoin Law 2021 digital assets framework requir",
+  "url": "",
+  "tags": "grc_report,blacklist_report,country_risk",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

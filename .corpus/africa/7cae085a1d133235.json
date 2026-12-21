@@ -1,0 +1,18 @@
+{
+  "id": "7cae085a1d133235",
+  "source": "CBN Handbook (AI-sourced)",
+  "regulator": "CBN",
+  "sourcebook": "CBN AML CFT Regs",
+  "rule_ref": "CBN AML CFT Regs",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Nigeria",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CBN AML/CFT Regulations 2022 - Financial Institutions Requirements**\n\nThe Central Bank of Nigeria (CBN) issued the Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) Regulations 2022, effective March 1, 2022, replacing the 2013 framework. This regulation applies to all financial institutions including banks, non-bank financial institutions, money services businesses, and designated non-financial businesses and professions.\n\n**Core Compliance Obligations:**\n\nFinancial institutions must establish comprehensive AML/CFT compliance programs with designated compliance officers, board-level oversight, and adequate resources. Customer Due Diligence (CDD) is mandatory for all customers, requiring identity verification, beneficial ownership information, and purpose of relationship documentation. Enhanced Due Diligence (EDD) applies to Politically Exposed Persons (PEPs), high-risk customers, and complex ownership structures.\n\nInstitutions must maintain transaction records for minimum seven years and conduct ongoing transaction monitoring to detect suspicious patterns. Suspicious Activity Reports (SARs) must be filed with the Financial Intelligence Unit (FIU) within two business days of detection. Threshold reporting for cash transactions above N10 million (or equivalent) is mandatory.\n\n**Key Requirements Include:** risk-based compliance frameworks, staff training and awareness programs, independent audit mechanisms, correspondent banking due diligence, and wire transfer information inclusion. Institutions must screen customers against OFAC, UN sanctions lists, and CBN-issued watchlists.\n\n**Penalties for Non-Compliance:** Violations attract substantial fines up to N50 million for institutions and N5 million for individuals, plus potential license suspension or revocation.\n\nThe 2022 framework aligns Nigeria with Financial Action Task Force (FATF) recommendations and international AML/CFT standards, strengthening financial system integrity against money laundering and terrorism financing risks.",
+  "title": "CBN AML CFT Regs — CBN Anti-Money Laundering Combating Financing Terrorism Regu",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

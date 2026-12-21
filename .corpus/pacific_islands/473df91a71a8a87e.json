@@ -1,0 +1,18 @@
+{
+  "id": "473df91a71a8a87e",
+  "source": "CBSI Handbook (AI-sourced)",
+  "regulator": "CBSI",
+  "sourcebook": "CBSI Solomon Islands",
+  "rule_ref": "CBSI Solomon Islands",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Solomon Islands",
+  "region": "pacific-islands",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBSI AML/CFT Regulatory Framework for Financial Institutions\n\nThe Central Bank of Solomon Islands (CBSI) enforces AML/CFT obligations primarily through its Banking Act Cap. 24, Financial Institutions Act, and adherence to international standards set by the Financial Action Task Force (FATF) and the Asia/Pacific Group on Money Laundering (APG).\n\n**Regulatory Scope and Requirements**\n\nCBSI-supervised financial institutions—including commercial banks, credit unions, money changers, and remittance operators—must implement comprehensive AML/CFT programs compliant with the Proceeds of Crime Act 2003 and the Terrorism Suppression Act 2002.\n\n**Core Compliance Obligations**\n\nInstitutions must establish Customer Due Diligence (CDD) procedures including beneficial ownership identification for legal entities. Enhanced Due Diligence (EDD) applies to Politically Exposed Persons (PEPs) and high-risk jurisdictions. Know Your Customer (KYC) requirements mandate verification of customer identity and purpose of business relationships before account opening or transaction processing.\n\nSuspicious Activity Reporting (SAR) to the Financial Intelligence Unit (FIU) is mandatory when transactions appear related to money laundering or terrorist financing. Currency transaction reporting thresholds exist for large cash movements.\n\n**Supervision and Enforcement**\n\nCBSI conducts on-site and off-site examinations assessing AML/CFT control effectiveness. Institutions must maintain detailed transaction records for minimum retention periods. Non-compliance results in administrative penalties, enforcement actions, or license suspension.\n\n**Record-Keeping and Reporting**\n\nFinancial institutions must retain customer identification documents, transaction records, and internal audit documentation for specified periods. Regular AML/CFT audits by independent parties and designated Compliance Officers reporting directly to Board level are mandatory requirements. CBSI expects full cooperation with FATF mutual evaluation processes and APG recommendations.",
+  "title": "CBSI Solomon Islands — Central Bank Solomon Islands CBSI AML CFT regulations financ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

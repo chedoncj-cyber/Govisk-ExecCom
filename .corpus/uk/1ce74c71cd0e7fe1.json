@@ -1,0 +1,18 @@
+{
+  "id": "1ce74c71cd0e7fe1",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 6.1",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 6.1 Application Scope (Custody Assets)**  \n*Rule Reference*: CASS 6.1.1 to CASS 6.1.13 of the FCA Handbook.  \n\n**What it Requires**:  \nCASS 6.1 defines the scope of the custody assets rules within the Client Assets Sourcebook (CASS). It specifies the types of firms and activities subject to these rules, focusing on the safeguarding and handling of client custody assets, including cash and non-cash assets held or controlled by firms.  \n\n**Who it Applies To**:  \n- Firms authorised by the FCA to carry out activities involving the custody or administration of client assets.  \n- Applies to both MiFID and non-MiFID firms, including investment firms, banks, and other entities holding client custody assets.  \n\n**Key Compliance Obligations**:  \n1. **Identification of Custody Assets**: Firms must identify and segregate client custody assets from their own assets (CASS 6.1.4).  \n2. **Scope Clarification**: Firms must determine whether they hold or control custody assets, as defined by CASS 6.1.1 and CASS 6.1.2.  \n3. **Exclusions**: Certain assets, such as those held under a nominee arrangement or where the firm acts as a trustee, may be excluded from the custody rules (CASS 6.1.3).  \n4. **Record-Keeping**: Firms must maintain accurate records to demonstrate compliance with CASS 6.1 requirements (CASS 6.1.13).  \n5. **Notification to the FCA**: Firms must notify the FCA if they hold or control custody assets and are subject to these rules (CASS 6.1.12).  \n\nFirms must ensure robust systems and controls to comply with CASS 6.1, including regular reviews to confirm the correct application of the rules to their activities. Non-compliance may result in regulatory action, including financial penalties or restrictions on business activities.",
+  "title": "CASS 6.1 — CASS 6.1 application scope custody asset rules FCA",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/6/1/",
+  "tags": "cass_health_check",
+  "category": "CASS 6",
+  "severity_signal": "HIGH"
+}

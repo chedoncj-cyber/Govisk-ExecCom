@@ -1,0 +1,18 @@
+{
+  "id": "b0c44a72b365ec26",
+  "source": "SCPNG Handbook (AI-sourced)",
+  "regulator": "SCPNG",
+  "sourcebook": "SCPNG PNG Capital Market",
+  "rule_ref": "SCPNG PNG Capital Market",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Papua New Guinea",
+  "region": "pacific-islands",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SCPNG Capital Markets Conduct Supervision Requirements\n\n**Regulatory Body & Jurisdiction:** Securities Commission of Papua New Guinea (SCPNG), established under the Securities Act 1997, regulates capital markets conduct across PNG.\n\n**Primary Legislative Framework:** The Securities Act 1997 and Securities (General) Regulations 2000 establish SCPNG's supervisory mandate over securities market participants, including brokers, dealers, investment advisers, and market operators.\n\n**Key Conduct Requirements:**\n\nSCPNG mandates that securities licensees maintain operational standards requiring honest, fair, and professional conduct. Licensees must comply with Market Conduct Rules covering disclosure obligations, insider trading prohibitions, and market manipulation prevention. Firms must implement internal compliance frameworks with designated compliance officers responsible for monitoring adherence to securities laws and regulatory directives.\n\n**AML/CFT Obligations:** Under PNG's Anti-Money Laundering Act 2015 (as amended), SCPNG-licensed entities function as Reporting Entities subject to Financial Intelligence Unit (FIU) oversight. Licensees must conduct customer due diligence (CDD), maintain beneficial ownership records, perform ongoing transaction monitoring, and report suspicious activities and large transactions ($10,000+ threshold) to the FIU within prescribed timeframes.\n\n**Client Assets Protection:** Licensees holding client funds or securities must segregate these assets, maintain detailed accounting records, and undergo regular SCPNG compliance examinations. Brokers managing client portfolios require trust account authorization and periodic independent audits.\n\n**Supervisory Enforcement:** SCPNG exercises examination authority, requiring audited financial statements and fitness/propriety assessments. Breaches trigger enforcement actions including fines, license suspension/cancellation, and referrals to criminal authorities. Licensees must maintain professional indemnity insurance and comply with ongoing capital adequacy standards established by SCPNG directives.",
+  "title": "SCPNG PNG Capital Market — SCPNG Securities Commission Papua New Guinea capital markets",
+  "url": "",
+  "tags": "grc_report",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

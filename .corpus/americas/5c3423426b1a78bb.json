@@ -1,0 +1,18 @@
+{
+  "id": "5c3423426b1a78bb",
+  "source": "SEC Handbook (AI-sourced)",
+  "regulator": "SEC",
+  "sourcebook": "SEC Cybersecurity 2023",
+  "rule_ref": "SEC Cybersecurity 2023",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "United States",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# SEC Cybersecurity Rule (17 CFR 229.106 and 17 CFR 240.13a-15)\n\n**Regulatory Authority:** Securities and Exchange Commission\n\n**Effective Date:** December 18, 2023 (phased compliance through 2024)\n\n**Applicability:** Public companies registered under the Securities Exchange Act of 1934\n\n**Key Requirements:**\n\nThe SEC's cybersecurity rule mandates disclosure of material cybersecurity incidents on Form 8-K within four business days of determining a breach is material. Companies must disclose:\n\n- Date of discovery and reasonable assessment of materiality\n- General nature and scope of the incident\n- Ongoing investigation status and impact assessment\n- Whether remediation has been completed\n- Whether material costs are reasonably likely\n\n**Material Incident Definition:** The SEC uses existing materiality standards—an incident is material if a reasonable investor would consider it important to investment decisions or voting decisions.\n\n**Additional Compliance Obligations:**\n\nCompanies must include cybersecurity risk governance disclosure in annual reports (10-K), detailing board oversight structure, management's role in risk assessment, and integration into enterprise risk management. Item 101(c)(1) requires disclosure of cybersecurity practices, threats, and vulnerabilities relevant to business strategy.\n\n**Governance Disclosure:** Public companies must describe their cybersecurity expertise and board member qualifications, including whether directors have cybersecurity expertise.\n\n**Materiality Judgment:** Unlike previous guidance, the 2023 rule eliminates bright-line thresholds, requiring companies to exercise judgment using existing materiality standards rather than specific dollar or data record thresholds.\n\n**Penalties:** Non-compliance risks SEC enforcement action, including cease-and-desist orders and civil penalties. The rule applies equally to foreign private issuers subject to Regulation S-K requirements.",
+  "title": "SEC Cybersecurity 2023 — SEC cybersecurity risk management rules 2023 material incide",
+  "url": "",
+  "tags": "cyber_threat_assessment,fca_incident_response",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

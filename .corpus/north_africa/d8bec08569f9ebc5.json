@@ -1,0 +1,18 @@
+{
+  "id": "d8bec08569f9ebc5",
+  "source": "MENAFATF Handbook (AI-sourced)",
+  "regulator": "MENAFATF",
+  "sourcebook": "MENAFATF North Africa",
+  "rule_ref": "MENAFATF North Africa",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "North Africa",
+  "region": "north-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# MENAFATF Mutual Evaluation Framework\n\nMENAFATF (Middle East and North Africa Financial Action Task Force) is a FATF-style regional body established in 2004, comprising 17 member states including Egypt, Morocco, Tunisia, and Algeria. It operates as the primary AML/CFT compliance monitoring mechanism for the region under FATF's 40 Recommendations and 9 Special Recommendations.\n\n**Core Mutual Evaluation Process:**\n\nMENAFATF conducts peer-to-peer mutual evaluations assessing each member's legislative, regulatory, and institutional frameworks against FATF standards. Evaluations occur on a 5-7 year cycle, producing detailed reports rating compliance as Compliant (C), Largely Compliant (LC), Partially Compliant (PC), or Non-Compliant (NC) across all 49 criteria.\n\n**Key Compliance Obligations:**\n\nMember states must establish financial intelligence units (FIUs), implement AML/CFT laws with customer due diligence (CDD), beneficial ownership verification, and transaction reporting thresholds (typically USD 10,000+). Jurisdictions must criminalize money laundering and terrorist financing, impose suspicious activity reporting (SAR) requirements on financial institutions, and maintain comprehensive records for 5-7 years.\n\n**Sectoral Requirements:**\n\nBanks, money changers, remittance operators, and designated non-financial businesses (DNFBPs) face mandatory reporting obligations. Enhanced due diligence applies to politically exposed persons (PEPs), high-risk jurisdictions, and correspondent banking relationships.\n\n**Follow-Up Mechanisms:**\n\nNon-compliant jurisdictions face technical assistance requirements and potential listing as high-risk/non-cooperative. Egypt's CBE, Morocco's BAM/AMMC, Tunisia's BCT, and Algeria's central bank must align domestic regulations with MENAFATF mutual evaluation findings and implement corrective action plans within specified timeframes.\n\nMENAFATF coordinates with the FATF, EGMONT Group, and Egmont member FIUs for cross-border intelligence sharing.",
+  "title": "MENAFATF North Africa — MENAFATF Middle East North Africa FATF-style regional body m",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

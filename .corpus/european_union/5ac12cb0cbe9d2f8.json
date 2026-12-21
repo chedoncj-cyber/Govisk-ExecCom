@@ -1,0 +1,18 @@
+{
+  "id": "5ac12cb0cbe9d2f8",
+  "source": "EBA/ESMA/EIOPA Handbook (AI-sourced)",
+  "regulator": "EBA/ESMA/EIOPA",
+  "sourcebook": "DORA Art.17",
+  "rule_ref": "DORA Art.17",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# DORA Article 17: ICT-Related Incident Classification and Reporting\n\n**Regulation Reference:** Directive (EU) 2022/2554 (Digital Operational Resilience Act), Article 17\n\n**Scope and Applicability:** Article 17 applies to all financial entities regulated under EU banking, insurance, investment services, and payment services directives. This includes credit institutions, investment firms, insurance undertakings, and other regulated entities as defined in DORA Article 2.\n\n**Core Requirements:**\n\nFinancial entities must classify ICT-related incidents based on impact severity using the two-tier classification system established in Article 17(1):\n\n1. **Major ICT-related incidents:** Those causing significant impact to the entity's operations, determined through impact parameters specified in regulatory technical standards (RTS). These must be reported to competent authorities without undue delay, and no later than 72 hours from detection.\n\n2. **Other significant ICT-related incidents:** Events not meeting major incident thresholds but still requiring documentation and reporting to competent authorities per Article 17(5).\n\n**Classification Criteria:** ESMA, EBA, and EIOPA have developed RTS establishing harmonised impact parameters, including: duration of service unavailability, number of affected clients, financial losses, data integrity impacts, and reputational consequences.\n\n**Notification Obligations:** Entities must report major incidents to their competent authority using standardised templates. Reporting includes incident description, impact assessment, containment measures, and remediation actions. Entities must also notify affected customers where required by law.\n\n**Key Compliance Obligations:**\n\n- Implement incident detection and classification procedures\n- Establish 72-hour reporting timelines for major incidents\n- Maintain incident documentation and records for minimum five years\n- Conduct root cause analyses for major incidents\n- Report to competent authorities without undue delay\n- Coordinate with relevant authorities if incidents affect critical infrastructure\n\nNon-compliance carries significant penalties under DORA Article 73.",
+  "title": "DORA Art.17 — DORA Article 17 ICT-related incident classification reportin",
+  "url": "",
+  "tags": "fca_incident_response,cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

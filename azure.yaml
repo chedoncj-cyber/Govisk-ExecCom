@@ -1,21 +1,25 @@
 # azure.yaml — Azure Developer CLI (azd) configuration
 # Govisk ExecCom — FCA/CASS/SM&CR intelligence portal
-# v20261220a
+# v20261220b
 #
 # Install azd:   winget install microsoft.azuredeveloperclI
 # First deploy:  azd up
 # Re-deploy:     azd deploy
 # Set a secret:  azd env set KEY value  (encrypted, never committed)
 #
-# ── Required secrets (set all before first deploy) ───────────────────────────
-# Core auth
-#   azd env set PORTAL_USERS '{"admin":{"password":"<bcrypt>","role":"admin"}}'
-#   azd env set PORTAL_URL   https://govisk-execcom-portal.azurewebsites.net
+# ── Non-secret environment variables ─────────────────────────────────────────
+#   azd env set DATA_DIR    /home          # writable path on Azure App Service
+#   azd env set PORT        8080
+#   azd env set PORTAL_URL  https://govisk-execcom-portal.azurewebsites.net
 #
-# AI providers (add the ones you have keys for — others fall back gracefully)
+# ── Required secrets (set all before first deploy) ───────────────────────────
+# Auth
+#   azd env set PORTAL_USERS '{"admin":{"password":"<bcrypt>","role":"admin"}}'
+#
+# AI providers (add the ones you have — others fall back gracefully)
 #   azd env set ANTHROPIC_API_KEY       sk-ant-...
 #   azd env set OPENAI_API_KEY          sk-...
-#   azd env set PERPLEXITY_API_KEY      pplx-...
+#   azd env set PERPLEXITY_API_KEY      pplx-...     ← enables live web search in reports
 #   azd env set BRAVE_API_KEY           BSA...
 #   azd env set GNEWS_API_KEY           ...
 #   azd env set NEWSDATA_API_KEY        pub_...
@@ -27,7 +31,7 @@
 #   azd env set CEREBRAS_API_KEY        ...
 #   azd env set OPENROUTER_API_KEY      sk-or-...
 #
-# Email alerts (optional — skipped silently if not set)
+# Email alerts (optional)
 #   azd env set RESEND_API_KEY          re_...
 #   azd env set REPORT_EMAIL_TO         cj@example.com
 #   azd env set REPORT_EMAIL_FROM       no-reply@govisk.com
@@ -42,7 +46,7 @@
 #   azd env set SMTP_PASS               ...
 #   azd env set ALERT_EMAIL             cj@example.com
 #
-# GitHub Actions secrets (repo → Settings → Secrets → Actions)
+# ── GitHub Actions secrets (repo → Settings → Secrets → Actions) ─────────────
 #   AZURE_CREDENTIALS    — az ad sp create-for-rbac --sdk-auth JSON
 #   ACR_LOGIN_SERVER     — goviskacr.azurecr.io
 #   ACR_USERNAME         — from: az acr credential show --name goviskacr
@@ -51,14 +55,13 @@
 name: govisk-execcom-portal
 
 metadata:
-  template: govisk-execcom-portal@20261220a
+  template: govisk-execcom-portal@20261220c
 
 services:
   web:
     project: .
     language: python
     host: appservice
-    # Docker deployment — GitHub Actions builds the image, App Service pulls from ACR
     docker:
       path: ./Dockerfile
       context: .
@@ -68,4 +71,4 @@ infra:
   path: .azure
 
 pipeline:
-  provider: github           # azd pipeline config generates GitHub Actions workflow
+  provider: github

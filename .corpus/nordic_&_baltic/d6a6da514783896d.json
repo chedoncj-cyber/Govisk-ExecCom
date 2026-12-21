@@ -1,0 +1,18 @@
+{
+  "id": "d6a6da514783896d",
+  "source": "Finanstilsynet Handbook (AI-sourced)",
+  "regulator": "Finanstilsynet",
+  "sourcebook": "Finanstilsynet ICT",
+  "rule_ref": "Finanstilsynet ICT",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Norway/Denmark",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Finanstilsynet ICT Outsourcing Guidance – Norway and Denmark\n\n**Regulatory Authority:** Finanstilsynet operates separately for Norway and Denmark, though both apply equivalent ICT outsourcing frameworks.\n\n**Key Framework:** Both jurisdictions implement the EBA Guidelines on outsourcing arrangements (EBA/GL/2019/02), which Finanstilsynet enforces through national regulations and circulars. This includes Norway's FSA Regulation on Risk Management (FOR-2010-12-16-1426, amended FOR-2021-12-15-1817) and Denmark's corresponding rules under the Financial Business Act.\n\n**Operational Risk Context:** ICT outsourcing falls under operational risk governance requirements. Financial institutions must classify outsourcing arrangements as critical or important based on impact on business continuity, data integrity, and regulatory compliance.\n\n**Key Compliance Obligations:**\n\n- Maintain full responsibility and accountability for outsourced functions despite delegation\n- Conduct rigorous due diligence on service providers, including security audits and concentration risk assessment\n- Establish written contracts with detailed exit strategies and data return/destruction protocols\n- Implement ongoing monitoring and audit rights over external service providers\n- Notify Finanstilsynet of critical/important ICT outsourcing arrangements\n- Ensure business continuity plans address service provider failure scenarios\n- Apply enhanced requirements for subcontracting arrangements\n\n**DORA Applicability:** As of January 2025, the Digital Operational Resilience Act (EU 2022/2554) supersedes previous guidance for both jurisdictions, introducing stricter ICT concentration risk limits, mandatory incident reporting timelines, and third-party risk oversight requirements. Financial institutions must comply with DORA's operational resilience standards and audit frameworks alongside Finanstilsynet's national supervisory expectations.\n\n**MiCA:** Not directly applicable to ICT outsourcing guidance; MiCA focuses on crypto asset service provider authorization.",
+  "title": "Finanstilsynet ICT — Finanstilsynet Norway Denmark ICT outsourcing circular guida",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_third_party_oversight",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

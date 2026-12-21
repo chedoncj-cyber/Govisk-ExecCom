@@ -1,0 +1,18 @@
+{
+  "id": "4ff63fc04d51399f",
+  "source": "NBK Handbook (AI-sourced)",
+  "regulator": "NBK",
+  "sourcebook": "NBK AML Kazakhstan",
+  "rule_ref": "NBK AML Kazakhstan",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kazakhstan",
+  "region": "central-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# NBK AML/CFT Internal Control Requirements (2022)\n\n**Regulatory Authority & Reference:** National Bank of the Republic of Kazakhstan (NBK), implementing requirements under the Law \"On Counteracting Legalization of Proceeds from Crime and Financing of Terrorism\" (2009) and NBK Regulation No. 241-P-NBS of 20 December 2021, effective 2022.\n\n**Jurisdiction:** Kazakhstan financial institutions regulated by NBK (banks, credit organizations, insurance companies, payment service providers).\n\n**Core Requirements:**\n\nFinancial institutions must establish comprehensive internal control systems (ICS) specifically designed for AML/CFT compliance. The ICS must include: (1) designated compliance officer(s) at senior management level with direct access to leadership; (2) policies and procedures documenting all AML/CFT controls; (3) independent audit and monitoring functions; (4) staff training programs addressing money laundering, terrorist financing, and sanctions risks.\n\n**Key Compliance Obligations:**\n\nInstitutions must conduct Know Your Customer (KYC) due diligence with risk-based enhanced due diligence (EDD) for higher-risk clients and politically exposed persons (PEPs). Customer risk assessment must inform transaction monitoring thresholds and reporting protocols. Institutions must implement transaction monitoring systems capturing suspicious activities and file suspicious transaction reports (STRs) with the Financial Monitoring Agency (FMA) within mandatory timeframes.\n\nSanctions screening against international lists (UN, FATF, US OFAC) is mandatory. Record-keeping requirements mandate maintaining documentation for minimum five years. Beneficial ownership identification rules require identifying ultimate owners of legal entities. Compliance function independence ensures reporting lines outside revenue-generating units.\n\n**Enforcement:** Non-compliance triggers administrative penalties, license restrictions, or revocation under NBK authority.",
+  "title": "NBK AML Kazakhstan — NBK National Bank Kazakhstan AML CFT Regulation internal con",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

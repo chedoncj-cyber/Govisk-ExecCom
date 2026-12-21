@@ -1,0 +1,18 @@
+{
+  "id": "1cfac5f379240e26",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 1A",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 1A.3 (FCA CASS Operational Oversight Function - COOF Requirements)**\n\n**Rule Reference**: CASS 1A.3 of the FCA Client Assets Sourcebook (CASS) outlines the requirements for the Operational Oversight Function (COOF) within firms holding or controlling client assets.\n\n**What it Requires**:  \nCASS 1A.3 mandates that firms establish and maintain an effective COOF to ensure compliance with CASS rules. The COOF must provide independent oversight of the firm’s client money and custody asset operations, ensuring that client assets are safeguarded in accordance with regulatory requirements. The function must be capable of identifying and addressing risks to client assets promptly.\n\n**Who it Applies To**:  \nThis rule applies to all firms authorised by the FCA that hold or control client money or custody assets under CASS. This includes banks, investment firms, and other entities subject to CASS requirements.\n\n**Key Compliance Obligations**:  \n1. **Independence**: The COOF must be operationally independent from the business areas responsible for client asset operations.  \n2. **Competence**: Individuals performing the COOF role must be competent, knowledgeable about CASS rules, and have sufficient authority to carry out their duties.  \n3. **Regular Reporting**: The COOF must report regularly to the firm’s senior management and governing body on the effectiveness of client asset safeguarding arrangements.  \n4. **Risk Assessment**: The COOF must conduct regular risk assessments of client asset operations and ensure that any deficiencies are addressed promptly.  \n5. **Documentation**: Firms must maintain written policies and procedures for the COOF, including clear responsibilities and processes for oversight.  \n6. **FCA Notification**: Firms must notify the FCA of the individual(s) responsible for the COOF and any changes to this role.  \n\nFailure to comply with these requirements may result in regulatory action, including financial penalties or restrictions on the firm’s activities.",
+  "title": "CASS 1A — CASS 1A FCA CASS operational oversight function COOF require",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/1A/",
+  "tags": "cass_oversight",
+  "category": "CASS",
+  "severity_signal": "HIGH"
+}

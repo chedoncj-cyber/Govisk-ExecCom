@@ -1,0 +1,18 @@
+{
+  "id": "aaa119bf4a2a6733",
+  "source": "CBN Regulations",
+  "regulator": "CBN",
+  "sourcebook": "CBN Regulations",
+  "rule_ref": "CBN Regulations",
+  "rule_type": "Reference",
+  "jurisdiction": "Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "CBN (Nigeria) regulatory framework. Category: banking regulation. Official source: https://www.cbn.gov.ng/supervision/regulationandsupervision.asp. Content to be populated via manual corpus ingestion or future scrape run.",
+  "title": "CBN Regulations",
+  "url": "https://www.cbn.gov.ng/supervision/regulationandsupervision.asp",
+  "tags": "grc_report",
+  "category": "banking regulation",
+  "severity_signal": "MEDIUM"
+}

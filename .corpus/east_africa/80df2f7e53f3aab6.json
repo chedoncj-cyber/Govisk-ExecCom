@@ -1,0 +1,18 @@
+{
+  "id": "80df2f7e53f3aab6",
+  "source": "CBK Handbook (AI-sourced)",
+  "regulator": "CBK",
+  "sourcebook": "CBK Cyber Kenya",
+  "rule_ref": "CBK Cyber Kenya",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kenya",
+  "region": "east-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBK Cybersecurity Guidance 2023 – Operational Resilience Framework\n\n**Regulatory Authority & Jurisdiction:** Central Bank of Kenya (CBK), Kenya\n\n**Reference Documents:** CBK Cybersecurity Guidance 2023; CBK Guidelines on Information Security and Cybersecurity Risk Management for Banks and Financial Institutions\n\n**Core Requirements:**\n\nThe CBK's 2023 cybersecurity guidance mandates that banks and digital financial service providers implement robust operational resilience measures aligned with Basel Committee standards. Financial institutions must establish comprehensive cybersecurity governance frameworks reporting directly to board-level committees, with designated Chief Information Security Officers (CISO) holding executive accountability.\n\n**Key Compliance Obligations:**\n\n1. **Risk Management:** Conduct annual cybersecurity risk assessments, implement threat intelligence programs, and maintain incident response playbooks with recovery time objectives (RTO) not exceeding 4 hours for critical systems.\n\n2. **Business Continuity:** Establish and test disaster recovery plans quarterly with documented recovery point objectives (RPO) of maximum 1 hour for customer-facing services.\n\n3. **Digital Financial Services:** DFS providers must implement endpoint protection, encryption standards (AES-256 minimum), multi-factor authentication, and secure API architectures.\n\n4. **Incident Reporting:** Banks must report cybersecurity incidents to CBK within 24 hours of detection, with detailed breach assessments within 72 hours.\n\n5. **Third-Party Management:** Conduct security due diligence on vendors; implement service level agreements (SLAs) with cybersecurity requirements and audit rights.\n\n6. **Consumer Protection:** Ensure transaction monitoring systems, fraud detection mechanisms, and customer notification protocols for unauthorized access within 48 hours.\n\n**Enforcement:** Non-compliance triggers administrative penalties, capital requirements adjustments, and potential license restrictions under CBK's supervisory authority under the Banking Act.",
+  "title": "CBK Cyber Kenya — CBK Central Bank Kenya Cybersecurity Guidance 2023 banks dig",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

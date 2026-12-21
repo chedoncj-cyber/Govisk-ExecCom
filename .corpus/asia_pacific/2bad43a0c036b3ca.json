@@ -1,0 +1,18 @@
+{
+  "id": "2bad43a0c036b3ca",
+  "source": "APRA Handbook (AI-sourced)",
+  "regulator": "APRA",
+  "sourcebook": "APRA CPS 234",
+  "rule_ref": "APRA CPS 234",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**APRA Prudential Standard CPS 234 – Information Security**\n\n**Regulatory Body:** Australian Prudential Regulation Authority (APRA)\n\n**Scope & Applicability:** CPS 234 applies to all APRA-regulated entities, including Authorized Deposit-taking Institutions (ADIs), insurance companies, and superannuation funds. It establishes mandatory information security requirements to protect the confidentiality, integrity, and availability of information assets.\n\n**Core Requirements:**\n\nThe standard mandates that regulated entities establish and maintain a comprehensive information security program aligned with their risk profile and business model. Key obligations include: developing an information security strategy approved by the Board; implementing security governance frameworks; conducting regular risk assessments; and maintaining documented information security policies.\n\nEntities must implement technical and organizational controls proportionate to identified risks, including access controls, encryption, network security, and incident response procedures. CPS 234 requires Board oversight and accountability, with regular reporting to senior management on security performance and incidents.\n\n**Critical Compliance Elements:**\n\nThird-party risk management is essential—entities must assess security risks from service providers and ensure contractual protections. Business continuity and disaster recovery arrangements must address information security scenarios. Mandatory incident notification requires entities to report security breaches materially affecting operations or customer information to APRA without unreasonable delay.\n\n**Key Obligations:**\n\n- Maintain incident response and business continuity plans\n- Conduct periodic penetration testing and vulnerability assessments\n- Implement staff training and security awareness programs\n- Document and monitor compliance with security controls\n- Report material security incidents to APRA and customers as appropriate\n\nCompliance expectations are proportionate to entity size and risk complexity, though all institutions must meet baseline standards regardless of scale.",
+  "title": "APRA CPS 234 — APRA Prudential Standard CPS 234 information security requir",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

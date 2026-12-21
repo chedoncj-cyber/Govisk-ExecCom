@@ -1,0 +1,18 @@
+{
+  "id": "6ec176bcdfb2ea87",
+  "source": "BVIFSC Handbook (AI-sourced)",
+  "regulator": "BVIFSC",
+  "sourcebook": "BVIFSC AML BVI",
+  "rule_ref": "BVIFSC AML BVI",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "British Virgin Islands",
+  "region": "caribbean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**British Virgin Islands AML/CFT Regulatory Framework**\n\nThe BVIFSC enforces the Anti-Money Laundering and Combating the Financing of Terrorism Code (AML/CFT Code) 2023, which applies to all regulated persons under the Financial Services Commission Act 2001. This jurisdiction-wide obligation binds licensed financial institutions, investment advisors, money services businesses, insurance intermediaries, and trust and company service providers operating in the BVI.\n\n**Core Requirements for Regulated Persons**\n\nRegulated entities must implement customer due diligence (CDD) at account opening and conduct ongoing transaction monitoring. Enhanced due diligence (EDD) applies to high-risk customers, including politically exposed persons (PEPs), beneficial owners with significant offshore connections, and those in higher-risk jurisdictions. Know-your-customer (KYC) documentation must verify beneficial ownership and source of funds, with particular scrutiny on complex trust structures and corporate vehicles common in offshore operations.\n\n**Reporting Obligations**\n\nRegulated persons must file suspicious activity reports (SARs) with the BVIFSC Financial Investigation Agency within prescribed timeframes. Currency transaction reporting thresholds and beneficial ownership registry compliance are mandatory. The regime prohibits tipping-off customers about reports.\n\n**Offshore-Specific Considerations**\n\nGiven the BVI's status as a premier offshore financial centre, regulations address shell company identification, international correspondent banking relationships, and cross-border fund flows. Regulated entities managing client assets must maintain segregated accounts and demonstrate clear audit trails for offshore client funds.\n\n**Compliance Governance**\n\nEntities require designated AML/CFT compliance officers, annual training programs, and documented policies. The BVIFSC conducts on-site examinations and enforces through administrative penalties, license suspension, and criminal referrals. Failure to comply triggers significant reputational and regulatory consequences.",
+  "title": "BVIFSC AML BVI — BVIFSC British Virgin Islands Financial Services Commission ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

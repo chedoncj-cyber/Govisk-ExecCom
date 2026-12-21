@@ -1,0 +1,18 @@
+{
+  "id": "ad186bc15290c3aa",
+  "source": "SEC Client Protection Rules",
+  "regulator": "SEC",
+  "sourcebook": "SEC Client Protection Rules",
+  "rule_ref": "SEC Client Protection Rules",
+  "rule_type": "Regulation",
+  "jurisdiction": "North America",
+  "region": "north_america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "SEC regulatory document: SEC Client Protection Rules. Available at: https://www.sec.gov/rules/proposed/2023/34-97461.pdf. Category: client assets. Country: United States.",
+  "title": "SEC Client Protection Rules",
+  "url": "https://www.sec.gov/rules/proposed/2023/34-97461.pdf",
+  "tags": "client_money_segregation,cass_health_check",
+  "category": "client assets",
+  "severity_signal": "MEDIUM"
+}

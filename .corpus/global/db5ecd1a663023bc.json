@@ -1,0 +1,18 @@
+{
+  "id": "db5ecd1a663023bc",
+  "source": "OFSI Sanctions (AI-sourced)",
+  "regulator": "OFSI",
+  "sourcebook": "OFSI Sanctions",
+  "rule_ref": "OFSI Sanctions",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The UK Office of Financial Sanctions Implementation (OFSI) enforces financial sanctions under the **Policing and Crime Act 2017** and the **Financial Sanctions (Sectoral Asset-Freezing etc.) Regulations 2014 (as amended)**. These regulations implement UK autonomous and UN/EU-derived sanctions regimes.\n\n**Exact Reference**:  \n- Policing and Crime Act 2017, Part 5 (sections 145-149).  \n- Financial Sanctions (Sectoral Asset-Freezing etc.) Regulations 2014 (SI 2014/1488).  \n\n**What it Requires**:  \nAn asset freeze designation requires individuals, entities, and institutions to:  \n1. **Freeze** all funds and economic resources belonging to, owned, held, or controlled by a designated person or entity.  \n2. **Prohibit** the provision of funds or economic resources, directly or indirectly, to or for the benefit of a designated person or entity.  \n3. **Report** any frozen assets or attempted transactions involving designated persons/entities to OFSI within specified timelines.  \n\n**Who it Applies To**:  \n- UK individuals and entities, including financial institutions, businesses, and charities.  \n- Non-UK entities operating within the UK or with UK nexus.  \n\n**Compliance Obligations**:  \n- **Due Diligence**: Conduct ongoing screening of customers, transactions, and counterparties against the UK sanctions list.  \n- **Reporting**: Notify OFSI of any matches or frozen assets within 2 working days (for individuals) or 5 working days (for entities).  \n- **Licensing**: Obtain a license from OFSI for any activity involving frozen assets, such as releasing funds for basic needs or legal fees.  \n\n**Enforcement Penalties**:  \n- **Criminal**: Up to 7 years’ imprisonment and/or unlimited fines for breaches of asset freeze requirements.  \n- **Civil**: Monetary penalties of up to £1 million or 50% of the value of the breach (whichever is greater) for non-compliance.  \n- **Reputational**: Public naming of violators in OFSI’s Monetary Penalties Notices.  \n\nCompliance with OFSI’s requirements is mandatory, and institutions are expected to maintain robust sanctions screening and reporting systems to mitigate risks.",
+  "title": "OFSI Sanctions — OFSI UK financial sanctions regime asset freeze designation ",
+  "url": "",
+  "tags": "country_risk,blacklist_report",
+  "category": "sanctions",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "82cf01ad6e15ed61",
+  "source": "Fraud Prevention FCA (AI-sourced)",
+  "regulator": "Fraud",
+  "sourcebook": "Fraud Prevention FCA",
+  "rule_ref": "Fraud Prevention FCA",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Financial Conduct Authority (FCA) in the UK has introduced specific requirements to address Authorized Push Payment (APP) fraud, focusing on prevention, liability, and reimbursement. These measures are outlined in the **Payment Systems Regulator (PSR) and FCA joint policy statement (PS21/11)**, which came into effect in June 2021.\n\n**Requirements:**\n1. **Fraud Prevention:** Payment Service Providers (PSPs) must implement robust measures to detect and prevent APP fraud, including confirming payee details and providing clear warnings to customers about the risks of APP fraud.\n2. **Reimbursement:** Under the **Contingent Reimbursement Model (CRM)**, PSPs are required to reimburse victims of APP fraud, provided the customer has taken reasonable care. The CRM applies to both the sending and receiving PSPs, with liability shared between them if neither has met the required standards.\n3. **Liability:** PSPs are held accountable for failures in their fraud prevention measures. If a PSP does not comply with the required standards, they may be liable to reimburse the victim, even if the customer was negligent.\n\n**Applicability:**\n- **Sending PSPs:** Banks and building societies initiating payments.\n- **Receiving PSPs:** Banks and building societies receiving payments.\n- **Exclusions:** Business customers (with exceptions for micro-enterprises and charities) and transactions over £100,000.\n\n**Compliance Obligations:**\n- Implement and maintain effective fraud detection and prevention systems.\n- Provide clear and timely warnings to customers about APP fraud risks.\n- Ensure proper training for staff to identify and handle potential fraud cases.\n- Comply with reimbursement obligations under the CRM, including fair and consistent treatment of victims.\n- Report APP fraud data to the PSR and FCA as required.\n\nThese measures aim to protect consumers and ensure PSPs take responsibility for preventing and addressing APP fraud.",
+  "title": "Fraud Prevention FCA — FCA authorised push payment APP fraud prevention liability r",
+  "url": "",
+  "tags": "threat_intelligence_banking",
+  "category": "fraud",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "f9dc3d6d6a50c594",
+  "source": "SEC 15c3-3 (AI-sourced)",
+  "regulator": "SEC",
+  "sourcebook": "SEC 15c3-3",
+  "rule_ref": "SEC 15c3-3",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reference:** SEC Rule 15c3-3 (Customer Protection Rule) under the Securities Exchange Act of 1934.\n\n**What it Requires:** Rule 15c3-3 mandates that broker-dealers take specific measures to safeguard customer funds and securities. The possession or control requirements focus on ensuring that customer assets are properly segregated from the firm’s proprietary assets and are promptly transferred to a bank or another registered broker-dealer when required. The rule requires broker-dealers to maintain physical possession or control of customer fully paid and excess margin securities in a control location, such as a bank or another registered broker-dealer, to prevent misuse or loss.\n\n**Who it Applies To:** The rule applies to all registered broker-dealers that carry customer accounts, meaning they hold customer cash or securities.\n\n**Compliance Obligations:** Broker-dealers must:  \n1. **Segregate Customer Assets:** Ensure customer securities are held in a separate account and not commingled with the firm’s assets.  \n2. **Maintain Control Locations:** Hold customer securities in a control location, such as a bank or another registered broker-dealer.  \n3. **Prompt Transfers:** Transfer customer securities to a control location within specified timeframes.  \n4. **Recordkeeping:** Maintain accurate records of customer assets and their locations.  \n5. **Quarterly Compliance Reports:** File a report (Form Custody) to demonstrate compliance with the rule’s requirements.  \n\nFailure to comply can result in enforcement actions, fines, or suspension of broker-dealer registration. The rule aims to protect customers by ensuring their assets are secure and accessible.",
+  "title": "SEC 15c3-3 — SEC Rule 15c3-3 customer protection rule possession control ",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

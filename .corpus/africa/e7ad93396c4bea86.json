@@ -1,0 +1,18 @@
+{
+  "id": "e7ad93396c4bea86",
+  "source": "SARB Handbook (AI-sourced)",
+  "regulator": "SARB",
+  "sourcebook": "SARB D3 capital",
+  "rule_ref": "SARB D3 capital",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "South Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**SARB Directive D3: Capital Adequacy Requirements (Basel III)**\n\nThe South African Reserve Bank (SARB) issued Directive D3 to implement Basel III capital adequacy standards for authorized dealers in foreign exchange and banks operating in South Africa. This directive applies to all locally-registered banks and foreign bank branches.\n\n**Key Capital Requirements:**\n\nDirective D3 mandates three capital ratios: (1) Common Equity Tier 1 (CET1) ratio minimum of 6.5%, (2) Tier 1 capital ratio minimum of 8%, and (3) Total capital ratio minimum of 10.5%. These requirements incorporate a capital conservation buffer of 2.5% above the minimum requirements, bringing effective minimums to 9%, 10.5%, and 13% respectively. South Africa also implemented a countercyclical buffer of up to 2.5% for domestically active banks designated as systemically important financial institutions (SIFIs).\n\n**Compliance Obligations:**\n\nBanks must calculate risk-weighted assets (RWA) using either the Standardized Approach or Advanced Approaches (IRB, AMA). They must maintain continuous compliance, perform quarterly reporting to the SARB, and disclose capital adequacy metrics in annual financial statements per IFRS requirements. Capital includes Common Equity Tier 1 (ordinary shares, retained earnings), Additional Tier 1 (hybrid instruments), and Tier 2 (subordinated debt).\n\n**Prudential Treatment:**\n\nDirective D3 specifies risk-weightings for exposures (sovereigns, corporates, retail, mortgage), applies credit risk mitigation techniques, and requires banks to hold capital against operational and market risks. The directive also addresses deductions from capital, including goodwill, intangible assets, and certain regulatory adjustments.\n\nNon-compliance triggers SARB intervention, capital raise requirements, and potentially restrictions on dividend distributions and executive remuneration.",
+  "title": "SARB D3 capital — SARB Banks Act Directive D3 capital adequacy requirements So",
+  "url": "",
+  "tags": "grc_report",
+  "category": "prudential",
+  "severity_signal": "HIGH"
+}

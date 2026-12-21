@@ -1,0 +1,18 @@
+{
+  "id": "15828eb8a839ec9d",
+  "source": "DFSA Handbook (AI-sourced)",
+  "regulator": "DFSA",
+  "sourcebook": "DFSA GEN",
+  "rule_ref": "DFSA GEN",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "UAE (DIFC)",
+  "region": "middle-east",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# DFSA General Module (GEN) – Authorisation Requirements\n\n**Regulatory Reference:** DFSA General Module (GEN), specifically GEN Rule 2.1-2.4 and related guidance in the DFSA Handbook.\n\n**Regulator:** Dubai Financial Services Authority (DFSA), responsible for prudential and conduct regulation of financial services in the Dubai International Financial Centre (DIFC).\n\n**Core Requirements:**\n\nAny entity conducting financial services in or from the DIFC must obtain DFSA authorisation prior to commencing business. GEN Rule 2.1 establishes that only authorised Persons may carry on financial services activities. The authorisation framework classifies firms into categories: Authorised Firms (full authorisation) and Ancillary Service Providers (limited scope).\n\n**Applicability:**\n\nGEN applies to all DIFC financial services firms, including banks, investment firms, insurance entities, money services businesses, and fund managers. This encompasses both branches of foreign entities and DIFC-incorporated firms.\n\n**Key Compliance Obligations:**\n\nAuthorisation applicants must demonstrate: (1) adequate financial resources; (2) appropriate governance and senior management expertise; (3) effective risk management systems; (4) compliance with DFSA's fit and proper requirements for controllers and senior management; (5) implementation of anti-money laundering and countering terrorism financing controls; (6) adequate systems for record-keeping and reporting.\n\nFirms must maintain continuous compliance with authorisation conditions, notify the DFSA of material changes, and undergo periodic regulatory supervision. GEN Rule 2.4 permits the DFSA to impose conditions, restrictions, or requirements on authorisation. Breach of authorisation requirements constitutes regulatory violation subject to enforcement action, including fines, licence suspension, or cancellation under DIFC law.",
+  "title": "DFSA GEN — DFSA General Module GEN authorisation requirements Dubai DIF",
+  "url": "",
+  "tags": "grc_report,executive_protection",
+  "category": "governance",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "3c62d06ba52a9048",
+  "source": "FATF (AI-sourced)",
+  "regulator": "FATF",
+  "sourcebook": "FATF",
+  "rule_ref": "FATF blacklist",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The Financial Action Task Force (FATF) maintains lists of **High-Risk Jurisdictions** and **Jurisdictions under Increased Monitoring** (commonly referred to as the \"grey list\") to identify countries with strategic deficiencies in their anti-money laundering and counter-terrorist financing (AML/CFT) regimes. These lists are updated periodically, typically during FATF plenary meetings. As of **2024**, the following jurisdictions are included:\n\n### **High-Risk Jurisdictions (Black List)**  \nThese jurisdictions have significant strategic deficiencies in their AML/CFT regimes and are subject to FATF’s call for countermeasures. As of 2024, the list includes:  \n- **Iran**  \n- **North Korea (Democratic People’s Republic of Korea)**  \n\nFATF requires its members and urges all jurisdictions to apply enhanced due diligence and countermeasures proportionate to the risks arising from these jurisdictions. This includes increased scrutiny of transactions, enhanced monitoring, and in some cases, restrictions on financial relations.\n\n### **Jurisdictions under Increased Monitoring (Grey List)**  \nThese jurisdictions have committed to an action plan with the FATF to address strategic deficiencies in their AML/CFT regimes. As of 2024, the grey list includes:  \n- **Albania**  \n- **Barbados**  \n- **Cambodia**  \n- **Gambia**  \n- **Ghana**  \n- **Jamaica**  \n- **Myanmar**  \n- **Nigeria**  \n- **Panama**  \n- **Syria**  \n- **South Sudan**  \n- **Turkey**  \n- **Uganda**  \n- **Yemen**  \n\nJurisdictions on the grey list are subject to increased monitoring by the FATF and are expected to work on implementing their action plans to address identified deficiencies. While not subject to countermeasures, they may face reputational risks and increased scrutiny from financial institutions and international partners.\n\n### **Compliance Obligations**  \nFinancial institutions and obligated entities must conduct **enhanced due diligence** when dealing with jurisdictions on either list. This includes:  \n- Obtaining senior management approval for transactions.  \n- Enhanced monitoring of business relationships.  \n- Additional checks on the source of funds.  \n\nFATF’s lists are dynamic and subject to change based on jurisdictions’ progress",
+  "title": "FATF blacklist — FATF high-risk jurisdictions subject to increased monitoring",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

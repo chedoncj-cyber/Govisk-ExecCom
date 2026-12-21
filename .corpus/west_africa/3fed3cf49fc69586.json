@@ -1,0 +1,18 @@
+{
+  "id": "3fed3cf49fc69586",
+  "source": "BoG Handbook (AI-sourced)",
+  "regulator": "BoG",
+  "sourcebook": "BoG Ghana AML",
+  "rule_ref": "BoG Ghana AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Ghana",
+  "region": "west-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Bank of Ghana Payment Systems Act 2019 – AML/CFT Customer Due Diligence Requirements**\n\nThe Payment Systems Act 2019 (PSA 2019), administered by the Bank of Ghana (BoG), establishes the regulatory framework for payment systems operators, including banks, non-bank financial institutions, and payment service providers. The Act incorporates AML/CFT obligations aligned with FATF standards and Ghana's National AML/CFT regime.\n\n**Customer Due Diligence (CDD) Obligations:**\n\nUnder PSA 2019 and BoG's accompanying AML/CFT guidance, payment systems participants must conduct mandatory CDD before establishing customer relationships or processing transactions exceeding Ghana Cedis thresholds. CDD requirements include: (1) identifying and verifying customer identity using reliable, independent documents; (2) establishing the customer's beneficial ownership structure for corporate/legal entities; (3) understanding the nature and purpose of the customer relationship; and (4) assessing customer risk profile to determine ongoing monitoring intensity.\n\n**Enhanced Due Diligence (EDD):**\n\nPolitically Exposed Persons (PEPs), high-risk jurisdictions, and customers in high-risk sectors (money transmission, cash-intensive businesses) require EDD, including senior management approval and enhanced ongoing monitoring.\n\n**Ongoing Monitoring:**\n\nInstitutions must conduct continuous transaction monitoring to detect suspicious patterns and file Suspicious Transaction Reports (STRs) with the Financial Intelligence Centre (FIC) within 24-48 hours of detection.\n\n**Record-Keeping:**\n\nCDD documentation must be retained for minimum five years post-relationship termination, accessible to BoG during supervisory examinations.\n\n**Compliance Obligations:**\n\nNon-compliance attracts administrative penalties, licence restrictions, or revocation under Section 103 PSA 2019. Payment systems operators must designate AML/CFT compliance officers and implement Board-approved policies meeting BoG standards.",
+  "title": "BoG Ghana AML — Bank of Ghana Payment Systems Act 2019 AML CFT guidance fina",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

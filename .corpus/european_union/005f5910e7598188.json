@@ -1,0 +1,18 @@
+{
+  "id": "005f5910e7598188",
+  "source": "EBA/ESMA/EIOPA Handbook (AI-sourced)",
+  "regulator": "EBA/ESMA/EIOPA",
+  "sourcebook": "DORA Art.5",
+  "rule_ref": "DORA Art.5",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# DORA Article 5 - ICT Risk Management Framework\n\n**Regulation Reference:** Regulation (EU) 2022/2554 (Digital Operational Resilience Act), Article 5\n\n**Scope and Applicability:** Article 5 applies to all EU financial entities subject to DORA, including credit institutions, investment firms, payment institutions, e-money institutions, insurance and reinsurance undertakings, managers of alternative investment funds, and UCITS management companies, regardless of size.\n\n**Core Requirements:** Financial entities must establish and maintain a comprehensive ICT risk management framework that is proportionate to their size, nature, and complexity of operations. This framework must be integrated into the entity's overall risk management governance structure and include: (1) ICT risk identification and assessment methodologies; (2) risk mitigation policies and procedures; (3) incident reporting mechanisms; and (4) business continuity and disaster recovery measures.\n\n**Key Governance Obligations:** The framework must be approved and overseen by the governing body and subject to regular internal audits. Entities must designate an ICT risk management function with appropriate authority and resources, capable of independent assessment and reporting.\n\n**Documentation and Monitoring:** Entities must document all ICT risk management policies, maintain records of risk assessments, and implement monitoring systems to track ICT risk exposure. The framework must address third-party ICT service provider risks and include contractual security requirements.\n\n**Supervisory Coordination:** Competent authorities (national financial regulators, ECB for significant institutions) oversee compliance. Entities must demonstrate proportionate implementation based on their risk profile and operational complexity, with simplified requirements available for smaller entities meeting EBA-defined thresholds.",
+  "title": "DORA Art.5 — DORA Digital Operational Resilience Act Article 5 ICT risk m",
+  "url": "",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

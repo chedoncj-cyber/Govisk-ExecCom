@@ -1,0 +1,18 @@
+{
+  "id": "eec5acf16c9715d3",
+  "source": "Bank of Algeria Handbook (AI-sourced)",
+  "regulator": "Bank of Algeria",
+  "sourcebook": "Bank Algeria AML",
+  "rule_ref": "Bank Algeria AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Algeria",
+  "region": "north-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Bank of Algeria AML/CFT Suspicious Transaction Reporting Requirements**\n\nThe Bank of Algeria (Banque d'Algérie), as the central bank and principal AML/CFT regulator, enforces obligations primarily through Law No. 05-01 of February 6, 2005 (Anti-Money Laundering and Terrorist Financing Law), amended by Law No. 20-05 of November 23, 2020, and implementing regulations including Executive Decree No. 07-280 of September 2, 2007.\n\n**Key STR Reporting Obligations:**\nFinancial institutions must report suspicious transactions to the Financial Intelligence Unit (BCIJ - Cellule de Traitement du Renseignement Financier), which operates under Bank of Algeria's authority. Reports must be filed immediately when suspicion arises, without prior notification to the client, and can be submitted through secure electronic channels or in writing.\n\n**Triggering Indicators:** Suspicious activity encompasses transactions inconsistent with customer profile, unusual patterns, structuring/smurfing activities, unexplained wealth sources, involvement with jurisdictions subject to international sanctions, politically exposed persons (PEPs), and connections to terrorism financing.\n\n**Documentation Requirements:** Financial institutions must maintain complete transaction records for minimum five years, implement robust customer due diligence (CDD), and establish ongoing transaction monitoring systems. Staff must receive AML/CFT training, and designated compliance officers must oversee implementation.\n\n**Compliance Enforcement:** Bank of Algeria conducts regulatory inspections and imposing penalties ranging from warnings to substantial fines for non-compliance. Good faith reporting provides statutory protection against liability.\n\n**Institutional Framework:** Financial institutions include banks, money transfer operators, exchange dealers, and insurance companies operating in Algeria. The BCIJ forwards analyzed intelligence to Algerian authorities for investigation and prosecution.",
+  "title": "Bank Algeria AML — Bank of Algeria AML CFT regulations financial institutions r",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "7bf8292e1380c3d9",
+  "source": "CNBS Handbook (AI-sourced)",
+  "regulator": "CNBS",
+  "sourcebook": "CNBS Honduras AML",
+  "rule_ref": "CNBS Honduras AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Honduras",
+  "region": "central-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CNBS Honduras AML/CFT CDD Requirements\n\nThe Comisión Nacional de Bancos y Seguros (CNBS) of Honduras enforces AML/CFT obligations primarily through the Law Against Money Laundering and Terrorist Financing (Ley de Lavado de Activos y Financiamiento del Terrorismo, Decree 204-97 and amendments) and supplementary CNBS circulars and regulatory pronouncements.\n\n**Key CDD Requirements:**\n\nCNBS mandates comprehensive Customer Due Diligence for all financial institution customers. Financial institutions must obtain and verify customer identity using independent, reliable documentation before establishing business relationships or conducting transactions. Required information includes full legal name, date of birth, nationality, tax identification, occupation/business activity, and beneficial ownership structures.\n\n**Specific Obligations:**\n\n- Identify beneficial owners and ultimate beneficial owners, particularly for legal entities, trusts, and complex structures, requiring documentation of ownership chains exceeding 10% thresholds\n- Conduct risk-based enhanced due diligence (EDD) for politically exposed persons (PEPs), high-risk jurisdictions, and high-risk customer profiles\n- Obtain information regarding the purpose and nature of business relationships\n- Perform ongoing customer due diligence, including periodic profile updates based on risk assessment\n- Maintain comprehensive documentation supporting all CDD measures for minimum five-year retention periods\n\n**Enforcement:**\n\nCNBS conducts regular supervisory examinations assessing AML/CFT compliance. Non-compliance carries administrative sanctions, including fines, supervisory restrictions, and license suspension or revocation. Financial institutions must designate compliance officers and establish internal policies meeting CNBS standards.\n\nCNBS alignment with GAFILAT and FATF mutual evaluation recommendations strengthens Honduras's AML/CFT framework. Institutions should consult current CNBS circulars and regulatory guidance, as requirements undergo periodic refinement.",
+  "title": "CNBS Honduras AML — CNBS Honduras Comision Nacional de Bancos AML CFT regulation",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

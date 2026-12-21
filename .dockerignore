@@ -1,0 +1,47 @@
+# ── Govisk ExecCom — Docker ignore ───────────────────────────────────────────
+# Keeps the build context lean: excludes runtime data, secrets, caches, tests.
+
+# Secrets — never go in the image
+.env
+.env.*
+*.pem
+*.key
+
+# Runtime / generated data
+.tmp/
+.corpus/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Tests (optional — remove this line to include tests in image)
+tests/
+
+# CI
+.github/
+
+# Docs / local notes
+*.md
+!README.md
+Platform blueprint notes.docx

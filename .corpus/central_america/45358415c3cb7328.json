@@ -1,0 +1,18 @@
+{
+  "id": "45358415c3cb7328",
+  "source": "SUGEF Handbook (AI-sourced)",
+  "regulator": "SUGEF",
+  "sourcebook": "SUGEF Costa Rica",
+  "rule_ref": "SUGEF Costa Rica",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Costa Rica",
+  "region": "central-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CONASSIF Regulation 15-16: Risk Management Framework (Costa Rica)**\n\n**Regulatory Authority & Jurisdiction**\nSUGEF (Superintendencia General de Entidades Financieras) enforces CONASSIF Resolution 15-16 across Costa Rica's financial sector, including banks, financial cooperatives, and non-bank financial entities.\n\n**Core Requirements**\nRegulation 15-16 establishes comprehensive risk management requirements integrating operational, credit, market, and AML/CFT risks. Financial entities must implement integrated risk management systems identifying, measuring, monitoring, and controlling risks across all operations.\n\n**Key AML Compliance Obligations**\nEntities must establish dedicated AML/CFT compliance units with qualified personnel reporting directly to senior management. The regulation mandates customer due diligence (CDD), including beneficial ownership identification, transaction monitoring systems, and suspicious activity reporting (SAR) to SUGEF and the Financial Investigation Unit (UIF).\n\n**Specific Operational Requirements**\n- Risk policies approved by board of directors with documented AML/CFT components\n- Annual risk assessments including AML/CFT exposure\n- Independent audit function evaluating AML/CFT effectiveness\n- Staff training programs on AML/CFT obligations\n- Customer risk categorization (low, medium, high) with enhanced due diligence for high-risk clients\n- Record retention (minimum 5 years) of CDD documentation and transactions\n\n**Compliance Obligations**\nEntities must report to SUGEF on risk management effectiveness quarterly or annually depending on entity size. Non-compliance results in administrative sanctions ranging from fines to operational restrictions. SUGEF conducts regular supervisory inspections verifying adherence to these standards.\n\nThe regulation reflects GAFILAT recommendations and international AML/CFT standards.",
+  "title": "SUGEF Costa Rica — SUGEF Superintendencia General de Entidades Financieras Cost",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,grc_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

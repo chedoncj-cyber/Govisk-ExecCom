@@ -1,0 +1,18 @@
+{
+  "id": "917578568dde4cf3",
+  "source": "ASIC Client Money (AI-sourced)",
+  "regulator": "ASIC",
+  "sourcebook": "ASIC Client Money",
+  "rule_ref": "ASIC Client Money",
+  "rule_type": "Regulatory Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Reference:** ASIC Regulatory Guide 212 (RG 212) – *Client money reporting rules for financial services licensees*.\n\n**What it requires:** RG 212 outlines the obligations of Australian Financial Services (AFS) licensees holding client money. Key requirements include:  \n1. **Reconciliation:** Daily reconciliation of client money records with bank statements to ensure accuracy and completeness.  \n2. **Breach Reporting:** Immediate reporting to ASIC (within 10 business days) of any breach of client money obligations, including failures to hold, account for, or pay client money as required.  \n3. **Record-Keeping:** Maintenance of detailed records of client money transactions for at least seven years.  \n4. **Client Money Reporting:** Submission of an annual Client Money Report to ASIC, detailing client money holdings and compliance with obligations.  \n\n**Who it applies to:** AFS licensees authorized to hold client money under sections 981D, 981E, or 981F of the *Corporations Act 2001*.  \n\n**Compliance Obligations:**  \n- Implement robust systems for daily reconciliation of client money.  \n- Establish procedures for identifying and reporting breaches to ASIC within the prescribed timeframe.  \n- Ensure accurate record-keeping and timely submission of the annual Client Money Report.  \n- Train staff on client money obligations and compliance procedures.  \n\nFailure to comply may result in regulatory action, including fines, license conditions, or suspension/cancellation of the AFS license.",
+  "title": "ASIC Client Money — ASIC client money reporting rules RG 212 requirements reconc",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "CASS",
+  "severity_signal": "HIGH"
+}

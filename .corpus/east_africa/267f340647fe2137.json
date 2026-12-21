@@ -1,0 +1,18 @@
+{
+  "id": "267f340647fe2137",
+  "source": "BNR Handbook (AI-sourced)",
+  "regulator": "BNR",
+  "sourcebook": "BNR Rwanda AML",
+  "rule_ref": "BNR Rwanda AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Rwanda",
+  "region": "east-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BNR AML/CFT Mobile Money Regulatory Framework\n\n**Regulatory Authority & Reference:** Banque Nationale du Rwanda (BNR), Law No. 54/2021 of 24/11/2021 Relating to the Prevention and Suppression of Money Laundering and Financing of Terrorism (AML/CFT Law), implemented through BNR Instruction No. 1/2022 on Customer Due Diligence (CDD) and Know Your Customer (KYC) requirements.\n\n**Jurisdiction:** Rwanda\n\n**Applicable Institutions:** Mobile Money Operators (MMOs), banks offering mobile money services, and electronic money issuers must comply as financial institutions under Rwanda's AML/CFT regime.\n\n**Key Requirements:**\n\nMMOs must implement Customer Due Diligence including identity verification, beneficial ownership identification, and risk assessment before account opening. Enhanced due diligence applies to Politically Exposed Persons (PEPs) and high-risk customers. Transaction limits exist: customers must complete full KYC procedures for accounts exceeding RWF 5 million monthly turnover. Simplified due diligence permitted only for low-risk customers with account balances under RWF 2 million.\n\n**Compliance Obligations:**\n\nMMOs must establish Suspicious Activity Reporting (SAR) procedures and report transactions suspected of money laundering or terrorism financing to the BNR's Financial Intelligence Unit (FIU) within 7 days. Maintenance of customer records for minimum 10 years post-transaction completion is mandatory. Record-keeping includes transaction details, customer identification documents, and business relationship documentation. MMOs must implement transaction monitoring systems detecting unusual patterns and structuring attempts.\n\nStaff training on AML/CFT obligations is mandatory annually. Senior management bears personal responsibility for institutional compliance. Sanctions for non-compliance include fines up to RWF 100 million and license revocation.",
+  "title": "BNR Rwanda AML — BNR National Bank Rwanda AML CFT Law 2021 mobile money regul",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

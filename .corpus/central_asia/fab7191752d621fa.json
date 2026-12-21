@@ -1,0 +1,18 @@
+{
+  "id": "fab7191752d621fa",
+  "source": "AFSA Handbook (AI-sourced)",
+  "regulator": "AFSA",
+  "sourcebook": "AFSA Client Assets",
+  "rule_ref": "AFSA Client Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kazakhstan (AIFC)",
+  "region": "central-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# AFSA Client Assets Rulebook - Custody Segregation Requirements\n\n**Regulatory Body & Reference:** AFSA (Astana International Financial Centre Authority), AIFC Client Assets Rulebook (effective provisions regarding custodial arrangements)\n\n**Jurisdiction:** Astana International Financial Centre (AIFC), Kazakhstan\n\n**Core Requirements:**\n\nThe AFSA Client Assets Rulebook establishes mandatory segregation protocols for custodians holding client assets within the AIFC. Key segregation obligations include:\n\n**Operational Segregation:** Custodians must maintain client assets separately from their own proprietary holdings and operational accounts. This separation must be reflected in accounting records, internal systems, and custodial accounts at depositories.\n\n**Depositary-Level Segregation:** Where custodians deposit client assets with third-party depositaries (banks, securities depositaries), they must ensure these assets are held in segregated accounts identified as belonging to clients of the custodian, not the custodian itself.\n\n**Omnibus vs. Individual:** The Rulebook permits omnibus accounts (commingling multiple clients' assets) provided the custodian maintains detailed individual client records enabling accurate asset attribution and timely recovery in insolvency scenarios.\n\n**Insolvency Protection:** Segregated assets must be ring-fenced from the custodian's creditors. The custodian bears responsibility for demonstrating proper segregation through audit trails and account documentation.\n\n**Compliance Obligations:** Custodians must implement robust internal controls, conduct regular reconciliations, maintain comprehensive audit trails, and document segregation arrangements in client agreements. AFSA conducts compliance examinations verifying segregation integrity. Breaches trigger remedial action notices and potential enforcement sanctions.\n\n**Scope:** Requirements apply to custodians licensed by AFSA providing custody, depositary, or asset administration services within the AIFC framework.",
+  "title": "AFSA Client Assets — AFSA Astana International Financial Centre Authority Client ",
+  "url": "",
+  "tags": "cass_health_check,client_money_segregation",
+  "category": "client assets",
+  "severity_signal": "HIGH"
+}

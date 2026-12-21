@@ -1,0 +1,18 @@
+{
+  "id": "5af1a6cde2775878",
+  "source": "OSFI Handbook (AI-sourced)",
+  "regulator": "OSFI",
+  "sourcebook": "OSFI E-21",
+  "rule_ref": "OSFI E-21",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Canada",
+  "region": "north-america",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**OSFI Guideline E-21: Operational Resilience**\n\n**Regulatory Authority:** Office of the Superintendent of Financial Institutions (OSFI), Canada\n\n**Scope and Application:** E-21 applies to all federally regulated financial institutions (FRFIs) including banks, insurance companies, and trust/loan companies. It establishes expectations for operational resilience—the ability to identify, prevent, and recover from significant operational disruptions.\n\n**Core Requirements:**\n\nFRFIs must establish comprehensive frameworks addressing: (1) impact tolerance thresholds defining acceptable service disruption levels across critical business functions; (2) scenario analysis and stress testing to assess resilience against severe but plausible disruptions; (3) business continuity and disaster recovery plans with defined recovery time objectives (RTOs) and recovery point objectives (RPOs); and (4) third-party and supply chain risk management, particularly for critical service providers.\n\n**Key Compliance Obligations:**\n\nInstitutions must map critical business functions and identify dependencies on internal and external service providers. They must conduct scenario testing at least annually, encompassing technology failures, cyber attacks, natural disasters, and personnel disruptions. Governance structures must assign clear accountability, with board-level oversight required. FRFIs must maintain and regularly test recovery capabilities with documented evidence of effectiveness.\n\n**Documentation and Reporting:** Institutions must maintain detailed operational resilience documentation and report material findings to OSFI. Recovery plans must be tested annually with results documented.\n\n**Distinctions:** E-21 differs from business continuity guidelines (E-16) by emphasizing impact tolerance thresholds and scenario-based testing beyond traditional backup/recovery frameworks. It reflects international standards (BCBS 230) adapted for Canadian regulatory expectations.\n\nCompliance timelines and specific requirements may vary based on institution size and complexity categorization.",
+  "title": "OSFI E-21 — OSFI Guideline E-21 operational resilience Canadian banks fe",
+  "url": "",
+  "tags": "physical_security_audit,grc_report",
+  "category": "operational resilience",
+  "severity_signal": "HIGH"
+}

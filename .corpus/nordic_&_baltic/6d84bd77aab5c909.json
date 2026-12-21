@@ -1,0 +1,18 @@
+{
+  "id": "6d84bd77aab5c909",
+  "source": "Finantsinspektsioon Handbook (AI-sourced)",
+  "regulator": "Finantsinspektsioon",
+  "sourcebook": "Finantsinspektsioon Estonia",
+  "rule_ref": "Finantsinspektsioon Estonia",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Estonia",
+  "region": "nordic-baltic",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Finantsinspektsioon Estonia - AML/CFT Supervision Requirements\n\n**Regulatory Framework & Reference**\nFinantsinspektsioon (Estonia's Financial Supervision Authority) enforces AML/CFT obligations primarily through the Money Laundering and Terrorist Financing Prevention Act (rahapesu ja terrorismi rahastamise ennetamise seadus), aligned with EU 5th Anti-Money Laundering Directive (2018/1673/EU) and 6th Directive (2023/1673/EU). The framework applies to credit institutions, investment firms, and other financial entities operating in Estonia.\n\n**Supervisory Jurisdiction & Key Obligations**\nFinantsinspektsioon requires covered entities to implement robust Know Your Customer (KYC) procedures, including customer identification, beneficial ownership verification, and Politically Exposed Person (PEP) screening. Enhanced Due Diligence (EDD) applies to higher-risk customers and jurisdictions. Institutions must establish ongoing transaction monitoring systems and file Suspicious Activity Reports (STRs) with the Estonian Financial Intelligence Unit (FIU) when warranted.\n\n**Compliance Structure**\nCredit institutions and investment firms must maintain dedicated AML/CFT compliance functions with qualified personnel. Risk-based compliance programs proportionate to institutional size and risk profile are mandatory. Customer due diligence documentation must be retained for five years post-relationship termination. Record-keeping requirements extend to transaction details and compliance decisions.\n\n**DORA/MiCA Applicability**\nWhile Digital Operational Resilience Act (DORA) addresses operational resilience and cybersecurity, it complements rather than replaces AML/CFT requirements. Markets in Crypto-Assets Regulation (MiCA) introduces specific AML/CFT obligations for crypto service providers within Estonia's scope, enforced by Finantsinspektsioon alongside traditional AML frameworks.\n\n**Supervisory Approach**\nFinantsinspektsioon conducts regular on-site examinations, thematic reviews, and sanctions enforcement. Non-compliance results in administrative penalties up to €32,000 for natural persons and €640,000 for legal entities, with enhanced penalties under the 6th Directive.",
+  "title": "Finantsinspektsioon Estonia — Finantsinspektsioon Estonia AML CFT supervision requirements",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

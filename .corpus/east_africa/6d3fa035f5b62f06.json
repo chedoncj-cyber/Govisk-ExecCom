@@ -1,0 +1,18 @@
+{
+  "id": "6d3fa035f5b62f06",
+  "source": "BoT Handbook (AI-sourced)",
+  "regulator": "BoT",
+  "sourcebook": "BoT Tanzania AML",
+  "rule_ref": "BoT Tanzania AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Tanzania",
+  "region": "east-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**Bank of Tanzania AML/CFT Regulations - Suspicious Transaction Reporting Requirements**\n\nThe Bank of Tanzania (BoT) enforces AML/CFT obligations primarily through the Financial Intelligence Unit Act (2018), Banking Regulation Act (1991), and adherence to ESAAMLG Mutual Evaluation recommendations. Financial institutions are regulated under the Financial Intelligence Act and BoT directives.\n\n**Regulatory Framework and Requirements:**\n\nFinancial institutions in Tanzania must report Suspicious Transactions (STs) to the Financial Intelligence Unit (FIU-Tanzania) within prescribed timeframes. The reporting threshold applies to transactions of TZS 5 million or above when involving any indicator of suspicious activity, regardless of transaction size.\n\n**Key Reporting Obligations:**\n\nInstitutions must file Suspicious Transaction Reports (STRs) promptly upon detection of potential money laundering, terrorist financing, or predicate offences—typically within 10 business days. Reports must include customer identification data, transaction details, specific indicators triggering suspicion, and supporting documentation. Financial institutions cannot disclose reporting to customers (tipping-off prohibition).\n\n**Compliance Requirements:**\n\n- Establish dedicated AML/CFT compliance functions with designated officers\n- Implement transaction monitoring systems capable of detecting unusual patterns\n- Conduct Know Your Customer (KYC) and Customer Due Diligence (CDD) on all customers\n- Maintain records for minimum 5 years\n- Train staff on AML/CFT obligations\n- Report to BoT annually on compliance status\n\n**Enforcement:**\n\nNon-compliance carries penalties including fines, license suspension, or revocation. BoT conducts regular examinations and onsite inspections to verify adherence. Institutions must demonstrate robust internal controls and evidence of investigation before determining reports are unfounded.\n\nTanzania aligns with FATF standards and ESAAMLG requirements for regional consistency.",
+  "title": "BoT Tanzania AML — Bank of Tanzania AML CFT regulations financial institutions ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

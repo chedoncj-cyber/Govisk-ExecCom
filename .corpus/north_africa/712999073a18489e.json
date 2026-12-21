@@ -1,0 +1,18 @@
+{
+  "id": "712999073a18489e",
+  "source": "BCT Handbook (AI-sourced)",
+  "regulator": "BCT",
+  "sourcebook": "BCT Tunisia AML",
+  "rule_ref": "BCT Tunisia AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Tunisia",
+  "region": "north-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# BCT Circular 2021-07: Digital Payments AML/CFT Requirements\n\n**Regulatory Authority:** Banque Centrale de Tunisie (BCT), Tunisia\n\n**Reference:** Circular 2021-07 on Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) Requirements for Digital Payment Service Providers\n\n**Jurisdiction:** Republic of Tunisia\n\n**Core Requirements:**\n\nThis circular extends AML/CFT obligations to digital payment service providers and financial institutions offering digital payment solutions. Key mandates include:\n\n**Customer Due Diligence (CDD):** Enhanced KYC requirements for all users of digital payment platforms, including identity verification and beneficial ownership identification. Institutions must implement robust customer screening against international sanctions lists (UN, FATF, national lists).\n\n**Transaction Monitoring:** Real-time monitoring of digital payment flows to detect suspicious patterns, particularly cross-border transactions. Thresholds for reporting suspicious activity align with TND equivalent benchmarks.\n\n**Reporting Obligations:** Financial institutions must report suspicious transactions to the Financial Intelligence Unit (UTIF - Unité de Lutte contre le Terrorisme et le Financement du Terrorisme) within specified timeframes. Reporting must include transaction details, customer information, and justification for suspicion.\n\n**Record Retention:** Mandatory retention of transaction records and customer documentation for minimum five years, accessible to supervisory authorities.\n\n**Third-Party Risk Management:** Institutions must assess payment processors, fintech partners, and correspondent arrangements for AML/CFT compliance.\n\n**Compliance Infrastructure:** Appointment of compliance officers, staff training programs, and internal audit procedures for digital payment operations.\n\n**Technology Standards:** Requirements for transaction authentication, encryption protocols, and audit trail maintenance for digital transactions.\n\nNon-compliance carries administrative penalties and potential license revocation.",
+  "title": "BCT Tunisia AML — BCT Banque Centrale de Tunisie Circular 2021-07 digital paym",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

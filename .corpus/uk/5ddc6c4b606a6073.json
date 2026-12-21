@@ -1,0 +1,18 @@
+{
+  "id": "5ddc6c4b606a6073",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "Third",
+  "rule_ref": "Third party FCA",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The FCA's requirements for outsourcing oversight, particularly for critical or important functions, are outlined in the **SYSC 8 Outsourcing** chapter of the Senior Management Arrangements, Systems and Controls (SYSC) sourcebook. Specifically, **SYSC 8.1** and **SYSC 8.2** detail the obligations for firms outsourcing significant operational activities.\n\n**SYSC 8.1.10R** requires firms to ensure that any outsourcing arrangements do not materially impair the FCA's ability to supervise the firm effectively. This applies to all firms subject to the FCA's rules, including those outsourcing critical or important functions to third parties.\n\n**Key requirements** for firms outsourcing critical or important functions include:\n\n1. **Risk Management** (SYSC 8.1.7R): Firms must maintain effective risk management processes to identify, manage, and monitor risks arising from outsourcing arrangements.\n2. **Due Diligence** (SYSC 8.1.8R): Firms must conduct adequate due diligence on service providers to ensure they are capable of performing the outsourced functions effectively.\n3. **Written Agreements** (SYSC 8.1.9R): Outsourcing arrangements must be governed by written contracts that clearly define responsibilities, access rights, and termination provisions.\n4. **Access to Information** (SYSC 8.1.11R): Firms must ensure the FCA has access to all relevant information, including data, premises, and personnel of the service provider, to perform its supervisory functions.\n5. **Business Continuity** (SYSC 8.1.12R): Firms must ensure that outsourcing arrangements do not compromise their ability to meet regulatory obligations, including business continuity and disaster recovery.\n\n**Compliance obligations** include regular monitoring of service providers, maintaining an outsourcing register, and ensuring that outsourcing does not undermine the firm's operational resilience or regulatory compliance. Firms must also notify the FCA if outsourcing arrangements pose significant risks or involve critical functions.\n\nThese rules ensure firms retain accountability for outsourced activities and maintain robust oversight to protect clients and market integrity.",
+  "title": "Third party FCA — FCA outsourcing third party oversight requirements critical ",
+  "url": "https://www.handbook.fca.org.uk/handbook/Third/party/FCA/",
+  "tags": "grc_third_party_oversight,due_diligence",
+  "category": "outsourcing",
+  "severity_signal": "HIGH"
+}

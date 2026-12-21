@@ -1,0 +1,18 @@
+{
+  "id": "46a75e127806e369",
+  "source": "EBA Handbook (AI-sourced)",
+  "regulator": "EBA",
+  "sourcebook": "AMLD6 UBO",
+  "rule_ref": "AMLD6 UBO",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "European Union",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# EU AMLD6 UBO Register Requirements for Financial Institutions\n\n**Regulation Reference:** Directive (EU) 2018/1119 (the Sixth Anti-Money Laundering Directive), amending Directive (EU) 2015/849 (AMLD5).\n\n**Core Requirements:** AMLD6 mandates that EU Member States establish centralized UBO registers accessible to competent authorities and financial intelligence units. Financial institutions must verify the identity and obtain beneficial ownership information for corporate customers and legal entities before establishing business relationships or performing transactions. This verification must be conducted during customer due diligence (CDD) and ongoing monitoring phases.\n\n**Applicability:** The directive applies to all financial institutions including banks, credit institutions, payment service providers, investment firms, and certain non-financial businesses and professions (lawyers, accountants, trust and company service providers). Third-country entities operating within the EU also fall within scope.\n\n**Key Compliance Obligations:**\n\nFinancial institutions must (1) identify ultimate beneficial owners (individuals with direct or indirect ownership exceeding 25% or effective control), (2) verify UBO information through reliable, independent sources, (3) maintain current and accurate UBO records, (4) implement risk-based verification procedures proportionate to customer risk profiles, and (5) promptly report suspicious discrepancies to Financial Intelligence Units.\n\n**UBO Register Access:** Member States must ensure competent authorities and FIUs have timely access to UBO register information. Some Member States provide limited access to regulated entities and designated non-financial businesses upon request with legitimate interest.\n\n**Sanctions:** Non-compliance carries administrative penalties, including fines up to €5 million or 10% of annual turnover for institutions, with potential criminal liability for intentional violations. Financial institutions face enforcement action by national regulators for inadequate UBO verification procedures.\n\n**Implementation Timeline:** Most provisions applied from June 2017, with register establishment deadlines varying by Member State (generally 2019-2021).",
+  "title": "AMLD6 UBO — EU AMLD6 ultimate beneficial ownership UBO register requirem",
+  "url": "",
+  "tags": "due_diligence,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

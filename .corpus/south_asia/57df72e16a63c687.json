@@ -1,0 +1,18 @@
+{
+  "id": "57df72e16a63c687",
+  "source": "CBSL Handbook (AI-sourced)",
+  "regulator": "CBSL",
+  "sourcebook": "CBSL AML Sri Lanka",
+  "rule_ref": "CBSL AML Sri Lanka",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Sri Lanka",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBSL AML/CFT Act 2006 - Customer Due Diligence Requirements\n\n**Regulatory Authority & Jurisdiction:** Central Bank of Sri Lanka (CBSL) under the Prevention of Money Laundering Act No. 5 of 2006 and the Convention on the Suppression of Terrorist Financing Act No. 25 of 2005, as amended.\n\n**Exact Rule Reference:** Part II of the POFCL Act 2006, Direction 1 of 2011 (AML/CFT Direction for Financial Institutions), and subsequent circulars including updates issued in 2021-2023.\n\n**CDD Core Requirements:**\n\nFinancial institutions must obtain, verify, and retain customer information including: (1) full legal name and date of birth; (2) permanent residential address; (3) occupation and business activity; (4) source of funds/wealth documentation; (5) beneficial ownership details if applicable. For legal entities, institutions must verify incorporation documents, obtain board resolutions authorizing account opening, and identify all beneficial owners with 25% or greater ownership stakes.\n\n**Risk-Based Approach:** CDD intensity must align with customer risk profile—higher standards apply to politically exposed persons (PEPs), non-resident customers, and high-risk jurisdictions. CBSL mandates enhanced due diligence (EDD) for these categories.\n\n**Key Compliance Obligations:**\n\n- Complete CDD before account activation and transaction commencement\n- Conduct ongoing transaction monitoring throughout customer relationship\n- Update customer information periodically (minimum every 3-5 years)\n- Maintain records for minimum 5 years post-account closure\n- File Suspicious Transaction Reports (STRs) with Financial Intelligence Unit (FIU-Sri Lanka)\n- Implement customer screening against UN sanctions lists and national/international watch lists\n\n**Enforcement:** Non-compliance triggers civil penalties up to LKR 1 million and potential criminal prosecution. CBSL conducts periodic audits and onsite inspections of financial institutions.",
+  "title": "CBSL AML Sri Lanka — CBSL Central Bank Sri Lanka AML CFT Act 2006 financial insti",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

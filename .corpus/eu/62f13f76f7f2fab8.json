@@ -1,0 +1,18 @@
+{
+  "id": "62f13f76f7f2fab8",
+  "source": "EBA Guidelines",
+  "regulator": "EBA",
+  "sourcebook": "EBA Guidelines",
+  "rule_ref": "Recommendations on outsourcing to cloud service providers",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Recommendations on outsourcing to cloud service providers Status: These recommendations intend to clarify the EU-wide supervisory expectations if institutions intend to adopt cloud computing, so as to allow them to leverage the benefits of using cloud services, while ensuring that any related risks are adequately identified and managed. These Recommendations were repealed by the Guidelines on outsourcing arrangements .",
+  "title": "Recommendations on outsourcing to cloud service providers",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/recommendations-outsourcing-cloud-service-providers",
+  "tags": "grc_report,executive_protection",
+  "category": "governance",
+  "severity_signal": "MEDIUM"
+}

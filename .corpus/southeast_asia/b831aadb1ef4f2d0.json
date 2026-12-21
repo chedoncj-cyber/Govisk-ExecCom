@@ -1,0 +1,18 @@
+{
+  "id": "b831aadb1ef4f2d0",
+  "source": "MAS Handbook (AI-sourced)",
+  "regulator": "MAS",
+  "sourcebook": "MAS TRM 2021 SEA",
+  "rule_ref": "MAS TRM 2021 SEA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Singapore",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**MAS Technology Risk Management Guidelines (Issued 2021, Effective January 2022)**\n\n**Regulatory Body:** Monetary Authority of Singapore (MAS)\n**Jurisdiction:** Singapore\n\n**Core Requirements:**\nThe guidelines establish mandatory technology risk management standards for all MAS-regulated financial institutions. They mandate a comprehensive approach covering IT governance, cyber resilience, operational resilience, and third-party risk management.\n\n**Key Compliance Obligations:**\n\n**Cybersecurity & IT Security:**\nInstitutions must implement a three-tiered defense framework with baseline controls including encryption, access controls, vulnerability management, and incident response protocols. This includes mandatory penetration testing and security assessments (at least annually for critical systems).\n\n**Cyber Resilience:**\nOrganizations must develop cyber resilience strategies encompassing threat modeling, security controls prioritization, and recovery capabilities. Board-level oversight is mandatory, with appointment of a Chief Information Security Officer (CISO) or equivalent role required for larger institutions.\n\n**Operational Resilience:**\nInstitutions must implement business continuity and disaster recovery plans with demonstrated recovery time objectives (RTO) and recovery point objectives (RPO). Regular testing (minimum semi-annually) is compulsory, with documented results reported to management.\n\n**Third-Party Risk Management:**\nVendor assessments must include security evaluations. Contracts require security obligations, audit rights, and incident notification clauses. Critical third parties demand enhanced due diligence.\n\n**Governance Requirements:**\nTechnology risk must be integrated into enterprise risk frameworks with board accountability. Regular risk assessments, documented policies, and incident reporting to MAS within specified timeframes are mandatory.\n\n**Enforcement:**\nNon-compliance may result in regulatory action, including fines, enforcement orders, or license restrictions. MAS conducts regular examinations assessing adherence to these standards.",
+  "title": "MAS TRM 2021 SEA — MAS Technology Risk Management Guidelines 2021 Singapore fin",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

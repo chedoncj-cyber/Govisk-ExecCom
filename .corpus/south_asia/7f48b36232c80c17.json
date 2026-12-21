@@ -1,0 +1,18 @@
+{
+  "id": "7f48b36232c80c17",
+  "source": "RBI Handbook (AI-sourced)",
+  "regulator": "RBI",
+  "sourcebook": "RBI Cyber Framework 2023",
+  "rule_ref": "RBI Cyber Framework 2023",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "India",
+  "region": "south-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**RBI Cyber Security Framework - Key Regulatory Requirements**\n\nThe RBI issued comprehensive cyber security directives culminating in circular RBI/DBS/2023-24/139 (dated December 15, 2023), which supersedes previous guidance and establishes mandatory cyber resilience standards for commercial banks in India.\n\n**Regulatory Body & Jurisdiction:** Reserve Bank of India (RBI), applicable to all Scheduled Commercial Banks (SCBs) operating in India.\n\n**Core Requirements:**\n\nThe framework mandates establishment of Chief Information Security Officers (CISOs) with board-level accountability and independence from IT operations. Banks must implement the CSITE (Cyber Security Information Technology Examination) framework for comprehensive security assessments.\n\n**Vulnerability Assessment and Penetration Testing (VAPT):** Banks must conduct mandatory VAPT at least twice annually (minimum) with reports submitted to RBI. External agencies must perform VAPT on critical systems. Results require documentation of remediation timelines and closure verification.\n\n**Cyber Resilience Score (CRS):** RBI introduced a quantitative scoring mechanism (0-100 scale) measuring banks' cyber maturity across governance, risk management, incident response, and technical controls. Banks must achieve minimum CRS benchmarks, with progressive annual improvements mandated. Scores are submitted quarterly through regulatory returns.\n\n**Compliance Obligations:**\n\n1. Board oversight through dedicated cyber risk committees\n2. Business continuity and disaster recovery testing (minimum semi-annually)\n3. Incident reporting to RBI within four hours of detection\n4. Third-party risk management and vendor security assessments\n5. Customer data protection and encryption standards compliance\n6. Staff cyber awareness training (mandatory annually)\n\nFailure to meet CRS thresholds triggers supervisory action, including enhanced monitoring, capital requirements, or operational restrictions. The framework aligns with international standards (NIST, ISO 27001) while addressing India-specific threats.",
+  "title": "RBI Cyber Framework 2023 — RBI Cyber Security Framework commercial banks India CSITE VA",
+  "url": "",
+  "tags": "cyber_threat_assessment,grc_report",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

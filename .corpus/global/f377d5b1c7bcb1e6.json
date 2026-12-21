@@ -1,0 +1,18 @@
+{
+  "id": "f377d5b1c7bcb1e6",
+  "source": "BIS/BCBS (AI-sourced)",
+  "regulator": "BIS/BCBS",
+  "sourcebook": "BIS/BCBS",
+  "rule_ref": "BIS capital",
+  "rule_type": "International Standard",
+  "jurisdiction": "Global",
+  "region": "global",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The **Basel III** framework, developed by the **Basel Committee on Banking Supervision (BCBS)**, sets global standards for bank capital adequacy, stress testing, and liquidity risk. Key components include:\n\n1. **Common Equity Tier 1 (CET1) Capital Ratio**:  \n   - Requires banks to maintain a minimum CET1 capital ratio of **4.5%** of risk-weighted assets (RWAs), plus a capital conservation buffer of **2.5%**, for a total of **7%**.  \n   - CET1 includes the highest quality capital, such as common shares and retained earnings.  \n   - Reference: *Basel III: A Global Regulatory Framework for More Resilient Banks and Banking Systems* (BCBS, 2010).\n\n2. **Leverage Ratio**:  \n   - A non-risk-based measure to supplement the risk-weighted capital requirements.  \n   - Banks must maintain a minimum Tier 1 leverage ratio of **3%**, calculated as Tier 1 capital divided by total exposure (on- and off-balance sheet).  \n   - A supplementary leverage ratio of **3%** for Global Systemically Important Banks (G-SIBs) is also mandated.  \n   - Reference: *Basel III Leverage Ratio Framework and Disclosure Requirements* (BCBS, 2014).\n\n3. **Liquidity Coverage Ratio (LCR)**:  \n   - Ensures banks have sufficient high-quality liquid assets (HQLA) to survive a 30-day stress scenario.  \n   - Minimum LCR requirement is **100%**, phased in by 2019.  \n   - HQLA includes cash, central bank reserves, and government securities.  \n   - Reference: *Basel III: International Framework for Liquidity Risk Measurement, Standards and Monitoring* (BCBS, 2013).\n\n4. **Net Stable Funding Ratio (NSFR)**:  \n   - Requires banks to maintain stable funding for long-term assets and activities over a one-year horizon.  \n   - Minimum NSFR requirement is **100%**, fully implemented by 2018.  \n   - Aims to reduce reliance on short-term wholesale funding.  \n   - Reference: *Basel III: The Net Stable Funding Ratio* (BCBS, 2014).\n\nCompliance obligations include regular reporting, disclosure, and adherence to these ratios, with supervisory review and enforcement by national regulators",
+  "title": "BIS capital — Basel III capital requirements CET1 leverage ratio liquidity",
+  "url": "",
+  "tags": "grc_report",
+  "category": "banking supervision",
+  "severity_signal": "HIGH"
+}

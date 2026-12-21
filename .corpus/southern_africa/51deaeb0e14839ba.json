@@ -1,0 +1,18 @@
+{
+  "id": "51deaeb0e14839ba",
+  "source": "PA Handbook (AI-sourced)",
+  "regulator": "PA",
+  "sourcebook": "PA Capital SA",
+  "rule_ref": "PA Capital SA",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "South Africa",
+  "region": "southern-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**PA Directive D3: Capital Adequacy Requirements (Basel III)**\n\nThe Prudential Authority (PA), South Africa's banking regulator, issued Directive D3 to implement Basel III capital adequacy standards for locally registered banks. This directive establishes minimum capital requirements and monitoring frameworks effective from January 1, 2013, with full implementation by January 1, 2019.\n\n**Key Requirements:**\n\nD3 mandates three capital ratios: Common Equity Tier 1 (CET1) minimum of 4.5%, Tier 1 capital minimum of 6%, and total capital minimum of 8%. Banks must also maintain a capital conservation buffer of 2.5% above regulatory minimums, bringing the effective CET1 requirement to 7%. Additionally, systemically important banks (SIBs) face a higher loss-absorbency requirement of 1-2.5% above these thresholds.\n\n**Compliance Obligations:**\n\nBanks must calculate risk-weighted assets (RWAs) using either standardized approaches or internal ratings-based (IRB) models, subject to PA approval. Capital calculations include adjustments for intangible assets, deferred tax assets, and certain investments in financial entities. Institutions must maintain detailed documentation of capital composition, risk exposures, and stress-testing methodologies.\n\n**Monitoring and Reporting:**\n\nQuarterly capital ratio reporting to the PA is mandatory, including disclosure of Pillar 2 and Pillar 3 requirements under Basel III's three-pillar framework. Banks must implement robust governance frameworks, capital management strategies, and contingency planning for capital shortfalls.\n\nNon-compliance triggers regulatory intervention, including capital conservation restrictions limiting dividend distributions and discretionary compensation.",
+  "title": "PA Capital SA — PA Prudential Authority South Africa D3 capital adequacy req",
+  "url": "",
+  "tags": "grc_report",
+  "category": "prudential",
+  "severity_signal": "HIGH"
+}

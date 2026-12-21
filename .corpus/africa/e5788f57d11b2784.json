@@ -1,0 +1,18 @@
+{
+  "id": "e5788f57d11b2784",
+  "source": "CBK Handbook (AI-sourced)",
+  "regulator": "CBK",
+  "sourcebook": "CBK Prudential",
+  "rule_ref": "CBK Prudential",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Kenya",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CBK Prudential Guidelines: Risk Management Framework for Banks and Mortgage Finance Companies**\n\nThe Central Bank of Kenya (CBK) issues comprehensive prudential guidelines under the Banking Act (Cap. 488) and the Mortgage Finance Act, establishing mandatory risk management standards for licensed banks and mortgage finance companies (MFCs) operating in Kenya.\n\n**Core Requirements:**\n\nThe guidelines mandate an integrated risk management framework encompassing credit risk, market risk, liquidity risk, operational risk, and interest rate risk in the banking book (IRRBB). Banks and MFCs must establish board-level risk committees with clearly defined governance structures, including a Chief Risk Officer reporting directly to the Board.\n\n**Key Compliance Obligations:**\n\nCredit risk management requires institutions to maintain maximum loan exposure limits, sector concentration caps, and individual borrower limits. The guidelines specify loan classification standards and provisioning requirements based on arrears periods. For mortgage finance specifically, MFCs must maintain loan-to-value (LTV) ratios not exceeding 70% for residential mortgages, with additional buffers for stressed scenarios.\n\nLiquidity risk management demands maintaining minimum liquidity coverage ratios and net stable funding ratios. Market risk provisions include value-at-risk (VaR) calculations and stress-testing frameworks. Operational risk requires business continuity plans, cybersecurity protocols, and fraud management systems.\n\n**Capital and Stress Testing:**\n\nInstitutions must maintain capital adequacy ratios aligned with Basel III standards: 10.5% Common Equity Tier 1, 12% Tier 1 capital, and 15% total capital. Annual stress tests covering adverse economic scenarios are mandatory.\n\n**Regulatory Authority:**\n\nThe CBK supervises compliance through on-site examinations and off-site monitoring, with enforcement powers including capital penalties, management sanctions, and license revocation for violations.",
+  "title": "CBK Prudential — Central Bank of Kenya CBK Prudential Guidelines banks mortga",
+  "url": "",
+  "tags": "grc_report,grc_enterprise_risk",
+  "category": "prudential",
+  "severity_signal": "HIGH"
+}

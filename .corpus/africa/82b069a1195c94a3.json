@@ -1,0 +1,18 @@
+{
+  "id": "82b069a1195c94a3",
+  "source": "ESAAMLG Handbook (AI-sourced)",
+  "regulator": "ESAAMLG",
+  "sourcebook": "ESAAMLG mutual eval",
+  "rule_ref": "ESAAMLG mutual eval",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Africa",
+  "region": "africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# ESAAMLG Mutual Evaluation Requirements\n\n**Regulatory Body:** Eastern and Southern Africa Anti-Money Laundering Group (ESAAMLG), a FATF-style regional body established under the Egmont Group framework.\n\n**Jurisdiction:** Covers 20+ member countries including Tanzania, Kenya, Uganda, Zambia, Zimbabwe, Mozambique, Malawi, South Africa, Mauritius, and others across East and Southern Africa.\n\n**Core Requirements:**\n\nESAAMLG conducts mutual evaluations (MEs) based on the FATF 40 Recommendations and 9 Special Recommendations on AML/CFT compliance. Member countries must undergo evaluations typically every 5-7 years to assess their AML/CFT frameworks' effectiveness and technical compliance.\n\n**Key Compliance Obligations:**\n\n1. **Legislative Framework:** Countries must implement comprehensive AML/CFT laws criminalizing money laundering and terrorist financing, with appropriate penalties.\n\n2. **Institutional Framework:** Establish Financial Intelligence Units (FIUs), supervisory authorities, and enforcement mechanisms aligned with FATF standards.\n\n3. **Financial Institution Requirements:** Implement customer due diligence (CDD), beneficial ownership identification, suspicious transaction reporting (STR), and record-keeping obligations.\n\n4. **International Cooperation:** Establish mechanisms for mutual legal assistance, extradition, and information sharing with other jurisdictions.\n\n5. **Preventive Measures:** DNFBPs (designated non-financial businesses and professions) must implement AML/CFT controls; sanctions compliance required.\n\n**Evaluation Process:** Countries submit detailed questionnaires; ESAAMLG sends assessment teams to review implementation; reports assign compliance ratings (Compliant, Largely Compliant, Partially Compliant, Non-Compliant). Deficiencies trigger follow-up assessments and potential grey-listing.\n\nNon-compliance risks FATF grey/blacklisting, affecting financial sector access and economic sanctions.",
+  "title": "ESAAMLG mutual eval — ESAAMLG Eastern Southern Africa AML CFT mutual evaluation re",
+  "url": "",
+  "tags": "blacklist_report,country_risk",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

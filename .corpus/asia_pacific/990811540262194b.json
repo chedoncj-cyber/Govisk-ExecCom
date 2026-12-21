@@ -1,0 +1,18 @@
+{
+  "id": "990811540262194b",
+  "source": "RBI Handbook (AI-sourced)",
+  "regulator": "RBI",
+  "sourcebook": "RBI Cyber Framework",
+  "rule_ref": "RBI Cyber Framework",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "India",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "The RBI Cyber Security Framework for commercial banks in India is governed by the Cyber Security Framework (CSF) issued in 2016 and updated through subsequent circulars, most notably the June 2017 revised framework.\n\n**Regulatory Reference:** RBI Master Circular on Cyber Security Framework (DBOD.No.BP.BC.37/21.06.201/2017-18), superseding earlier guidelines.\n\n**Core Requirements:** Banks must establish a comprehensive cyber security governance structure with a dedicated Chief Information Security Officer (CISO) reporting to the MD/CEO or board-level committee. The framework mandates implementation of technical, operational, and administrative security controls aligned with international standards (NIST, ISO 27001).\n\n**CSITE and VAPT Obligations:** Banks must undergo regular Vulnerability Assessment and Penetration Testing (VAPT) conducted by independent external agencies at least annually, or more frequently for critical systems. CSITE (Cyber Security Incident Tracking and Exchange) requires banks to report cyber incidents to the RBI with prescribed timelines: critical incidents within 2-6 hours, others within 24 hours, with detailed incident analysis within 7 days.\n\n**Cyber Resilience Score:** While the RBI framework emphasizes resilience metrics, the specific \"Cyber Resilience Score\" reporting has been implemented through supplementary circulars requiring banks to assess resilience across people, processes, and technology dimensions through quantifiable metrics.\n\n**Applicability:** All commercial banks, including small finance banks, cooperative banks (as per respective supervisory directives).\n\n**Key Compliance Obligations:** Maintain audit trails, implement multi-factor authentication, establish disaster recovery/business continuity plans (RTO/RPO targets), conduct staff training, and maintain cyber insurance. Non-compliance attracts regulatory action under the Banking Regulation Act.",
+  "title": "RBI Cyber Framework — RBI Cyber Security Framework commercial banks India CSITE VA",
+  "url": "",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "HIGH"
+}

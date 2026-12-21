@@ -1,0 +1,18 @@
+{
+  "id": "b20df604773315c7",
+  "source": "BoU Handbook (AI-sourced)",
+  "regulator": "BoU",
+  "sourcebook": "BoU Uganda AML",
+  "rule_ref": "BoU Uganda AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Uganda",
+  "region": "east-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# Bank of Uganda AML/CFT Regulations 2015: Customer Due Diligence Requirements\n\n**Regulatory Authority & Jurisdiction**\nBank of Uganda (BoU) under the Anti-Money Laundering Act (AMLA) 2013 established the AML/CFT Regulations 2015, applicable to all financial institutions operating in Uganda.\n\n**Key Customer Due Diligence (CDD) Requirements**\n\nFinancial institutions must conduct CDD when establishing customer relationships or conducting transactions exceeding UGX 5 million (or USD equivalent). CDD comprises:\n\n1. **Customer Identification**: Obtain and verify customer's full legal name, date of birth, nationality, and residential address using reliable, independent documents (passports, national IDs, utility bills).\n\n2. **Beneficial Ownership Identification**: For legal entities, identify and verify ultimate beneficial owners holding 25% or greater direct or indirect interest. Documents must confirm ownership structures.\n\n3. **Purpose & Nature of Business**: Understand the intended nature and purpose of the customer relationship, including source of funds and expected transaction patterns.\n\n4. **Risk Assessment**: Categorize customers as low, medium, or high-risk based on factors including jurisdiction, business type, transaction patterns, and PEP status.\n\n**Enhanced Due Diligence (EDD)**\nHigher-risk customers require EDD including senior management approval, enhanced documentation, and ongoing enhanced monitoring.\n\n**Ongoing Monitoring**\nInstitutions must conduct continuous monitoring of customer transactions and relationships to identify unusual patterns or suspicious activities triggering Suspicious Transaction Reports (STRs).\n\n**Record Retention**\nCDD documentation and customer information must be retained for minimum five years after account closure or transaction completion.\n\n**Compliance Obligation**\nFailure to implement adequate CDD exposes institutions to regulatory sanctions, penalties up to UGX 50 million, and potential criminal liability for officers and directors.",
+  "title": "BoU Uganda AML — Bank of Uganda AML CFT Regulations 2015 financial institutio",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

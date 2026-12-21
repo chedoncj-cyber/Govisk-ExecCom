@@ -1,0 +1,18 @@
+{
+  "id": "d180041b91d54476",
+  "source": "OJK Handbook (AI-sourced)",
+  "regulator": "OJK",
+  "sourcebook": "OJK Financial Services",
+  "rule_ref": "OJK Financial Services",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Indonesia",
+  "region": "southeast-asia",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# OJK Consumer Protection Framework for Financial Services\n\n**Regulatory Body & Jurisdiction:** Otoritas Jasa Keuangan (OJK), Indonesia\n\n**Primary Regulatory References:** OJK Law No. 21/2011, Financial Services Authority Regulation (POJK) No. 1/POJK.07/2013 on Consumer Protection in Financial Services Sector, and subsequent amendments including POJK No. 16/POJK.07/2020.\n\n**Core Requirements:**\n\nOJK mandates comprehensive consumer protection across banking and insurance sectors through three pillars: disclosure, consumer grievance handling, and responsible financial services conduct.\n\n**Key Compliance Obligations:**\n\n**Disclosure Requirements:** Financial institutions must provide clear, accurate, and timely information about products, services, fees, risks, and terms. Information must be in Bahasa Indonesia and understandable to ordinary consumers. Pre-contractual and ongoing disclosure is mandatory.\n\n**Grievance Mechanism:** Banks and insurers must establish internal dispute resolution procedures with response timelines (maximum 20 business days for initial response). Consumers can escalate unresolved complaints to OJK's Financial Services Ombudsman (Lembaga Perlindungan Konsumen Jasa Keuangan/LPKJF) within 60 days.\n\n**Conduct Standards:** Institutions must implement know-your-customer (KYC) procedures, suitability assessments for product recommendations, anti-fraud measures, and data protection compliance. Marketing communications must be honest and not misleading.\n\n**Specific Bank/Insurance Focus:** Banks must maintain clear lending documentation and transparent pricing. Insurers must clearly specify coverage limits, exclusions, and claim procedures.\n\n**Enforcement:** OJK conducts supervisory inspections and can impose administrative sanctions including fines up to 1 billion rupiah per violation for non-compliance. Severe breaches may result in license suspension or revocation.",
+  "title": "OJK Financial Services — OJK Otoritas Jasa Keuangan financial services conduct consum",
+  "url": "",
+  "tags": "grc_report,executive_protection",
+  "category": "conduct",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "07148f97b2ad1a8e",
+  "source": "AUSTRAC Handbook (AI-sourced)",
+  "regulator": "AUSTRAC",
+  "sourcebook": "APRA AML",
+  "rule_ref": "APRA AML",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Australia",
+  "region": "asia-pacific",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# AUSTRAC AML/CTF Act - Reporting Entity Obligations\n\n**Regulatory Body:** Australian Transaction Reports and Analysis Centre (AUSTRAC)\n\n**Primary Legislation:** Anti-Money Laundering and Counter-Terrorism Financing Act 2006 (AML/CTF Act)\n\n**Key Reporting Entities Include:** Financial institutions, cash dealers, gambling venues, remittance dealers, bullion dealers, and designated non-financial businesses and professions (lawyers, accountants, real estate agents, trust and company service providers).\n\n**Core Obligations:**\n\nReporting entities must implement AML/CTF compliance programs including customer due diligence (CDD), ongoing transaction monitoring, record-keeping, and regulatory reporting. CDD requires verifying customer identity using reliable documents before establishing business relationships or conducting transactions. Enhanced due diligence applies to politically exposed persons (PEPs) and high-risk customers.\n\n**Reporting Requirements:** Entities must report Suspicious Matter Reports (SMRs) to AUSTRAC where transactions are suspected of relating to money laundering or terrorism financing. Threshold Transaction Reports (TTRs) are required for cash transactions exceeding AUD $10,000. Reporting timeframes: SMRs within 10 business days of forming suspicion; TTRs within 10 business days of transaction completion.\n\n**Record-Keeping:** Entities must retain transaction records, customer identification documents, and due diligence information for seven years.\n\n**AML/CTF Program Requirements:** Programs must designate a compliance officer, conduct staff training, perform risk assessments, and establish policies addressing customer identification, beneficial ownership, geographic risks, and sanctions screening.\n\n**Penalties:** Civil penalties reach AUD $2.1 million for individuals and AUD $10.5 million for corporations. Criminal penalties include imprisonment and substantial fines for intentional breaches or failure to report.\n\nCompliance is mandatory; exemptions are limited and subject to AUSTRAC approval.",
+  "title": "APRA AML — AUSTRAC AML CTF Act Australia anti-money laundering counter ",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "5726491e6ff0b12c",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "AML",
+  "rule_ref": "AML UK",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**FCA AML/CTF Requirements under SYSC for Financial Crime Controls (UK Banks & Brokers)**  \n\n**Rule Reference**: SYSC 6.1 (Senior Management Systems and Controls) and SYSC 3.2 (Financial Crime Systems and Controls) of the FCA Handbook.  \n\n**What it Requires**: Firms must establish and maintain effective systems and controls to prevent and detect financial crime, including money laundering (AML) and terrorist financing (CTF). This includes implementing policies, procedures, and measures proportionate to the firm’s size, nature, and complexity of its business.  \n\n**Who it Applies To**: All FCA-regulated firms, including banks and brokers, under the Senior Managers and Certification Regime (SM&CR). Senior managers are accountable for ensuring compliance.  \n\n**Key Compliance Obligations**:  \n1. **Risk Assessment**: Conduct and maintain a firm-wide financial crime risk assessment to identify, assess, and mitigate risks.  \n2. **Policies and Procedures**: Develop and implement written AML/CTF policies, procedures, and controls, regularly reviewed and updated.  \n3. **Training**: Provide regular training to staff on financial crime risks and compliance obligations.  \n4. **Customer Due Diligence (CDD)**: Perform CDD measures, including enhanced due diligence for higher-risk customers.  \n5. **Transaction Monitoring**: Monitor transactions for suspicious activity and report to the National Crime Agency (NCA) via Suspicious Activity Reports (SARs).  \n6. **Record-Keeping**: Maintain records of CDD, transactions, and risk assessments for at least five years.  \n7. **Independent Audit**: Ensure systems and controls are independently tested and audited periodically.  \n8. **Senior Manager Responsibility**: Allocate responsibility for financial crime controls to a Senior Management Function (SMF) under SM&CR.  \n\nFailure to comply may result in regulatory action, including fines, restrictions, or loss of authorisation. Firms must ensure controls are robust, proportionate, and aligned with the Money Laundering Regulations (MLR) and Joint Money Laundering Steering Group (JMLSG) guidance.",
+  "title": "AML UK — FCA AML CTF requirements SYSC financial crime controls UK ba",
+  "url": "https://www.handbook.fca.org.uk/handbook/AML/UK/",
+  "tags": "threat_intelligence_banking,blacklist_report",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

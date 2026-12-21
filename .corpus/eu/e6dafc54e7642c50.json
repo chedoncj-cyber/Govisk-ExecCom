@@ -1,0 +1,18 @@
+{
+  "id": "e6dafc54e7642c50",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Reporting frameworks",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Reporting frameworks This page provides an overview of reporting requirements specified by the EBA and gathers the technical information related to the Validation rules, the EBA Data Point Model(s) (DPM) as well as the XBRL Taxonomies. The objective is to provide a comprehensive overview of the reporting requirements applicable for each reference date. Each section includes a consolidated version of the requirements including the unofficial consolidated regulatory text and reporting templates and instructions to be used for reporting under each framework version. The legal acts are published in the Official Journal of the European Union. In order to provide a uniform implementation of the reporting requirements, the data items included in the relevant Technical Standards and Guidelines have been translated into a DPM.",
+  "title": "Reporting frameworks",
+  "url": "https://www.eba.europa.eu/risk-and-data-analysis/reporting/reporting-frameworks",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

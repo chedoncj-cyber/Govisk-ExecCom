@@ -1,0 +1,18 @@
+{
+  "id": "865fc265702d6b66",
+  "source": "FCA FCA Cyber Resilience",
+  "regulator": "FCA",
+  "sourcebook": "FCA Cyber Resilience",
+  "rule_ref": "FCA Cyber Resilience",
+  "rule_type": "FCA Publication",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "31/03/2022",
+  "last_amended": "",
+  "text": "Open discussion: DP18/4 05/07/2018 Discussion closes 05/10/2018 Open consultation: CP19/32 05/12/2019 Consultation closes 01/10/2020 Policy statement 29/03/2021 29/03/2021",
+  "title": "PS21/3 Building operational resilience",
+  "url": "https://www.fca.org.uk/publications/consultation-papers/cp-19-32-building-operational-resilience-impact-tolerances-important-business-services",
+  "tags": "cyber_threat_assessment",
+  "category": "cyber",
+  "severity_signal": "MEDIUM"
+}

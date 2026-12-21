@@ -1,0 +1,18 @@
+{
+  "id": "8c5c80026ce30e76",
+  "source": "FSA Handbook (AI-sourced)",
+  "regulator": "FSA",
+  "sourcebook": "Seychelles Digital Assets",
+  "rule_ref": "Seychelles Digital Assets",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Seychelles",
+  "region": "indian-ocean",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# FSA Seychelles Digital Assets Framework 2024 - Virtual Asset Service Providers AML\n\nThe Seychelles Financial Services Authority (FSA) introduced the Digital Assets Framework 2024, which establishes comprehensive anti-money laundering (AML) requirements for virtual asset service providers (VASPs) operating within or from Seychelles jurisdiction.\n\n**Regulatory Authority & Jurisdiction:**\nFSA Seychelles, under the Financial Services Act 2013 and the Virtual Assets Act 2023 (as amended), exercises primary regulatory authority over VASPs providing services including cryptocurrency exchange, wallet hosting, transfer services, and custodial arrangements.\n\n**Core AML Requirements for VASPs:**\n\nVASPs must implement customer due diligence (CDD) and know-your-customer (KYC) procedures consistent with FATF Travel Rule standards. For transactions exceeding XOF 15,000 (approximately $25,000 USD), VASPs must collect and transmit originator and beneficiary information to receiving VASPs. Failure to identify receiving VASPs triggers transaction blocking protocols.\n\nEnhanced due diligence (EDD) applies to politically exposed persons (PEPs), high-risk jurisdictions, and beneficial ownership verification. VASPs must maintain transaction records for minimum five years and report suspicious activity to the Financial Intelligence Unit (FIU).\n\n**Key Compliance Obligations:**\n\nRegulated entities require FSA licensing before operations commence. Governance structures must include designated compliance officers and board-level AML oversight. VASPs must conduct transaction monitoring using risk-based systems identifying suspicious patterns, and implement sanctions screening aligned with UN Security Council designations and FSA's published lists.\n\nFit-and-proper assessments for beneficial owners and senior management are mandatory. VASPs must report to FSA on a quarterly basis and undergo annual compliance audits by independent external auditors approved by FSA.\n\nNon-compliance incurs administrative penalties, license suspension/revocation, and potential criminal sanctions.",
+  "title": "Seychelles Digital Assets — Seychelles Financial Services Authority FSA Digital Assets F",
+  "url": "",
+  "tags": "grc_report,blacklist_report",
+  "category": "crypto",
+  "severity_signal": "HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "62dd99bd3ad6a4ce",
+  "source": "CBE Handbook (AI-sourced)",
+  "regulator": "CBE",
+  "sourcebook": "CBE AML Egypt",
+  "rule_ref": "CBE AML Egypt",
+  "rule_type": "Regulatory Handbook",
+  "jurisdiction": "Egypt",
+  "region": "north-africa",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "# CBE AML/CFT Law 80/2002 - Customer Due Diligence Requirements\n\n**Regulatory Framework:** Law No. 80 of 2002 on Money Laundering (as amended through 2023), administered by the Central Bank of Egypt (CBE), enforcing Egypt's obligations under FATF Recommendations and the UN Convention against Transnational Organized Crime.\n\n**CDD Obligation Scope:** All financial institutions regulated by CBE—including banks, non-bank financial institutions, money exchangers, and remittance entities—must implement Customer Due Diligence before establishing business relationships or conducting transactions exceeding specified thresholds (typically EGP 10,000 or USD 5,000 equivalent).\n\n**Core CDD Requirements:**\nFinancial institutions must obtain, verify, and retain customers' full identity (name, date of birth, nationality, address), verify beneficial ownership structures for legal entities, understand the nature and purpose of customer relationships, and maintain ongoing transaction monitoring. The 2023 amendments strengthened provisions requiring documentation of economically beneficial owners and politically exposed persons (PEPs) identification.\n\n**Enhanced Due Diligence (EDD):** Mandatory for high-risk customers including PEPs, customers from high-risk/non-cooperative jurisdictions, customers with unclear beneficial ownership, and transactions involving sanctioned countries or entities.\n\n**Sanctions Compliance:** Financial institutions must screen against CBE's designated terrorist lists, UN Security Council lists, and international sanctions registers before relationship initiation and maintain continuous screening throughout the relationship lifecycle.\n\n**Record Retention:** CDD documentation must be maintained for minimum five years post-transaction completion.\n\n**Enforcement:** Non-compliance triggers administrative penalties, potential criminal liability for senior management, and transaction blocking authority. CBE conducts regular compliance examinations and publishes guidance circulars clarifying implementation standards.",
+  "title": "CBE AML Egypt — CBE Central Bank of Egypt AML CFT Law 80/2002 amended 2023 f",
+  "url": "",
+  "tags": "threat_intelligence_banking,blacklist_report,due_diligence",
+  "category": "AML",
+  "severity_signal": "HIGH"
+}

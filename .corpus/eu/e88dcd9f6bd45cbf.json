@@ -1,0 +1,18 @@
+{
+  "id": "e88dcd9f6bd45cbf",
+  "source": "EBA Operational Resilience",
+  "regulator": "EBA",
+  "sourcebook": "EBA Operational Resilience",
+  "rule_ref": "Guidelines on measures to reduce or remove impediments to re",
+  "rule_type": "EU Regulation",
+  "jurisdiction": "EU",
+  "region": "europe",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "Guidelines on measures to reduce or remove impediments to resolvability Status: Final and translated into the EU official languages These Guidelines complement the EBA technical standards on resolution planning and resolvability assessment by setting out the circumstances under which resolution authorities can impose measures to overcome obstacles to resolvability identified by the assessment.",
+  "title": "Guidelines on measures to reduce or remove impediments to resolvability",
+  "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/recovery-resolution-and-dgs/guidelines-measures",
+  "tags": "cyber_threat_assessment,physical_security_audit",
+  "category": "operational resilience",
+  "severity_signal": "MEDIUM"
+}

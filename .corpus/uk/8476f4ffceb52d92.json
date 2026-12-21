@@ -1,0 +1,18 @@
+{
+  "id": "8476f4ffceb52d92",
+  "source": "FCA Handbook (AI-sourced)",
+  "regulator": "FCA",
+  "sourcebook": "CASS",
+  "rule_ref": "CASS 6",
+  "rule_type": "FCA Rule",
+  "jurisdiction": "UK",
+  "region": "uk",
+  "effective_date": "",
+  "last_amended": "",
+  "text": "**CASS 6.1.1R** of the FCA Handbook outlines the custody asset segregation requirements for firms holding safe custody assets. This rule applies to firms authorised by the FCA that hold or control client assets, including safe custody assets, under the Client Assets Sourcebook (CASS).  \n\n**What it requires**:  \nFirms must segregate safe custody assets (e.g., deeds, wills, and other documents held in safe custody) from the firm’s own assets and from assets belonging to other clients. This segregation ensures that client assets are protected and can be clearly identified and returned to clients in the event of the firm’s insolvency or other adverse events.  \n\n**Who it applies to**:  \nThis rule applies to all FCA-authorised firms that hold or control safe custody assets under CASS, including banks, investment firms, and other entities providing custody services.  \n\n**Key compliance obligations**:  \n1. **Segregation**: Safe custody assets must be held separately from the firm’s own assets and from assets belonging to other clients.  \n2. **Record-keeping**: Firms must maintain accurate records of all safe custody assets held, including details of ownership and location.  \n3. **Client identification**: Each safe custody asset must be clearly identifiable as belonging to a specific client.  \n4. **Third-party arrangements**: If a firm uses a third party to hold safe custody assets, it must ensure the third party complies with CASS 6 requirements.  \n5. **Regular reconciliation**: Firms must regularly reconcile their records of safe custody assets to ensure accuracy and completeness.  \n\nFailure to comply with CASS 6.1.1R may result in regulatory action, including financial penalties or restrictions on the firm’s activities.",
+  "title": "CASS 6 — CASS 6 custody asset segregation requirements FCA Handbook s",
+  "url": "https://www.handbook.fca.org.uk/handbook/CASS/6/",
+  "tags": "cass_health_check,due_diligence",
+  "category": "CASS 6",
+  "severity_signal": "HIGH"
+}
