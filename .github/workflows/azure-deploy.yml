@@ -1,17 +1,12 @@
 # .github/workflows/azure-deploy.yml
-# Builds the Dockerfile → pushes to Azure Container Registry → deploys to App Service UK South
+# Builds the Dockerfile → pushes to Azure Container Registry → deploys to Azure Container Apps
 # Auto-triggers on every push to main.
 #
-# One-time GitHub secrets (repo → Settings → Secrets and variables → Actions):
-#   AZURE_CREDENTIALS     — service principal JSON
-#   ACR_LOGIN_SERVER      — e.g. goviskacr.azurecr.io
-#   ACR_USERNAME          — from: az acr credential show --name goviskacr
-#   ACR_PASSWORD          — from: az acr credential show --name goviskacr
-#
-# Create service principal:
-#   az ad sp create-for-rbac --name govisk-deploy --role contributor \
-#     --scopes /subscriptions/<id>/resourceGroups/govisk-rg --sdk-auth
-# Copy the full JSON → AZURE_CREDENTIALS secret.
+# GitHub secrets required (repo → Settings → Secrets and variables → Actions):
+#   AZURE_CREDENTIALS     — service principal JSON (az ad sp create-for-rbac --sdk-auth)
+#   ACR_LOGIN_SERVER      — goviskacr.azurecr.io
+#   ACR_USERNAME          — goviskacr
+#   ACR_PASSWORD          — from az acr credential show --name goviskacr
 
 name: Build & Deploy — Govisk ExecCom
 
@@ -22,16 +17,15 @@ on:
   workflow_dispatch:
 
 env:
-  AZURE_WEBAPP_NAME: govisk-execcom-portal
-  ACR_REPO:          govisk-portal
+  ACR_REPO:           govisk-portal
+  CONTAINER_APP_NAME: govisk-portal
+  RESOURCE_GROUP:     govisk-rg
 
 jobs:
   build-and-deploy:
     name: Build → Push → Deploy
     runs-on: ubuntu-latest
 
-    # Alias repository secrets into env so the linter resolves context correctly.
-    # GitHub Actions still masks these values in all log output.
     env:
       ACR_REGISTRY: ${{ secrets.ACR_LOGIN_SERVER }}
       ACR_USER:     ${{ secrets.ACR_USERNAME }}
@@ -57,7 +51,7 @@ jobs:
           username: ${{ env.ACR_USER }}
           password: ${{ env.ACR_PASS }}
 
-      # ── 4. Build image (injects git SHA as BUILD_VERSION) ────────────────────
+      # ── 4. Build image ────────────────────────────────────────────────────────
       - name: Build image
         run: |
           docker build \
@@ -72,14 +66,28 @@ jobs:
           docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }}
           docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest
 
-      # ── 6. Deploy to App Service ─────────────────────────────────────────────
-      - name: Deploy to Azure App Service
-        uses: azure/webapps-deploy@v3
-        with:
-          app-name: ${{ env.AZURE_WEBAPP_NAME }}
-          images:   ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }}
+      # ── 6. Deploy to Azure Container Apps ────────────────────────────────────
+      - name: Deploy to Azure Container Apps
+        run: |
+          az extension add --name containerapp --upgrade --only-show-errors
+          az containerapp update \
+            --name ${{ env.CONTAINER_APP_NAME }} \
+            --resource-group ${{ env.RESOURCE_GROUP }} \
+            --image ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }} \
+            --set-env-vars PORT=8080 DATA_DIR=/tmp \
+            --registry-server ${{ env.ACR_REGISTRY }} \
+            --registry-username ${{ env.ACR_USER }} \
+            --registry-password ${{ env.ACR_PASS }}
 
-      # ── 7. Health check with retry ───────────────────────────────────────────
+      # ── 7. Update target port to 8080 ─────────────────────────────────────────
+      - name: Set target port
+        run: |
+          az containerapp ingress update \
+            --name ${{ env.CONTAINER_APP_NAME }} \
+            --resource-group ${{ env.RESOURCE_GROUP }} \
+            --target-port 8080
+
+      # ── 8. Health check ───────────────────────────────────────────────────────
       - name: Wait for app to start
         run: sleep 60
 
@@ -87,7 +95,7 @@ jobs:
         run: |
           for i in 1 2 3; do
             STATUS=$(curl --silent --output /dev/null --write-out "%{http_code}" \
-              https://${{ env.AZURE_WEBAPP_NAME }}.azurewebsites.net/health)
+              https://govisk-portal.delightfulmushroom-50e063db.uksouth.azurecontainerapps.io/health)
             if [ "$STATUS" = "200" ]; then
               echo "Health check passed (attempt $i)"
               exit 0
