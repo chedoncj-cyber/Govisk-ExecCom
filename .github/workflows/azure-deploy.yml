@@ -51,13 +51,20 @@ jobs:
           username: ${{ env.ACR_USER }}
           password: ${{ env.ACR_PASS }}
 
-      # ── 4. Build image ────────────────────────────────────────────────────────
-      - name: Build image
-        run: docker build --build-arg BUILD_VERSION=${{ github.sha }} -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }} -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest .
+      # ── 4. Set up Docker Buildx ──────────────────────────────────────────────
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      # ── 5. Push to ACR ───────────────────────────────────────────────────────
-      - name: Push image to ACR
-        run: docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }} && docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest
+      # ── 5. Build and push image ───────────────────────────────────────────────
+      - name: Build and push image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }}
+            ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest
+          build-args: BUILD_VERSION=${{ github.sha }}
 
       # ── 6. Deploy to Azure Container Apps ────────────────────────────────────
       - name: Deploy to Azure Container Apps
