@@ -53,18 +53,11 @@ jobs:
 
       # ── 4. Build image ────────────────────────────────────────────────────────
       - name: Build image
-        run: |
-          docker build \
-            --build-arg BUILD_VERSION=${{ github.sha }} \
-            -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }} \
-            -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest \
-            .
+        run: docker build --build-arg BUILD_VERSION=${{ github.sha }} -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }} -t ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest .
 
       # ── 5. Push to ACR ───────────────────────────────────────────────────────
       - name: Push image to ACR
-        run: |
-          docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }}
-          docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest
+        run: docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:${{ github.sha }} && docker push ${{ env.ACR_REGISTRY }}/${{ env.ACR_REPO }}:latest
 
       # ── 6. Deploy to Azure Container Apps ────────────────────────────────────
       - name: Deploy to Azure Container Apps
