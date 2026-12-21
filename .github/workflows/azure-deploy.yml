@@ -39,7 +39,7 @@ jobs:
 
       # ── 2. Azure login ───────────────────────────────────────────────────────
       - name: Azure login
-        uses: azure/login@v2
+        uses: azure/login@v1
         with:
           creds: ${{ env.AZ_CREDS }}
 
