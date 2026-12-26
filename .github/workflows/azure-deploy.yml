@@ -80,7 +80,15 @@ jobs:
             --name "${{ env.CONTAINER_APP }}" \
             --resource-group "${{ env.RESOURCE_GROUP }}" \
             --image "${{ env.IMAGE }}:${{ github.sha }}" \
-            --set-env-vars PORT=8080 DATA_DIR=/tmp
+            --set-env-vars \
+              "PORT=8080" \
+              "DATA_DIR=/tmp" \
+              "ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}" \
+              "GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}" \
+              "CEREBRAS_API_KEY=${{ secrets.CEREBRAS_API_KEY }}" \
+              "OPENROUTER_API_KEY=${{ secrets.OPENROUTER_API_KEY }}" \
+              "COLAB_GPU_URL=${{ secrets.COLAB_GPU_URL }}" \
+              "COLAB_GPU_SECRET=${{ secrets.COLAB_GPU_SECRET }}"
 
       # ── 7. Set port 8080 ─────────────────────────────────────────────────────
       - name: Set target port
