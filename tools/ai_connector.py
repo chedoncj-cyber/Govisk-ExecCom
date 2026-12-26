@@ -245,14 +245,25 @@ PROVIDERS: list[Provider] = [
         rpm=200,
         notes="Cheapest open-source inference, fully OpenAI-compatible; deepinfra.com",
     ),
+    Provider(
+        name="ColabGPU",
+        env_var="COLAB_GPU_SECRET",          # bearer token set in .env
+        base_url="https://localhost/v1",     # overridden at call time from COLAB_GPU_URL
+        model="llama-3.1-8b-instruct",
+        region="UK",
+        rpm=0,
+        notes="Local/Colab GPU via Cloudflare tunnel — set COLAB_GPU_URL + COLAB_GPU_SECRET in .env",
+    ),
 ]
 
 
 # ── Provider order presets ────────────────────────────────────────────────────
 # xAI (US), SambaNova (US), Together (US), Fireworks (US), DeepInfra (US) — all permitted.
 # LLM7 uses DeepSeek V4 Pro model but is UK-hosted — data stays in UK, permitted.
+# ColabGPU: private GPU endpoint — first in all chains when configured.
 
 UK_PREFERRED_ORDER = [
+    "ColabGPU",
     "Perplexity", "Exa", "Tavily", "Anthropic", "xAI",
     "Cohere", "SambaNova", "Groq", "Together", "Cerebras",
     "Fireworks", "Gemini", "LLM7", "Mistral", "OpenRouter",
@@ -260,6 +271,7 @@ UK_PREFERRED_ORDER = [
 ]
 
 SPEED_ORDER = [
+    "ColabGPU",
     "Exa", "Fireworks", "Groq", "Cerebras", "SambaNova",
     "Together", "Cohere", "Anthropic", "Tavily", "xAI",
     "Gemini", "Perplexity", "LLM7", "Mistral", "OpenRouter",
@@ -267,6 +279,7 @@ SPEED_ORDER = [
 ]
 
 QUALITY_ORDER = [
+    "ColabGPU",
     "Perplexity", "Exa", "Tavily", "Anthropic", "xAI",
     "SambaNova", "Together", "Cohere", "Groq", "Fireworks",
     "Cerebras", "Gemini", "LLM7", "Mistral", "OpenRouter",
@@ -281,7 +294,13 @@ def get_configured_providers(preferred_order: list[str] | None = None) -> list[P
     result = []
     for name in order:
         p = provider_map.get(name)
-        if p and os.getenv(p.env_var):
+        if not p:
+            continue
+        if p.name == "ColabGPU":
+            # Requires both the tunnel URL and the bearer secret
+            if os.getenv("COLAB_GPU_URL") and os.getenv("COLAB_GPU_SECRET"):
+                result.append(p)
+        elif os.getenv(p.env_var):
             result.append(p)
     return result
 
@@ -292,6 +311,15 @@ def get_provider_status() -> dict[str, bool]:
 
 
 def _make_client(provider: Provider) -> OpenAI:
+    if provider.name == "ColabGPU":
+        colab_url = os.environ.get("COLAB_GPU_URL", "").strip().rstrip("/")
+        colab_secret = os.environ.get("COLAB_GPU_SECRET", "").strip()
+        return OpenAI(
+            api_key=colab_secret or "colab-local",
+            base_url=f"{colab_url}/v1",
+            default_headers={"Authorization": f"Bearer {colab_secret}"},
+            timeout=90.0,
+        )
     kwargs: dict = {
         "api_key": os.environ[provider.env_var],
         "base_url": provider.base_url,
