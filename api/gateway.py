@@ -855,7 +855,8 @@ _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
 # Bump this whenever the cyber search queries/prompt change so persisted caches
 # from the old logic are discarded on load instead of served for up to 25h.
 # v2: added the global big-tech/cloud breach query (Google/Microsoft/etc.).
-_CYBER_QUERY_VERSION = 2
+# v3: use all 3 region queries (incl. national cyber bodies) + general-news clause.
+_CYBER_QUERY_VERSION = 3
 _CYBER_ALL_SLUGS = [
     "uk", "north-america", "latin-america", "europe", "asia-pacific", "africa",
     "middle-east", "south-asia", "southeast-asia", "eastern-europe",
@@ -3154,6 +3155,17 @@ _CYBER_BIGTECH_QUERY = (
     "site:cnbc.com OR site:securityweek.com OR site:darkreading.com"
 )
 
+# General-news breadth clause — appended to every region's cyber search so
+# significant attacks on ANY sector (government, healthcare, energy, telecom,
+# retail, transport, manufacturing, education) are caught from mainstream news,
+# not only financial institutions.
+_CYBER_GENERAL_QUERY = (
+    "any major cyber attack hack data breach ransomware or system outage affecting any organisation "
+    "across all sectors — government healthcare energy telecom retail transport manufacturing education — "
+    "latest general news 2026 site:bbc.com OR site:reuters.com OR site:apnews.com OR site:theguardian.com OR "
+    "site:aljazeera.com OR site:cnn.com OR site:bloomberg.com OR site:sky.com OR site:dw.com OR site:france24.com"
+)
+
 _CYBER_REGION_QUERIES = {
     "uk": [
         "DWP cyber attack data breach HMRC NHS UK government department hacked 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
@@ -3312,13 +3324,20 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         return cached["items"]
 
     queries = _CYBER_REGION_QUERIES.get(slug, _CYBER_REGION_QUERIES["uk"])
-    # The region queries are scoped to banks/financial institutions, so big-tech,
-    # cloud and platform company breaches (Google, Microsoft, Cloudflare, AWS,
-    # Okta, Oracle, Salesforce, etc.) never surfaced in the web search — which is
-    # why high-profile incidents like the Google attack were missing regardless
-    # of token budget. Always append a global big-tech/cloud breach query so
-    # these are actually searched for in every region.
-    combined_prompt = " | ".join(queries[:2]) + " | " + _CYBER_BIGTECH_QUERY
+    # Build the search from EVERY region query, not just the first two. Each
+    # region's 3rd query names its national cyber-security bodies (CERTs/CSIRTs/
+    # NCSC/CISA/ENISA/aeCERT etc.) — slicing to [:2] silently dropped those, so
+    # the cyber bodies were never checked. Then append:
+    #   • a global big-tech/cloud breach query (Google, Microsoft, Cloudflare,
+    #     AWS, Okta, Oracle, Salesforce...) — finance-scoped region queries never
+    #     surfaced these, which is why the Google attack went missing; and
+    #   • a general-news clause so significant attacks on ANY sector/organisation
+    #     in the region's countries are picked up, not just financial firms.
+    combined_prompt = (
+        " | ".join(queries)
+        + " | " + _CYBER_BIGTECH_QUERY
+        + " | " + _CYBER_GENERAL_QUERY
+    )
     # RAG: prepend known prior incidents from the Caucus brain so the model
     # doesn't miss or duplicate recent attacks and can confirm/extend them.
     try:
