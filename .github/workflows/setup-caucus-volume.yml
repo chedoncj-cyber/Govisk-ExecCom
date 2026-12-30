@@ -27,6 +27,12 @@ jobs:
           set -euo pipefail
           az extension add --name containerapp --upgrade --only-show-errors || true
 
+          echo "== 0. Resolve the subscription from the RG the SP can access =="
+          az account show -o json || true
+          SUB=$(az group show -n "$RG" --query id -o tsv | cut -d'/' -f3)
+          echo "using subscription: $SUB"
+          az account set --subscription "$SUB"
+
           echo "== 1. Storage account (idempotent) =="
           az storage account create -n "$SA" -g "$RG" -l "$LOCATION" \
             --sku Standard_LRS --only-show-errors 1>/dev/null || true
