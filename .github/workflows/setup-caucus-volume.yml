@@ -1,0 +1,75 @@
+name: Setup Caucus Persistent Volume
+
+# One-time (idempotent) provisioning of an Azure Files volume mounted at /data
+# so the Data Caucus DB + intel/audit corpus DBs persist across deploys.
+# Runs with the same AZURE_CREDENTIALS secret the deploy uses.
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      RG: govisk-rg
+      APP: govisk-portal
+      LOCATION: uksouth
+      SA: goviskcaucussa
+      SHARE: caucusdata
+      VOL: caucusvol
+    steps:
+      - name: Azure login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Provision storage, share, env storage, and mount at /data
+        run: |
+          set -euo pipefail
+          az extension add --name containerapp --upgrade --only-show-errors || true
+
+          echo "== 1. Storage account (idempotent) =="
+          az storage account create -n "$SA" -g "$RG" -l "$LOCATION" \
+            --sku Standard_LRS --only-show-errors 1>/dev/null || true
+          KEY=$(az storage account keys list -n "$SA" -g "$RG" --query "[0].value" -o tsv)
+
+          echo "== 2. File share =="
+          az storage share create --account-name "$SA" --account-key "$KEY" \
+            -n "$SHARE" --quota 5 --only-show-errors 1>/dev/null || true
+
+          echo "== 3. Register share on the Container App environment =="
+          ENV=$(az containerapp show -n "$APP" -g "$RG" \
+            --query "properties.environmentId" -o tsv | sed 's#.*/##')
+          echo "environment: $ENV"
+          az containerapp env storage set -g "$RG" -n "$ENV" \
+            --storage-name "$VOL" --azure-file-account-name "$SA" \
+            --azure-file-account-key "$KEY" --azure-file-share-name "$SHARE" \
+            --access-mode ReadWrite --only-show-errors 1>/dev/null
+
+          echo "== 4. Add volume + mount at /data on the app =="
+          az containerapp show -n "$APP" -g "$RG" -o yaml > app.yaml
+          python3 - <<'PY'
+          import yaml
+          with open('app.yaml') as f:
+              d = yaml.safe_load(f)
+          tmpl = d['properties']['template']
+          vols = tmpl.setdefault('volumes', []) or []
+          if not any((v or {}).get('name') == 'caucusvol' for v in vols):
+              vols.append({'name': 'caucusvol', 'storageType': 'AzureFile', 'storageName': 'caucusvol'})
+          tmpl['volumes'] = vols
+          for c in tmpl.get('containers', []):
+              mounts = c.setdefault('volumeMounts', []) or []
+              if not any((m or {}).get('volumeName') == 'caucusvol' for m in mounts):
+                  mounts.append({'volumeName': 'caucusvol', 'mountPath': '/data'})
+              c['volumeMounts'] = mounts
+          with open('app.yaml', 'w') as f:
+              yaml.safe_dump(d, f, sort_keys=False)
+          print("volume + /data mount injected into app.yaml")
+          PY
+          az containerapp update -n "$APP" -g "$RG" --yaml app.yaml --only-show-errors 1>/dev/null
+          echo "== Done. /data is now a persistent Azure Files volume. =="
+
+      - name: Verify mount
+        run: |
+          az containerapp show -n "$APP" -g "$RG" \
+            --query "properties.template.volumes" -o json
+          echo "If a 'caucusvol' volume is listed above, the Caucus now persists across deploys."
