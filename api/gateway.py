@@ -3065,7 +3065,7 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
                 {"role": "system", "content": _ENFORCEMENT_LIVE_SYSTEM},
                 {"role": "user", "content": combined_prompt},
             ],
-            max_tokens=2500,
+            max_tokens=6000,
         )
         raw = resp.choices[0].message.content.strip()
         if raw.startswith("```"):
@@ -3633,7 +3633,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
                 {"role": "user",   "content": combined_prompt},
             ],
             # Headroom so the JSON array is never truncated and items dropped.
-            max_tokens=5000,
+            max_tokens=6000,
         )
         raw = resp.choices[0].message.content.strip()
         if raw.startswith("```"):
@@ -3658,7 +3658,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
                 chat_regulatory,
                 [{"role": "user", "content": combined_prompt}],
                 system_prompt=_WORLD_LIVE_SYSTEM,
-                max_tokens=5000,
+                max_tokens=6000,
                 prefer_web_search=True,
             )
             raw = fb.get("content", "").strip()
@@ -3930,7 +3930,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
                 {"role": "system", "content": _REPORT_LIVE_SYSTEM},
                 {"role": "user",   "content": combined_prompt},
             ],
-            max_tokens=4000,
+            max_tokens=6000,
         )
         raw = resp.choices[0].message.content.strip()
         if raw.startswith("```"):
@@ -3955,7 +3955,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
                 chat_regulatory,
                 [{"role": "user", "content": combined_prompt}],
                 system_prompt=_REPORT_LIVE_SYSTEM,
-                max_tokens=4000,
+                max_tokens=6000,
                 prefer_web_search=True,
             )
             raw = fb.get("content", "").strip()
