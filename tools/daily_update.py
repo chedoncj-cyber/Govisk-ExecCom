@@ -13,6 +13,7 @@ API:  GET /api/daily-briefing  •  POST /api/daily-update (SSE)
 import argparse
 import io
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
