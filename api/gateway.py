@@ -148,6 +148,23 @@ def _robust_json(raw: str):
         return []
 
 
+def _sort_newest_first(items):
+    """Order feed items newest-first by their 'date' (YYYY-MM-DD) so the latest
+    news is always pasted in front — making it obvious the daily feed is live.
+    Items without a parseable date sort to the end; order is otherwise stable."""
+    if not isinstance(items, list):
+        return items
+
+    def _key(it):
+        if not isinstance(it, dict):
+            return "0000-00-00"
+        d = it.get("date") or it.get("published") or it.get("published_at") or ""
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(d).strip())
+        return m.group(0) if m else "0000-00-00"
+
+    return sorted(items, key=_key, reverse=True)
+
+
 # ── SOC 2 Audit Logger (CC7.2 — System Operations / Security Events) ─────────
 class _AuditLogger:
     """Append-only structured JSON audit log for SOC 2 CC6 / CC7 compliance."""
@@ -2971,8 +2988,10 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
     # but don't displace a healthy stale cache with a static-only result
     existing = _ENFORCEMENT_LIVE_CACHE.get(slug)
     if items and (not existing or any(i.get("source") != "static" for i in items)):
+        items = _sort_newest_first(items)
         _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
     elif not existing:
+        items = _sort_newest_first(items)
         _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": time.time() + 3600, "items": items}
     return _ENFORCEMENT_LIVE_CACHE.get(slug, {}).get("items", items)
 
@@ -3226,6 +3245,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
     # ── 5. Only update cache with real data — static gets 1h TTL to retry soon ─
     if items:
         ttl = 3600 if _is_static else 7200  # live data: 2h TTL so breaking news hits on next refresh
+        items = _sort_newest_first(items)
         _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + ttl, "items": items}
     return _CYBER_LIVE_CACHE.get(slug, {}).get("items", [])
 
@@ -3545,6 +3565,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
     # ── 5. Only update cache with real data — static gets 1h TTL to retry soon ─
     if items:
         ttl = 3600 if _is_static else 90000
+        items = _sort_newest_first(items)
         _WORLD_LIVE_CACHE[slug] = {"expires": _time.time() + ttl, "items": items}
         try:
             payload = {s: {"saved_at": datetime.now().isoformat(), "items": e["items"]}
@@ -3833,6 +3854,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
 
     # ── 5. Only update cache with real data ───────────────────────────────────
     if items:
+        items = _sort_newest_first(items)
         _REPORT_LIVE_CACHE[report_type] = {"expires": _time.time() + 90000, "items": items}
     return _REPORT_LIVE_CACHE.get(report_type, {}).get("items", [])
 
