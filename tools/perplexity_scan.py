@@ -26,7 +26,11 @@ TMP_DIR = BASE_DIR / ".tmp"
 TMP_DIR.mkdir(exist_ok=True)
 
 PERPLEXITY_BASE_URL = "https://api.perplexity.ai"
-PERPLEXITY_MODEL = "sonar-pro"
+# Perplexity Agent API (/v1/responses) web-search model id. The old "sonar-pro"
+# returns HTTP 400 "model not supported" on /v1/responses and 403 on the legacy
+# /chat/completions — which silently killed all live web search (daily feeds,
+# cyber/world reports). Verified against GET /v1/models.
+PERPLEXITY_MODEL = "perplexity/sonar"
 # Endpoint preference order — tried in sequence until one succeeds:
 #   1. Agent API (new, Dec 2026+)
 #   2. Chat Completions (OpenAI-compatible, legacy fallback)

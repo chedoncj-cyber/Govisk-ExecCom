@@ -74,6 +74,80 @@ _gw_log = get_logger("cass.gateway", log_file=Path(__file__).parent.parent / ".t
 _log = _gw_log   # alias used throughout feed/cache/refresh functions
 
 
+def _robust_json(raw: str):
+    """Parse a JSON array/object from an AI response, tolerating code fences,
+    preamble/trailing prose, and truncation.
+
+    Live feeds kept failing with 'Expecting , delimiter' because model JSON was
+    occasionally malformed or cut off. This strips fences, extracts the outer
+    array/object, and repairs a truncated structure by closing open brackets so
+    the feed still gets the items that DID parse instead of nothing.
+    """
+    if raw is None:
+        return []
+    text = str(raw).strip()
+    # Strip ``` / ```json fences anywhere.
+    if "```" in text:
+        m = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
+        if m:
+            text = m.group(1).strip()
+        else:
+            text = text.split("```", 1)[-1].strip()
+            if text.lower().startswith("json"):
+                text = text[4:].strip()
+    try:
+        return json.loads(text)
+    except Exception:
+        pass
+    # Narrow to the outermost array (preferred) or object.
+    start = text.find("[")
+    if start < 0:
+        start = text.find("{")
+    if start < 0:
+        return []
+    s = text[start:]
+    try:
+        return json.loads(s)
+    except Exception:
+        pass
+    # Repair truncation: walk tracking strings/brackets, cut to last safe point,
+    # close open brackets.
+    stack, in_str, esc, last_safe = [], False, False, None
+    for i, ch in enumerate(s):
+        if in_str:
+            if esc: esc = False
+            elif ch == "\\": esc = True
+            elif ch == '"': in_str = False
+            continue
+        if ch == '"': in_str = True
+        elif ch in "[{": stack.append(ch)
+        elif ch in "]}":
+            if stack: stack.pop()
+            last_safe = i + 1
+        elif ch == ",":
+            last_safe = i
+    if not last_safe:
+        return []
+    prefix = s[:last_safe].rstrip().rstrip(",")
+    st = []
+    ins = esc2 = False
+    for ch in prefix:
+        if ins:
+            if esc2: esc2 = False
+            elif ch == "\\": esc2 = True
+            elif ch == '"': ins = False
+            continue
+        if ch == '"': ins = True
+        elif ch in "[{": st.append(ch)
+        elif ch in "]}":
+            if st: st.pop()
+    closers = "".join("]" if c == "[" else "}" for c in reversed(st))
+    try:
+        return json.loads(prefix + closers)
+    except Exception:
+        return []
+
+
 # ── SOC 2 Audit Logger (CC7.2 — System Operations / Security Events) ─────────
 class _AuditLogger:
     """Append-only structured JSON audit log for SOC 2 CC6 / CC7 compliance."""
@@ -2844,7 +2918,7 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
             raw = raw.split("```")[1]
             if raw.startswith("json"):
                 raw = raw[4:]
-        return _json.loads(raw.strip())
+        return _robust_json(raw)
 
     try:
         async with _perplexity_sem:
@@ -3074,7 +3148,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
             raw = raw.split("```")[1]
             if raw.startswith("json"):
                 raw = raw[4:]
-        return _json.loads(raw.strip())
+        return _robust_json(raw)
 
     try:
         async with _perplexity_sem:
@@ -3100,7 +3174,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
                 raw = raw.split("```")[1]
                 if raw.startswith("json"):
                     raw = raw[4:]
-            parsed = json.loads(raw.strip())
+            parsed = _robust_json(raw)
             if isinstance(parsed, list) and parsed:
                 items = parsed
                 _log.info(f"cyber_fallback_ok slug={slug} provider={fb.get('provider')}")
@@ -3384,7 +3458,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
             raw = raw.split("```")[1]
             if raw.startswith("json"):
                 raw = raw[4:]
-        return _json.loads(raw.strip())
+        return _robust_json(raw)
 
     try:
         async with _perplexity_sem:
@@ -3410,7 +3484,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
                 raw = raw.split("```")[1]
                 if raw.startswith("json"):
                     raw = raw[4:]
-            parsed = json.loads(raw.strip())
+            parsed = _robust_json(raw)
             if isinstance(parsed, list) and parsed:
                 items = parsed
                 _log.info(f"world_fallback_ok slug={slug} provider={fb.get('provider')}")
@@ -3679,7 +3753,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
             raw = raw.split("```")[1]
             if raw.startswith("json"):
                 raw = raw[4:]
-        return _json.loads(raw.strip())
+        return _robust_json(raw)
 
     try:
         async with _perplexity_sem:
@@ -3705,7 +3779,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
                 raw = raw.split("```")[1]
                 if raw.startswith("json"):
                     raw = raw[4:]
-            parsed = json.loads(raw.strip())
+            parsed = _robust_json(raw)
             if isinstance(parsed, list) and parsed:
                 items = parsed
                 _log.info(f"report_fallback_ok type={report_type} provider={fb.get('provider')}")

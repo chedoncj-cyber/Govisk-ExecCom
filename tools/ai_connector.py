@@ -337,9 +337,12 @@ def _make_client(provider: Provider) -> OpenAI:
 
 def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) -> dict:
     """
-    Call Perplexity Agent API (/responses endpoint).
+    Call Perplexity Agent API (/v1/responses endpoint).
     Migrated from deprecated /chat/completions — Sonar returns 403 since Dec 2026.
-    Uses sonar-pro for richer citations and better accuracy. 5 req/min free tier.
+    Correct endpoint is /v1/responses and the web-search model id is
+    'perplexity/sonar' (verified against /v1/models). The earlier migration used
+    /responses + sonar-pro, which 404'd / "model not supported" and silently
+    killed all live web search (daily feeds, cyber reports).
     """
     import httpx
 
@@ -351,13 +354,13 @@ def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) 
 
     with httpx.Client(timeout=90.0) as client:
         resp = client.post(
-            "https://api.perplexity.ai/responses",
+            "https://api.perplexity.ai/v1/responses",
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
             },
             json={
-                "model": "sonar-pro",
+                "model": "perplexity/sonar",
                 "input": input_messages,
                 "max_output_tokens": max_tokens,
             },
@@ -388,7 +391,7 @@ def _call_perplexity(messages: list[dict], system_prompt: str, max_tokens: int) 
     return {
         "content": content,
         "provider": "Perplexity",
-        "model": "sonar-pro",
+        "model": "perplexity/sonar",
         "citations": list(dict.fromkeys(citations)),
         "error": None,
     }
