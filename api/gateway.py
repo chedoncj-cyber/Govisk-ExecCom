@@ -1419,6 +1419,52 @@ async def _daily_refresh_loop():
             await asyncio.sleep(backoff)
 
 
+def _mirror_corpus_to_caucus() -> int:
+    """Copy already-ingested corpus items (Intelligence + Audit) into the Data
+    Caucus so it stays populated from the twice-daily job. Uses only free, local
+    DB reads — no paid API calls. Returns the number of NEW caucus rows added.
+    Caucus dedup (content hash) makes repeated mirroring safe/idempotent."""
+    added = 0
+    try:
+        import caucus_db
+    except Exception as exc:
+        _log.warning(f"caucus_mirror_import_failed: {exc}")
+        return 0
+
+    # Intelligence corpus → caucus
+    try:
+        from intel_corpus_db import get_intel_db
+        idb = get_intel_db()
+        readers = (
+            ("sanctions",         lambda: idb.search_sanctions(limit=1000)),
+            ("cisa-kev",          lambda: idb.search_kev(limit=1000)),
+            ("ico",               lambda: idb.search_ico(limit=1000)),
+            ("fca-policy",        lambda: idb.search_fca_policy(limit=1000)),
+            ("fca-register",      lambda: idb.search_fca_register(limit=1000)),
+            ("regulatory-action", lambda: idb.search_regulatory_actions(limit=1000)),
+            ("aml",               lambda: idb.search_aml(limit=1000)),
+        )
+        for src, fn in readers:
+            try:
+                rows = fn() or []
+                added += caucus_db.save_items(rows, "intel", "")
+            except Exception as exc:
+                _log.warning(f"caucus_mirror_intel_{src}_failed: {exc}")
+    except Exception as exc:
+        _log.warning(f"caucus_mirror_intel_failed: {exc}")
+
+    # Audit corpus → caucus
+    try:
+        from audit_corpus_db import AuditCorpusDB
+        adb = AuditCorpusDB()
+        rows = adb.search(limit=2000) or []
+        added += caucus_db.save_items(rows, "audit", "")
+    except Exception as exc:
+        _log.warning(f"caucus_mirror_audit_failed: {exc}")
+
+    return added
+
+
 async def _corpus_auto_refresh():
     """Run all Intel Corpus scrapers + Regional scrapers twice daily (06:00 + 18:00 UTC).
     Logs a snapshot record for each source and records any errors to the platform error log.
@@ -1466,6 +1512,18 @@ async def _corpus_auto_refresh():
         except Exception as exc:
             record_error("scraper", "AUDIT_CORPUS", str(exc), severity="ERROR", auto=True)
             _log.error(f"corpus_auto_refresh_audit_failed: {exc}")
+
+        # Data Caucus — mirror the freshly-ingested (free) corpus items into the
+        # searchable Data Caucus so it also fills on the twice-daily job, not only
+        # when a user runs a paid scan. Dedup is handled by the caucus content hash,
+        # so re-mirroring the same items is a no-op.
+        try:
+            caucus_added = _mirror_corpus_to_caucus()
+            record_ingest("caucus:corpus-mirror", caucus_added, status="success")
+            _log.info(f"corpus_auto_refresh_caucus added={caucus_added}")
+        except Exception as exc:
+            record_error("scraper", "DATA_CAUCUS", str(exc), severity="ERROR", auto=True)
+            _log.error(f"corpus_auto_refresh_caucus_failed: {exc}")
 
     except ImportError as exc:
         _log.warning(f"corpus_auto_refresh_import_failed: {exc}")
