@@ -166,51 +166,17 @@ def _sort_newest_first(items):
 
 
 def _append_feed_to_caucus(items, feed_kind: str, slug: str = "") -> int:
-    """Persist feed items (headline/detail snippet + source URL) to the
-    accumulating Data Caucus store so every cyber/world item and its URL is
-    always saved and never lost. Deduplicated by URL and headline text."""
+    """Persist feed items (snippet + source URL) to the Data Caucus SQLite store
+    (indexed + FTS5-searchable), so every cyber/world item and its URL is always
+    saved, searchable, and retrievable for report RAG."""
     if not isinstance(items, list) or not items:
         return 0
     try:
-        caucus_path = TMP_DIR / "caucus_snippets.json"
-        existing = []
-        if caucus_path.exists():
-            try:
-                existing = json.loads(caucus_path.read_text(encoding="utf-8"))
-                if not isinstance(existing, list):
-                    existing = []
-            except Exception:
-                existing = []
-        seen_urls = {e.get("url", "") for e in existing if isinstance(e, dict) and e.get("url")}
-        seen_text = {(e.get("snippet", "") or "")[:80].lower() for e in existing if isinstance(e, dict)}
-        added = 0
-        for it in items:
-            if not isinstance(it, dict):
-                continue
-            head = str(it.get("headline") or it.get("firm") or it.get("title") or "").strip()
-            detail = str(it.get("detail") or it.get("description") or "").strip()
-            snippet = (head + (" — " + detail if detail else "")).strip(" —")
-            url = str(it.get("url") or "").strip()
-            key = snippet[:80].lower()
-            if (url and url in seen_urls) or (snippet and key in seen_text):
-                if url and url not in seen_urls and snippet and key in seen_text:
-                    pass  # new URL on a known snippet still worth adding below
-                else:
-                    continue
-            if snippet and key not in seen_text:
-                seen_text.add(key)
-            if url:
-                seen_urls.add(url)
-            existing.append({
-                "snippet": snippet[:1200], "url": url,
-                "title": head[:160], "region": slug or str(it.get("country", "")),
-                "date": str(it.get("date", "")), "source": f"{feed_kind}:{it.get('regulator', it.get('source',''))}",
-            })
-            added += 1
-        existing = existing[-5000:]
-        caucus_path.write_text(json.dumps(existing, ensure_ascii=False, indent=2), encoding="utf-8")
-        return added
-    except Exception:
+        sys.path.insert(0, str(TOOLS_DIR))
+        import caucus_db
+        return caucus_db.save_items(items, feed_kind, slug)
+    except Exception as exc:
+        _log.warning(f"caucus_save_failed kind={feed_kind}: {exc}")
         return 0
 
 
@@ -2217,6 +2183,36 @@ async def intel_corpus_stats(user: str = Depends(_get_session_user)):
     return JSONResponse(db.stats())
 
 
+# ── Data Caucus (persistent, searchable intelligence brain) ───────────────────
+def _get_caucus():
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        import caucus_db
+        return caucus_db
+    except Exception:
+        return None
+
+
+@app.get("/api/caucus/stats")
+async def caucus_stats(user: str = Depends(_get_session_user)):
+    cb = _get_caucus()
+    if not cb:
+        return JSONResponse({"error": "Caucus not available"}, status_code=503)
+    return JSONResponse(cb.stats())
+
+
+@app.get("/api/caucus/search")
+async def caucus_search(
+    q: str = "", region: str = "", source: str = "", limit: int = 25,
+    user: str = Depends(_get_session_user),
+):
+    cb = _get_caucus()
+    if not cb:
+        return JSONResponse({"results": [], "total": 0})
+    results = cb.search(query=q, region=region, source=source, limit=limit)
+    return JSONResponse({"results": results, "total": len(results), "query": q})
+
+
 @app.get("/api/intel-corpus/sanctions/search")
 async def intel_sanctions_search(
     q: str = "", country: str = "", regime: str = "",
@@ -3221,6 +3217,16 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
 
     queries = _CYBER_REGION_QUERIES.get(slug, _CYBER_REGION_QUERIES["uk"])
     combined_prompt = " | ".join(queries[:2])
+    # RAG: prepend known prior incidents from the Caucus brain so the model
+    # doesn't miss or duplicate recent attacks and can confirm/extend them.
+    try:
+        _cb = _get_caucus()
+        if _cb:
+            _ctx = _cb.context_for(f"cyber attack breach ransomware {slug}", region=slug, limit=8)
+            if _ctx:
+                combined_prompt = f"{combined_prompt}\n\n{_ctx}"
+    except Exception:
+        pass
     items: list = []
 
     # ── 1. Perplexity (live web search, primary) ──────────────────────────────
