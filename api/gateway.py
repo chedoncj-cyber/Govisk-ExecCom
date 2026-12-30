@@ -165,6 +165,55 @@ def _sort_newest_first(items):
     return sorted(items, key=_key, reverse=True)
 
 
+def _append_feed_to_caucus(items, feed_kind: str, slug: str = "") -> int:
+    """Persist feed items (headline/detail snippet + source URL) to the
+    accumulating Data Caucus store so every cyber/world item and its URL is
+    always saved and never lost. Deduplicated by URL and headline text."""
+    if not isinstance(items, list) or not items:
+        return 0
+    try:
+        caucus_path = TMP_DIR / "caucus_snippets.json"
+        existing = []
+        if caucus_path.exists():
+            try:
+                existing = json.loads(caucus_path.read_text(encoding="utf-8"))
+                if not isinstance(existing, list):
+                    existing = []
+            except Exception:
+                existing = []
+        seen_urls = {e.get("url", "") for e in existing if isinstance(e, dict) and e.get("url")}
+        seen_text = {(e.get("snippet", "") or "")[:80].lower() for e in existing if isinstance(e, dict)}
+        added = 0
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            head = str(it.get("headline") or it.get("firm") or it.get("title") or "").strip()
+            detail = str(it.get("detail") or it.get("description") or "").strip()
+            snippet = (head + (" — " + detail if detail else "")).strip(" —")
+            url = str(it.get("url") or "").strip()
+            key = snippet[:80].lower()
+            if (url and url in seen_urls) or (snippet and key in seen_text):
+                if url and url not in seen_urls and snippet and key in seen_text:
+                    pass  # new URL on a known snippet still worth adding below
+                else:
+                    continue
+            if snippet and key not in seen_text:
+                seen_text.add(key)
+            if url:
+                seen_urls.add(url)
+            existing.append({
+                "snippet": snippet[:1200], "url": url,
+                "title": head[:160], "region": slug or str(it.get("country", "")),
+                "date": str(it.get("date", "")), "source": f"{feed_kind}:{it.get('regulator', it.get('source',''))}",
+            })
+            added += 1
+        existing = existing[-5000:]
+        caucus_path.write_text(json.dumps(existing, ensure_ascii=False, indent=2), encoding="utf-8")
+        return added
+    except Exception:
+        return 0
+
+
 # ── SOC 2 Audit Logger (CC7.2 — System Operations / Security Events) ─────────
 class _AuditLogger:
     """Append-only structured JSON audit log for SOC 2 CC6 / CC7 compliance."""
@@ -3142,18 +3191,24 @@ def _cyber_live_system() -> str:
         "data breaches, and DDoS attacks targeting financial institutions and critical infrastructure worldwide. "
         "PRIORITISE actual attack incidents — ransomware hits, data breaches, hacks, DDoS attacks, compromised banks — "
         "over advisories or regulatory updates. Search real news from Sky News, BBC News, CNN, Reuters, Bloomberg, "
-        "CNBC, AP, Al Jazeera, FT, The Guardian, NBC News, ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, "
-        "government CERTs (NCSC, CISA, ENISA, JPCERT/CC, ASD/ACSC, ngCERT) and official regulator sites. "
+        "CNBC, AP (apnews.com), AAP (aapnews.aap.com.au), Yahoo Finance, Al Jazeera, FT, The Guardian, NBC News, "
+        "ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, LiveMint, Business Post (businesspost.ie), RTÉ (rte.ie), "
+        "security vendors (Bitdefender, Mandiant, CrowdStrike, Kaspersky, Sophos, Recorded Future, BleepingComputer, "
+        "The Hacker News, Krebs on Security), and government CERTs (NCSC, CISA, ENISA, JPCERT/CC, ASD/ACSC, ngCERT). "
+        "COMPREHENSIVENESS IS CRITICAL — do NOT miss any significant incident in ANY region (Americas, Europe, UK & "
+        "Ireland, Middle East, Africa, South/Southeast/East Asia, Oceania). Explicitly INCLUDE major breaches at large "
+        "technology, cloud and platform companies (e.g. Google, Microsoft, Cloudflare, AWS, Okta, Oracle, Salesforce) "
+        "and at security vendors themselves — these are high-profile and must not be omitted. "
         "Return ONLY a JSON array of recent cyber incidents. Each item must have: "
         "headline (string — lead with the ATTACK not the advisory), "
         "detail (1-2 sentences max describing the actual incident), "
         "severity (RED for active attacks/breaches, AMBER for advisories/warnings, GREEN for resolved/minor), "
         "date (YYYY-MM-DD — exact date the attack occurred or was reported, e.g. 2026-12-05), "
-        "regulator (source name e.g. NCSC/CISA/BBC/Reuters), "
+        "regulator (source name e.g. NCSC/CISA/BBC/Reuters/Bitdefender), "
         "country (string), type (Ransomware|Data Breach|APT Attack|DDoS|Supply Chain|Phishing|Vulnerability|Advisory), "
         "tags (array of strings), url (source URL if available, else empty string). "
-        f"Return 6-10 items. Focus on actual attacks from {now.strftime('%B %Y')} or the most recent weeks. "
-        "No markdown, no explanation, just the JSON array."
+        f"Return 12-20 items, newest first. Focus on actual attacks from {now.strftime('%B %Y')} and the most recent "
+        "weeks, spread across regions. No markdown, no explanation, just the JSON array."
     )
 _CYBER_LIVE_SYSTEM = _cyber_live_system()
 
@@ -3266,6 +3321,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
     if items:
         ttl = 3600 if _is_static else 7200  # live data: 2h TTL so breaking news hits on next refresh
         items = _sort_newest_first(items)
+        _append_feed_to_caucus(items, "cyber", slug)   # always persist URLs + snippets
         _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + ttl, "items": items}
     return _CYBER_LIVE_CACHE.get(slug, {}).get("items", [])
 
@@ -3586,6 +3642,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
     if items:
         ttl = 3600 if _is_static else 90000
         items = _sort_newest_first(items)
+        _append_feed_to_caucus(items, "world", slug)   # always persist URLs + snippets
         _WORLD_LIVE_CACHE[slug] = {"expires": _time.time() + ttl, "items": items}
         try:
             payload = {s: {"saved_at": datetime.now().isoformat(), "items": e["items"]}

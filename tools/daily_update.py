@@ -2478,6 +2478,64 @@ def _scan_topic(topic: dict, no_scan: bool) -> dict:
         }
 
 
+def _save_to_caucus(briefing: dict) -> int:
+    """Append every snippet + source URL from this run to the accumulating Data
+    Caucus store (caucus_snippets.json). Deduplicated by URL and snippet text;
+    the store only grows, so intelligence persists across runs."""
+    caucus_path = TMP_DIR / "caucus_snippets.json"
+    existing: list = []
+    if caucus_path.exists():
+        try:
+            with open(caucus_path, encoding="utf-8") as f:
+                existing = json.load(f)
+            if not isinstance(existing, list):
+                existing = []
+        except Exception:
+            existing = []
+
+    seen_urls = {e.get("url", "") for e in existing if isinstance(e, dict) and e.get("url")}
+    seen_text = {(e.get("snippet", "") or "")[:80].lower() for e in existing if isinstance(e, dict)}
+    date = briefing.get("generated_date", "")
+    added = 0
+
+    for topic in briefing.get("topics", []) or []:
+        if not topic or topic.get("error"):
+            continue
+        title = topic.get("title", "")
+        region = topic.get("region", "")
+        provider = topic.get("provider", "")
+        content = str(topic.get("content") or topic.get("summary") or "").strip()
+        cites = [c for c in (topic.get("citations") or []) if isinstance(c, str) and c.startswith("http")]
+
+        # Snippet entry (first URL attached if present)
+        key = content[:80].lower()
+        if content and key not in seen_text:
+            seen_text.add(key)
+            existing.append({
+                "snippet": content[:1200], "url": cites[0] if cites else "",
+                "title": title, "region": region, "date": date, "source": provider,
+            })
+            added += 1
+        # Every source URL as its own retrievable entry
+        for u in cites:
+            if u not in seen_urls:
+                seen_urls.add(u)
+                existing.append({
+                    "snippet": "", "url": u, "title": title,
+                    "region": region, "date": date, "source": provider,
+                })
+                added += 1
+
+    # Cap growth (keep most recent 5000) and persist.
+    existing = existing[-5000:]
+    try:
+        with open(caucus_path, "w", encoding="utf-8") as f:
+            json.dump(existing, f, indent=2, ensure_ascii=False)
+    except Exception as exc:
+        print(f"[daily_update] ⚠ caucus save failed: {exc}")
+    return added
+
+
 def run(no_scan: bool = False) -> dict:
     n = len(TOPICS)
     region_counts = {}
@@ -2546,9 +2604,16 @@ def run(no_scan: bool = False) -> dict:
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(briefing, f, indent=2, ensure_ascii=False)
 
+    # Always persist every snippet + source URL to the accumulating Data Caucus
+    # so intelligence is never lost between runs (daily_intelligence.json is
+    # overwritten each run; the caucus store only grows, deduplicated).
+    caucus_added = _save_to_caucus(briefing)
+
     print(f"[daily_update] Done. {briefing['topics_scanned']}/{n} topics scanned. "
           f"Providers: {', '.join(briefing['providers_used']) or 'none'}")
     print(f"[daily_update] Saved to: {out_path}")
+    print(f"[daily_update] Data Caucus: +{caucus_added} snippets/URLs persisted "
+          f"({TMP_DIR / 'caucus_snippets.json'})")
     return briefing
 
 
