@@ -852,6 +852,10 @@ PORTAL_DIR = BASE_DIR / "portal"
 TOOLS_DIR = BASE_DIR / "tools"
 
 _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
+# Bump this whenever the cyber search queries/prompt change so persisted caches
+# from the old logic are discarded on load instead of served for up to 25h.
+# v2: added the global big-tech/cloud breach query (Google/Microsoft/etc.).
+_CYBER_QUERY_VERSION = 2
 _CYBER_ALL_SLUGS = [
     "uk", "north-america", "latin-america", "europe", "asia-pacific", "africa",
     "middle-east", "south-asia", "southeast-asia", "eastern-europe",
@@ -872,6 +876,11 @@ def _load_cyber_cache_from_disk():
     try:
         with open(_CYBER_LIVE_CACHE_PATH, encoding="utf-8") as f:
             saved = json.load(f)
+        # Discard caches written by an older query version (e.g. before the
+        # big-tech breach query was added) so stale results aren't served.
+        if saved.pop("_query_version", None) != _CYBER_QUERY_VERSION:
+            _log.info("cyber_cache_discarded_stale_query_version")
+            return
         for slug, entry in saved.items():
             saved_at = datetime.fromisoformat(entry["saved_at"])
             expires  = saved_at.timestamp() + 90000  # 25 hours from when it was saved
@@ -885,7 +894,7 @@ def _load_cyber_cache_from_disk():
 def _save_cyber_cache_to_disk():
     """Persist current in-memory cache so server restarts keep the last fetch."""
     try:
-        payload = {}
+        payload = {"_query_version": _CYBER_QUERY_VERSION}
         for slug, entry in _CYBER_LIVE_CACHE.items():
             payload[slug] = {
                 "saved_at": datetime.now().isoformat(),
@@ -3133,6 +3142,18 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
     return _ENFORCEMENT_LIVE_CACHE.get(slug, {}).get("items", items)
 
 
+# Global big-tech / cloud / platform breach query — appended to every region's
+# cyber search so major technology-company incidents (which the finance-scoped
+# region queries miss) are always retrieved. This is what surfaces events like
+# the Google attack into the report.
+_CYBER_BIGTECH_QUERY = (
+    "major cyber attack data breach ransomware hack at big technology cloud and platform companies "
+    "Google Microsoft Cloudflare Amazon AWS Okta Oracle Salesforce Apple Meta Cisco SAP ServiceNow "
+    "Snowflake 2026 site:bleepingcomputer.com OR site:thehackernews.com OR site:krebsonsecurity.com OR "
+    "site:reuters.com OR site:bloomberg.com OR site:techcrunch.com OR site:theverge.com OR site:bbc.com OR "
+    "site:cnbc.com OR site:securityweek.com OR site:darkreading.com"
+)
+
 _CYBER_REGION_QUERIES = {
     "uk": [
         "DWP cyber attack data breach HMRC NHS UK government department hacked 2026 site:ncsc.gov.uk OR site:bbc.co.uk OR site:sky.com OR site:theguardian.com OR site:ft.com OR site:reuters.com OR site:bloomberg.com",
@@ -3291,7 +3312,13 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         return cached["items"]
 
     queries = _CYBER_REGION_QUERIES.get(slug, _CYBER_REGION_QUERIES["uk"])
-    combined_prompt = " | ".join(queries[:2])
+    # The region queries are scoped to banks/financial institutions, so big-tech,
+    # cloud and platform company breaches (Google, Microsoft, Cloudflare, AWS,
+    # Okta, Oracle, Salesforce, etc.) never surfaced in the web search — which is
+    # why high-profile incidents like the Google attack were missing regardless
+    # of token budget. Always append a global big-tech/cloud breach query so
+    # these are actually searched for in every region.
+    combined_prompt = " | ".join(queries[:2]) + " | " + _CYBER_BIGTECH_QUERY
     # RAG: prepend known prior incidents from the Caucus brain so the model
     # doesn't miss or duplicate recent attacks and can confirm/extend them.
     try:
