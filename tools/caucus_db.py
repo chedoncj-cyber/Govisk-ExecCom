@@ -118,7 +118,8 @@ def save_items(items, feed_kind: str = "", region: str = "") -> int:
         snippet = content or (head + (" — " + detail if detail else "")).strip(" —")
         cites = it.get("citations") if isinstance(it.get("citations"), list) else []
         cites = [c for c in cites if isinstance(c, str) and c.startswith("http")]
-        url = str(it.get("url") or (cites[0] if cites else "")).strip()
+        url = str(it.get("url") or it.get("audit_url") or it.get("source_url")
+                  or (cites[0] if cites else "")).strip()
         src = f"{feed_kind}:{it.get('regulator', it.get('source',''))}".strip(":")
         reg = region or str(it.get("region") or it.get("country") or "")
         date = str(it.get("date") or "")
