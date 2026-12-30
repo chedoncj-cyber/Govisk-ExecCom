@@ -16,8 +16,9 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-# Persist to Render's /data disk when available, otherwise .tmp/
-_DATA_DIR = Path("/data")
+# Persist to the deploy's DATA_DIR (mounted /data volume, or /tmp), else .tmp/
+import os as _os
+_DATA_DIR = Path(_os.getenv("DATA_DIR", "/data"))
 DB_PATH_DEFAULT = (
     _DATA_DIR / "audit_corpus.db" if _DATA_DIR.exists()
     else Path(__file__).parent.parent / ".tmp" / "audit_corpus.db"

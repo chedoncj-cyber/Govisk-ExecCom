@@ -686,15 +686,19 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
         response.headers["X-Request-Id"] = rid
 
-        # Nonce-based CSP: generate a per-request nonce, inject into HTML <style>/<script> tags,
-        # and set it in the Content-Security-Policy header — removes unsafe-inline dependency.
+        # Nonce-based CSP for scripts; 'unsafe-inline' for styles.
+        # IMPORTANT: a CSP nonce only authorises <style> TAGS, NOT inline
+        # style="..." ATTRIBUTES. The portal uses inline style attributes
+        # throughout, so a nonce-only style-src blocks them and the page renders
+        # completely unstyled ("website does not look how it should"). style-src
+        # therefore keeps 'unsafe-inline'; script-src stays nonce-protected.
         csp_nonce = secrets.token_hex(16)
         for k, v in _SEC_HEADERS.items():
             if k == "Content-Security-Policy":
                 response.headers[k] = (
                     "default-src 'self'; "
                     f"script-src 'self' 'nonce-{csp_nonce}' https://cdn.jsdelivr.net; "
-                    f"style-src 'self' 'nonce-{csp_nonce}' https://fonts.googleapis.com; "
+                    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
                     "font-src https://fonts.gstatic.com; "
                     "connect-src 'self'; "
                     "img-src 'self' data:; "
@@ -1445,7 +1449,23 @@ _CORPUS_REFRESH_HOURS = {6, 18}  # 06:00 and 18:00 UTC
 
 
 async def _corpus_refresh_loop():
-    """Background loop: auto-refresh Intel + Regional corpus twice daily."""
+    """Background loop: auto-refresh Intel + Regional corpus twice daily, plus an
+    immediate ingest on startup when the corpus is empty.
+
+    The corpus DB lives on ephemeral container storage, so every deploy/restart
+    wipes it — previously it then sat empty until the next 06:00/18:00 UTC run
+    (hours of an empty Intelligence/Audit corpus). Now we repopulate on boot."""
+    try:
+        db = _get_intel_db()
+        is_empty = (db is None) or (int(db.stats().get("total", 0)) == 0)
+        if is_empty:
+            _log.info("corpus_refresh_startup: corpus empty — running initial ingest")
+            await _corpus_auto_refresh()
+        else:
+            _log.info("corpus_refresh_startup: corpus already populated, skipping initial ingest")
+    except Exception as exc:
+        _log.error(f"corpus_refresh_startup_error: {exc}", exc_info=True)
+
     while True:
         now = datetime.utcnow()
         # Find next 06:00 or 18:00 UTC

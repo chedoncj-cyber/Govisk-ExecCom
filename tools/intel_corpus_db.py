@@ -19,7 +19,10 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-_DATA_DIR = Path("/data")
+import os as _os
+# Respect the deploy's DATA_DIR env (e.g. /tmp or a mounted /data volume) so the
+# DB, scraper snapshots and deploy config all write to the same place.
+_DATA_DIR = Path(_os.getenv("DATA_DIR", "/data"))
 DB_PATH_DEFAULT = (
     _DATA_DIR / "intel_corpus.db" if _DATA_DIR.exists()
     else Path(__file__).parent.parent / ".tmp" / "intel_corpus.db"
