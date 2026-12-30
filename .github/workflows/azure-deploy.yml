@@ -85,11 +85,15 @@ jobs:
               "PORT=8080" \
               "DATA_DIR=/tmp" \
               "ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}" \
-              "GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}" \
-              "CEREBRAS_API_KEY=${{ secrets.CEREBRAS_API_KEY }}" \
-              "OPENROUTER_API_KEY=${{ secrets.OPENROUTER_API_KEY }}" \
               "COLAB_GPU_URL=${{ secrets.COLAB_GPU_URL }}" \
               "COLAB_GPU_SECRET=${{ secrets.COLAB_GPU_SECRET }}"
+          # NOTE: Only variables with a real GitHub secret are set here.
+          # GROQ_API_KEY, CEREBRAS_API_KEY, OPENROUTER_API_KEY, PERPLEXITY_API_KEY,
+          # TAVILY_API_KEY, PORTAL_USERNAME/PORTAL_PASSWORD etc. are managed
+          # directly in the Azure Container App config. `--set-env-vars` MERGES,
+          # so those Azure-set values are preserved across deploys. Do NOT add a
+          # key here unless a matching GitHub secret exists, or the deploy will
+          # overwrite the Azure value with an empty string.
 
       # ── 7. Set port 8080 ─────────────────────────────────────────────────────
       - name: Set target port
