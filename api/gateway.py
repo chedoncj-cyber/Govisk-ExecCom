@@ -856,7 +856,8 @@ _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
 # from the old logic are discarded on load instead of served for up to 25h.
 # v2: added the global big-tech/cloud breach query (Google/Microsoft/etc.).
 # v3: use all 3 region queries (incl. national cyber bodies) + general-news clause.
-_CYBER_QUERY_VERSION = 3
+# v4: request 15-25 items, raise multi-provider cap to 35 for fuller coverage.
+_CYBER_QUERY_VERSION = 4
 _CYBER_ALL_SLUGS = [
     "uk", "north-america", "latin-america", "europe", "asia-pacific", "africa",
     "middle-east", "south-asia", "southeast-asia", "eastern-europe",
@@ -3308,7 +3309,8 @@ def _cyber_live_system() -> str:
         "regulator (source name e.g. NCSC/CISA/BBC/Reuters/Bitdefender), "
         "country (string), type (Ransomware|Data Breach|APT Attack|DDoS|Supply Chain|Phishing|Vulnerability|Advisory), "
         "tags (array of strings), url (source URL if available, else empty string). "
-        f"Return 12-20 items. Focus on actual attacks from {now.strftime('%B %Y')} and the most recent "
+        f"Return 15-25 items — be COMPREHENSIVE and do NOT omit any significant incident. "
+        f"Focus on actual attacks from {now.strftime('%B %Y')} and the most recent "
         "weeks, spread across regions. ORDER the array so the most significant, high-profile incidents come "
         "FIRST — major technology, cloud and platform company breaches (e.g. Google, Microsoft, Cloudflare, AWS, "
         "Okta, Oracle) and major bank/financial-institution attacks lead the list; order the remainder newest-first. "
@@ -3415,7 +3417,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
                 for item in items if item.get("headline")
             }
             for ex in extra:
-                if len(items) >= 20:
+                if len(items) >= 35:  # raised from 20 so cross-provider finds aren't dropped
                     break
                 key = ex.get("headline", "")[:60].lower()
                 if key and key not in existing_keys:
