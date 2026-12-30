@@ -1453,6 +1453,20 @@ async def _corpus_auto_refresh():
             record_error("scraper", "REGIONAL_CORPUS", str(exc), severity="ERROR", auto=True)
             _log.error(f"corpus_auto_refresh_regional_failed: {exc}")
 
+        # Audit Intelligence corpus — previously only ran on manual trigger, so it
+        # was always empty. Include it in the twice-daily refresh.
+        try:
+            from corpus.audit_scraper import run_all as _run_all_audit
+            audit_results = await _run_all_audit(limit=1000)
+            audit_total = sum(v for v in audit_results.values() if v >= 0)
+            for src, cnt in audit_results.items():
+                record_ingest(f"audit:{src}", cnt if cnt >= 0 else 0,
+                              status="success" if cnt >= 0 else "error")
+            _log.info(f"corpus_auto_refresh_audit total={audit_total}")
+        except Exception as exc:
+            record_error("scraper", "AUDIT_CORPUS", str(exc), severity="ERROR", auto=True)
+            _log.error(f"corpus_auto_refresh_audit_failed: {exc}")
+
     except ImportError as exc:
         _log.warning(f"corpus_auto_refresh_import_failed: {exc}")
 
