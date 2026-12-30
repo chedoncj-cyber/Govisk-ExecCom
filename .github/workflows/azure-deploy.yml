@@ -80,6 +80,7 @@ jobs:
             --name "${{ env.CONTAINER_APP }}" \
             --resource-group "${{ env.RESOURCE_GROUP }}" \
             --image "${{ env.IMAGE }}:${{ github.sha }}" \
+            --min-replicas 1 --max-replicas 1 \
             --set-env-vars \
               "PORT=8080" \
               "DATA_DIR=/tmp" \
