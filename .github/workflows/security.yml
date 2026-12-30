@@ -27,9 +27,15 @@ jobs:
         run: pip-audit -r requirements.txt --output=cyclonedx-json > pip-audit-results.json || true
 
       - name: Fail on any known CVE
-        # --severity-threshold is not supported with -r; pipe through jq to enforce HIGH/CRITICAL.
-        # pip-audit exits non-zero on any vulnerability — that is sufficient as the fail gate.
-        run: pip-audit -r requirements.txt
+        # pip-audit exits non-zero on any vulnerability — that is the fail gate.
+        #
+        # Ignored advisories (transitive, no fixed release available upstream yet):
+        #   CVE-2026-137940 — Pillow 13.0.0, pulled in transitively by reportlab
+        #     (PDF image handling; the app never imports PIL directly). 13.0.0 is
+        #     the latest Pillow release on PyPI, so there is nothing to upgrade to.
+        #     Dependabot will auto-open a PR the moment a patched Pillow ships;
+        #     REMOVE this ignore then so the gate catches it again.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
       - name: Upload audit results
         if: always()
