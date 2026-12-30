@@ -3275,8 +3275,11 @@ def _cyber_live_system() -> str:
         "regulator (source name e.g. NCSC/CISA/BBC/Reuters/Bitdefender), "
         "country (string), type (Ransomware|Data Breach|APT Attack|DDoS|Supply Chain|Phishing|Vulnerability|Advisory), "
         "tags (array of strings), url (source URL if available, else empty string). "
-        f"Return 12-20 items, newest first. Focus on actual attacks from {now.strftime('%B %Y')} and the most recent "
-        "weeks, spread across regions. No markdown, no explanation, just the JSON array."
+        f"Return 12-20 items. Focus on actual attacks from {now.strftime('%B %Y')} and the most recent "
+        "weeks, spread across regions. ORDER the array so the most significant, high-profile incidents come "
+        "FIRST — major technology, cloud and platform company breaches (e.g. Google, Microsoft, Cloudflare, AWS, "
+        "Okta, Oracle) and major bank/financial-institution attacks lead the list; order the remainder newest-first. "
+        "No markdown, no explanation, just the JSON array."
     )
 _CYBER_LIVE_SYSTEM = _cyber_live_system()
 
@@ -3313,7 +3316,11 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
                 {"role": "system", "content": _cyber_live_system()},
                 {"role": "user", "content": combined_prompt},
             ],
-            max_tokens=2000,
+            # 12-20 detailed items need far more than 2000 tokens — at 2000 the
+            # JSON array was truncated mid-list and _robust_json dropped every
+            # item after the cut-off (which is why high-profile breaches like the
+            # Google attack silently went missing). 6000 fits the full response.
+            max_tokens=6000,
         )
         raw = resp.choices[0].message.content.strip()
         if raw.startswith("```"):
@@ -3338,7 +3345,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
                 chat_regulatory,
                 [{"role": "user", "content": combined_prompt}],
                 system_prompt=_cyber_live_system(),
-                max_tokens=2000,
+                max_tokens=6000,
                 prefer_web_search=True,
             )
             raw = fb.get("content", "").strip()
@@ -3625,7 +3632,8 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
                 {"role": "system", "content": _WORLD_LIVE_SYSTEM},
                 {"role": "user",   "content": combined_prompt},
             ],
-            max_tokens=2000,
+            # Headroom so the JSON array is never truncated and items dropped.
+            max_tokens=5000,
         )
         raw = resp.choices[0].message.content.strip()
         if raw.startswith("```"):
@@ -3650,7 +3658,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
                 chat_regulatory,
                 [{"role": "user", "content": combined_prompt}],
                 system_prompt=_WORLD_LIVE_SYSTEM,
-                max_tokens=2000,
+                max_tokens=5000,
                 prefer_web_search=True,
             )
             raw = fb.get("content", "").strip()
@@ -3922,7 +3930,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
                 {"role": "system", "content": _REPORT_LIVE_SYSTEM},
                 {"role": "user",   "content": combined_prompt},
             ],
-            max_tokens=2000,
+            max_tokens=4000,
         )
         raw = resp.choices[0].message.content.strip()
         if raw.startswith("```"):
@@ -3947,7 +3955,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
                 chat_regulatory,
                 [{"role": "user", "content": combined_prompt}],
                 system_prompt=_REPORT_LIVE_SYSTEM,
-                max_tokens=2000,
+                max_tokens=4000,
                 prefer_web_search=True,
             )
             raw = fb.get("content", "").strip()
