@@ -594,6 +594,14 @@ body {
   pointer-events: none;
 }
 
+/* Crop the "Kling" watermark (bottom-right corner) off all background videos:
+   scale up from the top-left so the bottom and right edges push off-screen. */
+.page-godseye-bg, .page-underground-bg, .page-cinematic-bg, .kitt-fixed-bg,
+.section-video-bg, .modal-video-bg {
+  transform: scale(1.12);
+  transform-origin: top left;
+}
+
 .ai-chip {
   display: flex; align-items: center; gap: 6px;
   background: transparent;
