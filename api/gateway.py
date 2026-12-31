@@ -859,7 +859,9 @@ _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
 # v4: request 15-25 items, raise multi-provider cap to 35 for fuller coverage.
 # v5: big-tech + general queries search the OPEN web (no site: allowlist) so no
 #     story is excluded by domain (e.g. a bbc.com Google-hack story).
-_CYBER_QUERY_VERSION = 5
+# v6: lead with an ALL-sectors / ALL-attacks region query + broaden the system
+#     prompt from finance-only to every sector worldwide.
+_CYBER_QUERY_VERSION = 6
 _CYBER_ALL_SLUGS = [
     "uk", "north-america", "latin-america", "europe", "asia-pacific", "africa",
     "middle-east", "south-asia", "southeast-asia", "eastern-europe",
@@ -3150,6 +3152,19 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
 # cyber search so major technology-company incidents (which the finance-scoped
 # region queries miss) are always retrieved. This is what surfaces events like
 # the Google attack into the report.
+_CYBER_REGION_NAMES = {
+    "uk": "the UK & Ireland", "north-america": "North America (US & Canada)",
+    "latin-america": "Latin America", "europe": "Europe", "asia-pacific": "Asia-Pacific",
+    "africa": "Africa", "middle-east": "the Middle East & MENA", "south-asia": "South Asia",
+    "southeast-asia": "Southeast Asia", "eastern-europe": "Eastern Europe & CIS",
+    "nordic-baltic": "the Nordic & Baltic countries", "caribbean": "the Caribbean & offshore centres",
+    "oceania": "Oceania & the Pacific", "central-america": "Central America",
+    "north-africa": "North Africa", "west-africa": "West Africa", "east-africa": "East Africa",
+    "southern-africa": "Southern Africa", "central-africa": "Central Africa",
+    "central-asia": "Central Asia", "caucasus": "the Caucasus",
+    "indian-ocean": "the Indian Ocean islands", "pacific-islands": "the Pacific Islands",
+}
+
 _CYBER_BIGTECH_QUERY = (
     "major cyber attack, data breach, ransomware or hack at big technology, cloud and platform companies "
     "Google, Microsoft, Cloudflare, Amazon/AWS, Okta, Oracle, Salesforce, Apple, Meta, Cisco, SAP, "
@@ -3298,10 +3313,12 @@ def _cyber_live_system() -> str:
     from datetime import datetime
     now = datetime.utcnow()
     return (
-        "You are a global cybersecurity intelligence analyst monitoring actual cyber attacks, hacks, ransomware incidents, "
-        "data breaches, and DDoS attacks targeting financial institutions and critical infrastructure worldwide. "
-        "PRIORITISE actual attack incidents — ransomware hits, data breaches, hacks, DDoS attacks, compromised banks — "
-        "over advisories or regulatory updates. Search real news from Sky News, BBC News, CNN, Reuters, Bloomberg, "
+        "You are a global cybersecurity intelligence analyst monitoring ALL actual cyber attacks, hacks, ransomware "
+        "incidents, data breaches, and DDoS attacks worldwide — targeting ANY organisation, company, government, or "
+        "institution across EVERY sector (technology, government, healthcare, energy, telecom, retail, transport, "
+        "manufacturing, education, media and finance). This is a worldwide cyber-attack feed, not a finance-only one. "
+        "PRIORITISE actual attack incidents — ransomware hits, data breaches, hacks, DDoS attacks, compromised "
+        "organisations — over advisories or regulatory updates. Search real news from Sky News, BBC News, CNN, Reuters, Bloomberg, "
         "CNBC, AP (apnews.com), AAP (aapnews.aap.com.au), Yahoo Finance, Al Jazeera, FT, The Guardian, NBC News, "
         "ABC News, Fox Business, DW, Euronews, Nikkei, SCMP, LiveMint, Business Post (businesspost.ie), RTÉ (rte.ie), "
         "security vendors (Bitdefender, Mandiant, CrowdStrike, Kaspersky, Sophos, Recorded Future, BleepingComputer, "
@@ -3335,17 +3352,24 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         return cached["items"]
 
     queries = _CYBER_REGION_QUERIES.get(slug, _CYBER_REGION_QUERIES["uk"])
-    # Build the search from EVERY region query, not just the first two. Each
-    # region's 3rd query names its national cyber-security bodies (CERTs/CSIRTs/
-    # NCSC/CISA/ENISA/aeCERT etc.) — slicing to [:2] silently dropped those, so
-    # the cyber bodies were never checked. Then append:
-    #   • a global big-tech/cloud breach query (Google, Microsoft, Cloudflare,
-    #     AWS, Okta, Oracle, Salesforce...) — finance-scoped region queries never
-    #     surfaced these, which is why the Google attack went missing; and
-    #   • a general-news clause so significant attacks on ANY sector/organisation
-    #     in the region's countries are picked up, not just financial firms.
+    region_name = _CYBER_REGION_NAMES.get(slug, slug)
+    # LEAD with a broad, open-web query for ALL cyber attacks across ALL sectors
+    # in this region — the report is a worldwide cyber-attack feed, not a
+    # finance-only one. The finance/government/national-cyber-body region queries
+    # then run as SUPPLEMENTARY context (so sector-specific incidents are still
+    # caught), followed by the big-tech and global general-news clauses.
+    primary = (
+        f"ALL significant cyber attacks, hacks, data breaches, ransomware, DDoS and system intrusions "
+        f"across EVERY sector and organisation in {region_name} — government, technology, healthcare, "
+        f"energy, telecom, retail, transport, manufacturing, education, media and finance — "
+        f"latest news December 2026, from any reputable source worldwide"
+    )
+    # Use EVERY region query, not just the first two: each region's 3rd query
+    # names its national cyber bodies (NCSC/CISA/ENISA/aeCERT...), which the old
+    # queries[:2] slice silently dropped.
     combined_prompt = (
-        " | ".join(queries)
+        primary
+        + " | " + " | ".join(queries)
         + " | " + _CYBER_BIGTECH_QUERY
         + " | " + _CYBER_GENERAL_QUERY
     )
