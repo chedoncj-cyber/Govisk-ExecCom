@@ -598,28 +598,13 @@ body {
   pointer-events: none;
 }
 
-/* Crop the "Kling" watermark (bottom-right corner) off all background videos:
-   scale up from the top-left so the bottom and right edges push off-screen. */
+/* Remove ALL background videos site-wide. They were AI-generated (Kling) and
+   carried a watermark that cannot be cleanly stripped without re-encoding the
+   files. Hiding them guarantees the watermark is never shown on any page; pages
+   fall back to their dark theme background + gradients. */
 .page-godseye-bg, .page-underground-bg, .page-cinematic-bg, .kitt-fixed-bg,
 .section-video-bg, .modal-video-bg {
-  transform: scale(1.12);
-  transform-origin: top left;
-}
-
-/* Belt-and-braces: cover any residual watermark in the viewport bottom-right by
-   fading that corner to the page background. Sits above the bg videos (neg z)
-   but below page content (z >= 1), so nothing readable is hidden. */
-body::after {
-  content: "";
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  width: 340px;
-  height: 150px;
-  background: radial-gradient(ellipse at bottom right,
-              var(--bg) 62%, var(--bg) 70%, transparent 92%);
-  z-index: 0;
-  pointer-events: none;
+  display: none !important;
 }
 
 .ai-chip {
