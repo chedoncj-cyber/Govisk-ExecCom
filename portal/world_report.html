@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20261218r" />
+  <link rel="stylesheet" href="/assets/style.css?v=20261231w" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261001" />
   <style>
     :root {
@@ -202,7 +202,7 @@
     .wr-report.active { display: block; }
     /* Fill more of wide screens (was a fixed 1400px, which looked small/narrow
        on large monitors); scales with the viewport but caps for readability. */
-    .wr-page { max-width: min(1760px, 94vw); margin: 0 auto; padding: 32px 32px 100px; }
+    .wr-page { max-width: var(--app-max-w, min(1760px, 94vw)); margin: 0 auto; padding: 32px 32px 100px; }
 
     /* ── Report Header ── */
     .wr-report-header {

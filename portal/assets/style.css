@@ -2,6 +2,11 @@
 /* IBM Plex Sans (UI) + IBM Plex Mono (data/codes) */
 
 :root {
+  /* Single source of truth for app/report/dashboard page width. Fills wide
+     screens (was a fixed ~1360px that looked small/narrow on large monitors)
+     but caps for readability. Every app container should use var(--app-max-w)
+     so this never has to be fixed page-by-page again. */
+  --app-max-w: min(1760px, 94vw);
   /* Surfaces — light theme */
   --bg:          #F0F4FA;
   --surface-1:   #FFFFFF;
@@ -176,7 +181,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1380px;
+  max-width: var(--app-max-w);
   margin: 0 auto;
   gap: 24px;
 }
@@ -387,7 +392,7 @@ body {
 .wrapper {
   position: relative;
   z-index: 1;
-  max-width: 1360px;
+  max-width: var(--app-max-w);
   margin: 0 auto;
   padding: 0 28px;
 }
@@ -3703,7 +3708,7 @@ body.has-nav .wrapper { padding-top: 8px; }
 .world-hub-content {
   position: relative;
   z-index: 1;
-  max-width: 1340px;
+  max-width: var(--app-max-w);
   margin: 0 auto;
   padding: 0 32px;
 }
