@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=20270101d" />
+  <link rel="stylesheet" href="/assets/style.css?v=20270101e" />
   <link rel="stylesheet" href="/assets/megamenu.css?v=20261001" />
   <style>
     :root {
@@ -739,29 +739,29 @@
     /* ── Report typography — every size comes from the standard scale defined in
        style.css (:root --fs-*). To resize the whole report, change the scale in
        ONE place (style.css), not here. ── */
-    .wr-feed-item     { padding: 24px 28px; gap: 16px; font-size: var(--fs-body); }
-    .wr-feed-headline { font-size: var(--fs-h4); line-height: 1.5; margin-bottom: 7px; }
-    .wr-feed-detail   { font-size: var(--fs-body); line-height: 1.6; }
-    .wr-feed-date     { font-size: var(--fs-label); }
-    .wr-feed-regulator, .wr-feed-type, .wr-feed-ref, a.wr-feed-ref { font-size: var(--fs-label); }
-    .wr-feed-tag      { font-size: var(--fs-label); }
-    .wr-region-name   { font-size: var(--fs-h2); }
-    .wr-region-regulators { font-size: var(--fs-sm); line-height: 1.7; }
-    .wr-panel-title   { font-size: var(--fs-h4); }
-    .wr-threat-headline { font-size: var(--fs-h4); line-height: 1.5; }
-    #wr-threat-matrix-body td { font-size: var(--fs-sm); padding-top: 14px; padding-bottom: 14px; }
+    .wr-feed-item     { padding: 24px 28px; gap: 16px; font-size: var(--fs-body, 1.25rem); }
+    .wr-feed-headline { font-size: var(--fs-h4, 1.4375rem); line-height: 1.5; margin-bottom: 7px; }
+    .wr-feed-detail   { font-size: var(--fs-body, 1.25rem); line-height: 1.6; }
+    .wr-feed-date     { font-size: var(--fs-label, 0.9375rem); }
+    .wr-feed-regulator, .wr-feed-type, .wr-feed-ref, a.wr-feed-ref { font-size: var(--fs-label, 0.9375rem); }
+    .wr-feed-tag      { font-size: var(--fs-label, 0.9375rem); }
+    .wr-region-name   { font-size: var(--fs-h2, 2.125rem); }
+    .wr-region-regulators { font-size: var(--fs-sm, 1.0625rem); line-height: 1.7; }
+    .wr-panel-title   { font-size: var(--fs-h4, 1.4375rem); }
+    .wr-threat-headline { font-size: var(--fs-h4, 1.4375rem); line-height: 1.5; }
+    #wr-threat-matrix-body td { font-size: var(--fs-sm, 1.0625rem); padding-top: 14px; padding-bottom: 14px; }
     /* Top of page — report header, meta, KPI stat cards, controls */
-    .wr-report-title       { font-size: var(--fs-h1); }
-    .wr-report-meta-item   { font-size: var(--fs-sm); }
-    .wr-classification     { font-size: var(--fs-label); }
-    .wr-exec-value         { font-size: var(--fs-display); }
-    .wr-control-group label { font-size: var(--fs-label); }
-    .wr-input, .wr-select  { font-size: var(--fs-sm); }
-    .wr-generate-btn, .wr-export-btn { font-size: var(--fs-sm); }
+    .wr-report-title       { font-size: var(--fs-h1, 2.625rem); }
+    .wr-report-meta-item   { font-size: var(--fs-sm, 1.0625rem); }
+    .wr-classification     { font-size: var(--fs-label, 0.9375rem); }
+    .wr-exec-value         { font-size: var(--fs-display, 3.25rem); }
+    .wr-control-group label { font-size: var(--fs-label, 0.9375rem); }
+    .wr-input, .wr-select  { font-size: var(--fs-sm, 1.0625rem); }
+    .wr-generate-btn, .wr-export-btn { font-size: var(--fs-sm, 1.0625rem); }
     /* Live intel ticker + kicker/label headings */
-    .ticker-item { font-size: var(--fs-sm) !important; }
+    .ticker-item { font-size: var(--fs-sm, 1.0625rem) !important; }
     .wr-report-kicker, .wr-exec-label, .wr-region-kicker,
-    .wr-controls-label, .wr-panel-sub { font-size: var(--fs-label); }
+    .wr-controls-label, .wr-panel-sub { font-size: var(--fs-label, 0.9375rem); }
   </style>
 </head>
 <body class="has-nav">
