@@ -598,13 +598,24 @@ body {
   pointer-events: none;
 }
 
-/* Remove ALL background videos site-wide. They were AI-generated (Kling) and
-   carried a watermark that cannot be cleanly stripped without re-encoding the
-   files. Hiding them guarantees the watermark is never shown on any page; pages
-   fall back to their dark theme background + gradients. */
+/* Keep the background videos, but DARK OUT the Kling watermark: nudge the video
+   off its bottom-right corner, then lay a SOLID patch over that corner matching
+   the page background so the watermark is fully blacked out. */
 .page-godseye-bg, .page-underground-bg, .page-cinematic-bg, .kitt-fixed-bg,
 .section-video-bg, .modal-video-bg {
-  display: none !important;
+  transform: scale(1.1);
+  transform-origin: top left;
+}
+body::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  height: 130px;
+  background: var(--bg);   /* solid, adapts to each page's background */
+  z-index: 0;
+  pointer-events: none;
 }
 
 .ai-chip {
