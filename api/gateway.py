@@ -857,7 +857,9 @@ _CYBER_LIVE_CACHE_PATH = TMP_DIR / "cyber_live_cache.json"
 # v2: added the global big-tech/cloud breach query (Google/Microsoft/etc.).
 # v3: use all 3 region queries (incl. national cyber bodies) + general-news clause.
 # v4: request 15-25 items, raise multi-provider cap to 35 for fuller coverage.
-_CYBER_QUERY_VERSION = 4
+# v5: big-tech + general queries search the OPEN web (no site: allowlist) so no
+#     story is excluded by domain (e.g. a bbc.com Google-hack story).
+_CYBER_QUERY_VERSION = 5
 _CYBER_ALL_SLUGS = [
     "uk", "north-america", "latin-america", "europe", "asia-pacific", "africa",
     "middle-east", "south-asia", "southeast-asia", "eastern-europe",
@@ -3149,22 +3151,29 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
 # region queries miss) are always retrieved. This is what surfaces events like
 # the Google attack into the report.
 _CYBER_BIGTECH_QUERY = (
-    "major cyber attack data breach ransomware hack at big technology cloud and platform companies "
-    "Google Microsoft Cloudflare Amazon AWS Okta Oracle Salesforce Apple Meta Cisco SAP ServiceNow "
-    "Snowflake 2026 site:bleepingcomputer.com OR site:thehackernews.com OR site:krebsonsecurity.com OR "
-    "site:reuters.com OR site:bloomberg.com OR site:techcrunch.com OR site:theverge.com OR site:bbc.com OR "
-    "site:cnbc.com OR site:securityweek.com OR site:darkreading.com"
+    "major cyber attack, data breach, ransomware or hack at big technology, cloud and platform companies "
+    "Google, Microsoft, Cloudflare, Amazon/AWS, Okta, Oracle, Salesforce, Apple, Meta, Cisco, SAP, "
+    "ServiceNow, Snowflake — latest news December 2026, from any reputable source worldwide "
+    "(BBC, Reuters, Bloomberg, CNBC, The Verge, TechCrunch, BleepingComputer, The Hacker News, "
+    "Krebs on Security, SecurityWeek, Dark Reading)"
 )
 
 # General-news breadth clause — appended to every region's cyber search so
 # significant attacks on ANY sector (government, healthcare, energy, telecom,
 # retail, transport, manufacturing, education) are caught from mainstream news,
 # not only financial institutions.
+#
+# Deliberately NO `site:` operators here. `site:` is a hard allowlist — any story
+# on a domain not listed becomes invisible (this is exactly why a BBC Google-hack
+# story on bbc.com was missed while the query only allowed bbc.co.uk). This clause
+# searches the OPEN web so nothing is excluded by domain; strong source names are
+# given as hints, not filters.
 _CYBER_GENERAL_QUERY = (
-    "any major cyber attack hack data breach ransomware or system outage affecting any organisation "
-    "across all sectors — government healthcare energy telecom retail transport manufacturing education — "
-    "latest general news 2026 site:bbc.com OR site:reuters.com OR site:apnews.com OR site:theguardian.com OR "
-    "site:aljazeera.com OR site:cnn.com OR site:bloomberg.com OR site:sky.com OR site:dw.com OR site:france24.com"
+    "any major cyber attack, hack, data breach, ransomware or system outage affecting any organisation "
+    "across all sectors — government, healthcare, energy, telecom, retail, transport, manufacturing, "
+    "education, technology — latest news December 2026, from any reputable news source worldwide "
+    "(BBC, Reuters, AP, Bloomberg, CNN, Guardian, Al Jazeera, Sky, DW, France24, BleepingComputer, "
+    "The Hacker News, SecurityWeek and local/regional outlets)"
 )
 
 _CYBER_REGION_QUERIES = {
