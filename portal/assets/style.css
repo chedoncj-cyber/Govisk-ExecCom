@@ -9,14 +9,15 @@
   --app-max-w: min(1760px, 94vw);
   /* ── Standard type scale (16px base, IBM Plex). Use these everywhere so text
      sizing is consistent and controlled in ONE place, not per element. ── */
-  --fs-label: 0.9375rem;  /* 15px — micro labels / chips (floor, uppercase mono) */
-  --fs-sm:    1.0625rem;  /* 17px — secondary / meta */
-  --fs-body:  1.25rem;    /* 20px — body / reading text */
-  --fs-h4:    1.4375rem;  /* 23px — card / feed / panel titles */
-  --fs-h3:    1.75rem;    /* 28px — section headings & nav brand */
-  --fs-h2:    2.125rem;   /* 34px — region / panel big titles */
-  --fs-h1:    2.625rem;   /* 42px — page title */
-  --fs-display: 3.25rem;  /* 52px — KPI numbers */
+  /* Multipliers of the 120% root (so e.g. 1rem = ~19px). */
+  --fs-label: 0.8125rem;  /* ~15.6px — micro labels / chips */
+  --fs-sm:    0.9375rem;  /* ~18px — secondary / meta */
+  --fs-body:  1.05rem;    /* ~20px — body / reading text */
+  --fs-h4:    1.2rem;     /* ~23px — card / feed / panel titles */
+  --fs-h3:    1.45rem;    /* ~28px — section headings & nav brand */
+  --fs-h2:    1.8rem;     /* ~35px — region / panel big titles */
+  --fs-h1:    2.2rem;     /* ~42px — page title */
+  --fs-display: 2.6rem;   /* ~50px — KPI numbers */
   /* Surfaces — light theme */
   --bg:          #F0F4FA;
   --surface-1:   #FFFFFF;
@@ -59,7 +60,10 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+/* Global base font size. The UI was built on a ~10-12px scale which was
+   unreadable; lifting the root to 120% scales ALL rem-based text across every
+   page up by 1.2x in one place. Tune this single value to resize the whole site. */
+html { scroll-behavior: smooth; font-size: 120%; }
 
 body {
   font-family: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
@@ -610,10 +614,10 @@ body::after {
   position: fixed;
   right: 0;
   bottom: 0;
-  width: 260px;
-  height: 90px;
+  width: 340px;
+  height: 150px;
   background: radial-gradient(ellipse at bottom right,
-              var(--bg) 45%, transparent 78%);
+              var(--bg) 62%, var(--bg) 70%, transparent 92%);
   z-index: 0;
   pointer-events: none;
 }
