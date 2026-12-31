@@ -881,21 +881,21 @@ async function _renderAIFraud() {
       const tags = (m.tags || []).map(t => chip('#' + t)).join(' ');
       return `<div style="border:1px solid var(--border);border-left:3px solid ${_SEV_COLOR[sev]};border-radius:8px;padding:13px 15px;background:var(--surface)">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px">
-          <span style="font-size:0.86rem;font-weight:800">${_esc(m.method)}</span>
+          <span style="font-size:0.96rem;font-weight:800">${_esc(m.method)}</span>
           <span style="font-size:0.56rem;font-weight:800;padding:2px 8px;border-radius:4px;background:${_SEV_DIM[sev]};color:${_SEV_COLOR[sev]};font-family:'IBM Plex Mono',monospace">${sev}</span>
           <span style="font-size:0.58rem;color:var(--text-3);font-family:'IBM Plex Mono',monospace">${_esc(m.attack_stage || '')}</span>
         </div>
-        <div style="font-size:0.72rem;color:var(--text-1);line-height:1.5;margin-bottom:6px"><b style="color:var(--text-2)">How it works:</b> ${_esc(m.how_it_works)}</div>
-        <div style="font-size:0.72rem;color:var(--text-1);line-height:1.5;margin-bottom:6px"><b style="color:var(--text-2)">AI's role:</b> ${_esc(m.ai_role)}</div>
-        <div style="font-size:0.7rem;color:var(--text-2);line-height:1.45;margin-bottom:8px;font-style:italic"><b style="font-style:normal;color:var(--text-3)">Case:</b> ${_esc(m.real_case)}</div>
+        <div style="font-size:0.82rem;color:var(--text-1);line-height:1.55;margin-bottom:6px"><b style="color:var(--text-2)">How it works:</b> ${_esc(m.how_it_works)}</div>
+        <div style="font-size:0.82rem;color:var(--text-1);line-height:1.55;margin-bottom:6px"><b style="color:var(--text-2)">AI's role:</b> ${_esc(m.ai_role)}</div>
+        <div style="font-size:0.76rem;color:var(--text-2);line-height:1.5;margin-bottom:8px;font-style:italic"><b style="font-style:normal;color:var(--text-3)">Case:</b> ${_esc(m.real_case)}</div>
         <div style="margin-bottom:6px"><span style="font-size:0.6rem;font-weight:700;color:var(--green);font-family:'IBM Plex Mono',monospace">DEFENCES </span>${controls}</div>
         <div style="margin-bottom:6px"><span style="font-size:0.6rem;font-weight:700;color:var(--cyan);font-family:'IBM Plex Mono',monospace">BODIES / REGS </span>${regs}</div>
         <div style="display:flex;gap:4px;flex-wrap:wrap">${tags}</div>
       </div>`;
     }).join('');
     return `<div style="margin-bottom:20px">
-      <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.03em;color:var(--text-1);border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:10px;font-family:'IBM Plex Mono',monospace">${_esc(cat)} <span style="color:var(--text-3);font-weight:600">(${methods.length})</span></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px">${cards}</div>
+      <div style="font-size:0.84rem;font-weight:800;letter-spacing:0.03em;color:var(--text-1);border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:10px;font-family:'IBM Plex Mono',monospace">${_esc(cat)} <span style="color:var(--text-3);font-weight:600">(${methods.length})</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px">${cards}</div>
     </div>`;
   }).join('');
 
