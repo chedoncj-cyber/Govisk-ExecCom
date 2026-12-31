@@ -3061,7 +3061,7 @@ body.print-drill .cwr-drill-btn-pdf { display: none !important; }
   flex-shrink: 0;
 }
 .nav-brand-name {
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: #fff;
   letter-spacing: -0.02em;
@@ -3075,7 +3075,7 @@ body.print-drill .cwr-drill-btn-pdf { display: none !important; }
   flex: 1;
 }
 .nav-link {
-  font-size: 0.95rem;
+  font-size: 1.08rem;
   font-weight: 500;
   color: rgba(255,255,255,0.65);
   text-decoration: none;
