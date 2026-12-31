@@ -1348,6 +1348,12 @@ async def _daily_all_refresh():
     await _cyber_daily_refresh()
     # 3b. Regional enforcement actions — 6 sequential Perplexity calls
     await _enforcement_daily_refresh()
+    # 3c. AI banking-fraud latest cases — 1 call, persisted to the Data Caucus
+    try:
+        await asyncio.wait_for(_fetch_live_ai_fraud_items(force=True), timeout=90.0)
+        _log.info("aifraud_daily_refresh_ok")
+    except Exception as exc:
+        _log.warning(f"aifraud_daily_refresh_failed: {exc}")
     # 4. All 28 report-type feeds — sequential Perplexity calls
     await _report_feeds_daily_refresh()
     # 5. Daily regulatory briefing — 26+ parallel Perplexity calls
@@ -3583,6 +3589,114 @@ async def cyber_live_news(slug: str, user: str = Depends(_get_session_user)):
         raise HTTPException(status_code=404, detail=f"Unknown region '{slug}'")
     items = await _fetch_live_cyber_items(slug)
     return {"slug": slug, "live": True, "items": items, "count": len(items)}
+
+
+# ── AI Banking Fraud typologies (curated) + latest cases (live) ──────────────
+_AIFRAUD_LIVE_CACHE: dict = {}   # {"items": [...], "expires": float}
+
+_AIFRAUD_LIVE_SYSTEM = (
+    "You are a financial-crime and cyber-fraud intelligence analyst. Report the "
+    "latest REAL-WORLD cases where AI was used to defraud banks or their customers "
+    "worldwide — deepfake voice/video fraud, AI phishing/BEC, synthetic identity, "
+    "biometric/KYC bypass, AI-assisted malware/ransomware with data-for-ransom "
+    "extortion, APP scams, and attacks on banks' own AI (prompt injection, model "
+    "evasion). Return ONLY a JSON array. Each item: headline (string), detail (1-2 "
+    "sentences), method (the fraud typology e.g. 'Deepfake Voice', 'APP Fraud', "
+    "'Prompt Injection'), severity (RED|AMBER|GREEN), date (YYYY-MM-DD), regulator "
+    "(source e.g. FCA/NCSC/Reuters/BBC), country (string), url (source URL or ''). "
+    "Return 8-15 recent items, newest first, from any reputable source. No markdown."
+)
+
+
+async def _fetch_live_ai_fraud_items(*, force: bool = False) -> list:
+    """Live feed of the latest real AI-enabled banking-fraud cases (global, all
+    regions). Mirrors the cyber-feed pipeline: Perplexity → fallback → dedup →
+    newest-first → persist to the Data Caucus."""
+    import time as _t
+    cached = _AIFRAUD_LIVE_CACHE.get("data")
+    if cached and cached["expires"] > _t.time() and not force:
+        return cached["items"]
+
+    prompt = (
+        "latest 2026 real cases of AI used to defraud banks and customers worldwide: "
+        "deepfake CEO/CFO voice and video fraud, AI phishing and business email "
+        "compromise, synthetic identity fraud, video-KYC/liveness bypass, "
+        "AI-assisted ransomware and data-extortion against financial institutions, "
+        "authorised push payment scams, and prompt-injection/model-evasion attacks "
+        "on bank AI assistants — from any reputable news or regulator source"
+    )
+    items: list = []
+    try:
+        _cb = _get_caucus()
+        if _cb:
+            _ctx = _cb.context_for("AI banking fraud deepfake ransomware scam", limit=6)
+            if _ctx:
+                prompt = f"{prompt}\n\n{_ctx}"
+    except Exception:
+        pass
+
+    def _call():
+        sys.path.insert(0, str(TOOLS_DIR))
+        from perplexity_scan import get_client
+        resp = get_client().chat.completions.create(
+            model="sonar", max_tokens=6000,
+            messages=[{"role": "system", "content": _AIFRAUD_LIVE_SYSTEM},
+                      {"role": "user", "content": prompt}],
+        )
+        raw = resp.choices[0].message.content.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _robust_json(raw)
+
+    try:
+        async with _perplexity_sem:
+            result = await asyncio.to_thread(_call)
+        if isinstance(result, list):
+            items = result
+    except Exception as e:
+        _log.warning(f"aifraud_perplexity_failed: {e}")
+
+    if not items:
+        try:
+            from ai_connector import chat_regulatory
+            fb = await asyncio.to_thread(
+                chat_regulatory, [{"role": "user", "content": prompt}],
+                system_prompt=_AIFRAUD_LIVE_SYSTEM, max_tokens=6000, prefer_web_search=True)
+            parsed = _robust_json((fb.get("content", "") or "").strip().lstrip("`"))
+            if isinstance(parsed, list):
+                items = parsed
+        except Exception as e:
+            _log.warning(f"aifraud_fallback_failed: {e}")
+
+    if items:
+        items = _dedupe_feed_items(items)
+        items = _sort_newest_first(items)
+        _append_feed_to_caucus(items, "aifraud", "global")
+        _AIFRAUD_LIVE_CACHE["data"] = {"expires": _t.time() + 43200, "items": items}  # 12h
+    return _AIFRAUD_LIVE_CACHE.get("data", {}).get("items", [])
+
+
+@app.get("/api/ai-fraud-methods")
+async def ai_fraud_methods(user: str = Depends(_get_session_user)):
+    """Curated AI banking-fraud typologies (always available) + the latest live
+    real-world cases. Global — applies to all regions."""
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from ai_fraud_reference import get_ai_fraud_methods
+        data = get_ai_fraud_methods()
+    except Exception as e:
+        _log.error(f"ai_fraud_methods_load_failed: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="AI fraud knowledge base unavailable.")
+    try:
+        live = await _fetch_live_ai_fraud_items()
+    except Exception as e:
+        _log.warning(f"ai_fraud_live_failed: {e}")
+        live = []
+    data["live_cases"] = live
+    data["live_count"] = len(live)
+    return data
 
 
 # ── World Report live regulatory news via Perplexity ─────────────────────────

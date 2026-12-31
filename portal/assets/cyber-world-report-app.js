@@ -604,6 +604,9 @@ function _renderReport(dateVal, regionVal, regions, regionData) {
   // Per-region sections
   _renderAllRegions(regions, regionData);
 
+  // AI banking-fraud typologies (global — all regions & bodies)
+  _renderAIFraud();
+
   // Update ticker
   _updateTicker(regions, regionData);
 
@@ -811,6 +814,95 @@ function _buildCharts(regions, regionData) {
 }
 
 // ── Active Threat Matrix ──────────────────────────────────────────────────────
+// ── AI Banking Fraud Typologies (global, all regions & bodies) ────────────────
+const _SEV_COLOR = { RED: 'var(--red)', AMBER: 'var(--amber)', GREEN: 'var(--green)' };
+const _SEV_DIM   = { RED: 'var(--red-dim)', AMBER: 'var(--amber-dim)', GREEN: 'var(--green-dim)' };
+
+async function _renderAIFraud() {
+  const host = document.getElementById('wr-aifraud-container');
+  const liveHost = document.getElementById('wr-aifraud-live');
+  const badge = document.getElementById('wr-aifraud-badge');
+  if (!host) return;
+  let data;
+  try {
+    const r = await fetch('/api/ai-fraud-methods', { credentials: 'same-origin' });
+    if (!r.ok) throw new Error('offline');
+    data = await r.json();
+  } catch {
+    host.innerHTML = `<div class="wr-callout">AI fraud knowledge base unavailable — check connectivity.</div>`;
+    return;
+  }
+
+  if (badge) badge.textContent = `${data.total} METHODS · ${data.critical} CRITICAL`;
+
+  // Chip helper
+  const chip = (txt, color) => `<span style="font-size:0.58rem;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--surface-3);color:${color || 'var(--text-3)'};font-family:'IBM Plex Mono',monospace;white-space:nowrap">${_esc(txt)}</span>`;
+
+  // Live latest cases
+  const live = data.live_cases || [];
+  if (liveHost) {
+    if (live.length) {
+      const _now = Date.now();
+      const cards = live.slice(0, 12).map(n => {
+        const sev = (n.severity || 'AMBER').toUpperCase();
+        const ts = (() => { const m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(n.date || '')); return m ? Date.parse(m[0] + 'T00:00:00Z') : -Infinity; })();
+        const isNew = ts !== -Infinity && (_now - ts) <= 3 * 864e5;
+        const src = n.url
+          ? `<a href="${_esc(n.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none">${_esc(n.regulator || 'Source')} ↗</a>`
+          : _esc(n.regulator || '');
+        return `<div style="border:1px solid var(--border);border-left:3px solid ${_SEV_COLOR[sev] || 'var(--amber)'};border-radius:7px;padding:10px 12px;background:var(--surface);min-width:240px;flex:1 1 260px">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap">
+            ${isNew ? `<span style="background:#16a34a;color:#fff;font-size:0.56rem;font-weight:800;padding:1px 5px;border-radius:3px">NEW</span>` : ''}
+            <span style="background:#0891b2;color:#fff;font-size:0.56rem;font-weight:800;padding:1px 5px;border-radius:3px">LIVE</span>
+            <span style="font-size:0.6rem;color:var(--text-3);font-family:'IBM Plex Mono',monospace">${_esc(_fmtItemDate(n.date) || '')}</span>
+            ${n.method ? chip(n.method, _SEV_COLOR[sev]) : ''}
+          </div>
+          <div style="font-size:0.78rem;font-weight:600;line-height:1.35;margin-bottom:3px">${_esc(n.headline || '')}</div>
+          <div style="font-size:0.68rem;color:var(--text-2);line-height:1.4">${_esc(n.detail || '')}</div>
+          <div style="font-size:0.62rem;color:var(--text-3);margin-top:5px">${src}${n.country ? ' · ' + _esc(n.country) : ''}</div>
+        </div>`;
+      }).join('');
+      liveHost.innerHTML = `<div style="font-size:0.7rem;font-weight:700;letter-spacing:0.04em;color:var(--cyan);margin-bottom:8px;font-family:'IBM Plex Mono',monospace">⚡ LATEST AI-FRAUD CASES — LIVE (${live.length})</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">${cards}</div>`;
+    } else {
+      liveHost.innerHTML = '';
+    }
+  }
+
+  // Curated typologies, grouped by category
+  const grouped = data.grouped || {};
+  const sections = (data.categories || []).map(cat => {
+    const methods = grouped[cat] || [];
+    if (!methods.length) return '';
+    const cards = methods.map(m => {
+      const sev = (m.severity || 'AMBER').toUpperCase();
+      const controls = (m.controls || []).map(c => chip(c, 'var(--green)')).join(' ');
+      const regs = (m.regulations || []).map(r => chip(r, 'var(--cyan)')).join(' ');
+      const tags = (m.tags || []).map(t => chip('#' + t)).join(' ');
+      return `<div style="border:1px solid var(--border);border-left:3px solid ${_SEV_COLOR[sev]};border-radius:8px;padding:13px 15px;background:var(--surface)">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px">
+          <span style="font-size:0.86rem;font-weight:800">${_esc(m.method)}</span>
+          <span style="font-size:0.56rem;font-weight:800;padding:2px 8px;border-radius:4px;background:${_SEV_DIM[sev]};color:${_SEV_COLOR[sev]};font-family:'IBM Plex Mono',monospace">${sev}</span>
+          <span style="font-size:0.58rem;color:var(--text-3);font-family:'IBM Plex Mono',monospace">${_esc(m.attack_stage || '')}</span>
+        </div>
+        <div style="font-size:0.72rem;color:var(--text-1);line-height:1.5;margin-bottom:6px"><b style="color:var(--text-2)">How it works:</b> ${_esc(m.how_it_works)}</div>
+        <div style="font-size:0.72rem;color:var(--text-1);line-height:1.5;margin-bottom:6px"><b style="color:var(--text-2)">AI's role:</b> ${_esc(m.ai_role)}</div>
+        <div style="font-size:0.7rem;color:var(--text-2);line-height:1.45;margin-bottom:8px;font-style:italic"><b style="font-style:normal;color:var(--text-3)">Case:</b> ${_esc(m.real_case)}</div>
+        <div style="margin-bottom:6px"><span style="font-size:0.6rem;font-weight:700;color:var(--green);font-family:'IBM Plex Mono',monospace">DEFENCES </span>${controls}</div>
+        <div style="margin-bottom:6px"><span style="font-size:0.6rem;font-weight:700;color:var(--cyan);font-family:'IBM Plex Mono',monospace">BODIES / REGS </span>${regs}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">${tags}</div>
+      </div>`;
+    }).join('');
+    return `<div style="margin-bottom:20px">
+      <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.03em;color:var(--text-1);border-bottom:1px solid var(--border);padding-bottom:5px;margin-bottom:10px;font-family:'IBM Plex Mono',monospace">${_esc(cat)} <span style="color:var(--text-3);font-weight:600">(${methods.length})</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px">${cards}</div>
+    </div>`;
+  }).join('');
+
+  host.innerHTML = sections +
+    `<div style="font-size:0.64rem;color:var(--text-3);margin-top:8px;line-height:1.45">${_esc(data.sourced_note || '')}</div>`;
+}
+
 function _renderThreatMatrix(regions, regionData) {
   const tbody = document.getElementById('wr-threat-matrix-body');
   if (!tbody) return;
