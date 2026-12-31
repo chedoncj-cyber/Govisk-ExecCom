@@ -532,17 +532,19 @@ async function _fetchIntelReportFeeds(types) {
 // sources). Keeps the FIRST occurrence, so callers that put live items first
 // keep the live copy. Key = normalised headline prefix; falls back to url.
 function _dedupeNews(list) {
+  // Remove only TRUE duplicates (exact same story twice). Key = fully normalised
+  // headline; URL used only when there is no headline. Deliberately NO 60-char
+  // truncation and NO URL cross-match — those merged distinct incidents and cut
+  // the item count roughly in half.
+  const _norm = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const seen = new Set();
   const out = [];
   (list || []).forEach(item => {
-    const h = (item && (item.headline || item.title) || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 60);
-    const u = (item && (item.url || item.source_url) || '').trim().toLowerCase();
-    const key = h || u;
-    if (!key) { out.push(item); return; }   // no headline/url — keep, can't key it
-    // Duplicate if the headline OR the source URL was already seen.
-    if (seen.has(key) || (u && seen.has(u))) return;
+    const h = _norm(item && (item.headline || item.title));
+    const key = h || _norm(item && (item.url || item.source_url));
+    if (!key) { out.push(item); return; }   // nothing to key on — keep it
+    if (seen.has(key)) return;
     seen.add(key);
-    if (u) seen.add(u);                      // also block a later item sharing this url
     out.push(item);
   });
   return out;

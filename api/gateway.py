@@ -149,30 +149,31 @@ def _robust_json(raw: str):
 
 
 def _dedupe_feed_items(items):
-    """Remove duplicate feed items (same incident from multiple providers/sources)
-    so a feed can never return the same story twice. Keeps the FIRST occurrence.
-    Key = normalised headline prefix, falling back to the URL."""
+    """Remove only TRUE duplicate feed items — the exact same story appearing
+    twice (e.g. live + static) — so a feed never shows a row twice, WITHOUT
+    collapsing distinct incidents. Keeps the FIRST occurrence.
+
+    Key = fully normalised headline (lowercased, punctuation/whitespace stripped);
+    only when there is no headline do we fall back to the URL. Deliberately does
+    NOT truncate the headline or cross-match on URL — those merged genuinely
+    different incidents and halved the item count."""
     if not isinstance(items, list):
         return items
+    def _norm(s):
+        return re.sub(r"[^a-z0-9]+", " ", str(s or "").lower()).strip()
     seen, out = set(), []
     for it in items:
         if not isinstance(it, dict):
             out.append(it)
             continue
-        head = str(it.get("headline") or it.get("title") or "").strip().lower()
-        head = re.sub(r"\s+", " ", head)[:60]
-        url = str(it.get("url") or it.get("source_url") or "").strip().lower()
-        key = head or url
+        head = _norm(it.get("headline") or it.get("title") or "")
+        key = head or _norm(it.get("url") or it.get("source_url") or "")
         if not key:
-            out.append(it)
+            out.append(it)          # nothing to key on — keep it
             continue
-        # Duplicate if the headline OR the source URL has already been seen —
-        # catches both same-headline and same-article-different-headline dupes.
-        if key in seen or (url and url in seen):
+        if key in seen:
             continue
         seen.add(key)
-        if url:
-            seen.add(url)
         out.append(it)
     return out
 
