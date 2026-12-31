@@ -963,20 +963,36 @@ function _buildBodyBadges(bodies, cfg) {
 
 // ── Feed Items ────────────────────────────────────────────────────────────────
 function _buildFeedItems(news, filterSev) {
-  const items = filterSev && filterSev !== 'ALL'
+  let items = filterSev && filterSev !== 'ALL'
     ? news.filter(n => n.severity === filterSev)
-    : news;
+    : news.slice();
+
+  // Strict newest-first date ordering PER REGION so the latest attacks are
+  // always at the top (the live + static merge upstream isn't date-ordered).
+  // Items with no parseable date sort to the end.
+  const _ts = n => {
+    const m = /(\d{4})-(\d{2})-(\d{2})/.exec(String((n && n.date) || ''));
+    return m ? Date.parse(m[0] + 'T00:00:00Z') : -Infinity;
+  };
+  items = items.sort((a, b) => _ts(b) - _ts(a));
 
   if (!items.length) {
     return `<div class="wr-callout">No intelligence items for this filter — try All or check API connectivity.</div>`;
   }
 
-  return items.slice(0, 20).map((n, idx) => {
+  const _NEW_MS = 3 * 24 * 3600 * 1000;  // items from the last 3 days are flagged NEW
+  const _nowMs  = Date.now();
+  return items.slice(0, 50).map((n, idx) => {
     const ref      = n.reference || n.rule_ref || n.ref || (n.type ? `[${n.type}]` : `[${idx + 1}]`);
     const srcUrl   = n.url || n.source_url || '';
     const liveBadge = n._intel
       ? `<span style="background:#d97706;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;margin-right:3px">INTEL</span>`
       : n._live ? `<span style="background:#0891b2;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em">LIVE</span> ` : '';
+    // NEW badge for items from the last 3 days so it's obvious what's new.
+    const _isNew = _ts(n) !== -Infinity && (_nowMs - _ts(n)) <= _NEW_MS;
+    const newBadge = _isNew
+      ? `<span style="background:#16a34a;color:#fff;font-size:0.6rem;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.05em;margin-right:3px">NEW</span>`
+      : '';
     const country  = n.country   ? `<span class="wr-feed-type">${_esc(n.country)}</span>`        : '';
     const regBadge = n.regulator ? `<span class="wr-feed-regulator">${_esc(n.regulator)}</span>` : '';
     const tags     = (n.tags || []).map(t => `<span class="wr-feed-tag">${_esc(t)}</span>`).join('');
@@ -987,7 +1003,7 @@ function _buildFeedItems(news, filterSev) {
       <div class="wr-feed-dot"></div>
       <div class="wr-feed-body">
         <div class="wr-feed-meta">
-          ${liveBadge}<span class="wr-feed-date">${_esc(_fmtItemDate(n.date))}</span>
+          ${newBadge}${liveBadge}<span class="wr-feed-date">${_esc(_fmtItemDate(n.date))}</span>
           ${regBadge}${country}
           ${n.type ? `<span class="wr-feed-type">${_esc(n.type)}</span>` : ''}
           ${refBadge}
