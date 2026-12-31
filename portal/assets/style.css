@@ -602,6 +602,22 @@ body {
   transform-origin: top left;
 }
 
+/* Belt-and-braces: cover any residual watermark in the viewport bottom-right by
+   fading that corner to the page background. Sits above the bg videos (neg z)
+   but below page content (z >= 1), so nothing readable is hidden. */
+body::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  height: 90px;
+  background: radial-gradient(ellipse at bottom right,
+              var(--bg) 45%, transparent 78%);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .ai-chip {
   display: flex; align-items: center; gap: 6px;
   background: transparent;
