@@ -813,33 +813,34 @@ function _renderThreatMatrix(regions, regionData) {
   const tbody = document.getElementById('wr-threat-matrix-body');
   if (!tbody) return;
 
-  let allRed = [];
-  regions.forEach(r => {
-    const cfg  = CYBER_REGIONS[r];
-    const news = regionData[r]?.news || [];
-    news.filter(n => n.severity === 'RED').forEach(n => {
-      allRed.push({ ...n, regionName: cfg.name, regionFlag: cfg.flag, regionAccent: cfg.accent });
-    });
-  });
-
-  // No duplicate critical threats, and order ALL regions' critical threats by
-  // date (newest first); undated items go last.
-  allRed = _dedupeNews(allRed);
   const _redTs = n => {
     const m = /(\d{4})-(\d{2})-(\d{2})/.exec(String((n && n.date) || ''));
     return m ? Date.parse(m[0] + 'T00:00:00Z') : -Infinity;
   };
-  allRed.sort((a, b) => _redTs(b) - _redTs(a));
+
+  // Critical threats are SECTIONED BY REGION — never mixed across regions.
+  // Within each region they are deduped and sorted by date (newest first).
+  let totalRed = 0;
+  const sections = [];
+  regions.forEach(r => {
+    const cfg = CYBER_REGIONS[r];
+    let red = (regionData[r]?.news || [])
+      .filter(n => n.severity === 'RED')
+      .map(n => ({ ...n, regionName: cfg.name, regionFlag: cfg.flag, regionAccent: cfg.accent }));
+    red = _dedupeNews(red);
+    red.sort((a, b) => _redTs(b) - _redTs(a));
+    if (red.length) { totalRed += red.length; sections.push({ cfg, red }); }
+  });
 
   document.getElementById('wr-matrix-badge').textContent =
-    allRed.length > 0 ? `${allRed.length} CRITICAL THREAT${allRed.length !== 1 ? 'S' : ''}` : 'NO CRITICAL THREATS';
+    totalRed > 0 ? `${totalRed} CRITICAL THREAT${totalRed !== 1 ? 'S' : ''}` : 'NO CRITICAL THREATS';
 
-  if (!allRed.length) {
+  if (!totalRed) {
     tbody.innerHTML = `<tr><td colspan="6" style="padding:24px;text-align:center;color:var(--green);font-family:'IBM Plex Mono',monospace;font-size:0.72rem">✅ No critical threats identified across selected regions</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = allRed.map(n => {
+  const _rowHtml = n => {
     const srcUrl  = n.url || n.source_url || '';
     const srcLink = srcUrl
       ? `<a href="${_esc(srcUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);font-size:0.68rem">${_esc(n.regulator || 'Source')} ↗</a>`
@@ -865,6 +866,17 @@ function _renderThreatMatrix(regions, regionData) {
         <span style="font-size:0.6rem;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--red-dim);color:var(--red);font-family:'IBM Plex Mono',monospace">CRITICAL</span>
       </td>
     </tr>`;
+  };
+
+  // One section per region: a region header row, then that region's threats in
+  // date order. Regions keep their selection order; threats never cross regions.
+  tbody.innerHTML = sections.map(({ cfg, red }) => {
+    const header = `<tr class="wr-threat-region-header">
+      <td colspan="6" style="padding:7px 10px;background:var(--surface-2);border-left:3px solid ${cfg.accent};font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:0.68rem;letter-spacing:0.04em;color:${cfg.accent}">
+        ${_esc(cfg.flag)} ${_esc(cfg.name)} — ${red.length} CRITICAL
+      </td>
+    </tr>`;
+    return header + red.map(_rowHtml).join('');
   }).join('');
 }
 
