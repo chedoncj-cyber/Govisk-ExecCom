@@ -462,9 +462,11 @@ async function generateReport() {
       const extraItems = r === 'uk' ? intelItems : [];
       const allLive = [...extraItems, ...liveItems];
       if (staticData) {
-        regionData[r] = { ...staticData, news: [...allLive, ...staticData.news] };
+        // Dedup: live items first so they win over any static/intel duplicate of
+        // the same incident. Without this the same attack showed twice.
+        regionData[r] = { ...staticData, news: _dedupeNews([...allLive, ...staticData.news]) };
       } else if (allLive.length) {
-        regionData[r] = { slug: r, news: allLive, bodies: [], meta: {}, sourced_date: '' };
+        regionData[r] = { slug: r, news: _dedupeNews(allLive), bodies: [], meta: {}, sourced_date: '' };
       } else {
         regionData[r] = null;
       }
@@ -524,6 +526,26 @@ async function _fetchIntelReportFeeds(types) {
     if (seen.has(key)) return false;
     seen.add(key); return true;
   });
+}
+
+// Remove duplicate news items (same incident reported by live + static/intel
+// sources). Keeps the FIRST occurrence, so callers that put live items first
+// keep the live copy. Key = normalised headline prefix; falls back to url.
+function _dedupeNews(list) {
+  const seen = new Set();
+  const out = [];
+  (list || []).forEach(item => {
+    const h = (item && (item.headline || item.title) || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 60);
+    const u = (item && (item.url || item.source_url) || '').trim().toLowerCase();
+    const key = h || u;
+    if (!key) { out.push(item); return; }   // no headline/url — keep, can't key it
+    // Duplicate if the headline OR the source URL was already seen.
+    if (seen.has(key) || (u && seen.has(u))) return;
+    seen.add(key);
+    if (u) seen.add(u);                      // also block a later item sharing this url
+    out.push(item);
+  });
+  return out;
 }
 
 // ── Render Report ─────────────────────────────────────────────────────────────
@@ -791,7 +813,7 @@ function _renderThreatMatrix(regions, regionData) {
   const tbody = document.getElementById('wr-threat-matrix-body');
   if (!tbody) return;
 
-  const allRed = [];
+  let allRed = [];
   regions.forEach(r => {
     const cfg  = CYBER_REGIONS[r];
     const news = regionData[r]?.news || [];
@@ -799,6 +821,15 @@ function _renderThreatMatrix(regions, regionData) {
       allRed.push({ ...n, regionName: cfg.name, regionFlag: cfg.flag, regionAccent: cfg.accent });
     });
   });
+
+  // No duplicate critical threats, and order ALL regions' critical threats by
+  // date (newest first); undated items go last.
+  allRed = _dedupeNews(allRed);
+  const _redTs = n => {
+    const m = /(\d{4})-(\d{2})-(\d{2})/.exec(String((n && n.date) || ''));
+    return m ? Date.parse(m[0] + 'T00:00:00Z') : -Infinity;
+  };
+  allRed.sort((a, b) => _redTs(b) - _redTs(a));
 
   document.getElementById('wr-matrix-badge').textContent =
     allRed.length > 0 ? `${allRed.length} CRITICAL THREAT${allRed.length !== 1 ? 'S' : ''}` : 'NO CRITICAL THREATS';
@@ -966,6 +997,10 @@ function _buildFeedItems(news, filterSev) {
   let items = filterSev && filterSev !== 'ALL'
     ? news.filter(n => n.severity === filterSev)
     : news.slice();
+
+  // Safety net: dedup again at render time so no duplicate can ever reach the
+  // screen regardless of how items were assembled upstream.
+  items = _dedupeNews(items);
 
   // Strict newest-first date ordering PER REGION so the latest attacks are
   // always at the top (the live + static merge upstream isn't date-ordered).

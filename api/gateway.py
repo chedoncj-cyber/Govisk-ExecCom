@@ -148,6 +148,35 @@ def _robust_json(raw: str):
         return []
 
 
+def _dedupe_feed_items(items):
+    """Remove duplicate feed items (same incident from multiple providers/sources)
+    so a feed can never return the same story twice. Keeps the FIRST occurrence.
+    Key = normalised headline prefix, falling back to the URL."""
+    if not isinstance(items, list):
+        return items
+    seen, out = set(), []
+    for it in items:
+        if not isinstance(it, dict):
+            out.append(it)
+            continue
+        head = str(it.get("headline") or it.get("title") or "").strip().lower()
+        head = re.sub(r"\s+", " ", head)[:60]
+        url = str(it.get("url") or it.get("source_url") or "").strip().lower()
+        key = head or url
+        if not key:
+            out.append(it)
+            continue
+        # Duplicate if the headline OR the source URL has already been seen —
+        # catches both same-headline and same-article-different-headline dupes.
+        if key in seen or (url and url in seen):
+            continue
+        seen.add(key)
+        if url:
+            seen.add(url)
+        out.append(it)
+    return out
+
+
 def _sort_newest_first(items):
     """Order feed items newest-first by their 'date' (YYYY-MM-DD) so the latest
     news is always pasted in front — making it obvious the daily feed is live.
@@ -3139,6 +3168,8 @@ async def _fetch_live_enforcement_items(slug: str, *, force: bool = False) -> li
     # Only overwrite live cache when we have real data; static fallback kept for endpoint use
     # but don't displace a healthy stale cache with a static-only result
     existing = _ENFORCEMENT_LIVE_CACHE.get(slug)
+    if items:
+        items = _dedupe_feed_items(items)   # never return the same incident twice
     if items and (not existing or any(i.get("source") != "static" for i in items)):
         items = _sort_newest_first(items)
         _ENFORCEMENT_LIVE_CACHE[slug] = {"expires": time.time() + 90000, "items": items}
@@ -3486,6 +3517,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
     # ── 5. Only update cache with real data — static gets 1h TTL to retry soon ─
     if items:
         ttl = 3600 if _is_static else 7200  # live data: 2h TTL so breaking news hits on next refresh
+        items = _dedupe_feed_items(items)   # never return the same incident twice
         items = _sort_newest_first(items)
         _append_feed_to_caucus(items, "cyber", slug)   # always persist URLs + snippets
         _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + ttl, "items": items}
@@ -3808,6 +3840,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
     # ── 5. Only update cache with real data — static gets 1h TTL to retry soon ─
     if items:
         ttl = 3600 if _is_static else 90000
+        items = _dedupe_feed_items(items)   # never return the same incident twice
         items = _sort_newest_first(items)
         _append_feed_to_caucus(items, "world", slug)   # always persist URLs + snippets
         _WORLD_LIVE_CACHE[slug] = {"expires": _time.time() + ttl, "items": items}
@@ -4098,6 +4131,7 @@ async def _fetch_live_report_items(report_type: str, *, force: bool = False) -> 
 
     # ── 5. Only update cache with real data ───────────────────────────────────
     if items:
+        items = _dedupe_feed_items(items)   # never return the same incident twice
         items = _sort_newest_first(items)
         _REPORT_LIVE_CACHE[report_type] = {"expires": _time.time() + 90000, "items": items}
     return _REPORT_LIVE_CACHE.get(report_type, {}).get("items", [])
