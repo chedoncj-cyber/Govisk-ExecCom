@@ -1362,6 +1362,12 @@ async def _daily_all_refresh():
         _log.info("controls_daily_refresh_ok")
     except Exception as exc:
         _log.warning(f"controls_daily_refresh_failed: {exc}")
+    # 4c. Top listed companies + new stock-exchange listings per region (all 23)
+    try:
+        await _top_companies_daily_refresh()
+        _log.info("top_companies_daily_refresh_ok")
+    except Exception as exc:
+        _log.warning(f"top_companies_daily_refresh_failed: {exc}")
     # 5. Daily regulatory briefing — 26+ parallel Perplexity calls
     await _daily_briefing_refresh()
     elapsed = (datetime.now() - start).total_seconds()
@@ -3864,6 +3870,114 @@ async def get_controls(region: str, user: str = Depends(_get_session_user)):
     return {"region": region, "region_name": region_name,
             "bodies": baseline, "body_count": len(baseline),
             "live_updates": live, "live_count": len(live)}
+
+
+# ── Top listed companies + new stock-exchange listings per region (live) ─────
+# Auto-updating so new listings are picked up for all 23 regions without manual
+# edits. Refreshed twice daily into the Data Caucus.
+_TOP_CO_CACHE: dict = {}  # region -> {expires, items}
+
+_TOP_CO_SYSTEM = (
+    "You are a capital-markets data analyst. List the largest/most significant "
+    "stock-exchange LISTED COMPANIES in the given region, AND any NOTABLE RECENT "
+    "new listings / IPOs / exchange admissions. Return ONLY a JSON array. Each "
+    "item: company (name), ticker (symbol or ''), exchange (e.g. NYSE/LSE/JSE/"
+    "NSE), sector (string), status ('listed'|'new-listing'|'ipo'), market_cap "
+    "(approx e.g. '$120B' or ''), date (YYYY-MM-DD for listings/IPOs or ''), "
+    "country (string), url (source or ''). Return up to 40 items, largest first, "
+    "with recent new listings clearly marked status='new-listing'/'ipo'. Only "
+    "real companies. No markdown."
+)
+
+
+def _region_name(region: str) -> str:
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from regional_controls_seed import REGION_NAMES
+        return REGION_NAMES.get(region, region)
+    except Exception:
+        return region
+
+
+async def _fetch_live_top_companies(region: str, *, force: bool = False) -> list:
+    """Live top listed companies + recent new listings for a region → Caucus."""
+    import time as _t
+    cached = _TOP_CO_CACHE.get(region)
+    if cached and cached["expires"] > _t.time() and not force:
+        return cached["items"]
+    region_name = _region_name(region)
+    prompt = (f"largest stock-exchange listed companies in {region_name} by market "
+              f"capitalisation, plus notable NEW listings, IPOs and exchange "
+              f"admissions in 2026-2027 — company, ticker, exchange, sector, market cap")
+    items: list = []
+
+    def _call():
+        sys.path.insert(0, str(TOOLS_DIR))
+        from perplexity_scan import get_client
+        resp = get_client().chat.completions.create(
+            model="sonar", max_tokens=6000,
+            messages=[{"role": "system", "content": _TOP_CO_SYSTEM},
+                      {"role": "user", "content": prompt}])
+        raw = resp.choices[0].message.content.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _robust_json(raw)
+
+    try:
+        async with _perplexity_sem:
+            result = await asyncio.to_thread(_call)
+        if isinstance(result, list):
+            items = result
+    except Exception as e:
+        _log.warning(f"top_companies_live_failed region={region}: {e}")
+    if not items:
+        try:
+            from ai_connector import chat_regulatory
+            fb = await asyncio.to_thread(
+                chat_regulatory, [{"role": "user", "content": prompt}],
+                system_prompt=_TOP_CO_SYSTEM, max_tokens=6000, prefer_web_search=True)
+            parsed = _robust_json((fb.get("content", "") or "").strip().lstrip("`"))
+            if isinstance(parsed, list):
+                items = parsed
+        except Exception as e:
+            _log.warning(f"top_companies_fallback_failed region={region}: {e}")
+    if items:
+        for it in items:
+            if isinstance(it, dict):
+                it.setdefault("region", region)
+                it.setdefault("headline", f"{it.get('company','')} ({it.get('ticker','')}) — {it.get('exchange','')}")
+                it.setdefault("detail", f"{it.get('sector','')} · {it.get('status','listed')} · {it.get('market_cap','')}".strip(" ·"))
+                it.setdefault("tags", ["top-companies", it.get("status", "listed"), region])
+        items = _dedupe_feed_items(items)
+        _TOP_CO_CACHE[region] = {"expires": _t.time() + 43200, "items": items}  # 12h
+        _append_feed_to_caucus(items, "top-companies", region)
+    return _TOP_CO_CACHE.get(region, {}).get("items", [])
+
+
+async def _top_companies_daily_refresh():
+    """Pre-warm top-companies + new listings for all 23 regions (twice daily)."""
+    _log.info("top_companies_daily_refresh_start")
+    for slug in _CYBER_ALL_SLUGS:
+        try:
+            await asyncio.wait_for(_fetch_live_top_companies(slug, force=True), timeout=90.0)
+        except Exception as exc:
+            _log.warning(f"top_companies_daily_refresh_failed slug={slug}: {exc}")
+    _log.info("top_companies_daily_refresh_complete")
+
+
+@app.get("/api/top-companies/{region}")
+async def get_top_companies(region: str, user: str = Depends(_get_session_user)):
+    """Largest listed companies + recent new listings for a region (auto-updated)."""
+    try:
+        items = await _fetch_live_top_companies(region)
+    except Exception as e:
+        _log.warning(f"top_companies_endpoint_failed region={region}: {e}")
+        items = []
+    new_listings = [i for i in items if isinstance(i, dict) and str(i.get("status", "")).lower() in ("new-listing", "ipo")]
+    return {"region": region, "region_name": _region_name(region),
+            "companies": items, "count": len(items), "new_listings": new_listings}
 
 
 # ── World Report live regulatory news via Perplexity ─────────────────────────
