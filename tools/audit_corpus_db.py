@@ -248,7 +248,7 @@ class AuditCorpusDB:
         # WAL's shared memory is unsupported and hangs.
         conn = sqlite3.connect(str(self.path), timeout=30.0, check_same_thread=False)
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA busy_timeout=30000")
+        conn.execute("PRAGMA busy_timeout=5000")
         return conn
 
     # ── Write ─────────────────────────────────────────────────────────────────

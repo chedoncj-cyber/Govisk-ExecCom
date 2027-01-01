@@ -48,7 +48,7 @@ def _connect() -> sqlite3.Connection:
     # support (it hangs/errors). busy_timeout alone fixes the locking error.
     cx = sqlite3.connect(str(DB_PATH), timeout=30.0, check_same_thread=False)
     cx.row_factory = sqlite3.Row
-    cx.execute("PRAGMA busy_timeout=30000")
+    cx.execute("PRAGMA busy_timeout=5000")
     cx.executescript(
         """
         CREATE TABLE IF NOT EXISTS caucus (

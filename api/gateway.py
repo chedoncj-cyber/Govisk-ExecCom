@@ -1649,6 +1649,21 @@ def _load_world_cache_from_disk():
 @asynccontextmanager
 async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _log.info(f"govisk_startup: BASE_DIR={BASE_DIR} PORTAL_DIR={PORTAL_DIR} ALLOWED_ORIGINS={_ALLOWED_ORIGINS}")
+    # Remove any stale SQLite WAL artifacts (*.db-wal / *.db-shm) left on the
+    # Azure Files /data mount by a previous WAL-enabled build. Opening a DB that
+    # still has a -wal file makes SQLite try to checkpoint it over SMB, which
+    # hangs. Deleting them lets the DB open cleanly at the last committed state.
+    try:
+        import glob as _glob
+        for _base in {str(TMP_DIR.parent), str(_DATA_DIR), "/data"}:
+            for _ext in ("*.db-wal", "*.db-shm", "*.sqlite-wal", "*.sqlite-shm"):
+                for _p in _glob.glob(f"{_base}/**/{_ext}", recursive=True):
+                    try:
+                        os.remove(_p); _log.info(f"removed_stale_wal: {_p}")
+                    except Exception:
+                        pass
+    except Exception as _wal_exc:
+        _log.warning(f"stale_wal_cleanup_failed: {_wal_exc}")
     _sessions_load()         # CC-6: restore persisted sessions so users aren't logged out on restart
     _login_failures_load()   # BA-1: restore lockouts so a redeploy doesn't bypass brute-force protection
     _login_history_load()    # SEC: restore per-user IP/UA history for anomaly detection

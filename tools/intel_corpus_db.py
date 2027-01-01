@@ -236,7 +236,7 @@ class IntelCorpusDB:
         # Files (/data) SMB mount where WAL's shared memory is unsupported.
         cx = sqlite3.connect(self._path, timeout=30.0, check_same_thread=False)
         cx.row_factory = sqlite3.Row
-        cx.execute("PRAGMA busy_timeout=30000")
+        cx.execute("PRAGMA busy_timeout=5000")
         return cx
 
     # ── Upsert helpers ────────────────────────────────────────────────────────
