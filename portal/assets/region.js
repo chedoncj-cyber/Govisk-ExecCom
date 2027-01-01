@@ -825,7 +825,71 @@ async function init() {
 
   renderReportSuite();
   await renderEnforcement();
+  renderControls();
   initTickerDate();
+}
+
+// ── Regulatory Controls & Blueprints (curated baseline + live updates) ─────────
+async function renderControls() {
+  const body = document.getElementById('rp-controls-body');
+  if (!body) return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let data;
+  try {
+    const r = await fetch(`/api/controls/${_slug}`, { credentials: 'same-origin' });
+    if (r.status === 401) { window.location.href = '/login?next=/region/' + _slug; return; }
+    if (!r.ok) throw new Error('offline');
+    data = await r.json();
+  } catch {
+    body.innerHTML = `<div style="color:var(--text-3);font-size:0.82rem;padding:16px 0">Controls data unavailable.</div>`;
+    return;
+  }
+  const chip = (t, col) => `<span style="font-size:0.72rem;font-weight:700;padding:2px 9px;border-radius:5px;background:var(--rp-accent-dim,rgba(255,255,255,0.06));color:${col || 'var(--rp-accent,#3EBDFA)'};font-family:'IBM Plex Mono',monospace;white-space:nowrap">${esc(t)}</span>`;
+
+  const live = data.live_updates || [];
+  const tsEl = document.getElementById('rp-controls-ts');
+  if (tsEl) tsEl.textContent = live.length ? `${live.length} live update${live.length !== 1 ? 's' : ''}` : '';
+  let liveHtml = '';
+  if (live.length) {
+    liveHtml = `<div style="margin-bottom:18px">
+      <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.04em;color:var(--rp-accent,#3EBDFA);margin-bottom:8px;font-family:'IBM Plex Mono',monospace">⚡ LATEST CONTROL-FRAMEWORK UPDATES — LIVE (${live.length})</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${live.slice(0, 12).map(n => {
+          const src = n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--rp-accent,#3EBDFA);text-decoration:none">${esc(n.regulator || 'Source')} ↗</a>` : esc(n.regulator || '');
+          return `<div style="border:1px solid var(--border,rgba(255,255,255,0.08));border-left:3px solid var(--rp-accent,#3EBDFA);border-radius:7px;padding:11px 14px;background:rgba(255,255,255,0.02)">
+            <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:3px">
+              <span style="font-size:0.66rem;color:var(--text-3);font-family:'IBM Plex Mono',monospace">${esc(n.date || '')}</span>
+              ${n.framework ? chip(n.framework) : ''}
+            </div>
+            <div style="font-size:0.9rem;font-weight:600;line-height:1.4;margin-bottom:2px">${esc(n.headline || '')}</div>
+            <div style="font-size:0.8rem;color:var(--text-2);line-height:1.45">${esc(n.detail || n.summary || '')}</div>
+            <div style="font-size:0.72rem;color:var(--text-3);margin-top:4px">${src}</div>
+          </div>`;
+        }).join('')}
+      </div></div>`;
+  }
+
+  const bodies = data.bodies || [];
+  const cards = bodies.map(b => {
+    const fw   = (b.frameworks || []).map(f => chip(f)).join(' ');
+    const bp   = (b.blueprint  || []).map(x => `<li style="margin-bottom:3px">${esc(x)}</li>`).join('');
+    const link = b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--rp-accent,#3EBDFA);text-decoration:none;font-size:0.72rem">${esc(b.body)} ↗</a>` : `<span style="font-size:0.72rem;color:var(--text-2)">${esc(b.body)}</span>`;
+    return `<div style="border:1px solid var(--border,rgba(255,255,255,0.08));border-radius:9px;padding:14px 16px;background:rgba(255,255,255,0.02)">
+      <div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:5px">
+        <span style="font-size:0.98rem;font-weight:800">${esc(b.body)}</span>
+        <span style="font-size:0.74rem;color:var(--text-3)">${esc(b.full || '')}</span>
+      </div>
+      <div style="font-size:0.8rem;color:var(--text-2);margin-bottom:8px">${esc(b.domain || '')}</div>
+      <div style="margin-bottom:8px"><span style="font-size:0.66rem;font-weight:700;color:var(--text-3);font-family:'IBM Plex Mono',monospace">CONTROL FRAMEWORKS </span>${fw}</div>
+      <div style="font-size:0.66rem;font-weight:700;color:var(--text-3);font-family:'IBM Plex Mono',monospace;margin-bottom:3px">COMPLIANCE BLUEPRINT</div>
+      <ul style="font-size:0.8rem;color:var(--text-1);line-height:1.5;margin:0 0 6px 16px">${bp}</ul>
+      <div>${link}</div>
+    </div>`;
+  }).join('');
+
+  body.innerHTML = liveHtml +
+    `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px">${cards}</div>`;
 }
 
 function initTickerDate() {
