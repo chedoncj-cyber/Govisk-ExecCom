@@ -608,19 +608,22 @@ body {
 }
 /* Solid backstop patch directly over the bottom-right watermark. High z-index so
    it is guaranteed on top of the video; kept small so it only covers the corner. */
-body::after {
+/* Small solid corner blocks. RIGHT covers the bottom-right "KlingAI" watermark;
+   LEFT is a matching block for symmetry. Kept small and pinned to the very
+   corners so they don't reach the report-suite cards (Policy Governance on the
+   right, CASS Health Check on the left). */
+body::after, body::before {
   content: "";
   position: fixed;
-  right: 0;
   bottom: 0;
-  width: 440px;
-  height: 140px;
-  /* Solid dark block over the bottom-right "KlingAI" watermark. Dark fallback so
-     it blanks the mark even where --bg isn't dark. High z-index = always on top. */
+  width: 230px;
+  height: 78px;
   background: var(--bg, #0A0F1E);
   z-index: 2147483000;
   pointer-events: none;
 }
+body::after  { right: 0; }
+body::before { left: 0; }
 
 .ai-chip {
   display: flex; align-items: center; gap: 6px;
