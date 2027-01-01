@@ -1581,7 +1581,7 @@ async def _corpus_auto_refresh():
         # when a user runs a paid scan. Dedup is handled by the caucus content hash,
         # so re-mirroring the same items is a no-op.
         try:
-            caucus_added = _mirror_corpus_to_caucus()
+            caucus_added = await asyncio.to_thread(_mirror_corpus_to_caucus)
             record_ingest("caucus:corpus-mirror", caucus_added, status="success")
             _log.info(f"corpus_auto_refresh_caucus added={caucus_added}")
         except Exception as exc:
@@ -1701,11 +1701,18 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
     except Exception as exc:
         _log.warning(f"gdpr_retention_enforce_failed: {exc}")
 
-    # Missed-run recovery: if daily briefing is stale (>8 hours old) or absent, refresh now
+    # Missed-run recovery: if daily briefing is stale (>8 hours old) or absent,
+    # refresh — but DELAYED, so the app becomes responsive to requests first. The
+    # full refresh is heavy (many feeds x 23 regions); firing it at startup
+    # starved the event loop and caused ingress 'stream timeout'. Run it ~2 min
+    # after boot instead.
     _briefing_path = TMP_DIR / "daily_intelligence.json"
     if not _briefing_path.exists() or (time.time() - _briefing_path.stat().st_mtime > 8 * 3600):
-        _log.info("missed_run_recovery: daily briefing stale or missing — triggering immediate refresh")
-        _safe_task(_daily_all_refresh(), name="missed_run_recovery")
+        async def _delayed_recovery():
+            await asyncio.sleep(120)
+            await _daily_all_refresh()
+        _log.info("missed_run_recovery: briefing stale/missing — scheduling refresh in 120s")
+        _safe_task(_delayed_recovery(), name="missed_run_recovery")
 
     refresh_task  = asyncio.create_task(_daily_refresh_loop())
     corpus_task   = asyncio.create_task(_corpus_refresh_loop())
@@ -3578,7 +3585,7 @@ async def _fetch_live_cyber_items(slug: str, *, force: bool = False) -> list:
         ttl = 3600 if _is_static else 7200  # live data: 2h TTL so breaking news hits on next refresh
         items = _dedupe_feed_items(items)   # never return the same incident twice
         items = _sort_newest_first(items)
-        _append_feed_to_caucus(items, "cyber", slug)   # always persist URLs + snippets
+        await asyncio.to_thread(_append_feed_to_caucus, items, "cyber", slug)   # always persist URLs + snippets
         _CYBER_LIVE_CACHE[slug] = {"expires": time.time() + ttl, "items": items}
     return _CYBER_LIVE_CACHE.get(slug, {}).get("items", [])
 
@@ -3725,7 +3732,7 @@ async def _fetch_live_ai_fraud_items(*, force: bool = False) -> list:
     if items:
         items = _dedupe_feed_items(items)
         items = _sort_newest_first(items)
-        _append_feed_to_caucus(items, "aifraud", "global")
+        await asyncio.to_thread(_append_feed_to_caucus, items, "aifraud", "global")
         _AIFRAUD_LIVE_CACHE["data"] = {"expires": _t.time() + 43200, "items": items}  # 12h
     return _AIFRAUD_LIVE_CACHE.get("data", {}).get("items", [])
 
@@ -3833,7 +3840,7 @@ async def _fetch_live_controls_items(region: str, *, force: bool = False) -> lis
                 it.setdefault("tags", ["controls", "live", region])
         items = _dedupe_feed_items(items)
         items = _sort_newest_first(items)
-        _append_feed_to_caucus(items, "controls-live", region)
+        await asyncio.to_thread(_append_feed_to_caucus, items, "controls-live", region)
         _CONTROLS_LIVE_CACHE[region] = {"expires": _t.time() + 43200, "items": items}  # 12h
     return _CONTROLS_LIVE_CACHE.get(region, {}).get("items", [])
 
@@ -3952,7 +3959,7 @@ async def _fetch_live_top_companies(region: str, *, force: bool = False) -> list
                 it.setdefault("tags", ["top-companies", it.get("status", "listed"), region])
         items = _dedupe_feed_items(items)
         _TOP_CO_CACHE[region] = {"expires": _t.time() + 43200, "items": items}  # 12h
-        _append_feed_to_caucus(items, "top-companies", region)
+        await asyncio.to_thread(_append_feed_to_caucus, items, "top-companies", region)
     return _TOP_CO_CACHE.get(region, {}).get("items", [])
 
 
@@ -4238,7 +4245,7 @@ async def _fetch_live_world_items(slug: str, *, force: bool = False) -> list:
         ttl = 3600 if _is_static else 90000
         items = _dedupe_feed_items(items)   # never return the same incident twice
         items = _sort_newest_first(items)
-        _append_feed_to_caucus(items, "world", slug)   # always persist URLs + snippets
+        await asyncio.to_thread(_append_feed_to_caucus, items, "world", slug)   # always persist URLs + snippets
         _WORLD_LIVE_CACHE[slug] = {"expires": _time.time() + ttl, "items": items}
         try:
             payload = {s: {"saved_at": datetime.now().isoformat(), "items": e["items"]}
