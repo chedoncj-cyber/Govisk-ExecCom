@@ -1653,6 +1653,16 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
     _load_report_cache_from_disk()
     _load_enforcement_cache_from_disk()
 
+    # Seed curated regulatory controls & blueprints (all bodies, all 23 regions)
+    # into the Data Caucus — no API cost, idempotent (content-hash dedup).
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from regional_controls_seed import seed_into_caucus as _seed_controls
+        _n = _seed_controls()
+        _log.info(f"caucus_controls_seed: {_n} regional control/blueprint rows added")
+    except Exception as _sc_exc:
+        _log.warning(f"caucus_controls_seed_failed: {_sc_exc}")
+
     # GDPR retention enforcement on startup — purge report drafts older than 90 days (CC-3)
     try:
         _shared_path = Path(__file__).parent.parent / "shared"
