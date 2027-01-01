@@ -2557,6 +2557,43 @@ function updateFilterBadges() {
 // -- Render cards ------------------------------------------------------------
 const _CAT_COL = { cass:'#7BA8FF', cyber:'#C4ADFF', fca:'#6EE4A2', intel:'#FCD34D', risk:'#A5B4FC', exec:'#F9A8D4', phys:'#94A3B8', grc:'#5EEAD4', idr:'#FBA94C' };
 
+// ── Localize UK-specific regulatory references per region ───────────────────
+// The report cards' `regs` strings are UK-centric (FCA/CASS/SM&CR/…). On a
+// non-UK region they must show THAT region's bodies, never FCA/CASS. North
+// America gets precise SEC/FINRA mappings; other regions fall back to their own
+// lead regulator and generic labels. This guarantees FCA/CASS are never shown
+// outside the UK, and is the single place to extend mappings.
+const _REG_LOCAL = {
+  'north-america': {
+    'CASS': 'SEC 15c3-3', 'SM&CR': 'FINRA Rule 3110', 'FCA SYSC': 'SEC / FINRA rules',
+    'FCA Handbook': 'SEC / FINRA rules', 'FCA PS21/3': 'Reg SCI', 'FCA PS26/2': 'OCC 2023-17',
+    'FCA ICARA': 'SEC Net Capital Rule', 'FCA FIT': 'FINRA Rule 1210', 'FIT': 'FINRA Rule 1210',
+    'COCON': 'FINRA Conduct Rules', 'COOF': 'FINRA supervision', 'SUP': 'SEC 17a-11',
+    'CBEST': 'FFIEC CAT', 'OFSI': 'OFAC', 'FCA': 'SEC',
+  },
+};
+function _leadRegulator() {
+  return (((_regionCfg() || {}).regs || '').split('·')[0] || '').trim() || 'Local Regulator';
+}
+function _localizeRegs(regsStr) {
+  if (!regsStr || selectedRegion === 'uk') return regsStr;
+  const map  = _REG_LOCAL[selectedRegion] || {};
+  const keys = Object.keys(map).sort((a, b) => b.length - a.length);
+  const lead = _leadRegulator();
+  const out  = [];
+  regsStr.split(/\s*[·\-]\s*/).map(t => t.trim()).filter(Boolean).forEach(t => {
+    let mapped;
+    for (const k of keys) { if (t === k || t.startsWith(k)) { mapped = map[k]; break; } }
+    if (mapped !== undefined) { if (mapped) out.push(mapped); return; }
+    if (/^CASS\b/i.test(t))  { out.push(lead + ' client-asset rules');   return; }
+    if (/^SM&CR\b/i.test(t)) { out.push(lead + ' senior-manager regime'); return; }
+    if (/FCA/i.test(t))      { out.push(lead); return; }
+    if (/^(COCON|COOF|SUP|PS21\/3|PS26\/2|CBEST|ICARA|FIT|OFSI)\b/i.test(t)) return; // UK-only procedural — drop
+    out.push(t); // neutral international standard — keep
+  });
+  return [...new Set(out)].join(' · ');
+}
+
 function renderCards() {
   const grid = document.getElementById('reports-grid');
   if (!grid) return;
@@ -2578,7 +2615,7 @@ function renderCards() {
         <span class="wh-rc-arr">↗</span>
       </div>
       <div class="wh-rc-name">${cardTitle}</div>
-      <div class="wh-rc-sub">${r.regs}</div>
+      <div class="wh-rc-sub">${_localizeRegs(r.regs)}</div>
       <div class="wh-rc-bar" style="background:linear-gradient(90deg,${col},transparent)"></div>`;
     card.addEventListener('click', () => {
       document.querySelectorAll('.report-card.nk-active').forEach(c => c.classList.remove('nk-active'));
@@ -2606,7 +2643,7 @@ function openModal(reportId) {
   const _modalTitle = (_CASS_TITLES[report.id] && _CASS_TITLES[report.id][selectedRegion]) || report.title;
   const _modalTag   = (_CASS_TAGS[report.id]   && _CASS_TAGS[report.id][selectedRegion])   || report.tag;
   document.getElementById('modal-title').textContent = _modalTitle;
-  document.getElementById('modal-sub').textContent = `${_modalTag} - ${report.regs}`;
+  document.getElementById('modal-sub').textContent = `${_modalTag} - ${_localizeRegs(report.regs)}`;
 
   const form = document.getElementById('report-form');
   form.innerHTML = '';
