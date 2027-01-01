@@ -613,10 +613,12 @@ body::after {
   position: fixed;
   right: 0;
   bottom: 0;
-  width: 300px;
-  height: 100px;
-  background: var(--bg);   /* solid, adapts to each page's background */
-  z-index: 3;
+  width: 440px;
+  height: 140px;
+  /* Solid dark block over the bottom-right "KlingAI" watermark. Dark fallback so
+     it blanks the mark even where --bg isn't dark. High z-index = always on top. */
+  background: var(--bg, #0A0F1E);
+  z-index: 2147483000;
   pointer-events: none;
 }
 
