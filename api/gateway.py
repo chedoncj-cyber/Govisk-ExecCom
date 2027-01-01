@@ -1354,6 +1354,13 @@ async def _daily_all_refresh():
         _log.info("aifraud_daily_refresh_ok")
     except Exception as exc:
         _log.warning(f"aifraud_daily_refresh_failed: {exc}")
+    # 3c-ii. Discover NEW AI-fraud METHODS/typologies → grow the catalogue the
+    # cyber report renders + feed the Data Caucus brain (report correctness).
+    try:
+        new_methods = await asyncio.wait_for(_discover_ai_fraud_methods(), timeout=90.0)
+        _log.info(f"aifraud_method_discovery_ok new={len(new_methods)}")
+    except Exception as exc:
+        _log.warning(f"aifraud_method_discovery_failed: {exc}")
     # 4. All 28 report-type feeds — sequential Perplexity calls
     await _report_feeds_daily_refresh()
     # 4b. Live regulatory control-framework updates per region (all 23) → Caucus
@@ -3760,10 +3767,114 @@ async def _fetch_live_ai_fraud_items(*, force: bool = False) -> list:
     return _AIFRAUD_LIVE_CACHE.get("data", {}).get("items", [])
 
 
+# System prompt for METHOD DISCOVERY — distinct from the live-CASES feed above.
+# We want NEW typologies (how systems are defrauded), in the full method schema,
+# each grounded by a source URL, excluding anything already catalogued.
+_AIFRAUD_DISCOVER_SYSTEM = (
+    "You are a financial-crime typology analyst. Identify genuinely NEW or newly-"
+    "reported METHODS by which AI is used to defraud banks or their customers — "
+    "new techniques for HOW systems are defrauded, not general news. Return ONLY a "
+    "JSON array. Each item MUST have: method (short technique name), category (one "
+    "of: 'Identity & Social Engineering', 'Authentication Bypass', 'Account "
+    "Takeover', 'Malware & Ransomware', 'Automation & Scale', 'Attacks on Bank AI', "
+    "'Data Theft & Extortion', or a concise new category), severity (RED|AMBER|"
+    "GREEN), how_it_works (2-3 sentences on the mechanism), ai_role (how AI enables "
+    "it), real_case (a real documented example, else ''), attack_stage, controls "
+    "(array of defensive controls), regulations (array of relevant FCA/PRA/NCSC/"
+    "PS21-3 refs), tags (array), regulator (who reported it), url (a REAL source "
+    "URL — REQUIRED; omit any item without one). EXCLUDE every technique in the "
+    "KNOWN list provided. Return 0-8 items; if nothing is genuinely new, return []. "
+    "No markdown, no commentary."
+)
+
+
+async def _discover_ai_fraud_methods() -> list:
+    """Detect NEW AI-fraud methods/typologies from reputable sources, persist the
+    genuinely-new (source-grounded) ones to the methods catalogue, and mirror them
+    into the Data Caucus brain. Returns the list of newly-added methods."""
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        import ai_fraud_methods_store as _afms
+        known = sorted(k for k in _afms.known_keys() if k)
+    except Exception as e:
+        _log.warning(f"aifraud_discover_store_unavailable: {e}")
+        return []
+
+    known_str = ", ".join(k.replace("-", " ") for k in known)[:3500]
+    prompt = (
+        "Identify genuinely NEW or newly-reported methods of AI-enabled bank and "
+        "customer fraud in 2025-2026 — new ways banking systems are defrauded — "
+        "from reputable news outlets or financial regulators. For each, explain "
+        "how_it_works and cite a real source url.\n\n"
+        f"KNOWN methods already catalogued (DO NOT return these or close synonyms): {known_str}"
+    )
+
+    def _call():
+        from perplexity_scan import get_client
+        resp = get_client().chat.completions.create(
+            model="sonar", max_tokens=6000,
+            messages=[{"role": "system", "content": _AIFRAUD_DISCOVER_SYSTEM},
+                      {"role": "user", "content": prompt}],
+        )
+        raw = resp.choices[0].message.content.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _robust_json(raw)
+
+    methods: list = []
+    try:
+        async with _perplexity_sem:
+            res = await asyncio.to_thread(_call)
+        if isinstance(res, list):
+            methods = res
+    except Exception as e:
+        _log.warning(f"aifraud_discover_perplexity_failed: {e}")
+
+    if not methods:
+        try:
+            from ai_connector import chat_regulatory
+            fb = await asyncio.to_thread(
+                chat_regulatory, [{"role": "user", "content": prompt}],
+                system_prompt=_AIFRAUD_DISCOVER_SYSTEM, max_tokens=6000, prefer_web_search=True)
+            parsed = _robust_json((fb.get("content", "") or "").strip().lstrip("`"))
+            if isinstance(parsed, list):
+                methods = parsed
+        except Exception as e:
+            _log.warning(f"aifraud_discover_fallback_failed: {e}")
+
+    new_added: list = []
+    if methods:
+        try:
+            new_added = await asyncio.to_thread(_afms.add_methods, methods)
+        except Exception as e:
+            _log.warning(f"aifraud_discover_persist_failed: {e}")
+        if new_added:
+            # Feed the brain: mirror the new methods into the Data Caucus so RAG /
+            # context_for surfaces them in future report generation.
+            caucus_items = [{
+                "headline": f"AI fraud method — {m['method']}",
+                "detail": m["how_it_works"],
+                "content": (f"{m['method']} [{m['category']}] severity {m['severity']}. "
+                            f"How it works: {m['how_it_works']} AI role: {m.get('ai_role', '')}. "
+                            f"Controls: {', '.join(m.get('controls', []))}."),
+                "url": m.get("url", ""), "source": m.get("source", "discovery"),
+                "date": "", "region": "global",
+                "tags": ["ai-fraud-method", "discovered"] + list(m.get("tags", [])),
+            } for m in new_added]
+            try:
+                await asyncio.to_thread(_append_feed_to_caucus, caucus_items, "aifraud-method", "global")
+            except Exception as e:
+                _log.warning(f"aifraud_discover_caucus_failed: {e}")
+            _log.info(f"aifraud_discover_added new_methods={len(new_added)}")
+    return new_added
+
+
 @app.get("/api/ai-fraud-methods")
 async def ai_fraud_methods(user: str = Depends(_get_session_user)):
-    """Curated AI banking-fraud typologies (always available) + the latest live
-    real-world cases. Global — applies to all regions."""
+    """Curated AI banking-fraud typologies + auto-discovered new methods + the
+    latest live real-world cases. Global — applies to all regions."""
     try:
         sys.path.insert(0, str(TOOLS_DIR))
         from ai_fraud_reference import get_ai_fraud_methods
@@ -3771,6 +3882,30 @@ async def ai_fraud_methods(user: str = Depends(_get_session_user)):
     except Exception as e:
         _log.error(f"ai_fraud_methods_load_failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="AI fraud knowledge base unavailable.")
+
+    # Merge persisted auto-discovered methods so the catalogue (and the report
+    # that renders it) stays current. The frontend groups by data["categories"],
+    # so any new category a discovered method introduces must be appended there.
+    try:
+        import ai_fraud_methods_store as _afms
+        discovered = _afms.all_methods()
+        if discovered:
+            data["methods"] = list(data.get("methods", [])) + discovered
+            grouped = data.get("grouped", {}) or {}
+            for m in discovered:
+                grouped.setdefault(m.get("category") or "Emerging / Newly Identified", []).append(m)
+            data["grouped"] = grouped
+            cats = list(data.get("categories", []))
+            for cat in grouped.keys():
+                if cat not in cats:
+                    cats.append(cat)
+            data["categories"] = cats
+            data["total"] = len(data["methods"])
+            data["critical"] = sum(1 for m in data["methods"] if m.get("severity") == "RED")
+            data["discovered_count"] = len(discovered)
+    except Exception as e:
+        _log.warning(f"ai_fraud_discovered_merge_failed: {e}")
+
     try:
         live = await _fetch_live_ai_fraud_items()
     except Exception as e:
