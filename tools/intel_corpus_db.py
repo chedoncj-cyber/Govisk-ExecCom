@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+import threading
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -208,13 +209,39 @@ def country_to_region(iso2: str) -> str:
     return COUNTRY_TO_REGION.get((iso2 or "").upper(), "other")
 
 
+# ── Shared, serialized connection ─────────────────────────────────────────────
+# ONE connection per DB file, reused across every IntelCorpusDB instance and
+# guarded by a single re-entrant lock so concurrent threads (scrapers writing,
+# gateway reading) never contend at the SQLite level. A 5s busy_timeout alone
+# was not enough under heavy scraper load; serializing in-process access is.
+#
+# NOT WAL — intel_corpus.db is on the Azure Files (/data) SMB mount where WAL's
+# shared memory is unsupported and hangs. Rollback journal + a long busy_timeout
+# makes any residual writer wait for the lock instead of failing.
+_SHARED: dict[str, sqlite3.Connection] = {}
+_LOCK = threading.RLock()
+
+
+def _shared_conn(path: Path) -> sqlite3.Connection:
+    key = str(path)
+    cx = _SHARED.get(key)
+    if cx is None:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        cx = sqlite3.connect(key, timeout=30.0, check_same_thread=False)
+        cx.row_factory = sqlite3.Row
+        cx.execute("PRAGMA busy_timeout=30000")
+        cx.execute("PRAGMA journal_mode=DELETE")
+        cx.execute("PRAGMA synchronous=NORMAL")
+        _SHARED[key] = cx
+    return cx
+
+
 # ── Database class ────────────────────────────────────────────────────────────
 
 class IntelCorpusDB:
     def __init__(self, db_path: Path = DB_PATH_DEFAULT):
-        db_path.parent.mkdir(parents=True, exist_ok=True)
         self._path = db_path
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.executescript(SCHEMA_SQL)
             # Live migration: add proof-of-data columns to all tables (safe no-op if already present)
             _proof_cols = [
@@ -232,17 +259,13 @@ class IntelCorpusDB:
                         pass  # column already present — safe to ignore
 
     def _conn(self) -> sqlite3.Connection:
-        # busy_timeout (waits for the lock) — NOT WAL: this DB is on the Azure
-        # Files (/data) SMB mount where WAL's shared memory is unsupported.
-        cx = sqlite3.connect(self._path, timeout=30.0, check_same_thread=False)
-        cx.row_factory = sqlite3.Row
-        cx.execute("PRAGMA busy_timeout=5000")
-        return cx
+        # Shared connection; always use under `with _LOCK, self._conn() as cx:`.
+        return _shared_conn(self._path)
 
     # ── Upsert helpers ────────────────────────────────────────────────────────
 
     def upsert_sanction(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO sanctions
                   (id,source,type,name,aliases,country,region,regime,
@@ -253,7 +276,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_kev(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO cisa_kev
                   (cve_id,vendor,product,vuln_name,date_added,
@@ -264,7 +287,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_ico(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO ico_enforcement
                   (id,entity,sector,action_type,amount,
@@ -275,7 +298,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_fca_policy(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO fca_policy
                   (id,ref,type,title,issued_date,description,url,topics,fetched_at)
@@ -284,7 +307,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_fca_register(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO fca_register
                   (firm_ref,firm_name,status,permissions,country,region,authorised,fetched_at)
@@ -293,7 +316,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_gleif(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO gleif_entity
                   (lei,entity_name,entity_status,country,region,
@@ -304,7 +327,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_aml(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO aml_index
                   (id,country,iso2,region,year,score,rank,fatf_status,fetched_at)
@@ -313,7 +336,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_fca_enforcement(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO fca_enforcement
                   (id,notice_type,entity,entity_type,action_type,amount,currency,
@@ -326,7 +349,7 @@ class IntelCorpusDB:
             """, row)
 
     def upsert_regulatory_action(self, row: dict) -> None:
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             cx.execute("""
                 INSERT OR REPLACE INTO regulatory_actions
                   (id,regulator,region,jurisdiction,action_type,entity,
@@ -352,7 +375,7 @@ class IntelCorpusDB:
             "aml_countries":      "aml_index",
             "regulatory_actions": "regulatory_actions",
         }
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             counts = {}
             for key, tbl in tables.items():
                 try:
@@ -383,7 +406,7 @@ class IntelCorpusDB:
             params.append(source.upper())
         sql += " ORDER BY listed_date DESC LIMIT ?"
         params.append(min(limit, 500))
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
 
     def search_kev(self, vendor: str = "", product: str = "",
@@ -401,7 +424,7 @@ class IntelCorpusDB:
             params.append(date_from)
         sql += " ORDER BY date_added DESC LIMIT ?"
         params.append(min(limit, 500))
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
 
     def search_ico(self, entity: str = "", year: str = "", limit: int = 100) -> list[dict]:
@@ -415,7 +438,7 @@ class IntelCorpusDB:
             params.append(f"{year}%")
         sql += " ORDER BY issued_date DESC LIMIT ?"
         params.append(min(limit, 500))
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
 
     def search_fca_policy(self, type_: str = "", topic: str = "",
@@ -433,7 +456,7 @@ class IntelCorpusDB:
             params.append(f"{year}%")
         sql += " ORDER BY issued_date DESC LIMIT ?"
         params.append(min(limit, 500))
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
 
     def search_fca_register(self, name: str = "", status: str = "",
@@ -448,7 +471,7 @@ class IntelCorpusDB:
             params.append(status)
         sql += " ORDER BY firm_name LIMIT ?"
         params.append(min(limit, 500))
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
 
     def search_regulatory_actions(
@@ -474,7 +497,7 @@ class IntelCorpusDB:
             params.append(f"{year}%")
         sql += " ORDER BY issued_date DESC LIMIT ?"
         params.append(min(limit, 500))
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
 
     def regulators_summary(self) -> list[dict]:
@@ -485,7 +508,7 @@ class IntelCorpusDB:
             GROUP BY regulator, region
             ORDER BY count DESC
         """
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql).fetchall()]
 
     def search_aml(self, region: str = "", year: int = 0, limit: int = 100) -> list[dict]:
@@ -499,7 +522,7 @@ class IntelCorpusDB:
             params.append(year)
         sql += " ORDER BY score DESC LIMIT ?"
         params.append(min(limit, 300))
-        with self._conn() as cx:
+        with _LOCK, self._conn() as cx:
             return [dict(r) for r in cx.execute(sql, params).fetchall()]
 
 

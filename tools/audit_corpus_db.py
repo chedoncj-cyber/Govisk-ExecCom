@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+import threading
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -234,31 +235,48 @@ CREATE INDEX IF NOT EXISTS idx_ac_entity  ON audit_records(entity_name);
 """
 
 
+# ── Shared, serialized connection ─────────────────────────────────────────────
+# ONE connection per DB file, reused across every AuditCorpusDB instance (the
+# scraper's writer and the gateway's per-request readers), guarded by a single
+# re-entrant lock so concurrent threads never contend at the SQLite level. This
+# is what actually stops "database is locked": a 5s busy_timeout alone was not
+# enough because the scraper opened a fresh connection per record and held locks
+# across a bulk insert while the API opened its own connections to read.
+#
+# NOT WAL — the DB is on the Azure Files (/data) SMB mount where WAL's shared
+# memory is unsupported and hangs. Rollback journal + a long busy_timeout makes
+# any residual (cross-process) writer wait for the lock instead of failing.
+_SHARED: dict[str, sqlite3.Connection] = {}
+_LOCK = threading.RLock()
+
+
+def _shared_conn(path: Path) -> sqlite3.Connection:
+    key = str(path)
+    conn = _SHARED.get(key)
+    if conn is None:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(key, timeout=30.0, check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout=30000")
+        conn.execute("PRAGMA journal_mode=DELETE")
+        conn.execute("PRAGMA synchronous=NORMAL")
+        _SHARED[key] = conn
+    return conn
+
+
 class AuditCorpusDB:
     def __init__(self, db_path: Path = DB_PATH_DEFAULT):
-        db_path.parent.mkdir(parents=True, exist_ok=True)
         self.path = db_path
-        with self._conn() as c:
+        with _LOCK, self._conn() as c:
             c.executescript(_DDL)
 
     def _conn(self) -> sqlite3.Connection:
-        # busy_timeout so concurrent writers (twice-daily scraper + caucus mirror
-        # + requests) WAIT for the lock instead of failing with "database is
-        # locked". NOT WAL — the DB is on the Azure Files (/data) SMB mount where
-        # WAL's shared memory is unsupported and hangs.
-        conn = sqlite3.connect(str(self.path), timeout=30.0, check_same_thread=False)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA busy_timeout=5000")
-        return conn
+        # Shared connection; always use under `with _LOCK, self._conn() as c:`.
+        return _shared_conn(self.path)
 
     # ── Write ─────────────────────────────────────────────────────────────────
 
-    def upsert(self, rec: AuditRecord) -> None:
-        d = asdict(rec)
-        d["id"] = rec.id
-        d["tags"] = json.dumps(d.get("tags", []))
-        with self._conn() as c:
-            c.execute("""
+    _UPSERT_SQL = """
                 INSERT OR REPLACE INTO audit_records
                   (id, region, country, source, firm, entity_name, entity_type,
                    sector, filing_date, period_end, report_type, opinion_type,
@@ -267,17 +285,33 @@ class AuditCorpusDB:
                   (:id,:region,:country,:source,:firm,:entity_name,:entity_type,
                    :sector,:filing_date,:period_end,:report_type,:opinion_type,
                    :audit_url,:summary,:tags,:source_id,:ingested_at)
-            """, d)
+            """
+
+    @staticmethod
+    def _row(rec: AuditRecord) -> dict:
+        d = asdict(rec)
+        d["id"] = rec.id
+        d["tags"] = json.dumps(d.get("tags", []))
+        return d
+
+    def upsert(self, rec: AuditRecord) -> None:
+        with _LOCK, self._conn() as c:
+            c.execute(self._UPSERT_SQL, self._row(rec))
 
     def upsert_many(self, records: list[AuditRecord]) -> int:
-        for r in records:
-            self.upsert(r)
+        if not records:
+            return 0
+        # Single transaction (one lock acquisition, one commit) instead of one
+        # connection+commit per record — the key fix for scraper lock contention.
+        rows = [self._row(r) for r in records]
+        with _LOCK, self._conn() as c:
+            c.executemany(self._UPSERT_SQL, rows)
         return len(records)
 
     # ── Read ──────────────────────────────────────────────────────────────────
 
     def stats(self) -> dict:
-        with self._conn() as c:
+        with _LOCK, self._conn() as c:
             total = c.execute("SELECT COUNT(*) FROM audit_records").fetchone()[0]
             by_region = {
                 r["region"]: r["cnt"]
@@ -357,11 +391,11 @@ class AuditCorpusDB:
             sql += " WHERE " + " AND ".join(where)
         sql += " ORDER BY period_end DESC, filing_date DESC LIMIT ? OFFSET ?"
         params += [limit, offset]
-        with self._conn() as c:
+        with _LOCK, self._conn() as c:
             return [dict(r) for r in c.execute(sql, params).fetchall()]
 
     def region_summary(self, region: str) -> dict:
-        with self._conn() as c:
+        with _LOCK, self._conn() as c:
             total = c.execute(
                 "SELECT COUNT(*) FROM audit_records WHERE region=?", (region,)
             ).fetchone()[0]
@@ -410,7 +444,7 @@ class AuditCorpusDB:
         }
 
     def count_by_region(self) -> dict[str, int]:
-        with self._conn() as c:
+        with _LOCK, self._conn() as c:
             return {
                 r["region"]: r["cnt"]
                 for r in c.execute(
