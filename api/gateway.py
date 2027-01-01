@@ -1606,21 +1606,36 @@ async def _corpus_refresh_loop():
     wipes it — previously it then sat empty until the next 06:00/18:00 UTC run
     (hours of an empty Intelligence/Audit corpus). Now we repopulate on boot."""
     try:
+        # Check EACH feed that powers a portal panel, not an aggregate total.
+        # intel_db.stats()["total"] is the SUM of all 9 intel tables, so a single
+        # populated table (e.g. sanctions) made the old gate treat the whole
+        # corpus as "populated" and skip the boot ingest — leaving any feed whose
+        # scraper had been failing (Cyber/CISA, ICO, GLEIF, AML, Audit, …)
+        # permanently empty with "No records found". Per-feed checking means the
+        # ingest self-heals whenever ANY panel is empty.
+        empty_feeds: list[str] = []
+
         intel_db = _get_intel_db()
-        intel_empty = (intel_db is None) or (int(intel_db.stats().get("total", 0)) == 0)
-        # Also check the Audit corpus independently: it is a separate DB and a
-        # separate set of scrapers. Previously the startup gate keyed only on the
-        # Intel corpus, so whenever Intel was already populated the boot-time
-        # ingest was skipped and the Audit corpus was never filled — leaving
-        # "Audit Intelligence" permanently showing "No records found".
+        if intel_db is None:
+            empty_feeds.append("intel:unavailable")
+        else:
+            istats = intel_db.stats()
+            # keys as returned by IntelCorpusDB.stats() (one per portal panel)
+            for feed in ("sanctions", "cisa_kev", "ico_actions", "fca_policies",
+                         "fca_enforcement", "fca_firms", "gleif_entities",
+                         "aml_countries", "regulatory_actions"):
+                if int(istats.get(feed, 0) or 0) == 0:
+                    empty_feeds.append(feed)
+
         audit_db = _get_audit_db()
-        audit_empty = (audit_db is None) or (int(audit_db.stats().get("total", 0)) == 0)
-        if intel_empty or audit_empty:
-            _log.info(f"corpus_refresh_startup: running initial ingest "
-                      f"(intel_empty={intel_empty} audit_empty={audit_empty})")
+        if audit_db is None or int(audit_db.stats().get("total", 0) or 0) == 0:
+            empty_feeds.append("audit")
+
+        if empty_feeds:
+            _log.info(f"corpus_refresh_startup: running initial ingest — empty feeds: {empty_feeds}")
             await _corpus_auto_refresh()
         else:
-            _log.info("corpus_refresh_startup: intel + audit already populated, skipping initial ingest")
+            _log.info("corpus_refresh_startup: all corpora populated, skipping initial ingest")
     except Exception as exc:
         _log.error(f"corpus_refresh_startup_error: {exc}", exc_info=True)
 
