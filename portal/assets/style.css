@@ -63,7 +63,7 @@
 /* Global base font size. The UI was built on a ~10-12px scale which was
    unreadable; lifting the root to 120% scales ALL rem-based text across every
    page up by 1.2x in one place. Tune this single value to resize the whole site. */
-html { scroll-behavior: smooth; font-size: 145%; }
+html { scroll-behavior: smooth; font-size: 140%; }
 
 body {
   font-family: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
