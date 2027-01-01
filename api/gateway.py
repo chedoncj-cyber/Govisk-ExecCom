@@ -1356,6 +1356,12 @@ async def _daily_all_refresh():
         _log.warning(f"aifraud_daily_refresh_failed: {exc}")
     # 4. All 28 report-type feeds — sequential Perplexity calls
     await _report_feeds_daily_refresh()
+    # 4b. Live regulatory control-framework updates per region (all 23) → Caucus
+    try:
+        await _controls_daily_refresh()
+        _log.info("controls_daily_refresh_ok")
+    except Exception as exc:
+        _log.warning(f"controls_daily_refresh_failed: {exc}")
     # 5. Daily regulatory briefing — 26+ parallel Perplexity calls
     await _daily_briefing_refresh()
     elapsed = (datetime.now() - start).total_seconds()
@@ -3722,6 +3728,127 @@ async def ai_fraud_methods(user: str = Depends(_get_session_user)):
     data["live_cases"] = live
     data["live_count"] = len(live)
     return data
+
+
+# ── Live regulatory CONTROLS / framework updates per region (option b) ───────
+# Layered on the curated baseline in regional_controls_seed.py: fetch the LATEST
+# control-framework/rulebook/supervisory updates from each region's bodies and
+# persist to the Data Caucus. Refreshed twice daily via the scheduler.
+_CONTROLS_LIVE_CACHE: dict = {}  # region -> {expires, items}
+
+_CONTROLS_LIVE_SYSTEM = (
+    "You are a regulatory-controls intelligence analyst. Report the LATEST updates, "
+    "amendments, new requirements, consultations and deadlines affecting regulatory "
+    "CONTROL FRAMEWORKS, rulebooks, supervisory standards and compliance blueprints "
+    "issued by the named regulatory bodies. Return ONLY a JSON array. Each item: "
+    "headline (string), detail (1-2 sentences on the control/requirement change), "
+    "regulator (the issuing body), framework (the rulebook/standard e.g. 'DORA', "
+    "'CPS 230', 'SEC 15c3-3'), severity (RED|AMBER|GREEN), date (YYYY-MM-DD), url "
+    "(official source or ''). Return 6-12 recent items, newest first, from official "
+    "regulator sources or reputable outlets. No markdown."
+)
+
+
+def _controls_bodies_for(region: str):
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from regional_controls_seed import REGIONAL_CONTROLS, REGION_NAMES
+        return REGION_NAMES.get(region, region), [e["body"] for e in REGIONAL_CONTROLS.get(region, [])]
+    except Exception:
+        return region, []
+
+
+async def _fetch_live_controls_items(region: str, *, force: bool = False) -> list:
+    """Live control-framework updates for a region's bodies → Data Caucus."""
+    import time as _t
+    cached = _CONTROLS_LIVE_CACHE.get(region)
+    if cached and cached["expires"] > _t.time() and not force:
+        return cached["items"]
+    region_name, bodies = _controls_bodies_for(region)
+    if not bodies:
+        return []
+    prompt = (f"latest 2026-2027 regulatory control framework, rulebook, supervisory "
+              f"standard and compliance requirement updates in {region_name} from these "
+              f"regulators: {', '.join(bodies)} — new rules, amendments, consultations, "
+              f"and compliance deadlines")
+    items: list = []
+
+    def _call():
+        sys.path.insert(0, str(TOOLS_DIR))
+        from perplexity_scan import get_client
+        resp = get_client().chat.completions.create(
+            model="sonar", max_tokens=6000,
+            messages=[{"role": "system", "content": _CONTROLS_LIVE_SYSTEM},
+                      {"role": "user", "content": prompt}])
+        raw = resp.choices[0].message.content.strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        return _robust_json(raw)
+
+    try:
+        async with _perplexity_sem:
+            result = await asyncio.to_thread(_call)
+        if isinstance(result, list):
+            items = result
+    except Exception as e:
+        _log.warning(f"controls_live_failed region={region}: {e}")
+    if not items:
+        try:
+            from ai_connector import chat_regulatory
+            fb = await asyncio.to_thread(
+                chat_regulatory, [{"role": "user", "content": prompt}],
+                system_prompt=_CONTROLS_LIVE_SYSTEM, max_tokens=6000, prefer_web_search=True)
+            parsed = _robust_json((fb.get("content", "") or "").strip().lstrip("`"))
+            if isinstance(parsed, list):
+                items = parsed
+        except Exception as e:
+            _log.warning(f"controls_live_fallback_failed region={region}: {e}")
+    if items:
+        for it in items:
+            if isinstance(it, dict):
+                it.setdefault("region", region)
+                it.setdefault("tags", ["controls", "live", region])
+        items = _dedupe_feed_items(items)
+        items = _sort_newest_first(items)
+        _append_feed_to_caucus(items, "controls-live", region)
+        _CONTROLS_LIVE_CACHE[region] = {"expires": _t.time() + 43200, "items": items}  # 12h
+    return _CONTROLS_LIVE_CACHE.get(region, {}).get("items", [])
+
+
+async def _controls_daily_refresh():
+    """Pre-warm live control-framework updates for all 23 regions (twice daily)."""
+    _log.info("controls_daily_refresh_start")
+    for slug in _CYBER_ALL_SLUGS:
+        try:
+            await asyncio.wait_for(_fetch_live_controls_items(slug, force=True), timeout=90.0)
+        except Exception as exc:
+            _log.warning(f"controls_daily_refresh_failed slug={slug}: {exc}")
+    _log.info("controls_daily_refresh_complete")
+
+
+@app.get("/api/controls/{region}")
+async def get_controls(region: str, user: str = Depends(_get_session_user)):
+    """Curated regulatory controls & blueprints (baseline) + the latest LIVE
+    control-framework updates for a region's bodies."""
+    baseline = []
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from regional_controls_seed import REGIONAL_CONTROLS, REGION_NAMES
+        baseline = REGIONAL_CONTROLS.get(region, [])
+        region_name = REGION_NAMES.get(region, region)
+    except Exception as e:
+        _log.warning(f"controls_baseline_load_failed region={region}: {e}")
+        region_name = region
+    try:
+        live = await _fetch_live_controls_items(region)
+    except Exception as e:
+        _log.warning(f"controls_live_endpoint_failed region={region}: {e}")
+        live = []
+    return {"region": region, "region_name": region_name,
+            "bodies": baseline, "body_count": len(baseline),
+            "live_updates": live, "live_count": len(live)}
 
 
 # ── World Report live regulatory news via Perplexity ─────────────────────────
