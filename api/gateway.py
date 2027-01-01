@@ -2829,14 +2829,29 @@ def _enrich_news_with_archive(news_items: list) -> list:
 
 @app.get("/api/regional-updates/{region}")
 async def regional_updates(region: str, user: str = Depends(_get_session_user)):
-    """Return static regulatory reference updates for a given region slug."""
+    """Return regional regulatory updates: the curated static baseline MERGED with
+    the live regional feed (Perplexity, refreshed twice daily) so the region page
+    is current instead of frozen at the static SOURCED_DATE."""
     try:
         from regional_reference import REGIONAL_NEWS, REGION_META, SOURCED_DATE
         if region not in REGIONAL_NEWS:
             raise HTTPException(status_code=404, detail=f"Unknown region '{region}'. Valid: {', '.join(REGIONAL_NEWS.keys())}")
-        news = _enrich_news_with_archive(REGIONAL_NEWS[region])
+        static_news = _enrich_news_with_archive(REGIONAL_NEWS[region])
+        sourced = SOURCED_DATE
+        news = static_news
+        # Merge the LIVE regional feed (served from the twice-daily cache; only
+        # triggers a paid fetch if the cache is empty). Live items first so the
+        # newest regulatory news leads; dedup + newest-first.
+        try:
+            live = await _fetch_live_world_items(region)
+            if live:
+                merged = _dedupe_feed_items(list(live) + list(static_news))
+                news = _sort_newest_first(merged)
+                sourced = datetime.utcnow().strftime("%Y-%m-%d")  # reflect live freshness
+        except Exception as _live_exc:
+            _log.warning(f"regional_updates_live_merge_failed region={region}: {_live_exc}")
         return {
-            "sourced_date": SOURCED_DATE,
+            "sourced_date": sourced,
             "region": region,
             "meta": REGION_META[region],
             "news": news,
