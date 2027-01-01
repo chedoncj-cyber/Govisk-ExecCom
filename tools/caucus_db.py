@@ -21,11 +21,26 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-_DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
-DB_PATH = (
-    _DATA_DIR / "caucus.db" if _DATA_DIR.exists()
-    else Path(__file__).parent.parent / ".tmp" / "caucus.db"
-)
+# SQLite MUST live on LOCAL disk — never the Azure Files (/data) SMB mount, where
+# network file-locking is unreliable and throws sporadic "database is locked"
+# regardless of busy_timeout / connection tuning (a documented SQLite limitation:
+# never host a DB on a network filesystem). The caucus is rebuilt/mirrored on
+# boot, so local-ephemeral storage is correct. Override with CORPUS_DB_DIR.
+def _corpus_db_path(_name: str) -> Path:
+    for _cand in (os.getenv("CORPUS_DB_DIR"), "/tmp/govisk_corpus",
+                  str(Path(__file__).parent.parent / ".tmp")):
+        if not _cand:
+            continue
+        try:
+            _p = Path(_cand)
+            _p.mkdir(parents=True, exist_ok=True)
+            return _p / _name
+        except Exception:
+            continue
+    return Path(__file__).parent.parent / ".tmp" / _name
+
+
+DB_PATH = _corpus_db_path("caucus.db")
 
 _lock = threading.Lock()
 _conn: sqlite3.Connection | None = None

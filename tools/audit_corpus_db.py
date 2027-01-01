@@ -17,13 +17,30 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-# Persist to the deploy's DATA_DIR (mounted /data volume, or /tmp), else .tmp/
 import os as _os
-_DATA_DIR = Path(_os.getenv("DATA_DIR", "/data"))
-DB_PATH_DEFAULT = (
-    _DATA_DIR / "audit_corpus.db" if _DATA_DIR.exists()
-    else Path(__file__).parent.parent / ".tmp" / "audit_corpus.db"
-)
+
+
+# SQLite MUST live on LOCAL disk — never the Azure Files (/data) SMB mount, where
+# network file-locking is unreliable and throws sporadic "database is locked"
+# regardless of busy_timeout / shared-connection tuning (a documented SQLite
+# limitation: never host a DB on a network filesystem). The corpus is scraped /
+# derived data repopulated on boot, so local-ephemeral storage is correct.
+# Override with CORPUS_DB_DIR; default to a local path (NOT DATA_DIR=/data).
+def _corpus_db_path(_name: str) -> Path:
+    for _cand in (_os.getenv("CORPUS_DB_DIR"), "/tmp/govisk_corpus",
+                  str(Path(__file__).parent.parent / ".tmp")):
+        if not _cand:
+            continue
+        try:
+            _p = Path(_cand)
+            _p.mkdir(parents=True, exist_ok=True)
+            return _p / _name
+        except Exception:
+            continue
+    return Path(__file__).parent.parent / ".tmp" / _name
+
+
+DB_PATH_DEFAULT = _corpus_db_path("audit_corpus.db")
 
 # ── Platform region slugs (matches the 23-region ring in the portal) ──────────
 PLATFORM_REGIONS = {

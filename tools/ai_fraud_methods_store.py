@@ -27,11 +27,27 @@ import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
-_DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
-DB_PATH = (
-    _DATA_DIR / "ai_fraud_methods.db" if _DATA_DIR.exists()
-    else Path(__file__).parent.parent / ".tmp" / "ai_fraud_methods.db"
-)
+# SQLite MUST live on LOCAL disk — never the Azure Files (/data) SMB mount, where
+# network file-locking is unreliable and throws sporadic "database is locked"
+# regardless of busy_timeout / connection tuning (a documented SQLite limitation:
+# never host a DB on a network filesystem). Discovered methods are re-learned on
+# the twice-daily refresh, so local-ephemeral storage is correct. Override with
+# CORPUS_DB_DIR; default to a local path (NOT DATA_DIR=/data).
+def _corpus_db_path(_name: str) -> Path:
+    for _cand in (os.getenv("CORPUS_DB_DIR"), "/tmp/govisk_corpus",
+                  str(Path(__file__).parent.parent / ".tmp")):
+        if not _cand:
+            continue
+        try:
+            _p = Path(_cand)
+            _p.mkdir(parents=True, exist_ok=True)
+            return _p / _name
+        except Exception:
+            continue
+    return Path(__file__).parent.parent / ".tmp" / _name
+
+
+DB_PATH = _corpus_db_path("ai_fraud_methods.db")
 
 _SHARED: dict[str, sqlite3.Connection] = {}
 _LOCK = threading.RLock()

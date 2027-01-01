@@ -48,9 +48,14 @@ USER govisk
 # Environment
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-# DATA_DIR → intel_corpus_db.py and scraper_base.py write here.
-# Azure App Service: set to /home if Azure Files not configured (always writable).
+# DATA_DIR → generated reports, logs and scraper snapshots (plain file I/O) live
+# here; may be a mounted Azure Files volume for persistence.
 ENV DATA_DIR=/data
+# CORPUS_DB_DIR → the SQLite corpus DBs (audit/intel/caucus/ai-fraud) live here.
+# MUST be LOCAL disk, NOT the Azure Files (/data) SMB mount: SQLite locking is
+# unreliable on network filesystems and causes "database is locked". The corpus
+# is repopulated on boot, so local-ephemeral storage is correct.
+ENV CORPUS_DB_DIR=/app/.corpus
 ENV PORT=8080
 ENV BUILD_VERSION=${BUILD_VERSION}
 
