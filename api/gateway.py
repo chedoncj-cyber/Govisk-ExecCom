@@ -1606,13 +1606,21 @@ async def _corpus_refresh_loop():
     wipes it — previously it then sat empty until the next 06:00/18:00 UTC run
     (hours of an empty Intelligence/Audit corpus). Now we repopulate on boot."""
     try:
-        db = _get_intel_db()
-        is_empty = (db is None) or (int(db.stats().get("total", 0)) == 0)
-        if is_empty:
-            _log.info("corpus_refresh_startup: corpus empty — running initial ingest")
+        intel_db = _get_intel_db()
+        intel_empty = (intel_db is None) or (int(intel_db.stats().get("total", 0)) == 0)
+        # Also check the Audit corpus independently: it is a separate DB and a
+        # separate set of scrapers. Previously the startup gate keyed only on the
+        # Intel corpus, so whenever Intel was already populated the boot-time
+        # ingest was skipped and the Audit corpus was never filled — leaving
+        # "Audit Intelligence" permanently showing "No records found".
+        audit_db = _get_audit_db()
+        audit_empty = (audit_db is None) or (int(audit_db.stats().get("total", 0)) == 0)
+        if intel_empty or audit_empty:
+            _log.info(f"corpus_refresh_startup: running initial ingest "
+                      f"(intel_empty={intel_empty} audit_empty={audit_empty})")
             await _corpus_auto_refresh()
         else:
-            _log.info("corpus_refresh_startup: corpus already populated, skipping initial ingest")
+            _log.info("corpus_refresh_startup: intel + audit already populated, skipping initial ingest")
     except Exception as exc:
         _log.error(f"corpus_refresh_startup_error: {exc}", exc_info=True)
 
