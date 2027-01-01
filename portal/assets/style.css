@@ -603,18 +603,20 @@ body {
    the page background so the watermark is fully blacked out. */
 .page-godseye-bg, .page-underground-bg, .page-cinematic-bg, .kitt-fixed-bg,
 .section-video-bg, .modal-video-bg {
-  transform: scale(1.1);
+  transform: scale(1.3);          /* push the bottom-right watermark well off-screen */
   transform-origin: top left;
 }
+/* Solid backstop patch directly over the bottom-right watermark. High z-index so
+   it is guaranteed on top of the video; kept small so it only covers the corner. */
 body::after {
   content: "";
   position: fixed;
   right: 0;
   bottom: 0;
-  width: 380px;
-  height: 130px;
+  width: 300px;
+  height: 100px;
   background: var(--bg);   /* solid, adapts to each page's background */
-  z-index: 0;
+  z-index: 3;
   pointer-events: none;
 }
 
