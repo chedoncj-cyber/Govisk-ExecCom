@@ -28,6 +28,7 @@ default order presets — UK GDPR Art.44 international transfer restriction appl
 """
 
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import date
@@ -496,6 +497,30 @@ def _call_exa(query: str, num_results: int = 6) -> dict:
     }
 
 
+# Refusal / stale-knowledge-cutoff boilerplate. Such an answer reads as fact in a
+# report but is not current intelligence — gate it out of the provider chain.
+_LOW_QUALITY_RE = re.compile(
+    r"as an ai\b|as a language model\b|i cannot provide|i can'?t provide|"
+    r"i am unable to|i'?m unable to|i do not have access|i don'?t have access|"
+    r"knowledge (?:was|is)(?: last)? updated|knowledge cut-?off|my training data|"
+    r"i cannot browse|unable to access (?:real-?time|live|current)|"
+    r"no access to (?:real-?time|live|current)",
+    re.IGNORECASE,
+)
+
+
+def _low_quality_reason(content: str) -> str:
+    """Return a short reason string if content is an unusable LLM answer
+    (refusal, stale-cutoff admission, or effectively empty), else ''."""
+    c = (content or "").strip()
+    if len(c) < 40:
+        return "empty_or_too_short"
+    m = _LOW_QUALITY_RE.search(c)
+    if m:
+        return f"refusal_or_stale:{m.group(0)[:40]}"
+    return ""
+
+
 def chat_regulatory(
     messages: list[dict],
     system_prompt: str = "",
@@ -559,6 +584,10 @@ def chat_regulatory(
     if system_prompt:
         full_messages = [{"role": "system", "content": system_prompt}] + messages
 
+    # Best low-quality answer seen, kept only as a last resort if every provider
+    # returns refusal/stale content (better than the generic all_failed message).
+    _fallback_lowq: dict | None = None
+
     for provider in configured:
         # Build model trial list: primary model first, then fallbacks
         models_to_try = [provider.model] + (provider.model_fallbacks or [])
@@ -593,6 +622,17 @@ def chat_regulatory(
                         "error":    None,
                     }
 
+                # Quality gate: an LLM refusal or stale-knowledge-cutoff answer is
+                # worse than useless in a compliance report — it reads as fact but
+                # isn't current. Treat it as a soft failure and fall through to the
+                # next provider instead of returning it.
+                _bad = _low_quality_reason(result.get("content", ""))
+                if _bad:
+                    _record_failure(provider.name, "LOW_QUALITY", _bad)
+                    if _fallback_lowq is None:
+                        _fallback_lowq = result
+                    break  # move to the next provider (same provider won't improve)
+
                 latency_ms = (time.monotonic() - t0) * 1000
                 _record_success(provider.name)
                 _record_latency(provider.name, latency_ms)
@@ -617,6 +657,11 @@ def chat_regulatory(
                 _record_failure(provider.name, error_class, str(e))
                 break
 
+    # Every provider failed or only returned low-quality content. Prefer returning
+    # the best low-quality answer we saw (flagged) over a generic error string.
+    if _fallback_lowq is not None:
+        _fallback_lowq["error"] = "low_quality_only"
+        return _fallback_lowq
     return {
         "content": "All configured AI providers failed or are rate-limited. Try again later.",
         "provider": None,
