@@ -1,7 +1,7 @@
 """
 Regional Enforcement Scraper — 23 Regulatory Bodies
 Scrapes live enforcement actions from regulators across all 23 regions
-the Govisk platform monitors. Stores in intel_corpus_db.regulatory_actions.
+the GovRisk platform monitors. Stores in intel_corpus_db.regulatory_actions.
 
 Covered regulators:
   UK:            FCA, PRA

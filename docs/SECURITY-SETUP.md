@@ -1,4 +1,4 @@
-# Security Setup Guide — Govisk ExecCom
+# Security Setup Guide — GovRisk ExecCom
 
 Steps requiring external accounts or Render dashboard access.
 Everything in this file is a one-time configuration task.

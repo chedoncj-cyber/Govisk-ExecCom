@@ -1,7 +1,7 @@
 """
-Govisk ExecCom — Infrastructure Report Generator
+GovRisk ExecCom — Infrastructure Report Generator
 Run: python docs/generate_infrastructure_report.py
-Output: docs/Govisk_Infrastructure_Report.docx
+Output: docs/GovRisk_Infrastructure_Report.docx
 """
 
 from datetime import date
@@ -14,7 +14,7 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 OUT_DIR  = Path(__file__).parent
-OUT_FILE = OUT_DIR / "Govisk_Infrastructure_Report.docx"
+OUT_FILE = OUT_DIR / "GovRisk_Infrastructure_Report.docx"
 TODAY    = date.today().strftime("%d %B %Y")
 
 # ── Colour palette ────────────────────────────────────────────────────────────
@@ -162,7 +162,7 @@ def build():
     # ── 1. Executive Summary ─────────────────────────────────────────────────
     _heading(doc, "1. Executive Summary", 1, NAVY)
     _body(doc,
-        "Govisk ExecCom Intelligence is a FastAPI-based regulatory intelligence portal "
+        "GovRisk ExecCom Intelligence is a FastAPI-based regulatory intelligence portal "
         "serving FCA CASS, SM&CR, and global regulatory analysis across 23 regions and "
         "109 live-scanned topics. The platform currently runs on Render (US-East) under "
         "the govisk-execcom-portal service.")
@@ -308,7 +308,7 @@ def build():
     _body(doc,
         "Azure App Service with UK South (London) region, Azure Files for persistent "
         "storage, and Azure Key Vault for secrets. This is the recommended option if "
-        "Govisk is selling to FCA-regulated firms who require vendor due diligence "
+        "GovRisk is selling to FCA-regulated firms who require vendor due diligence "
         "evidence (ISO 27001, SOC 1/2/3, Cyber Essentials Plus, G-Cloud listing).")
 
     _heading(doc, "4.2  Cost Breakdown", 2)
@@ -526,7 +526,7 @@ def build():
     _add_table(doc,
         ["App", "Custom Domain", "Azure URL"],
         [
-            ["Govisk ExecCom portal",    "portal.govisk.com",  "govisk-execcom-portal.azurewebsites.net"],
+            ["GovRisk ExecCom portal",    "portal.govisk.com",  "govisk-execcom-portal.azurewebsites.net"],
             ["ERP Specialist",           "erp.govisk.com",     "erp-implementation-specialist.azurewebsites.net"],
             ["Pan SORFIX",               "pan.sorfix.com",     "pan-sorfix.azurewebsites.net"],
             ["World SORFIX",             "world.sorfix.com",   "world-sorfix.azurewebsites.net"],
@@ -552,7 +552,7 @@ def build():
     # ── Footer note ───────────────────────────────────────────────────────────
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run(f"Govisk ExecCom Intelligence  ·  Infrastructure Report  ·  {TODAY}  ·  CONFIDENTIAL")
+    r = p.add_run(f"GovRisk ExecCom Intelligence  ·  Infrastructure Report  ·  {TODAY}  ·  CONFIDENTIAL")
     r.font.size   = Pt(8)
     r.font.italic = True
     r.font.color.rgb = GREY

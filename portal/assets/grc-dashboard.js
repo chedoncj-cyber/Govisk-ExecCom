@@ -93,10 +93,10 @@ function initLensTabs() {
         btn.disabled    = false;
         btn.textContent = `Generate ${lensLabel} Report`;
         if (err.message === 'auth') {
-          showToast('Sign In Required', 'Log in to the Govisk portal to generate stakeholder reports.', 'amber');
+          showToast('Sign In Required', 'Log in to the GovRisk portal to generate stakeholder reports.', 'amber');
           setTimeout(() => { window.location.href = '/login?next=/grc_dashboard.html'; }, 2000);
         } else {
-          showToast(`${lensLabel} Report`, 'Report generation is available in the live Govisk portal.', 'teal');
+          showToast(`${lensLabel} Report`, 'Report generation is available in the live GovRisk portal.', 'teal');
         }
       });
     });

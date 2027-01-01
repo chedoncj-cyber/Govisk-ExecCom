@@ -1,5 +1,5 @@
 """
-Govisk Corpus Seeder — AI-powered
+GovRisk Corpus Seeder — AI-powered
 Queries the multi-provider AI connector for specific regulatory rules and stores
 structured responses as CorpusChunks. Works with Cohere, Groq, Cerebras, Gemini,
 Anthropic — whichever provider answers first. No live-search needed: regulatory

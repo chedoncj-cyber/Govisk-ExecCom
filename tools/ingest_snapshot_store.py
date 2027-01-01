@@ -1,5 +1,5 @@
 """
-Govisk — Ingest Snapshot Store & Platform Error Log
+GovRisk — Ingest Snapshot Store & Platform Error Log
 
 Every corpus ingest (Audit + Intelligence + Regional) writes a snapshot record
 capturing: source name, URL, record count, sample results, and status.

@@ -1,5 +1,5 @@
 """
-Country Intelligence Engine — Govisk ExecCom v4
+Country Intelligence Engine — GovRisk ExecCom v4
 
 Provides per-country intelligence aggregation across 12 categories:
   investment, crime, GDP, technology, health, minerals, food,

@@ -1,5 +1,5 @@
 """
-Govisk — Global Regulator Registry
+GovRisk — Global Regulator Registry
 Metadata for all 40+ regulatory bodies across the 23 platform regions.
 Used by scrapers and portal UI.
 """

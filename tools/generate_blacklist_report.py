@@ -311,7 +311,7 @@ def build_report(data: dict, jur_f: list, aml_f: list, rep_f: list, corr_f: list
         f"Countries Assessed: {data.get('countries_involved', 'N/A')}\n"
         f"Assessment Date: {date.today().strftime('%d %B %Y')}\n"
         f"Framework: FATF 40 Recommendations · UK MLR 2017 · POCA 2002 · OFSI · FCA FCG\n"
-        f"Prepared by: Govisk ExecCom Intelligence Reports"
+        f"Prepared by: GovRisk ExecCom Intelligence Reports"
     )
     doc.add_paragraph(
         "CONFIDENTIAL — This report is for the exclusive use of the named firm. "

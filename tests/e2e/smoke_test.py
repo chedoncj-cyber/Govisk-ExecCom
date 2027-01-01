@@ -1,5 +1,5 @@
 """
-Govisk ExecCom — Live Smoke Test
+GovRisk ExecCom — Live Smoke Test
 Hits the production Render deployment and verifies every endpoint responds correctly.
 
 Usage:
@@ -267,7 +267,7 @@ def test_security():
 # ── Run all ───────────────────────────────────────────────────────────────────
 
 def main():
-    print(f"\n{BOLD}Govisk ExecCom — Platform Smoke Test{RESET}")
+    print(f"\n{BOLD}GovRisk ExecCom — Platform Smoke Test{RESET}")
     print(f"Target : {BASE_URL}")
     print(f"Time   : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"Auth   : {'YES — credentials set' if PASSWORD else 'NO — public endpoints only'}")

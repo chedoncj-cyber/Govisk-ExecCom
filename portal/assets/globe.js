@@ -1,4 +1,4 @@
-/* globe.js — cinematic wireframe Earth · Govisk ExecCom */
+/* globe.js — cinematic wireframe Earth · GovRisk ExecCom */
 (function () {
   'use strict';
 

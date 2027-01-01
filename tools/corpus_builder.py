@@ -1,5 +1,5 @@
 """
-Govisk Corpus Builder
+GovRisk Corpus Builder
 CLI orchestrator that runs all regulatory scrapers and indexes chunks into Qdrant.
 
 Usage:
@@ -176,7 +176,7 @@ async def index_to_qdrant(batch_size: int = 50) -> dict:
 
 
 async def main():
-    parser = argparse.ArgumentParser(description="Govisk Corpus Builder")
+    parser = argparse.ArgumentParser(description="GovRisk Corpus Builder")
     parser.add_argument("--all", action="store_true", help="Run all scrapers")
     parser.add_argument("--source", choices=list(SCRAPERS.keys()),
                         help="Run one source. 'seed' for FCA+FATF, 'seed-regional-all' for all regional handbooks")
@@ -188,7 +188,7 @@ async def main():
 
     if args.status:
         stats = corpus_stats()
-        print(f"\n=== Govisk Corpus Status ===")
+        print(f"\n=== GovRisk Corpus Status ===")
         print(f"Total chunks: {stats['total_chunks']}")
         for jur, n in sorted(stats['by_jurisdiction'].items()):
             print(f"  {jur}: {n}")

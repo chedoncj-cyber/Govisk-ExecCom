@@ -1,5 +1,5 @@
 """
-Govisk ExecCom — Intelligence Corpus Database
+GovRisk ExecCom — Intelligence Corpus Database
 SQLite-backed store for multi-source regulatory intelligence:
   - Sanctions          (OFSI UK + FATF Grey/Black Lists)
   - Cyber              (CISA Known Exploited Vulnerabilities)

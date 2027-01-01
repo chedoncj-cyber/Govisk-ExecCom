@@ -40,7 +40,7 @@ def _find_desc(findings: list, fragment: str) -> dict:
 def _clean_individual() -> dict:
     """All-green individual due diligence — no red flags."""
     return {
-        "firm_name": "Govisk Client Ltd",
+        "firm_name": "GovRisk Client Ltd",
         "subject_name": "John Smith",
         "subject_type": "individual",
         "purpose": "senior manager approval",

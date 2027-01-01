@@ -1,5 +1,5 @@
 """
-Govisk ExecCom — Audit Corpus Database
+GovRisk ExecCom — Audit Corpus Database
 SQLite-backed store for structured audit filing records collected from
 SEC EDGAR, Companies House, PCAOB, XBRL, and other public registries.
 

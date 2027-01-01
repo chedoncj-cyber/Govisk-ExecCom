@@ -7,7 +7,7 @@
 #   ACR_USERNAME       — goviskacr
 #   ACR_PASSWORD       — from: az acr credential show --name goviskacr
 
-name: Build & Deploy — Govisk ExecCom
+name: Build & Deploy — GovRisk ExecCom
 
 on:
   push:

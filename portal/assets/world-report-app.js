@@ -1210,7 +1210,7 @@ function _updateTicker(regions, regionData, enfData) {
     if (enf.length > 0) items.push(`<span class="ticker-item t-amber">⚡ ${cfg.name}: ${enf.length} enforcement action${enf.length!==1?'s':''} — ${_esc(enf[0]?.firm || '')}</span>`);
   });
 
-  items.push('<span class="ticker-item t-teal">🌐 Govisk ExecCom Region World Report — Generated ' +
+  items.push('<span class="ticker-item t-teal">🌐 GovRisk ExecCom Region World Report — Generated ' +
     new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span>');
   tickerEl.innerHTML = items.join('');
 }
@@ -1279,7 +1279,7 @@ function downloadWord() {
     </head>
     <body>
     <div class="page-wrap">
-      <div class="kicker">CONFIDENTIAL &mdash; Govisk ExecCom Intelligence Reports</div>
+      <div class="kicker">CONFIDENTIAL &mdash; GovRisk ExecCom Intelligence Reports</div>
       <h1>ExecCom Region World Report</h1>
       <div class="meta">
         <strong>Report Date:</strong> ${_fmtDate(dateVal)} &nbsp;|&nbsp;
@@ -1290,10 +1290,10 @@ function downloadWord() {
       ${_buildWordFATF()}
       ${_buildWordRegions()}
       <div class="confidential">
-        CONFIDENTIAL &mdash; For authorised use only. Prepared by Govisk ExecCom Intelligence Reports.
+        CONFIDENTIAL &mdash; For authorised use only. Prepared by GovRisk ExecCom Intelligence Reports.
         This report does not constitute legal or regulatory advice.
         Verify material findings at source regulators before action.
-        &copy; ${new Date().getFullYear()} Govisk ExecCom Intelligence.
+        &copy; ${new Date().getFullYear()} GovRisk ExecCom Intelligence.
       </div>
     </div>
     </body>
@@ -1305,7 +1305,7 @@ function downloadWord() {
   const datePart = dateVal.replace(/-/g, '');
   const regionPart = regionVal === 'all' ? 'World' : (WR_REGIONS[regionVal]?.name || regionVal).replace(/\s+/g, '_');
   link.href     = url;
-  link.download = `Govisk_ExecCom_World_Report_${regionPart}_${datePart}.doc`;
+  link.download = `GovRisk_ExecCom_World_Report_${regionPart}_${datePart}.doc`;
   link.style.display = 'none';
   document.body.appendChild(link);
   link.click();
@@ -1688,7 +1688,7 @@ function wrDrillExportWord() {
   <p>${_esc(meta)}<br>Generated: ${dateStr}</p>
   <hr style="border:none;border-top:1pt solid #e2e8f0;margin:10pt 0"/>
   ${bodyHtml.replace(/class="wr-drill-table"/g,'style="border-collapse:collapse;width:100%;margin:10pt 0;font-size:9.5pt"')}
-  <div class="confidential">CONFIDENTIAL · Govisk ExecCom Intelligence Reports · ${dateStr} · Not for external distribution</div>
+  <div class="confidential">CONFIDENTIAL · GovRisk ExecCom Intelligence Reports · ${dateStr} · Not for external distribution</div>
 </body></html>`;
 
   const blob = new Blob([wordHtml], { type: 'application/octet-stream' });

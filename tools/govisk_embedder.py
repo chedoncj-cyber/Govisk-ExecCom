@@ -1,5 +1,5 @@
 """
-Govisk Embedder
+GovRisk Embedder
 Generates embeddings for regulatory text using OpenAI text-embedding-3-small.
 Falls back to sentence-transformers (all-MiniLM-L6-v2) if OpenAI is unavailable.
 """

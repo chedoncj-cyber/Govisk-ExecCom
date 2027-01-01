@@ -1,5 +1,5 @@
 """
-Govisk RAG Engine
+GovRisk RAG Engine
 Retrieval-Augmented Generation over the proprietary regulatory corpus.
 
 Usage:
@@ -88,7 +88,7 @@ def govisk_rag_query(
     min_score: float = 0.30,
 ) -> RAGResult:
     """
-    Query the Govisk regulatory corpus using semantic search.
+    Query the GovRisk regulatory corpus using semantic search.
 
     Returns a RAGResult. If corpus is empty or below min_score, result.fallback=True
     and callers should proceed with Perplexity live search instead.
@@ -189,9 +189,9 @@ def build_rag_prompt_prefix(rag: RAGResult, report_type: str = "") -> str:
 
     refs = ", ".join(rag.rule_refs[:6]) if rag.rule_refs else "corpus"
     return (
-        f"## Govisk Proprietary Corpus Context\n"
+        f"## GovRisk Proprietary Corpus Context\n"
         f"The following regulatory source material was retrieved from "
-        f"the Govisk regulatory corpus (sources: {refs}). "
+        f"the GovRisk regulatory corpus (sources: {refs}). "
         f"Ground your analysis on this content. "
         f"Where the retrieved material is insufficient, supplement with your knowledge "
         f"and clearly label supplemented information as 'General Regulatory Guidance'.\n\n"

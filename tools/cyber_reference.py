@@ -1,6 +1,6 @@
 """
 Cyber Intelligence Reference Database
-Threat intelligence from national cyber bodies across all Govisk regions.
+Threat intelligence from national cyber bodies across all GovRisk regions.
 Updated: November 2026
 Covers: NCSC · FCA/CBEST · ICO · CISA · FBI · CCCS · CERT.br · CSA ·
         JPCERT/CC · ACSC · ENISA · CERT-EU · BSI · ngCERT · CSIRT-SA

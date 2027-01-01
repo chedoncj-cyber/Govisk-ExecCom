@@ -1,5 +1,5 @@
 """
-Govisk Intelligence Corpus — unified CLI runner
+GovRisk Intelligence Corpus — unified CLI runner
 Runs all intel scrapers in sequence (or individually by --source flag).
 
 Usage:
@@ -78,7 +78,7 @@ async def run_all(limit: int = 0) -> dict[str, int]:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Govisk Intelligence Corpus ingestion runner")
+    parser = argparse.ArgumentParser(description="GovRisk Intelligence Corpus ingestion runner")
     parser.add_argument("--source", default="all", choices=list(SOURCES) + ["all"])
     parser.add_argument("--limit", type=int, default=0, help="Max records per source (0=unlimited)")
     args = parser.parse_args()

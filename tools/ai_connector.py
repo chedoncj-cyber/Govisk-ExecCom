@@ -1,5 +1,5 @@
 """
-Govisk ExecCom — Multi-Provider AI Connector
+GovRisk ExecCom — Multi-Provider AI Connector
 Implements a fallback chain across free-tier LLM providers so regulatory
 intelligence scanning works even without paid API keys.
 
@@ -328,7 +328,7 @@ def _make_client(provider: Provider) -> OpenAI:
     if provider.name == "OpenRouter":
         kwargs["default_headers"] = {
             "HTTP-Referer": "https://govisk-execcom-portal.onrender.com",
-            "X-Title": "Govisk ExecCom",
+            "X-Title": "GovRisk ExecCom",
         }
     elif provider.name == "Anthropic":
         kwargs["default_headers"] = {"anthropic-version": "2023-06-01"}

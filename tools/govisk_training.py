@@ -1,5 +1,5 @@
 """
-Govisk Training Data Generator
+GovRisk Training Data Generator
 Generates synthetic Q&A pairs from regulatory corpus chunks for fine-tuning.
 Uses GPT-4 to generate Q&A, then fine-tunes a sentence-transformer on (query, passage) pairs.
 """
@@ -200,7 +200,7 @@ if __name__ == "__main__":
     import argparse
     from tools.corpus.scraper_base import load_corpus_chunks
 
-    parser = argparse.ArgumentParser(description="Govisk Training Data Generator")
+    parser = argparse.ArgumentParser(description="GovRisk Training Data Generator")
     parser.add_argument("--mode", choices=["generate", "finetune", "both"], default="both")
     parser.add_argument("--max-chunks", type=int, default=500)
     parser.add_argument("--n-per-chunk", type=int, default=3)

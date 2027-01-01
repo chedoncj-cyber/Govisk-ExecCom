@@ -1,5 +1,5 @@
 """
-Shared utilities for all Govisk ExecCom Report generators.
+Shared utilities for all GovRisk ExecCom Report generators.
 Import this in every report tool to avoid boilerplate repetition.
 """
 
@@ -104,12 +104,12 @@ def load_client_data(report_prefix: str, client_name: str) -> dict:
 
 def run_perplexity_scan(report_type: str, region: str = None, country: str = None) -> dict:
     """
-    Run intelligence scan: Govisk RAG corpus first, then live Perplexity web search.
+    Run intelligence scan: GovRisk RAG corpus first, then live Perplexity web search.
     RAG provides proprietary regulatory depth; Perplexity provides recency.
     """
     results: dict = {}
 
-    # ── 1. Govisk proprietary corpus (RAG) ────────────────────────────────────
+    # ── 1. GovRisk proprietary corpus (RAG) ────────────────────────────────────
     try:
         from govisk_rag import govisk_rag_query, build_rag_prompt_prefix, REGION_TO_JURISDICTION
         jurisdiction = REGION_TO_JURISDICTION.get((region or "").lower())
@@ -118,13 +118,13 @@ def run_perplexity_scan(report_type: str, region: str = None, country: str = Non
         if not rag.fallback and rag.context:
             prefix = build_rag_prompt_prefix(rag, report_type)
             results["__govisk_corpus__"] = {
-                "topic": "Govisk Proprietary Corpus",
+                "topic": "GovRisk Proprietary Corpus",
                 "summary": prefix,
                 "citations": rag.sources,
                 "rule_refs": rag.rule_refs,
                 "score": rag.score,
                 "chunk_count": rag.chunk_count,
-                "provider": "Govisk RAG",
+                "provider": "GovRisk RAG",
                 "scanned_date": date.today().isoformat(),
             }
             print(f"  [RAG] {rag.chunk_count} corpus chunks retrieved (score={rag.score:.2f})")
@@ -176,7 +176,7 @@ def start_document(title: str, data: dict, client_name: str) -> Document:
         f"Prepared for: {data.get('firm_name', client_name)}\n"
         f"{reg_id_label(data)}: {data.get('frn', 'N/A')}\n"
         f"Report Date: {date.today().strftime('%d %B %Y')}\n"
-        f"Prepared by: Govisk ExecCom"
+        f"Prepared by: GovRisk ExecCom"
     )
     p = doc.add_paragraph(
         "CONFIDENTIAL — This report is for the exclusive use of the named firm. "
@@ -450,7 +450,7 @@ def add_intel_section(doc: Document, intel: dict, section_num: int):
         return
     doc.add_heading(f"{section_num}. Live Regulatory Intelligence", level=1)
     doc.add_paragraph(
-        f"Retrieved {date.today().strftime('%d %B %Y')} via Govisk ExecCom Routing Intelligence Scan. "
+        f"Retrieved {date.today().strftime('%d %B %Y')} via GovRisk ExecCom Routing Intelligence Scan. "
         "Verify material findings at fca.org.uk before relying on them."
     ).runs[0].font.italic = True
     for topic, result in display_items.items():

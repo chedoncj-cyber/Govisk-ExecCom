@@ -1,4 +1,4 @@
-/* ===== Govisk ExecCom — Cyber Binary Globe ===== */
+/* ===== GovRisk ExecCom — Cyber Binary Globe ===== */
 (function () {
   'use strict';
 

@@ -623,7 +623,7 @@ def _add_regional_standards_section(doc, panel_label: str, region: str, intel: d
                 doc.add_paragraph(f"Applicable framework: {equiv} — {leg}")
                 break
         doc.add_paragraph(
-            f"Regulatory intelligence scan not available. Contact your Govisk analyst for a live update. "
+            f"Regulatory intelligence scan not available. Contact your GovRisk analyst for a live update. "
             f"For {region}: refer to {bodies}."
         )
 

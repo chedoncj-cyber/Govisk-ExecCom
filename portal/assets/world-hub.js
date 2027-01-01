@@ -1,4 +1,4 @@
-/* world-hub.js — World Intelligence Hub · Region Globe + Report Suite · Govisk ExecCom */
+/* world-hub.js — World Intelligence Hub · Region Globe + Report Suite · GovRisk ExecCom */
 (function () {
   'use strict';
 

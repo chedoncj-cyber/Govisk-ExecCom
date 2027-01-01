@@ -466,7 +466,7 @@ def build_report(data: dict, gov_f: list, risk_f: list, comp_f: list,
         f"Assessment Period: {data.get('assessment_period', 'Annual Review')}\n"
         f"Report Date: {date.today().strftime('%d %B %Y')}\n"
         f"Framework: OCEG GRC Capability Model · COSO ERM · NIST CSF · ISO 31000 · FCA Regulatory Lens\n"
-        f"Prepared by: Govisk ExecCom"
+        f"Prepared by: GovRisk ExecCom"
     )
     doc.add_paragraph(
         "CONFIDENTIAL — This report is for the exclusive use of the named firm. "

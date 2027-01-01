@@ -1,5 +1,5 @@
 """
-Govisk Audit Corpus Scraper
+GovRisk Audit Corpus Scraper
 Fetches structured audit filing records from free public registries and
 writes them to the AuditCorpusDB SQLite store.
 
@@ -1466,7 +1466,7 @@ async def run_all(**kwargs) -> dict[str, int]:
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description="Govisk Audit Corpus Ingestor")
+    p = argparse.ArgumentParser(description="GovRisk Audit Corpus Ingestor")
     p.add_argument("--source", default="all",
                    choices=["all"] + list(SOURCES.keys()), help="Source to ingest")
     p.add_argument("--year", type=int, default=None, help="Year for SEC EDGAR (default: last 2 years)")

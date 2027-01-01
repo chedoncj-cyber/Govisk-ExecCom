@@ -361,7 +361,7 @@ def sort_by_latency(provider_names: list[str]) -> list[str]:
 
 def _alert_worker(provider: str, error_class: str, detail: str) -> None:
     """Background thread: fire webhook and/or email for a critical failure."""
-    subject = f"[Govisk DataCaucus] {provider} — {error_class}"
+    subject = f"[GovRisk DataCaucus] {provider} — {error_class}"
     body = (
         f"Provider  : {provider}\n"
         f"Status    : {error_class}\n"

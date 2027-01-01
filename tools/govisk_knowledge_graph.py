@@ -1,5 +1,5 @@
 """
-Govisk Knowledge Graph
+GovRisk Knowledge Graph
 NetworkX-based regulatory knowledge graph.
 Nodes: Rule, Regulator, Enforcement, Firm, Concept, Jurisdiction
 Edges: enforced_by, implements, related_to, amended_by, applies_to
@@ -142,7 +142,7 @@ def compute_risk_score(
     category: str | None = None,
 ) -> dict:
     """
-    Compute a Govisk Risk Score for a given jurisdiction/region/category slice.
+    Compute a GovRisk Risk Score for a given jurisdiction/region/category slice.
     Returns: {score: float(0-100), breakdown: dict, top_rules: list}
     """
     _require_nx()

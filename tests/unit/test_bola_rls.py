@@ -1,5 +1,5 @@
 """
-BOLA / Authorisation / RLS tests — Govisk ExecCom
+BOLA / Authorisation / RLS tests — GovRisk ExecCom
 Tests OWASP API Security API1:2023 — Broken Object Level Authorisation.
 
 Each test verifies that one user's session cannot access another user's

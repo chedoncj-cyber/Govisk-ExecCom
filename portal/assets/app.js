@@ -1,4 +1,4 @@
-/* ===== Govisk ExecCom -- Portal App ===== */
+/* ===== GovRisk ExecCom -- Portal App ===== */
 'use strict';
 
 // XSS sanitisation helper — always use for server-originated strings in innerHTML
@@ -1398,7 +1398,7 @@ const REPORTS = [
     tagClass: 'tag-grc',
     iconClass: 'cat-grc',
     icon: 'globe',
-    desc: 'Multi-region executive intelligence briefing — FATF blacklist, enforcement actions, regional MI feeds and live daily intelligence across all Govisk regions.',
+    desc: 'Multi-region executive intelligence briefing — FATF blacklist, enforcement actions, regional MI feeds and live daily intelligence across all GovRisk regions.',
     regs: 'FATF · FCA · ESMA · OFSI · FinCEN · AMLD6',
     href: '/world-report',
   },
@@ -1409,7 +1409,7 @@ const REPORTS = [
     tagClass: 'tag-cyber',
     iconClass: 'cat-cyber',
     icon: 'shield',
-    desc: 'Global cyber threat intelligence from national cyber bodies — NCSC, CISA, ENISA, JPCERT/CC, ASD/ACSC, ngCERT and partners across all six Govisk regions.',
+    desc: 'Global cyber threat intelligence from national cyber bodies — NCSC, CISA, ENISA, JPCERT/CC, ASD/ACSC, ngCERT and partners across all six GovRisk regions.',
     regs: 'NCSC · CISA · ENISA · JPCERT/CC · ASD/ACSC · ngCERT',
     href: '/cyber-world-report',
   },

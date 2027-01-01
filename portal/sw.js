@@ -1,4 +1,4 @@
-/* Govisk ExecCom — Service Worker (PWA, improvement 8)
+/* GovRisk ExecCom — Service Worker (PWA, improvement 8)
    Strategy: network-first for GET requests, cache fallback.
    Cache shell: static pages and core assets are pre-cached on install. */
 

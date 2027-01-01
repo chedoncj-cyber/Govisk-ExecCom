@@ -1,8 +1,8 @@
 """
-Govisk — Source Snippet Fetcher
+GovRisk — Source Snippet Fetcher
 Captures a text excerpt + title from any source URL as proof-of-data.
 
-Every intelligence record ingested into Govisk carries a source_snippet:
+Every intelligence record ingested into GovRisk carries a source_snippet:
   - title   : page <title> or document heading
   - snippet : first meaningful paragraph(s), max 500 chars
   - url     : canonical source URL
@@ -29,7 +29,7 @@ _CACHE_TTL = 3600 * 6  # 6 hours
 
 _HEADERS = {
     "User-Agent": (
-        "GoviskRegCorpus/1.0 (regulatory intelligence research; "
+        "GovRiskRegCorpus/1.0 (regulatory intelligence research; "
         "contact: compliance@govisk.com)"
     ),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",

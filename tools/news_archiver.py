@@ -1,5 +1,5 @@
 """
-Govisk ExecCom — News URL Archiver
+GovRisk ExecCom — News URL Archiver
 Saves regulatory news links to the Wayback Machine so content is preserved
 if the original regulator page is withdrawn or goes offline.
 
@@ -65,7 +65,7 @@ def save_to_wayback(url: str) -> Optional[str]:
     save_url = WAYBACK_SAVE.format(url=url)
     try:
         with httpx.Client(timeout=60, follow_redirects=True) as client:
-            resp = client.get(save_url, headers={"User-Agent": "GoviskExecCom/1.0 (archiver)"})
+            resp = client.get(save_url, headers={"User-Agent": "GovRiskExecCom/1.0 (archiver)"})
             if resp.status_code in (200, 201, 302):
                 # Wayback returns a redirect to the saved snapshot
                 final_url = str(resp.url)

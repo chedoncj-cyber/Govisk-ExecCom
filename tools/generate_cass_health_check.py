@@ -454,7 +454,7 @@ def build_report(data: dict, findings: list[dict], client_name: str, intel: dict
         f"{reg_id_label(data)}: {data.get('frn', 'N/A')}\n"
         f"CASS Category: {data.get('cass_category', 'N/A').upper()}\n"
         f"Report Date: {date.today().strftime('%d %B %Y')}\n"
-        f"Prepared by: Govisk ExecCom"
+        f"Prepared by: GovRisk ExecCom"
     )
 
     doc.add_paragraph(

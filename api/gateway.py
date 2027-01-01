@@ -1,5 +1,5 @@
 """
-Govisk ExecCom — FastAPI Gateway
+GovRisk ExecCom — FastAPI Gateway
 Serves the portal and handles report generation with live SSE progress.
 Run: uvicorn api.gateway:app --reload --port 8080
 """
@@ -335,7 +335,7 @@ def _send_login_alert(username: str, old_ip: str, new_ip: str, old_ua: str, new_
     try:
         import smtplib, email.message as _em
         msg = _em.EmailMessage()
-        msg["Subject"] = f"[Govisk] New login location detected — {username}"
+        msg["Subject"] = f"[GovRisk] New login location detected — {username}"
         msg["From"] = os.getenv("SMTP_FROM", alert_email)
         msg["To"] = alert_email
         msg.set_content(
@@ -1193,7 +1193,7 @@ async def _send_daily_email_report():
     email_from = os.getenv("REPORT_EMAIL_FROM", "no-reply@govisk.com")
     portal_url = os.getenv("PORTAL_URL", "https://govisk-execcom-portal.onrender.com")
     today = datetime.now().strftime("%Y-%m-%d")
-    subject = f"Govisk ExecCom Daily Intelligence Report — {today}"
+    subject = f"GovRisk ExecCom Daily Intelligence Report — {today}"
 
     # Build region summary rows from live cache
     _REGION_LABELS = {
@@ -1230,7 +1230,7 @@ async def _send_daily_email_report():
 
     html_body = f"""
 <html><body style="background:#0a0f1e;color:#c8d8f0;font-family:'IBM Plex Sans',Arial,sans-serif;padding:32px">
-<h1 style="color:#4a9eff;font-size:1.4rem;margin-bottom:4px">Govisk ExecCom</h1>
+<h1 style="color:#4a9eff;font-size:1.4rem;margin-bottom:4px">GovRisk ExecCom</h1>
 <p style="color:#6b7fa8;font-size:0.85rem;margin-top:0">Daily Intelligence Report — {today}</p>
 <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:0.9rem">
 <thead><tr style="background:#1a3c6e;color:#c8d8f0">
@@ -1248,12 +1248,12 @@ async def _send_daily_email_report():
   </a>
 </p>
 <p style="color:#3a4a6a;font-size:0.75rem;margin-top:32px">
-  Govisk ExecCom Intelligence Portal · This email was sent to you as a configured report recipient.
+  GovRisk ExecCom Intelligence Portal · This email was sent to you as a configured report recipient.
 </p>
 </body></html>"""
 
     text_body = (
-        f"Govisk ExecCom Daily Intelligence Report — {today}\n\n"
+        f"GovRisk ExecCom Daily Intelligence Report — {today}\n\n"
         f"{'Region':<18} {'News':>5}  {'Risk':<6}  Enforcement\n"
         f"{'-'*52}\n{rows_text}\n"
         f"View full report: {portal_url}/world-report\n"
@@ -1403,7 +1403,7 @@ async def _notify_scheduler_failure(failures: int, error: Exception) -> None:
     """
     service = os.getenv("RENDER_SERVICE_NAME", "govisk-execcom-portal")
     plain = (
-        f"Govisk ExecCom scheduler failure (attempt {failures}) | "
+        f"GovRisk ExecCom scheduler failure (attempt {failures}) | "
         f"{type(error).__name__}: {error} | {service}"
     )
 
@@ -1699,7 +1699,7 @@ async def _lifespan(app_: "FastAPI"):  # noqa: F821
             pass
 
 
-app = FastAPI(title="Govisk ExecCom", version="1.0.0", lifespan=_lifespan)
+app = FastAPI(title="GovRisk ExecCom", version="1.0.0", lifespan=_lifespan)
 
 # Tighten CORS — read allowed origins from env (comma-separated).
 # Default includes both Render URLs (single/double-c) so the portal works without env config.
@@ -1897,7 +1897,7 @@ async def admin_totp_setup(user: str = Depends(_get_session_user)):
         raise HTTPException(status_code=503, detail="pyotp not installed — add it to requirements.txt")
     secret = pyotp.random_base32()
     totp = pyotp.TOTP(secret)
-    uri = totp.provisioning_uri("govisk@execcom", issuer_name="Govisk ExecCom")
+    uri = totp.provisioning_uri("govisk@execcom", issuer_name="GovRisk ExecCom")
     _audit.log("admin.totp_setup", user=user)
     return {
         "secret": secret,
@@ -2973,7 +2973,7 @@ async def serve_provider_health(request: Request):
 
 @app.get("/world-report", response_class=HTMLResponse)
 async def serve_world_report(request: Request):
-    """Govisk ExecCom Region World Report — multi-region GRC intelligence."""
+    """GovRisk ExecCom Region World Report — multi-region GRC intelligence."""
     if not _resolve_session(request.cookies.get(_SESSION_COOKIE)):
         return RedirectResponse(url="/login?next=/world-report", status_code=302)
     return _serve_html("world_report.html")
@@ -4661,11 +4661,11 @@ async def refresh_status(user: str = Depends(_get_session_user)):
     }
 
 
-# ── Govisk RAG Corpus endpoints ───────────────────────────────────────────────
+# ── GovRisk RAG Corpus endpoints ───────────────────────────────────────────────
 
 @app.get("/api/corpus-status")
 async def corpus_status(user: str = Depends(_get_session_user)):
-    """Return Govisk regulatory corpus and Qdrant index status."""
+    """Return GovRisk regulatory corpus and Qdrant index status."""
     try:
         sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
         from govisk_rag import rag_status
@@ -4895,7 +4895,7 @@ async def export_world_report_pdf(user: str = Depends(_get_session_user)):
         return FileResponse(
             path=str(pdf_path),
             media_type="application/pdf",
-            filename=f"Govisk_ExecCom_World_Report_{date_str}.pdf",
+            filename=f"GovRisk_ExecCom_World_Report_{date_str}.pdf",
         )
     except ImportError:
         raise HTTPException(status_code=503, detail="PDF export requires reportlab — check requirements.txt")

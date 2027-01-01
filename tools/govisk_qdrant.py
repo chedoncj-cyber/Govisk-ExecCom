@@ -1,5 +1,5 @@
 """
-Govisk Qdrant Manager
+GovRisk Qdrant Manager
 Manages the Qdrant vector store for regulatory corpus embeddings.
 Collection: "govisk-regulatory"
 """

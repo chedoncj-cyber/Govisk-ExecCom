@@ -1,6 +1,6 @@
 """
 ai_fraud_reference.py — Curated knowledge base of AI-enabled banking fraud
-typologies for the Govisk ExecCom Cyber Intelligence Report.
+typologies for the GovRisk ExecCom Cyber Intelligence Report.
 
 Each entry describes HOW a method is used to defraud banks, AI's specific role,
 a real-world anchor, the attack stage, defensive controls, and the UK regulatory

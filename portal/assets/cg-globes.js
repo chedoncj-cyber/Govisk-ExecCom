@@ -1,4 +1,4 @@
-/* cg-globes.js — Dual Cinematic Globe Stage · Govisk ExecCom */
+/* cg-globes.js — Dual Cinematic Globe Stage · GovRisk ExecCom */
 (function () {
   'use strict';
 

@@ -1,5 +1,5 @@
 """
-Govisk Corpus — Base Scraper
+GovRisk Corpus — Base Scraper
 Async HTTP scraper with rate limiting, retry, and structured output.
 Every source-specific scraper inherits from CorpusScraper.
 """
@@ -54,7 +54,7 @@ class CorpusChunk:
 
 class CorpusScraper(ABC):
     """
-    Abstract base for all Govisk corpus scrapers.
+    Abstract base for all GovRisk corpus scrapers.
 
     Subclasses implement:
         - jurisdiction: str
@@ -64,7 +64,7 @@ class CorpusScraper(ABC):
 
     headers = {
         "User-Agent": (
-            "GoviskRegCorpus/1.0 (regulatory intelligence research; "
+            "GovRiskRegCorpus/1.0 (regulatory intelligence research; "
             "contact: compliance@govisk.com)"
         ),
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",

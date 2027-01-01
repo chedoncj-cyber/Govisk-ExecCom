@@ -1,6 +1,6 @@
 """
 Multi-Provider Routing Layer — Data Caucus Edition (v4)
-Govisk ExecCom Intelligence Platform
+GovRisk ExecCom Intelligence Platform
 
 Search providers (fire in parallel — quantum search layer):
   - Perplexity   — PERPLEXITY_API_KEY    (sonar online, cited sources)
@@ -737,7 +737,7 @@ class OpenRouterSynthesisProvider(BaseSynthesisProvider):
                         "Authorization": f"Bearer {self._api_key}",
                         "Content-Type":  "application/json",
                         "HTTP-Referer":  "https://govisk.com",
-                        "X-Title":       "Govisk ExecCom Intelligence",
+                        "X-Title":       "GovRisk ExecCom Intelligence",
                     },
                     json={
                         "model":      "google/gemma-3-27b-it:free",

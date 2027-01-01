@@ -1,4 +1,4 @@
-/* Govisk ExecCom — Mega Menu  v1.0 */
+/* GovRisk ExecCom — Mega Menu  v1.0 */
 (function () {
   'use strict';
 
@@ -264,7 +264,7 @@
     drawer.setAttribute('aria-label', 'Navigation');
     drawer.innerHTML =
       '<div class="mm-drawer-head">'
-      + '<span class="mm-drawer-title">Govisk ExecCom</span>'
+      + '<span class="mm-drawer-title">GovRisk ExecCom</span>'
       + '<button class="mm-drawer-close" type="button" aria-label="Close">&#x2715;</button>'
       + '</div>'
       + '<div class="mm-drawer-body">'

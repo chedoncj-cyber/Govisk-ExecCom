@@ -335,7 +335,7 @@ async function _loadLiveIntelTicker() {
 
   // Always append a live-updated timestamp at the end
   html.push(
-    `<span class="ticker-item t-teal">🔐 Govisk Cyber Intelligence — Live Global Feed · Updated ` +
+    `<span class="ticker-item t-teal">🔐 GovRisk Cyber Intelligence — Live Global Feed · Updated ` +
     new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) +
     ` UTC</span>`
   );
@@ -1179,7 +1179,7 @@ function _updateTicker(regions, regionData) {
     const critical = news.filter(n => n.severity === 'RED').length;
     if (critical > 0) items.push(`<span class="ticker-item t-red">🔴 ${cfg.name}: ${critical} critical threat${critical!==1?'s':''}</span>`);
   });
-  items.push('<span class="ticker-item t-teal">🔐 Govisk Cyber Intelligence Report — Generated ' +
+  items.push('<span class="ticker-item t-teal">🔐 GovRisk Cyber Intelligence Report — Generated ' +
     new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span>');
   tickerEl.innerHTML = items.join('');
 }
@@ -1238,7 +1238,7 @@ function downloadWord() {
     </head>
     <body>
     <div class="page-wrap">
-      <div class="kicker">CONFIDENTIAL &mdash; Govisk Cyber Intelligence Reports</div>
+      <div class="kicker">CONFIDENTIAL &mdash; GovRisk Cyber Intelligence Reports</div>
       <h1>Cyber Intelligence World Region Report</h1>
       <div class="meta">
         <strong>Report Date:</strong> ${_fmtDate(dateVal)} &nbsp;|&nbsp;
@@ -1249,11 +1249,11 @@ function downloadWord() {
       ${_buildWordThreatMatrix()}
       ${_buildWordRegions()}
       <div class="confidential">
-        CONFIDENTIAL &mdash; For authorised use only. Prepared by Govisk ExecCom Intelligence Reports.
+        CONFIDENTIAL &mdash; For authorised use only. Prepared by GovRisk ExecCom Intelligence Reports.
         Cyber intelligence sourced from NCSC, CISA, ENISA, JPCERT/CC, ASD/ACSC, ngCERT and regional partners.
         This report does not constitute legal or regulatory advice.
         Verify material findings at source agencies before action.
-        &copy; ${new Date().getFullYear()} Govisk ExecCom Intelligence.
+        &copy; ${new Date().getFullYear()} GovRisk ExecCom Intelligence.
       </div>
     </div>
     </body>
@@ -1265,7 +1265,7 @@ function downloadWord() {
   const datePart   = dateVal.replace(/-/g, '');
   const regionPart = regionVal === 'all' ? 'World' : (CYBER_REGIONS[regionVal]?.name || regionVal).replace(/\s+/g, '_');
   link.href     = url;
-  link.download = `Govisk_Cyber_Intelligence_Report_${regionPart}_${datePart}.doc`;
+  link.download = `GovRisk_Cyber_Intelligence_Report_${regionPart}_${datePart}.doc`;
   link.style.display = 'none';
   document.body.appendChild(link);
   link.click();
@@ -1520,7 +1520,7 @@ function cwrDrillExportWord() {
   <p>${_cwrEsc(meta)}<br>Generated: ${dateStr}</p>
   <hr style="border:none;border-top:1pt solid #e2e8f0;margin:10pt 0"/>
   ${bodyHtml.replace(/class="cwr-drill-table"/g,'style="border-collapse:collapse;width:100%;margin:10pt 0;font-size:9.5pt"')}
-  <div class="confidential">CONFIDENTIAL · Govisk Cyber Intelligence World Report · ${dateStr} · Not for external distribution</div>
+  <div class="confidential">CONFIDENTIAL · GovRisk Cyber Intelligence World Report · ${dateStr} · Not for external distribution</div>
 </body></html>`;
 
   const blob = new Blob([wordHtml], { type: 'application/octet-stream' });

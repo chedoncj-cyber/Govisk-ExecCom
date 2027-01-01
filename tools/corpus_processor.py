@@ -1,5 +1,5 @@
 """
-Govisk Corpus Processor
+GovRisk Corpus Processor
 Regulatory-aware text chunker and metadata extractor.
 Takes raw scraped content and produces clean CorpusChunks ready for embedding.
 """

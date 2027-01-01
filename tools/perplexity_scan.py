@@ -852,7 +852,7 @@ def _query_corpus_for_topic(topic_raw: str, region: str = None) -> dict | None:
         t = topic_raw.lower()
         rows: list[dict] = []
         citations: list[str] = []
-        source_label = "Govisk Intel Corpus"
+        source_label = "GovRisk Intel Corpus"
 
         with db._conn() as cx:
             # ── 1. FCA Policy (CPs, PSs, DPs, TRs) ──────────────────────────
@@ -985,7 +985,7 @@ def _query_corpus_for_topic(topic_raw: str, region: str = None) -> dict | None:
             "summary": summary,
             "citations": list(dict.fromkeys(c for c in citations if c)),
             "model": "corpus",
-            "provider": "Govisk Intel Corpus",
+            "provider": "GovRisk Intel Corpus",
             "scanned_date": date.today().isoformat(),
         }
 

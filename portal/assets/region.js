@@ -1,4 +1,4 @@
-/* ===== Govisk ExecCom — Regional MI Page ===== */
+/* ===== GovRisk ExecCom — Regional MI Page ===== */
 'use strict';
 
 // ── Region configuration ──────────────────────────────────────────────────────
@@ -292,7 +292,7 @@ function _animateStat(el, target) {
 
 // ── Render hero ───────────────────────────────────────────────────────────────
 function renderHero(cfg) {
-  const intelligenceLabel = _slug === 'uk' ? 'Govisk ExecCom' : 'Regulatory Intelligence';
+  const intelligenceLabel = _slug === 'uk' ? 'GovRisk ExecCom' : 'Regulatory Intelligence';
   document.title = `${cfg.name} — ${intelligenceLabel}`;
   document.getElementById('page-title').textContent = `${cfg.name} — ${intelligenceLabel}`;
   document.getElementById('rp-breadcrumb').textContent = cfg.name;

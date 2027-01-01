@@ -1,5 +1,5 @@
 """
-Govisk ExecCom — PDF Export Tool
+GovRisk ExecCom — PDF Export Tool
 Generates a professional world regulatory intelligence PDF report.
 Requires: reportlab (already in requirements.txt)
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def docx_to_pdf_bytes(docx_path: Path) -> bytes:
-    """Convert any Govisk .docx report to a clean, professional PDF.
+    """Convert any GovRisk .docx report to a clean, professional PDF.
 
     Iterates the DOCX body in document order (paragraphs and tables), maps
     Word heading styles to ReportLab styles, and renders tables with branded
@@ -43,8 +43,8 @@ def docx_to_pdf_bytes(docx_path: Path) -> bytes:
         buf, pagesize=A4,
         topMargin=2 * cm, bottomMargin=2 * cm,
         leftMargin=2.54 * cm, rightMargin=2.54 * cm,
-        title="Govisk ExecCom Report",
-        author="Govisk ExecCom Intelligence Portal",
+        title="GovRisk ExecCom Report",
+        author="GovRisk ExecCom Intelligence Portal",
     )
 
     base = getSampleStyleSheet()
@@ -161,7 +161,7 @@ def docx_to_pdf_bytes(docx_path: Path) -> bytes:
     story.append(HRFlowable(width="100%", thickness=0.5,
                             color=colors.HexColor("#cbd5e1"), spaceAfter=5))
     story.append(Paragraph(
-        f"Govisk ExecCom Intelligence Portal · "
+        f"GovRisk ExecCom Intelligence Portal · "
         f"Generated {datetime.now().strftime('%d %b %Y %H:%M')} · "
         "Confidential — authorised recipients only.",
         ParagraphStyle("gfoot", parent=base["Normal"],
@@ -173,7 +173,7 @@ def docx_to_pdf_bytes(docx_path: Path) -> bytes:
 
 
 def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
-    """Generate a Govisk ExecCom World Report PDF.
+    """Generate a GovRisk ExecCom World Report PDF.
 
     Args:
         report_data: dict with keys: date, fatf, regions, briefing
@@ -224,15 +224,15 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
         bottomMargin=1.5 * cm,
         leftMargin=2 * cm,
         rightMargin=2 * cm,
-        title=f"Govisk ExecCom World Report — {date_str}",
-        author="Govisk ExecCom Intelligence Portal",
+        title=f"GovRisk ExecCom World Report — {date_str}",
+        author="GovRisk ExecCom Intelligence Portal",
     )
 
     styles = getSampleStyleSheet()
 
     # ── Custom styles ─────────────────────────────────────────────────────────
     style_title = ParagraphStyle(
-        "GoviskTitle",
+        "GovRiskTitle",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
         fontSize=22,
@@ -241,7 +241,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
         alignment=TA_LEFT,
     )
     style_subtitle = ParagraphStyle(
-        "GoviskSubtitle",
+        "GovRiskSubtitle",
         parent=styles["Normal"],
         fontName="Helvetica",
         fontSize=11,
@@ -250,7 +250,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
         alignment=TA_LEFT,
     )
     style_section = ParagraphStyle(
-        "GoviskSection",
+        "GovRiskSection",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
         fontSize=13,
@@ -260,7 +260,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
         alignment=TA_LEFT,
     )
     style_body = ParagraphStyle(
-        "GoviskBody",
+        "GovRiskBody",
         parent=styles["Normal"],
         fontName="Helvetica",
         fontSize=9,
@@ -269,7 +269,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
         spaceAfter=4,
     )
     style_small = ParagraphStyle(
-        "GoviskSmall",
+        "GovRiskSmall",
         parent=styles["Normal"],
         fontName="Helvetica",
         fontSize=7.5,
@@ -277,7 +277,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
         leading=11,
     )
     style_cell = ParagraphStyle(
-        "GoviskCell",
+        "GovRiskCell",
         parent=styles["Normal"],
         fontName="Helvetica",
         fontSize=8.5,
@@ -285,7 +285,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
         leading=12,
     )
     style_cell_bold = ParagraphStyle(
-        "GoviskCellBold",
+        "GovRiskCellBold",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
         fontSize=8.5,
@@ -312,7 +312,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
 
     # Title page header
     story.append(Spacer(1, 0.5 * cm))
-    story.append(Paragraph("Govisk ExecCom", style_title))
+    story.append(Paragraph("GovRisk ExecCom", style_title))
     story.append(Paragraph(f"World Regulatory Intelligence Report — {date_str}", style_subtitle))
     story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=12))
 
@@ -462,7 +462,7 @@ def generate_world_report_pdf(report_data: dict, tmp_dir: Path) -> Path:
     story.append(Spacer(1, 0.8 * cm))
     story.append(HRFlowable(width="100%", thickness=0.5, color=BLUE, spaceAfter=6))
     story.append(Paragraph(
-        f"Generated by Govisk ExecCom Intelligence Portal · {date_str} · "
+        f"Generated by GovRisk ExecCom Intelligence Portal · {date_str} · "
         "Confidential — for authorised recipients only.",
         style_small,
     ))
