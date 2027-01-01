@@ -210,13 +210,23 @@
   }
 
   // ── Hit test ──────────────────────────────────────────────────────────────
-  const HIT_R = 32;
+  const HIT_R = 46;
   function regionAtPoint(x, y) {
+    // Pick the NEAREST visible region to the pointer.
+    let best = -1, bestD = Infinity;
     for (let i = 0; i < _rPos.length; i++) {
       const p = _rPos[i];
       if (!p.vis) continue;
-      if ((x - p.sx) ** 2 + (y - p.sy) ** 2 < HIT_R ** 2) return i;
+      const d = (x - p.sx) ** 2 + (y - p.sy) ** 2;
+      if (d < bestD) { bestD = d; best = i; }
     }
+    if (best < 0) return -1;
+    // Register a hit if the pointer is within a generous radius of a dot OR
+    // anywhere inside the globe disc — so clicking the globe always opens the
+    // nearest region instead of needing a pixel-perfect hit on a small,
+    // constantly-rotating dot (which made clicks feel like they did nothing).
+    const inDisc = (x - cx) ** 2 + (y - cy) ** 2 <= (R * 1.05) ** 2;
+    if (bestD <= HIT_R * HIT_R || inDisc) return best;
     return -1;
   }
 
