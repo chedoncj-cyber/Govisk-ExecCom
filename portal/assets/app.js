@@ -2594,6 +2594,15 @@ function _localizeRegs(regsStr) {
   return [...new Set(out)].join(' · ');
 }
 
+// Localize a report TITLE/TAG for non-UK regions: prefer region.js overrides,
+// then fall back to replacing any residual FCA/CASS with the region's lead body
+// so UK-specific naming never leaks onto another region's report suite.
+function _localizeTitle(text) {
+  if (!text || selectedRegion === 'uk') return text;
+  const lead = _leadRegulator();
+  return text.replace(/\bFCA\b/g, lead).replace(/\bCASS\b/g, lead + ' Client-Asset');
+}
+
 function renderCards() {
   const grid = document.getElementById('reports-grid');
   if (!grid) return;
@@ -2607,8 +2616,13 @@ function renderCards() {
     card.id = 'card-' + r.id;
     card.dataset.cat = cat;
     card.style.setProperty('--wh-col', col);
-    const cardTitle = (_CASS_TITLES[r.id] && _CASS_TITLES[r.id][selectedRegion]) || r.title;
-    const cardTag   = (_CASS_TAGS[r.id]   && _CASS_TAGS[r.id][selectedRegion])   || r.tag;
+    // region.js _REGIONAL_REPORTS localizes the FCA-named reports (incident
+    // response, exec protection, cyber assessment, due diligence); _CASS_TITLES
+    // localizes the CASS reports. _localizeTitle is the catch-all safety net.
+    const _ro = (typeof _REGIONAL_REPORTS !== 'undefined' && _REGIONAL_REPORTS[r.id]
+                 && _REGIONAL_REPORTS[r.id][selectedRegion]) || null;
+    const cardTitle = _localizeTitle((_ro && _ro.title) || (_CASS_TITLES[r.id] && _CASS_TITLES[r.id][selectedRegion]) || r.title);
+    const cardTag   = _localizeTitle((_ro && _ro.tag)   || (_CASS_TAGS[r.id]   && _CASS_TAGS[r.id][selectedRegion])   || r.tag);
     card.innerHTML = `
       <div class="wh-rc-top">
         <span class="card-tag ${r.tagClass} wh-rc-cat">${cardTag}</span>
@@ -2640,8 +2654,10 @@ function openModal(reportId) {
 
   const iconWrap = document.getElementById('modal-icon-wrap');
   if (iconWrap) iconWrap.innerHTML = ICONS[report.icon] || '';
-  const _modalTitle = (_CASS_TITLES[report.id] && _CASS_TITLES[report.id][selectedRegion]) || report.title;
-  const _modalTag   = (_CASS_TAGS[report.id]   && _CASS_TAGS[report.id][selectedRegion])   || report.tag;
+  const _mro = (typeof _REGIONAL_REPORTS !== 'undefined' && _REGIONAL_REPORTS[report.id]
+                && _REGIONAL_REPORTS[report.id][selectedRegion]) || null;
+  const _modalTitle = _localizeTitle((_mro && _mro.title) || (_CASS_TITLES[report.id] && _CASS_TITLES[report.id][selectedRegion]) || report.title);
+  const _modalTag   = _localizeTitle((_mro && _mro.tag)   || (_CASS_TAGS[report.id]   && _CASS_TAGS[report.id][selectedRegion])   || report.tag);
   document.getElementById('modal-title').textContent = _modalTitle;
   document.getElementById('modal-sub').textContent = `${_modalTag} - ${_localizeRegs(report.regs)}`;
 
