@@ -242,8 +242,14 @@ class AuditCorpusDB:
             c.executescript(_DDL)
 
     def _conn(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.path))
+        # WAL + busy_timeout so concurrent writers (twice-daily scraper + caucus
+        # mirror + requests) wait for the lock instead of failing with
+        # "database is locked". timeout= also covers the initial connect.
+        conn = sqlite3.connect(str(self.path), timeout=30.0, check_same_thread=False)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA busy_timeout=30000")
+        conn.execute("PRAGMA synchronous=NORMAL")
         return conn
 
     # ── Write ─────────────────────────────────────────────────────────────────

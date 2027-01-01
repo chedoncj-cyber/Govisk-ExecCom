@@ -41,8 +41,14 @@ def _connect() -> sqlite3.Connection:
     if _conn is not None:
         return _conn
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    cx = sqlite3.connect(str(DB_PATH), check_same_thread=False)
+    # timeout + WAL + busy_timeout so concurrent writers (feeds, seeds, the
+    # twice-daily corpus mirror, requests) wait for the lock rather than failing
+    # with "database is locked".
+    cx = sqlite3.connect(str(DB_PATH), timeout=30.0, check_same_thread=False)
     cx.row_factory = sqlite3.Row
+    cx.execute("PRAGMA journal_mode=WAL")
+    cx.execute("PRAGMA busy_timeout=30000")
+    cx.execute("PRAGMA synchronous=NORMAL")
     cx.executescript(
         """
         CREATE TABLE IF NOT EXISTS caucus (

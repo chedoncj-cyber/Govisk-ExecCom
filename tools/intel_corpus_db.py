@@ -232,9 +232,11 @@ class IntelCorpusDB:
                         pass  # column already present — safe to ignore
 
     def _conn(self) -> sqlite3.Connection:
-        cx = sqlite3.connect(self._path)
+        cx = sqlite3.connect(self._path, timeout=30.0, check_same_thread=False)
         cx.row_factory = sqlite3.Row
         cx.execute("PRAGMA journal_mode=WAL")
+        cx.execute("PRAGMA busy_timeout=30000")
+        cx.execute("PRAGMA synchronous=NORMAL")
         return cx
 
     # ── Upsert helpers ────────────────────────────────────────────────────────
