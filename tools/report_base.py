@@ -153,6 +153,26 @@ def run_perplexity_scan(report_type: str, region: str = None, country: str = Non
     except Exception as e:
         print(f"Verification pass skipped — {e}")
 
+    # ── 4. Passive correctness scoring ─────────────────────────────────────────
+    # Score the intelligence feeding this report (region + report_type aware) and
+    # log it for a continuous measured baseline. Zero extra LLM cost; never blocks.
+    try:
+        from report_eval import score_report
+        from correctness_monitor import record
+        _text = "\n".join(str(v.get("summary", "")) for v in results.values()
+                          if isinstance(v, dict) and v.get("summary"))
+        _cits = []
+        for v in results.values():
+            if isinstance(v, dict):
+                _cits += list(v.get("citations") or [])
+        sc = score_report(_text, region=region or "", report_type=report_type, citations=_cits)
+        results["__correctness__"] = {"overall": sc["overall"], "subscores": sc["subscores"]}
+        record({"platform": "govrisk", "report_type": report_type, "region": region or "",
+                "overall": sc["overall"], "subscores": sc["subscores"],
+                "verified_ratio": (results.get("__verification_summary__") or {}).get("verified_ratio")})
+    except Exception as e:
+        print(f"Correctness scoring skipped — {e}")
+
     return results
 
 
@@ -451,10 +471,12 @@ def _is_intel_error(summary: str) -> bool:
 def add_intel_section(doc: Document, intel: dict, section_num: int):
     if not intel:
         return
-    # Filter out __govisk_corpus__ key and error entries before deciding whether to render
+    # Filter out meta keys (__govisk_corpus__, __verification_summary__,
+    # __correctness__) and error entries before deciding whether to render.
     display_items = {
         k: v for k, v in intel.items()
-        if k != "__govisk_corpus__" and not _is_intel_error(v.get("summary", ""))
+        if not k.startswith("__") and isinstance(v, dict)
+        and not _is_intel_error(v.get("summary", ""))
     }
     if not display_items:
         return

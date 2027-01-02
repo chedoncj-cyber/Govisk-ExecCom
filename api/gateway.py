@@ -2843,6 +2843,19 @@ async def generate_report(
     )
 
 
+@app.get("/api/correctness")
+async def correctness(days: int = 30, user: str = Depends(_get_session_user)):
+    """Rolling measured report-correctness baseline (mean + per-dimension + per-
+    report-type breakdown + daily trend) from passively-scored report scans."""
+    try:
+        sys.path.insert(0, str(TOOLS_DIR))
+        from correctness_monitor import summary
+        return summary(days=days, group_key="report_type")
+    except Exception as e:
+        _log.warning(f"correctness_summary_failed: {e}")
+        return {"count": 0, "mean_overall": None, "error": "unavailable"}
+
+
 @app.get("/api/fca-updates")
 async def fca_updates(user: str = Depends(_get_session_user)):
     try:
