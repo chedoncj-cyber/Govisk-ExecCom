@@ -143,6 +143,16 @@ def run_perplexity_scan(report_type: str, region: str = None, country: str = Non
     except Exception as e:
         print(f"Routing Intelligence Scan encountered an error, continuing — {e}")
 
+    # ── 3. Cite-or-omit verification ───────────────────────────────────────────
+    # Grounding/verification pass: mark live claims that carry no cited source and
+    # are not corroborated by the GovRisk corpus, so unverified facts are never
+    # presented as settled in a compliance report. Additive — never blocks a scan.
+    try:
+        from report_verification import verify_scan_results
+        results = verify_scan_results(results)
+    except Exception as e:
+        print(f"Verification pass skipped — {e}")
+
     return results
 
 
